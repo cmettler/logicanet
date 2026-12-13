@@ -61,6 +61,20 @@ internal sealed partial class Parser(bool funMode, int minimumMappedLength = Spl
 
     private List<SourceSpan> SplitOnWhitespace(SourceSpan s) => splitter.SplitOnWhitespace(s);
 
+    // The reference's Split where only "exactly two parts" matters: no part list is built.
+    private bool SplitInExactlyTwo(SourceSpan s, string separator, out SourceSpan first, out SourceSpan second)
+    {
+        if (splitter.SplitCount(s, separator, out int last) == 1)
+        {
+            (first, second) = splitter.Halves(s, last, separator);
+            return true;
+        }
+
+        first = default;
+        second = default;
+        return false;
+    }
+
     private Record? ParseRecord(SourceSpan s)
     {
         s = Strip(s);
@@ -83,105 +97,108 @@ internal sealed partial class Parser(bool funMode, int minimumMappedLength = Spl
                 s);
         }
 
-        if (s.IsEmpty)
+        if (s.IsEmpty || !IsWhole(s))
         {
             return Record.Empty;
         }
 
-        var result = ImmutableArray.CreateBuilder<FieldValue>();
-        if (IsWhole(s))
+        List<SourceSpan> fieldValues = Split(s, ",");
+        var result = ImmutableArray.CreateBuilder<FieldValue>(fieldValues.Count);
+        bool hadRestOf = false;
+        bool positionalOk = true;
+        for (int idx = 0; idx < fieldValues.Count; idx++)
         {
-            List<SourceSpan> fieldValues = Split(s, ",");
-            bool hadRestOf = false;
-            bool positionalOk = true;
-            var observedFields = new List<string>();
-            for (int idx = 0; idx < fieldValues.Count; idx++)
+            SourceSpan fieldValue = fieldValues[idx];
+            if (hadRestOf)
             {
-                SourceSpan fieldValue = fieldValues[idx];
-                if (hadRestOf)
+                throw new LogicaParseException("Field >>..<rest_of><< must go last.", fieldValue);
+            }
+
+            if (fieldValue.StartsWith(".."))
+            {
+                if (isRecordLiteral)
                 {
-                    throw new LogicaParseException("Field >>..<rest_of><< must go last.", fieldValue);
+                    throw new LogicaParseException(
+                        "Field >>..<rest_of> in record literals<< is not currently suppported .", fieldValue);
                 }
 
-                if (fieldValue.StartsWith(".."))
+                Expression rest = ParseExpression(fieldValue[2..]);
+                result.Add(new FieldValue(FieldKey.Rest, rest, null, ObservedFields(result)));
+                hadRestOf = true;
+                positionalOk = false;
+                continue;
+            }
+
+            if (SplitInOneOrTwo(fieldValue, ":", out SourceSpan field, out SourceSpan value))
+            {
+                positionalOk = false;
+                if (value.IsEmpty)
                 {
-                    if (isRecordLiteral)
+                    value = field;
+                    if (!field.IsEmpty && field[0] is >= 'A' and <= 'Z')
                     {
                         throw new LogicaParseException(
-                            "Field >>..<rest_of> in record literals<< is not currently suppported .", fieldValue);
+                            "Record fields may not start with capital letter, as it is reserved for predicate "
+                            + "literals.\nBacktick the field name if you need it capitalized. E.g. \"Q(`A`: 1)\".",
+                            field);
                     }
 
-                    Expression rest = ParseExpression(fieldValue[2..]);
-                    result.Add(new FieldValue(FieldKey.Rest, rest, null, [.. observedFields]));
-                    hadRestOf = true;
-                    positionalOk = false;
-                    continue;
-                }
-
-                string observedField;
-                if (SplitInOneOrTwo(fieldValue, ":", out SourceSpan field, out SourceSpan value))
-                {
-                    positionalOk = false;
-                    observedField = field.ToString();
-                    if (value.IsEmpty)
-                    {
-                        value = field;
-                        if (!field.IsEmpty && field[0] is >= 'A' and <= 'Z')
-                        {
-                            throw new LogicaParseException(
-                                "Record fields may not start with capital letter, as it is reserved for predicate "
-                                + "literals.\nBacktick the field name if you need it capitalized. E.g. \"Q(`A`: 1)\".",
-                                field);
-                        }
-
-                        if (!field.IsEmpty && field[0] == '`')
-                        {
-                            throw new LogicaParseException(
-                                "Backticks in variable names are disallowed. Please give an explicit variable for the "
-                                + "value of the column.",
-                                field);
-                        }
-                    }
-
-                    result.Add(FieldValue.Of(FieldKey.Of(observedField), ParseExpression(value)));
-                }
-                else if (SplitInOneOrTwo(fieldValue, "?", out field, out value))
-                {
-                    if (!isAggregationAllowed)
+                    if (!field.IsEmpty && field[0] == '`')
                     {
                         throw new LogicaParseException(
-                            "Aggregation of fields is only allowed in the head of a rule.", fieldValue);
+                            "Backticks in variable names are disallowed. Please give an explicit variable for the "
+                            + "value of the column.",
+                            field);
                     }
-
-                    positionalOk = false;
-                    observedField = field.ToString();
-                    if (field.IsEmpty)
-                    {
-                        throw new LogicaParseException("Aggregated fields have to be named.", fieldValue);
-                    }
-
-                    (SourceSpan op, SourceSpan expression) = SplitInTwo(value, "=");
-                    op = Strip(op);
-                    Expression argument = ParseExpression(expression);
-                    result.Add(FieldValue.Of(FieldKey.Of(observedField), Aggregation.Create(op.ToString(), argument, value)));
                 }
-                else
+
+                result.Add(FieldValue.Of(FieldKey.Of(field.ToString()), ParseExpression(value)));
+            }
+            else if (SplitInOneOrTwo(fieldValue, "?", out field, out value))
+            {
+                if (!isAggregationAllowed)
                 {
-                    if (!positionalOk)
-                    {
-                        throw new LogicaParseException(
-                            "Positional argument can not go after non-positional arguments.", fieldValue);
-                    }
-
-                    result.Add(FieldValue.Of(FieldKey.Of(idx), ParseExpression(fieldValue)));
-                    observedField = $"col{idx}";
+                    throw new LogicaParseException(
+                        "Aggregation of fields is only allowed in the head of a rule.", fieldValue);
                 }
 
-                observedFields.Add(observedField);
+                positionalOk = false;
+                if (field.IsEmpty)
+                {
+                    throw new LogicaParseException("Aggregated fields have to be named.", fieldValue);
+                }
+
+                (SourceSpan op, SourceSpan expression) = SplitInTwo(value, "=");
+                op = Strip(op);
+                Expression argument = ParseExpression(expression);
+                result.Add(FieldValue.Of(FieldKey.Of(field.ToString()), Aggregation.Create(op.ToString(), argument, value)));
+            }
+            else
+            {
+                if (!positionalOk)
+                {
+                    throw new LogicaParseException(
+                        "Positional argument can not go after non-positional arguments.", fieldValue);
+                }
+
+                result.Add(FieldValue.Of(FieldKey.Of(idx), ParseExpression(fieldValue)));
             }
         }
 
-        return new Record(result.ToImmutable());
+        // Every field value adds exactly one field (or throws).
+        return new Record(result.Count == result.Capacity ? result.MoveToImmutable() : result.ToImmutable());
+    }
+
+    // The reference's observed_fields, which only a '..rest' field reads: the fields so far, 'colN' for positional ones.
+    private static ImmutableArray<string> ObservedFields(ImmutableArray<FieldValue>.Builder fields)
+    {
+        var observed = ImmutableArray.CreateBuilder<string>(fields.Count);
+        foreach (FieldValue field in fields)
+        {
+            observed.Add(field.Field.IsIndex ? $"col{field.Field.Index}" : field.Field.Name);
+        }
+
+        return observed.MoveToImmutable();
     }
 
     private static string? ParseVariable(SourceSpan s)
@@ -443,14 +460,11 @@ internal sealed partial class Parser(bool funMode, int minimumMappedLength = Spl
     /// <summary><c>x Op= expr</c> or <c>x Op= expr :- body</c>: the same as <c>x == (combine Op= expr :- body)</c>.</summary>
     private UnificationProposition? ParseConciseCombine(SourceSpan s)
     {
-        List<SourceSpan> parts = Split(s, "=");
-        if (parts.Count != 2)
+        if (!SplitInExactlyTwo(s, "=", out SourceSpan lhsAndOp, out SourceSpan combine))
         {
             return null;
         }
 
-        SourceSpan lhsAndOp = parts[0];
-        SourceSpan combine = parts[1];
         List<SourceSpan> leftParts = SplitOnWhitespace(lhsAndOp);
         if (leftParts.Count <= 1)
         {
@@ -599,15 +613,14 @@ internal sealed partial class Parser(bool funMode, int minimumMappedLength = Spl
 
     private InclusionProposition? ParseInclusion(SourceSpan s)
     {
-        List<SourceSpan> parts = Split(s, " in ");
-        if (parts.Count != 2)
+        if (!SplitInExactlyTwo(s, " in ", out SourceSpan elementText, out SourceSpan listText))
         {
             return null;
         }
 
         // The reference builds {'list': ..., 'element': ...}: the list is parsed first.
-        Expression list = ParseExpression(parts[1]);
-        Expression element = ParseExpression(parts[0]);
+        Expression list = ParseExpression(listText);
+        Expression element = ParseExpression(elementText);
         return new InclusionProposition(element, list);
     }
 

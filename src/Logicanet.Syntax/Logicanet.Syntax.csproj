@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Logicanet.Syntax.Tests" />
+    <InternalsVisibleTo Include="Logicanet.Syntax.Benchmarks" />
   </ItemGroup>
 
 </Project>

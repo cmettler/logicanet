@@ -25,11 +25,13 @@ namespace Logicanet.Syntax.Internal;
 /// <remarks>Maps are cached by heritage instance (a parse works on one statement's heritage at a time, plus the
 /// texts it synthesises from it) and released by <see cref="Clear"/>, which the parser calls after each statement.
 /// Not thread-safe: one per parse.</remarks>
-/// <param name="minimumMappedLength">Heritages shorter than this are always traversed: for them a map costs as
-/// much as it saves. 0 maps everything (tests); <see cref="int.MaxValue"/> nothing.</param>
+/// <param name="minimumMappedLength">Heritages shorter than this are always traversed; <see cref="int.MaxValue"/>
+/// maps nothing (tests compare the two paths with it).</param>
 internal sealed class Splitter(int minimumMappedLength = Splitter.DefaultMinimumMappedLength)
 {
-    public const int DefaultMinimumMappedLength = 64;
+    /// <summary>Map every statement: even the shortest are asked enough questions to repay the one traversal
+    /// (MappedLengthBenchmarks, corpus: 31.0 ms mapping all, 37.2 ms from 64 characters, 57.5 ms mapping none).</summary>
+    public const int DefaultMinimumMappedLength = 0;
 
     private const int Capacity = 4;
 
@@ -109,32 +111,65 @@ internal sealed class Splitter(int minimumMappedLength = Splitter.DefaultMinimum
         return parts;
     }
 
-    public (SourceSpan First, SourceSpan Second) SplitInTwo(SourceSpan s, string separator)
-    {
-        List<SourceSpan> parts = Split(s, separator);
-        return parts.Count == 2 ? (parts[0], parts[1]) : throw Splitting.NotInTwo(s, separator);
-    }
+    public (SourceSpan First, SourceSpan Second) SplitInTwo(SourceSpan s, string separator) =>
+        SplitCount(s, separator, out int last) == 1 ? Halves(s, last, separator) : throw Splitting.NotInTwo(s, separator);
 
-    /// <summary>True with the two parts when <paramref name="s"/> splits in two; false when it does not split.</summary>
+    /// <summary>True with the two parts when <paramref name="s"/> splits in two; false when it does not split (the
+    /// reference's single part is then <c>Strip(s)</c>, which no caller uses).</summary>
     public bool SplitInOneOrTwo(SourceSpan s, string separator, out SourceSpan first, out SourceSpan second)
     {
-        List<SourceSpan> parts = Split(s, separator);
-        switch (parts.Count)
+        switch (SplitCount(s, separator, out int last))
         {
-            case 1:
-                first = parts[0];
+            case 0:
+                first = s;
                 second = default;
                 return false;
-            case 2:
-                first = parts[0];
-                second = parts[1];
+            case 1:
+                (first, second) = Halves(s, last, separator);
                 return true;
             default:
                 throw Splitting.NotInOneOrTwo(s, separator);
         }
     }
 
-    public List<SourceSpan> SplitOnWhitespace(SourceSpan s) => Splitting.SplitOnWhitespace(s, Split);
+    /// <summary>The reference's two parts around the one separator at offset <paramref name="last"/>, stripped.</summary>
+    public (SourceSpan First, SourceSpan Second) Halves(SourceSpan s, int last, string separator) =>
+        (Strip(s[..last]), Strip(s[(last + separator.Length)..]));
+
+    /// <summary>Splits on whitespace (space, newline, tab, in that order) at depth 0; only non-empty parts.</summary>
+    public List<SourceSpan> SplitOnWhitespace(SourceSpan s)
+    {
+        var parts = new List<SourceSpan>();
+        CollectWhitespaceParts(s, 0, parts);
+        return parts;
+    }
+
+    // The reference splits the whole list on ' ', then every part on '\n', then on '\t'; depth first gives the same
+    // order without the intermediate lists.
+    private void CollectWhitespaceParts(SourceSpan s, int level, List<SourceSpan> output)
+    {
+        if (level == 3)
+        {
+            if (!s.IsEmpty)
+            {
+                output.Add(s);
+            }
+
+            return;
+        }
+
+        string separator = level switch { 0 => " ", 1 => "\n", _ => "\t" };
+        if (SplitCount(s, separator, out _) == 0)
+        {
+            CollectWhitespaceParts(Strip(s), level + 1, output);
+            return;
+        }
+
+        foreach (SourceSpan part in Split(s, separator))
+        {
+            CollectWhitespaceParts(part, level + 1, output);
+        }
+    }
 
     /// <summary><see cref="Splitting.CallOpenIndex"/>: an offset in <paramref name="s"/>, or -1.</summary>
     public int CallOpenIndex(SourceSpan s, char opening)

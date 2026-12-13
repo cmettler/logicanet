@@ -15,6 +15,11 @@ namespace Logicanet.Syntax.Internal;
 /// </remarks>
 internal static class PythonText
 {
+    // Every ASCII character that can occur in a string float() accepts: digits, signs, point, underscore, exponent,
+    // the whitespace it strips, and the letters of inf, infinity and nan.
+    private static readonly System.Buffers.SearchValues<char> FloatAscii =
+        System.Buffers.SearchValues.Create("0123456789+-._eE \t\n\v\f\riInNfFtTyYaA");
+
     private static readonly System.Buffers.SearchValues<char> HexDigits =
         System.Buffers.SearchValues.Create("0123456789abcdefABCDEF");
 
@@ -93,6 +98,24 @@ internal static class PythonText
     /// </summary>
     public static bool IsFloat(ReadOnlySpan<char> text)
     {
+        // Quick rejection, sound because it only rejects: after leading whitespace and one sign, a float starts with
+        // a digit, '.', or the 'i' or 'n' of inf and nan. Most expressions start with a letter.
+        int start = 0;
+        while (start < text.Length && IsSpace(text[start]))
+        {
+            start++;
+        }
+
+        if (start < text.Length && text[start] is '+' or '-')
+        {
+            start++;
+        }
+
+        if (start < text.Length && !(char.IsDigit(text[start]) || text[start] is '.' or 'i' or 'I' or 'n' or 'N' || char.IsSurrogate(text[start])))
+        {
+            return false;
+        }
+
         // _PyUnicode_TransformDecimalAndSpaceToASCII: ASCII below DEL is kept, Unicode whitespace becomes ' ',
         // a decimal digit becomes its ASCII digit, anything else makes the conversion fail.
         const int StackLimit = 128;
@@ -110,6 +133,12 @@ internal static class PythonText
                 text = text[consumed..];
                 if (rune.Value < 127)
                 {
+                    if (!FloatAscii.Contains((char)rune.Value))
+                    {
+                        // No float contains this character anywhere.
+                        return false;
+                    }
+
                     ascii[length++] = (byte)rune.Value;
                     hasUnderscore |= rune.Value == '_';
                 }

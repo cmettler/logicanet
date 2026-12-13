@@ -33,13 +33,13 @@ internal sealed partial class Parser
         SourceSpan postCallText = s[(idx + 1)..];
         Call call = ParseCall(callText, isAggregationAllowed: true)
             ?? throw new LogicaParseException("Could not parse predicate call.", callText);
-        List<SourceSpan> operatorExpression = Split(postCallText, "=");
-
-        if (operatorExpression.Count == 1)
+        int count = splitter.SplitCount(postCallText, "=", out int last);
+        if (count == 0)
         {
-            if (!operatorExpression[0].IsEmpty)
+            SourceSpan rest = Strip(postCallText);
+            if (!rest.IsEmpty)
             {
-                throw new LogicaParseException("Unexpected text in the head of a rule.", operatorExpression[0]);
+                throw new LogicaParseException("Unexpected text in the head of a rule.", rest);
             }
 
             CheckAggregationCoherence(call, callText, distinctFromOutside);
@@ -47,13 +47,12 @@ internal sealed partial class Parser
         }
 
         // We have a value!
-        if (operatorExpression.Count > 2)
+        if (count > 1)
         {
             throw new LogicaParseException("Too many '=' in predicate value.", postCallText);
         }
 
-        SourceSpan op = operatorExpression[0];
-        SourceSpan expression = operatorExpression[1];
+        (SourceSpan op, SourceSpan expression) = splitter.Halves(postCallText, last, "=");
         if (op.IsEmpty)
         {
             call = call with
@@ -89,22 +88,21 @@ internal sealed partial class Parser
     /// <summary><c>P := F(A: B)</c>, as a rule with head <c>@Make(P, F, {A: B})</c>.</summary>
     public Rule? ParseFunctorRule(SourceSpan s)
     {
-        List<SourceSpan> parts = Split(s, ":=");
-        if (parts.Count != 2)
+        if (!SplitInExactlyTwo(s, ":=", out SourceSpan newPredicateText, out SourceSpan definitionText))
         {
             return null;
         }
 
-        Expression newPredicate = ParseExpression(parts[0]);
-        Expression definitionExpression = ParseExpression(parts[1]);
+        Expression newPredicate = ParseExpression(newPredicateText);
+        Expression definitionExpression = ParseExpression(definitionText);
         if (definitionExpression is not CallExpression { Call: var definition })
         {
-            throw new LogicaParseException(FunctorSyntaxErrorMessage, parts[1]);
+            throw new LogicaParseException(FunctorSyntaxErrorMessage, definitionText);
         }
 
         if (newPredicate is not LiteralExpression { Literal: PredicateLiteral })
         {
-            throw new LogicaParseException(FunctorSyntaxErrorMessage, parts[0]);
+            throw new LogicaParseException(FunctorSyntaxErrorMessage, newPredicateText);
         }
 
         var applicant = new LiteralExpression(new PredicateLiteral(definition.PredicateName), null);
@@ -139,36 +137,43 @@ internal sealed partial class Parser
 
     private (SourceSpan Head, bool Found) GrabDenotation(SourceSpan head, string denotation)
     {
-        List<SourceSpan> parts = Split(head, denotation);
-        if (parts.Count > 2)
+        int count = splitter.SplitCount(head, denotation, out int last);
+        if (count > 1)
         {
             throw new LogicaParseException(
                 $"Too many >>{denotation}'s<<, or on it is on incorrect place.{DenotationOrder}", head);
         }
 
-        if (parts.Count == 2 && !parts[1].IsEmpty)
+        if (count == 0)
+        {
+            return (Strip(head), false);
+        }
+
+        (SourceSpan before, SourceSpan after) = splitter.Halves(head, last, denotation);
+        if (!after.IsEmpty)
         {
             throw new LogicaParseException($"Too many >>{denotation}'s<<, or on incorrect place.{DenotationOrder}", head);
         }
 
-        return (parts[0], parts.Count == 2);
+        return (before, true);
     }
 
     private (SourceSpan Head, Record? Arguments) GrabDenotationWithArguments(SourceSpan head, string denotation)
     {
-        List<SourceSpan> parts = Split(head, denotation);
-        if (parts.Count > 2)
+        int count = splitter.SplitCount(head, denotation, out int last);
+        if (count > 1)
         {
             throw new LogicaParseException(
                 $"Too many >>{denotation}'s<<, or on it is on incorrect place.{DenotationOrder}", head);
         }
 
-        if (parts.Count != 2)
+        if (count == 0)
         {
             return (head, null);
         }
 
-        SourceSpan arguments = Strip(parts[1]);
+        (SourceSpan before, SourceSpan after) = splitter.Halves(head, last, denotation);
+        SourceSpan arguments = Strip(after);
         if (!arguments.IsEmpty && arguments[0] == '(')
         {
             throw new LogicaParseException(
@@ -177,18 +182,28 @@ internal sealed partial class Parser
                 head);
         }
 
-        return (parts[0], ParseRecordInternals(arguments));
+        return (before, ParseRecordInternals(arguments));
     }
 
     public Rule ParseRule(SourceSpan s)
     {
-        List<SourceSpan> parts = Split(s, ":-");
-        if (parts.Count > 2)
+        int count = splitter.SplitCount(s, ":-", out int last);
+        if (count > 1)
         {
             throw new LogicaParseException("Too many :- in a rule. Did you forget >>semicolon<<?", s);
         }
 
-        SourceSpan head = parts[0];
+        SourceSpan head;
+        SourceSpan bodyText = default;
+        if (count == 0)
+        {
+            head = Strip(s);
+        }
+        else
+        {
+            (head, bodyText) = splitter.Halves(s, last, ":-");
+        }
+
         // Parsing search directing modalities.
         (head, bool couldBe) = GrabDenotation(head, "couldbe");
         (head, bool cantBe) = GrabDenotation(head, "cantbe");
@@ -196,22 +211,23 @@ internal sealed partial class Parser
         (head, Record? limit) = GrabDenotationWithArguments(head, "limit");
         (head, Record? orderBy) = GrabDenotationWithArguments(head, "order_by");
 
-        List<SourceSpan> headDistinct = Split(head, "distinct");
+        int distinctCount = splitter.SplitCount(head, "distinct", out int distinctAt);
         Call call;
         bool distinct;
-        if (headDistinct.Count == 1)
+        if (distinctCount == 0)
         {
             (call, distinct) = ParseHeadCall(head, distinctFromOutside: false);
         }
         else
         {
-            if (!(headDistinct.Count == 2 && headDistinct[1].IsEmpty))
+            (SourceSpan before, SourceSpan after) = distinctCount == 1 ? splitter.Halves(head, distinctAt, "distinct") : default;
+            if (distinctCount != 1 || !after.IsEmpty)
             {
                 throw new LogicaParseException(
                     "Can not parse rule head. Something is wrong with how >>distinct<< is used.", head);
             }
 
-            (call, _) = ParseHeadCall(headDistinct[0], distinctFromOutside: true);
+            (call, _) = ParseHeadCall(before, distinctFromOutside: true);
             distinct = true;
         }
 
@@ -219,7 +235,7 @@ internal sealed partial class Parser
             | (couldBe ? RuleDenotations.CouldBe : RuleDenotations.None)
             | (cantBe ? RuleDenotations.CantBe : RuleDenotations.None)
             | (shouldBe ? RuleDenotations.ShouldBe : RuleDenotations.None);
-        Proposition? body = parts.Count == 2 ? ParseProposition(parts[1]) : null;
+        Proposition? body = count == 1 ? ParseProposition(bodyText) : null;
         return new Rule(call, body, s, denotations, orderBy, limit);
     }
 }

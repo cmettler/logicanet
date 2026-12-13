@@ -23,14 +23,13 @@ internal sealed partial class Parser
 {
     private (Expression Left, Expression Right)? ParseUnification(SourceSpan s)
     {
-        List<SourceSpan> parts = Split(s, "==");
-        if (parts.Count != 2)
+        if (!SplitInExactlyTwo(s, "==", out SourceSpan leftText, out SourceSpan rightText))
         {
             return null;
         }
 
-        Expression left = ParseExpression(parts[0]);
-        Expression right = ParseExpression(parts[1]);
+        Expression left = ParseExpression(leftText);
+        Expression right = ParseExpression(rightText);
         return (left, right);
     }
 
@@ -43,10 +42,9 @@ internal sealed partial class Parser
         }
 
         // The reference splits on ',' here and again in ParseConjunction; the result is the same.
-        List<SourceSpan> conjuncts = Split(s, ",");
-        if (conjuncts.Count > 1)
+        if (splitter.SplitCount(s, ",", out _) > 0)
         {
-            return ParseConjuncts(conjuncts);
+            return ParseConjuncts(Split(s, ","));
         }
 
         if (FunMode && ParsePropositionalEquivalence(s) is { } equivalence)
@@ -107,13 +105,12 @@ internal sealed partial class Parser
 
     private ConjunctionProposition? ParseConjunction(SourceSpan s, bool allowSingleton = false)
     {
-        List<SourceSpan> conjuncts = Split(s, ",");
-        if (conjuncts.Count == 1 && !allowSingleton)
+        if (splitter.SplitCount(s, ",", out _) == 0)
         {
-            return null;
+            return allowSingleton ? new ConjunctionProposition([ParseProposition(Strip(s))]) : null;
         }
 
-        return ParseConjuncts(conjuncts);
+        return ParseConjuncts(Split(s, ","));
     }
 
     private ConjunctionProposition ParseConjuncts(List<SourceSpan> conjuncts)
@@ -129,12 +126,12 @@ internal sealed partial class Parser
 
     private DisjunctionProposition? ParseDisjunction(SourceSpan s)
     {
-        List<SourceSpan> disjuncts = Split(s, "|");
-        if (disjuncts.Count == 1)
+        if (splitter.SplitCount(s, "|", out _) == 0)
         {
             return null;
         }
 
+        List<SourceSpan> disjuncts = Split(s, "|");
         var result = ImmutableArray.CreateBuilder<Proposition>(disjuncts.Count);
         foreach (SourceSpan disjunct in disjuncts)
         {
@@ -147,15 +144,14 @@ internal sealed partial class Parser
     /// <summary><c>A =&gt; B</c>, as <c>~(A, ~B)</c>.</summary>
     private PredicateProposition? ParsePropositionalImplication(SourceSpan s)
     {
-        List<SourceSpan> implicants = Split(s, "=>");
-        if (implicants.Count != 2)
+        if (!SplitInExactlyTwo(s, "=>", out SourceSpan conditionText, out SourceSpan consequenceText))
         {
             return null;
         }
 
-        Proposition condition = ParseProposition(implicants[0]);
-        Proposition consequence = ParseProposition(implicants[1]);
-        return PropositionalImplication(s, implicants[1], condition, consequence);
+        Proposition condition = ParseProposition(conditionText);
+        Proposition consequence = ParseProposition(consequenceText);
+        return PropositionalImplication(s, consequenceText, condition, consequence);
     }
 
     private static PredicateProposition PropositionalImplication(
@@ -172,38 +168,37 @@ internal sealed partial class Parser
     /// <summary><c>A &lt;=&gt; B</c> (fun mode only), as <c>(A =&gt; B), (B =&gt; A)</c>.</summary>
     private ConjunctionProposition? ParsePropositionalEquivalence(SourceSpan s)
     {
-        List<SourceSpan> equivalents = Split(s, "<=>");
-        if (equivalents.Count != 2)
+        if (!SplitInExactlyTwo(s, "<=>", out SourceSpan leftText, out SourceSpan rightText))
         {
             return null;
         }
 
         // The reference parses each side twice so that its in-place rewrites see distinct objects; the trees here
         // are immutable, so once is enough.
-        Proposition left = ParseProposition(equivalents[0]);
-        Proposition right = ParseProposition(equivalents[1]);
+        Proposition left = ParseProposition(leftText);
+        Proposition right = ParseProposition(rightText);
         return new ConjunctionProposition(
         [
-            PropositionalImplication(s, equivalents[1], left, right),
-            PropositionalImplication(s, equivalents[0], right, left),
+            PropositionalImplication(s, rightText, left, right),
+            PropositionalImplication(s, leftText, right, left),
         ]);
     }
 
     /// <summary><c>~P</c>, as <c>IsNull(combine Min= 1 :- P)</c>.</summary>
     private PredicateProposition? ParseNegation(SourceSpan s)
     {
-        List<SourceSpan> spaceAndNegated = Split(s, "~");
-        if (spaceAndNegated.Count == 1)
+        int count = splitter.SplitCount(s, "~", out int last);
+        if (count == 0)
         {
             return null;
         }
 
-        if (spaceAndNegated.Count != 2 || !spaceAndNegated[0].IsEmpty)
+        if (count != 1 || !Strip(s[..last]).IsEmpty)
         {
             throw new LogicaParseException("Negation \"~\" is a unary operator.", s);
         }
 
-        SourceSpan negated = Strip(spaceAndNegated[1]);
+        SourceSpan negated = Strip(s[(last + 1)..]);
         return NegationTree(s, ParseConjunction(negated, allowSingleton: true)!);
     }
 

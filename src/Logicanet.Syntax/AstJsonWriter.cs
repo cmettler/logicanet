@@ -424,12 +424,26 @@ internal sealed class PythonJsonWriter
         builder.Append(' ', containerHasItems.Count);
     }
 
+    // Printable ASCII except '"' and '\': written as is.
+    private static readonly System.Buffers.SearchValues<char> Plain = System.Buffers.SearchValues.Create(
+        " !#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~");
+
     // ensure_ascii: printable ASCII except '"' and '\' as is, short escapes for the usual controls, \uXXXX else.
     private void WriteString(ReadOnlySpan<char> value)
     {
         builder.Append('"');
-        foreach (char c in value)
+        while (!value.IsEmpty)
         {
+            int run = value.IndexOfAnyExcept(Plain);
+            if (run < 0)
+            {
+                builder.Append(value);
+                break;
+            }
+
+            builder.Append(value[..run]);
+            char c = value[run];
+            value = value[(run + 1)..];
             switch (c)
             {
                 case '"':
@@ -454,15 +468,7 @@ internal sealed class PythonJsonWriter
                     builder.Append("\\f");
                     break;
                 default:
-                    if (c is < ' ' or > '~')
-                    {
-                        builder.Append("\\u").Append(((int)c).ToString("x4", CultureInfo.InvariantCulture));
-                    }
-                    else
-                    {
-                        builder.Append(c);
-                    }
-
+                    builder.Append("\\u").Append(((int)c).ToString("x4", CultureInfo.InvariantCulture));
                     break;
             }
         }

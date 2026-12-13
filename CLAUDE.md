@@ -78,8 +78,8 @@ Analysis done (reports 00–07, `docs/analysis/synthesis.md`). The parser is por
 its JSON output equals the reference's byte for byte on all 310 `.l` files of the checkout and on the 97-file
 quirk corpus, errors included (message, location, `ShowMessage()`), on `net10.0` and `net11.0`. Splitting
 questions are answered from a per-statement structure map, checked against the traversal by a differential
-test (`docs/parser.md`, Cost: corpus 89 → 69 ms, nesting near linear, infix chains still mildly super-linear).
-Next: profile what remains, then rung 2, the core program.
+test; splits count before they build part lists (`docs/parser.md`, Cost: nesting near linear, infix chains still
+mildly super-linear, parser allocation halved). Next: rung 2, the core program.
 
 ## Open questions
 

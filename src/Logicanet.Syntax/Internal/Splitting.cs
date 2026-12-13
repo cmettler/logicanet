@@ -255,22 +255,4 @@ internal static class Splitting
 
     public static LogicaParseException NoHeadCall(SourceSpan s) => new LogicaParseException("Found no call in rule head.", s);
 
-    /// <summary>Splits on whitespace (space, newline, tab, in that order) at depth 0; only non-empty parts.</summary>
-    public static List<SourceSpan> SplitOnWhitespace(SourceSpan s, Func<SourceSpan, string, List<SourceSpan>> split)
-    {
-        List<SourceSpan> parts = [s];
-        foreach (string separator in (ReadOnlySpan<string>)[" ", "\n", "\t"])
-        {
-            var next = new List<SourceSpan>();
-            foreach (SourceSpan part in parts)
-            {
-                next.AddRange(split(part, separator));
-            }
-
-            parts = next;
-        }
-
-        parts.RemoveAll(static part => part.IsEmpty);
-        return parts;
-    }
 }

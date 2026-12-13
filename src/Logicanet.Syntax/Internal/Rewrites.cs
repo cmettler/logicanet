@@ -29,9 +29,16 @@ internal static class DisjunctiveNormalForm
         var result = new List<Rule>(rules.Count);
         foreach (Rule rule in rules)
         {
-            if (rule.Body is null)
+            if (rule.Body is null || IsFlatConjunction(rule.Body))
             {
+                // A conjunction of simple propositions is its own DNF: the reference rebuilds the same rule.
                 result.Add(rule);
+                continue;
+            }
+
+            if (rule.Body is not (ConjunctionProposition or DisjunctionProposition))
+            {
+                result.Add(rule with { Body = new ConjunctionProposition([rule.Body]) });
                 continue;
             }
 
@@ -42,6 +49,24 @@ internal static class DisjunctiveNormalForm
         }
 
         return result;
+    }
+
+    private static bool IsFlatConjunction(Proposition body)
+    {
+        if (body is not ConjunctionProposition conjunction)
+        {
+            return false;
+        }
+
+        foreach (Proposition conjunct in conjunction.Conjuncts)
+        {
+            if (conjunct is ConjunctionProposition or DisjunctionProposition)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /// <summary>Only conjunctions and disjunctions are flattened; propositions inside combines stay as they are.</summary>

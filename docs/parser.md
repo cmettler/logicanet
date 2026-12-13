@@ -103,10 +103,11 @@ records where the state is at code level and, for every bracket, string or backt
 closes. A span that starts at code level traverses exactly like the statement restricted to it (the argument is in
 the remarks on `StructureMap`), so `SplitRaw`, `IsWhole`, `Strip` and the call scans jump over groups and search
 only the runs between them, vectorised. The traversal answers instead for statements with comments, a newline
-inside `"..."`, an unmatched bracket or an escaped bracket inside `'...'`; for spans that start inside a string or
-cut a `"""`; and for statements under 64 characters (`Splitter.DefaultMinimumMappedLength`, not tuned yet).
-`ParseInfix`, `ParseSubscript` and `ParseFunctionRule` ask only for the last separator instead of building every
-part: an N-term chain used to allocate N parts per level.
+inside `"..."`, an unmatched bracket or an escaped bracket inside `'...'`; and for spans that start inside a
+string or cut a `"""`. Every other statement gets a map, however short (see the threshold sweep below). Callers
+that only need to know whether a split gives one, two or more parts count separators instead of building the part
+list; only the callers that iterate parts (record fields, list elements, conjuncts, disjuncts, `else if` branches)
+still get one.
 
 Measured with `test/Logicanet.Syntax.Benchmarks` (BenchmarkDotNet default job, in-process, .NET 10, same machine;
 before = commit `479218a`):
@@ -126,8 +127,27 @@ Per doubling, infix chains now grow ×2.4–3.0 (before ×3.6–3.8) and nesting
 still super-linear: each level scans its whole span once per operator tried and once in `ParseNumber`'s `float()`
 check, now with a small constant. The exponential growth of DNF is inherent in the language.
 
-Next: profile the corpus (it gained least, 22 %); make `PythonText.IsFloat` stop at the first character that
-cannot be part of a number instead of copying the span; tune the 64-character threshold; and, if long chains
-matter, index separator positions by depth so that "last occurrence at depth 0" becomes a binary search
-(report 01 §7.1). .NET 11 was not measured for this comparison (BenchmarkDotNet 0.15.8 runs .NET 11 only
-in-process).
+.NET 11 was not measured for this comparison (BenchmarkDotNet 0.15.8 runs .NET 11 only in-process).
+
+### Second round: what the corpus time was made of
+
+The corpus benchmark above parsed, wrote JSON and re-read imported files from disk on every iteration. Split up
+(`ParseCorpusBenchmarks`; imports now served from memory): parsing 36.0 ms and 22.6 MB, JSON writing 29.4 ms and
+39.8 MB. The EventPipe CPU profile (`--profiler EP`) is not trustworthy here: it samples only at GC safe points
+and charged 46 % to `Array.Copy` of tiny arrays. Allocations are measured instead, by type, from the runtime's
+allocation events (`dotnet Logicanet.Syntax.Benchmarks.dll allocations`): 46 % of the parser's bytes were the
+part lists of `Split`.
+
+Changes: splits count before they list (above); record builders are sized exactly and the `except` list of a
+`..rest` field is rebuilt from the fields already parsed; a rule body without disjunctions is not rebuilt by the
+DNF pass; `PythonText.IsFloat` rejects at once text that cannot start a number and stops at the first character no
+float contains; the JSON writer appends runs of plain characters instead of one character at a time. Parser
+allocation per corpus pass: 23.8 MB → 11.9 MB (part lists 11.0 → 1.3 MB; strings, 2.8 MB, are now the largest
+item).
+
+Threshold sweep (`MappedLengthBenchmarks`, corpus parse before these changes): mapping every statement 31.0 ms,
+from 32 characters 32.9 ms, from 64 37.2 ms, from 128 42.2 ms, from 256 48.1 ms, none 57.5 ms. Hence
+`Splitter.DefaultMinimumMappedLength = 0`.
+
+Next: index separator positions by depth if long chains matter, so that "last occurrence at depth 0" becomes a
+binary search (report 01 §7.1); intern names to cut the string allocations.

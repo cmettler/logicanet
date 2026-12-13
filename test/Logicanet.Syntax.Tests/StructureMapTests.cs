@@ -133,6 +133,18 @@ public sealed class StructureMapTests
                         () => splitter.CallOpenIndex(s, opening).ToString(CultureInfo.InvariantCulture));
                 }
 
+                Same(failures, text, s, "SplitOnWhitespace", () => Describe(ReferenceSplitOnWhitespace(s)),
+                    () => Describe(splitter.SplitOnWhitespace(s)));
+                foreach (string separator in (ReadOnlySpan<string>)["=", ":-", ":", "else"])
+                {
+                    Same(failures, text, s, $"SplitInTwo {separator}", () => Describe(Splitting.SplitInTwo(s, separator)),
+                        () => Describe(splitter.SplitInTwo(s, separator)));
+                    Same(failures, text, s, $"SplitInOneOrTwo {separator}", () => ReferenceSplitInOneOrTwo(s, separator),
+                        () => splitter.SplitInOneOrTwo(s, separator, out SourceSpan first, out SourceSpan second)
+                            ? $"two {Describe(first)} {Describe(second)}"
+                            : "one");
+                }
+
                 foreach (string separator in separators)
                 {
                     Same(failures, text, s, $"SplitRaw {Escape(separator)}",
@@ -182,6 +194,32 @@ public sealed class StructureMapTests
     }
 
     private static string Describe(SourceSpan s) => $"[{s.Start}, {s.End})";
+
+    private static string Describe((SourceSpan First, SourceSpan Second) parts) => $"{Describe(parts.First)} {Describe(parts.Second)}";
+
+    // The reference's SplitInOneOrTwo, written from its Split.
+    private static string ReferenceSplitInOneOrTwo(SourceSpan s, string separator)
+    {
+        List<SourceSpan> parts = Splitting.Split(s, separator);
+        return parts.Count switch
+        {
+            1 => "one",
+            2 => $"two {Describe(parts[0])} {Describe(parts[1])}",
+            _ => throw Splitting.NotInOneOrTwo(s, separator),
+        };
+    }
+
+    // The reference's SplitOnWhitespace: split the whole list on ' ', then on '\n', then on '\t'; drop empty parts.
+    private static List<SourceSpan> ReferenceSplitOnWhitespace(SourceSpan s)
+    {
+        List<SourceSpan> parts = [s];
+        foreach (string separator in (ReadOnlySpan<string>)[" ", "\n", "\t"])
+        {
+            parts = [.. parts.SelectMany(part => Splitting.Split(part, separator))];
+        }
+
+        return [.. parts.Where(static part => !part.IsEmpty)];
+    }
 
     private static string Describe(List<SourceSpan> parts) => string.Join(" ", parts.Select(Describe));
 
