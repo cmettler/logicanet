@@ -54,12 +54,31 @@ removed. Points still open are marked **Open** there and listed below; the user'
 | `docs/instructions.md` | the user's brief, verbatim |
 | `docs/analysis/README.md` | index of the source analysis of Logica and the integration targets |
 | `docs/analysis/0N-*.md` | one report per area, with `file:line` citations into the reference |
+| `docs/parser.md` | the parser port: file map, how correspondence is tested, deliberate differences, known gaps |
+
+## Layout
+
+`Logicanet.slnx`; `global.json` pins SDK 11.0.101 and the Microsoft.Testing.Platform runner. Root
+`Directory.Build.props` (C# 14, nullable, implicit usings, code style enforced in the build from
+`.editorconfig`), `Directory.Packages.props` (central versions: xunit.v3.mtp-v2, BenchmarkDotNet).
+`src/Directory.Build.props`: `net10.0;net11.0`, `IsAotCompatible`, `TreatWarningsAsErrors`.
+
+- `src/Logicanet.Syntax` — rung 1: parser, syntax tree, AST JSON writer.
+- `test/Logicanet.Syntax.Tests` — xUnit v3; `Quirks/` holds the quirk corpus.
+- `test/Logicanet.Syntax.Benchmarks` — BenchmarkDotNet over the Logica corpus (`LOGICA_ROOT`).
+- `tools/reference/` — Python drivers that produce the reference's outputs into `artifacts/reference/`
+  (gitignored, generated: run them before the tests, see `docs/parser.md`).
+
+Build and test: `dotnet build Logicanet.slnx`;
+`dotnet test --project test/Logicanet.Syntax.Tests/Logicanet.Syntax.Tests.csproj` (both runtimes).
 
 ## State (2026-12-13)
 
-Analysis done, no code yet. Reports 00–07 and `docs/analysis/synthesis.md` are complete; the synthesis ends
-with the questions for the user. Next: record the answers below, then start with the parser (faithful port
-plus AST JSON differential tests, see synthesis §7).
+Analysis done (reports 00–07, `docs/analysis/synthesis.md`). The parser is ported (`src/Logicanet.Syntax`):
+its JSON output equals the reference's byte for byte on all 310 `.l` files of the checkout and on the 97-file
+quirk corpus, errors included (message, location, `ShowMessage()`), on `net10.0` and `net11.0`. It still has
+the reference's quadratic algorithm. Next: the structure map that removes it (report 01 §7.1 step 2, measured
+with the benchmarks), then rung 2, the core program.
 
 ## Open questions
 

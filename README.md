@@ -4,8 +4,9 @@ A C# port of [Logica](https://logica-lang.github.io/), a logic programming langu
 compiles to SQL. Logicanet targets the DuckDB SQL dialect only and is meant to run inside DuckDB as an
 extension, so that a Logica program can be queried like a view.
 
-Status: analysis. There is no code yet. The analysis of the reference implementation and of the integration
-targets is in [`docs/analysis/`](docs/analysis/README.md).
+Status: the parser is ported ([`docs/parser.md`](docs/parser.md)) and matches the reference on all of Logica's
+`.l` files; the compiler is next. The analysis of the reference implementation and of the integration targets
+is in [`docs/analysis/`](docs/analysis/README.md).
 
 ## License
 

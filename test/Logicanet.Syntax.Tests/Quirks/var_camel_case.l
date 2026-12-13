@@ -1,0 +1,1 @@
+Q(myVar) :- T(myVar);

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Rung 1 of the representation ladder (docs/analysis/synthesis.md §3): the Logica parser, a faithful port of
+       the reference's parser_py/parse.py, its syntax tree, and the AST JSON picture that matches the reference's
+       `logica.py <file> parse` output. -->
+  <PropertyGroup>
+    <Description>Logica parser and syntax tree for Logicanet.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Logicanet.Syntax.Tests" />
+  </ItemGroup>
+
+</Project>

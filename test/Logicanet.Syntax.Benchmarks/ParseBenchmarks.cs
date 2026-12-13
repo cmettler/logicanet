@@ -1,0 +1,77 @@
+using BenchmarkDotNet.Attributes;
+using BenchmarkDotNet.Running;
+
+namespace Logicanet.Syntax.Benchmarks;
+
+/// <summary>Programs from the Logica checkout: LOGICA_ROOT, default D:\repos\logica.</summary>
+internal static class Corpus
+{
+    public static string Root { get; } = Environment.GetEnvironmentVariable("LOGICA_ROOT") ?? @"D:\repos\logica";
+
+    public static ParseOptions Options { get; } =
+        new ParseOptions { ImportRoots = [""], FileSystem = new PhysicalFileSystem(Root) };
+
+    public static string Read(string path) => PhysicalFileSystem.ReadLikePython(Path.Combine(Root, path));
+}
+
+/// <summary>One file of each shape.</summary>
+[MemoryDiagnoser]
+public class ParseFileBenchmarks
+{
+    private string text = "";
+
+    /// <summary>Typical (1.3 KB), DNF-heavy (2 KB, one rule becomes 16), largest (8 KB), long rules (5 KB).</summary>
+    [Params(
+        "integration_tests/arg_min_max_test.l",
+        "integration_tests/disjunction_test.l",
+        "integration_tests/neural/neural_animal_fights.l",
+        "docs/robots/searcher6.l")]
+    public string File { get; set; } = "";
+
+    [GlobalSetup]
+    public void Setup() => text = Corpus.Read(File);
+
+    [Benchmark]
+    public ParsedFile Parse() => LogicaParser.ParseFile(text, Corpus.Options);
+}
+
+/// <summary>
+/// All 310 files, parsed and written as JSON, as the correspondence test does (files that fail count too). The
+/// reference parser alone takes 29 s for them (tools/reference/dump_parse.py).
+/// </summary>
+[MemoryDiagnoser]
+public class ParseCorpusBenchmarks
+{
+    private string[] sources = [];
+
+    [GlobalSetup]
+    public void Setup() =>
+        sources = [.. Directory.EnumerateFiles(Corpus.Root, "*.l", SearchOption.AllDirectories)
+            .Where(static path => !path.Contains(Path.DirectorySeparatorChar + ".", StringComparison.Ordinal))
+            .Order(StringComparer.Ordinal)
+            .Select(PhysicalFileSystem.ReadLikePython)];
+
+    [Benchmark]
+    public int ParseCorpus()
+    {
+        int length = 0;
+        foreach (string source in sources)
+        {
+            try
+            {
+                length += AstJsonWriter.Write(LogicaParser.ParseFile(source, Corpus.Options).Rules).Length;
+            }
+            catch (LogicaParseException)
+            {
+                length++;
+            }
+        }
+
+        return length;
+    }
+}
+
+public static class Program
+{
+    public static void Main(string[] args) => BenchmarkSwitcher.FromAssembly(typeof(Program).Assembly).Run(args);
+}
