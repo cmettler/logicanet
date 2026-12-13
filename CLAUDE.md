@@ -97,8 +97,9 @@ Record each with its date.
 
 ## How we work
 
-- Agents that analyse the Logica source run on the Fable model at high effort; other agent work runs on Opus at
-  extra-high effort (the user's instruction for the analysis phase, 2026-12-13).
+- **Until the port has a good base**, agents that analyse the Logica source run on the Fable model at high
+  effort, and all other agent work runs on Opus at extra-high effort. Once the base is in place, Opus continues
+  alone (user, 2026-12-13). When unsure whether that point has been reached, ask.
 - Agents write reports to the session scratchpad, which is temporary: copy finished reports and their probe
   scripts into `docs/analysis/` (probes under `docs/analysis/probes/`) before they are lost.
 
