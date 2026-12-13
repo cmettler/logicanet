@@ -227,17 +227,13 @@ predicates, negation through recursion) have no DBSP fixpoint meaning; they stay
 
 ## 9. Questions for the user
 
-See the conversation of 2026-12-13 and `CLAUDE.md` → "Open questions" / "Decisions" for the answers.
+Answered on 2026-12-13; the full wording is in `CLAUDE.md` → "Decisions".
 
-1. **Recursion semantics.** Faithful bounded iteration (depth 32 default on DuckDB, silent truncation), a true
-   fixpoint by default, or both with an explicit switch?
-2. **Reference defects and quirks.** Reproduce them (correspondence with the goldens) or fix them and
-   regenerate the affected goldens? Covers parser quirks such as `a * b / c`, the stop-scheduling overshoot,
-   the functor-copy stop defect, and DuckDB library functions that are broken in the reference (`Sort`,
-   `Median`, `DateAddDay`, BigQuery-only "bulk" functions).
-3. **Target frameworks.** `net10.0;net11.0` (guidelines), or add `net8.0` for Fabricator's framework-dependent
-   payload?
-4. **C# version.** 14 (guidelines) or 15 (Teal, .NET 11 SDK)?
-5. **Where the Fabricator adapter lives**: in this repository (`Logicanet.Fabricator`) or in
-   fabricator-extension as a plugin (`Fabricator.Logica`)?
-6. **License** of Logicanet: Apache-2.0 like the reference?
+1. **Recursion semantics** → faithful bounded iteration by default; true fixpoint by explicit opt-in, lowered to
+   native DuckDB recursion where valid.
+2. **Reference defects and quirks** → keep the quirks (observable language behaviour), fix the bugs and the
+   DuckDB library functions broken in the reference; document each divergence and regenerate its golden.
+3. **Target frameworks** → `net10.0;net11.0`; Fabricator's `net8.0` payload is not supported.
+4. **C# version** → C# 14 in the core; host adapters use what their host needs (Teal: C# 15).
+5. **Fabricator adapter** → in this repository, `Logicanet.Fabricator`, as a folder plugin.
+6. **License** → still open (`CLAUDE.md` → "Open questions").

@@ -2,7 +2,7 @@
 
 How code in this repository is written. Cleaned up on 2026-12-13 from the user's original brief, which had been
 assembled from other projects; references that belonged to those projects (netstandard2.0, .NET Framework,
-`Parquet.TestTool`, `Lib.A`) are removed. Points not yet settled are marked **Open** and tracked in `CLAUDE.md`.
+`Parquet.TestTool`, `Lib.A`) are removed. The user's decisions on the points that were open are recorded in `CLAUDE.md` → "Decisions".
 
 ## Goal and scope
 
@@ -40,12 +40,12 @@ design for the worst case.
 
 ## Target frameworks and language
 
-- **Libraries and tests: `net10.0` and `net11.0`.**
-  **Open:** Fabricator's framework-dependent payload has a `net8.0` floor (`docs/analysis/05-fabricator.md` §6);
-  whether the core library also targets `net8.0` is the user's decision.
-- **C# 14.** **Open:** Teal uses C# 15, which the installed .NET 11 SDK supports.
-- No older targets, so no PolySharp. If an older target is added, PolySharp covers the language polyfills, and
-  anything it does not cover goes in a `Polyfills/` folder.
+- **Libraries and tests: `net10.0` and `net11.0`.** Fabricator's framework-dependent `net8.0` payload is not
+  supported (decided 2026-12-13).
+- **C# 14** in the core libraries. Host adapters are separate projects and use what their host needs: the Teal
+  adapter is `net11.0`/C# 15. The core never references a host.
+- No older targets, so no PolySharp. If an older target is ever added, PolySharp covers the language
+  polyfills, and anything it does not cover goes in a `Polyfills/` folder.
 - Use modern language features freely: primary constructors, collection expressions (`[1, 2, 3]`), `ref struct`
   interfaces and `allows ref struct`, list/property/relational patterns, `nameof` on type parameters, the
   `field` keyword, `params ReadOnlySpan<T>` overloads, static abstract/virtual interface members.

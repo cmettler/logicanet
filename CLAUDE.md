@@ -59,16 +59,28 @@ plus AST JSON differential tests, see synthesis §7).
 
 ## Open questions
 
-To be completed from the synthesis. Known already:
-- Target frameworks: the guidelines say `net10.0;net11.0`. Fabricator ships `net11.0;net10.0;net8.0` and its
-  framework-dependent payload has a `net8.0` floor (`docs/analysis/05-fabricator.md` §6), so a net10-only
-  library would not load there. Add `net8.0` (some C# 14 features, e.g. `allows ref struct`, need a newer
-  runtime), or keep net10+ and accept that payload is unsupported?
-- C# 14 per the guidelines; Teal uses C# 15 and the .NET 11 SDK here supports it.
+- License of Logicanet (Apache-2.0 like the reference?). Needed before the first code is copied from Logica.
 
 ## Decisions
 
 Record each with its date.
+
+- 2026-12-13 — **Recursion: faithful by default, fixpoint by opt-in.** By default Logicanet reproduces the
+  reference's bounded iteration exactly: the bound (32 rounds on DuckDB unless `@Recursive` says otherwise),
+  stop conditions, and the order of rounds, so results match the golden tests, including silent truncation. A
+  switch per predicate or per program selects true-fixpoint semantics, which lowers to native DuckDB recursion
+  (`UNION`, `USING KEY … UNION`) where that is valid (synthesis §4).
+- 2026-12-13 — **Keep quirks, fix bugs.** Observable language behaviour of the reference is reproduced (parser
+  precedence such as `a * b / c` = `a * (b / c)`, the stop-scheduling overshoot, the 33 parser quirks in report
+  01). Clear defects are fixed, not ported: the functor-copy stop defect, the dropped user `@Ground`,
+  hash-seed-dependent order, the stale stop file, and DuckDB library functions broken in the reference (`Sort`,
+  `Median`, `DateAddDay`, …). Each divergence is documented and its golden regenerated.
+- 2026-12-13 — **Frameworks: `net10.0;net11.0`, C# 14, glue per host.** The core libraries target
+  `net10.0;net11.0` with C# 14 and reference no host. Each DuckDB adapter is a separate project that uses what its
+  host needs (the Teal adapter `net11.0`/C# 15). Fabricator's framework-dependent `net8.0` payload is not
+  supported. No PolySharp.
+- 2026-12-13 — **The Fabricator adapter lives here**: a `Logicanet.Fabricator` project referencing
+  `Fabricator.Abstractions`, deployed as a folder plugin with a `fabricator-plugin.json` manifest (report 05 §6).
 
 - 2026-12-13 — **DbspNet may be extended for Logica.** Where Logica needs more recursion support than DbspNet
   has (report 07: today one linear, set-semantic relation per recursive CTE; no mutual recursion, no
