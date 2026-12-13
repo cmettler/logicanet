@@ -1,8 +1,10 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Logicanet.Compiler/Logicanet.Compiler.csproj" />
     <Project Path="src/Logicanet.Syntax/Logicanet.Syntax.csproj" />
   </Folder>
   <Folder Name="/test/">
+    <Project Path="test/Logicanet.Compiler.Tests/Logicanet.Compiler.Tests.csproj" />
     <Project Path="test/Logicanet.Syntax.Benchmarks/Logicanet.Syntax.Benchmarks.csproj" />
     <Project Path="test/Logicanet.Syntax.Tests/Logicanet.Syntax.Tests.csproj" />
   </Folder>
