@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using Logicanet.Compiler.Core;
 using Logicanet.Compiler.Model;
+using Logicanet.Syntax;
 
 namespace Logicanet.Compiler.Tests;
 
@@ -95,6 +96,80 @@ public sealed class ModelCorrespondenceTests
         string reference = string.Join("\n", components.EnumerateArray().Select(Describe));
         string logicanet = string.Join("\n", Analyse().Select(Describe));
         Assert.True(reference == logicanet, $"\n  reference:\n{reference}\n  Logicanet:\n{logicanet}");
+    }
+
+    [Theory]
+    [MemberData(nameof(Programs))]
+    public void FunctorsAreTheReferences(string name)
+    {
+        JsonElement expected = Reference(name);
+        if (expected.TryGetProperty("annotations_error", out _))
+        {
+            return;
+        }
+
+        CoreProgram core = CoreLowering.Lower(Corpus.Parse(name).Rules);
+        Annotations written = Annotations.Collect(core.Clauses);
+        Dictionary<string, ImmutableArray<string>> orbits = RecursionAnalysis.Orbits(written.Recursive);
+        FunctorExpansion Expand() => Functors.Expand(core.Clauses, written.All("@Make"), orbits);
+        if (expected.TryGetProperty("make_error", out JsonElement error))
+        {
+            string message = error.GetString()!;
+            const string Recursive = "Failed to eliminate recursion of ";
+            if (message.StartsWith(Recursive, StringComparison.Ordinal))
+            {
+                // The reference copies recursion only after unfolding it; Logicanet copies the functor's component,
+                // which keeps its origin's decisions.
+                string functor = message[Recursive.Length..^1];
+                FunctorExpansion expansion = Expand();
+                DependencyGraph graph = DependencyGraph.Build(core.Clauses, orbits);
+                ImmutableArray<RecursiveComponent> before = RecursionAnalysis.Analyse(graph, written.Recursive, written.Engine);
+                ImmutableArray<RecursiveComponent> after = RecursionAnalysis.Carry(
+                    DependencyGraph.Build(expansion.Clauses, expansion.Orbits), before, p => Origin(expansion, p));
+                RecursiveComponent origin = Assert.Single(before, c => c.Members.Contains(functor));
+                RecursiveComponent copy = Assert.Single(after, c => !c.Members.SequenceEqual(origin.Members)
+                    && c.Members.Select(m => Origin(expansion, m)).Order(StringComparer.Ordinal).SequenceEqual(origin.Members));
+                Assert.Equal(origin.Style, copy.Style);
+                Assert.Equal(origin.Depth, copy.Depth);
+                Assert.Equal(origin.Order.Select(static m => m), copy.Order.Select(m => Origin(expansion, m)));
+            }
+            else if (System.Text.RegularExpressions.Regex.IsMatch(message, "^[A-Za-z]+Error: "))
+            {
+                // The reference crashes; Logicanet expands or reports an error.
+                try
+                {
+                    _ = Expand();
+                }
+                catch (LogicaCompileException)
+                {
+                }
+            }
+            else
+            {
+                Assert.Equal(message, Assert.Throws<LogicaCompileException>(Expand).Message);
+            }
+
+            return;
+        }
+
+        string[] reference = [.. expected.GetProperty("make").EnumerateArray().Select(static r => r.GetString()!).Order(StringComparer.Ordinal)];
+        string[] logicanet = [.. Expand().Clauses.Select(static c => AstJsonWriter.Write([CoreRaising.Raise(c)])).Order(StringComparer.Ordinal)];
+        string[] missing = [.. reference.Except(logicanet)];
+        string[] extra = [.. logicanet.Except(reference)];
+        Assert.True(
+            missing.Length == 0 && extra.Length == 0 && reference.Length == logicanet.Length,
+            $"{reference.Length} rules in the reference, {logicanet.Length} here.\n  only in the reference:\n"
+            + string.Join("\n", missing.Take(3)) + "\n  only here:\n" + string.Join("\n", extra.Take(3)));
+    }
+
+    private static string Origin(FunctorExpansion expansion, string predicate)
+    {
+        while (expansion.OriginOf.TryGetValue(predicate, out string? from))
+        {
+            predicate = from;
+        }
+
+        return predicate;
     }
 
     [Fact]

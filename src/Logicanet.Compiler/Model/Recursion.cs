@@ -239,6 +239,64 @@ internal static class RecursionAnalysis
         return result.MoveToImmutable();
     }
 
+    /// <summary>
+    /// The recursive components of the expanded program: each is a component of the program as written, or a copy a
+    /// functor made of one, which keeps its origin's decisions with its members renamed. The reference has unfolded
+    /// recursion before it expands functors, so its copies copy the unfolded machinery: the same decisions.
+    /// </summary>
+    /// <exception cref="LogicaCompileException">A component is neither: only the expansion made it recursive.</exception>
+    public static ImmutableArray<RecursiveComponent> Carry(
+        DependencyGraph expanded, ImmutableArray<RecursiveComponent> written, Func<string, string> origin)
+    {
+        var byMembers = written.ToDictionary(static c => string.Join("\n", c.Members), StringComparer.Ordinal);
+        var result = new List<(string Seed, RecursiveComponent Component)>();
+        foreach (ImmutableArray<string> component in expanded.Components)
+        {
+            if (component.Length == 1 && !expanded.Direct[component[0]].Contains(component[0]))
+            {
+                continue;
+            }
+
+            string? seed = component.Where(static m => !m.Contains(Helper, StringComparison.Ordinal)).Min(StringComparer.Ordinal);
+            if (seed is null)
+            {
+                continue;
+            }
+
+            var copyOf = component.ToDictionary(m => m, origin, StringComparer.Ordinal);
+            string key = string.Join("\n", copyOf.Values.Order(StringComparer.Ordinal));
+            if (copyOf.Values.Distinct(StringComparer.Ordinal).Count() != component.Length
+                || !byMembers.TryGetValue(key, out RecursiveComponent? original))
+            {
+                string members = string.Join(", ", component.Order(StringComparer.Ordinal));
+                throw new LogicaCompileException(
+                    $"Predicates {members} are recursive only after functor expansion; Logicanet does not support that.",
+                    new SourceSpan(members));
+            }
+
+            var rename = copyOf.ToDictionary(static c => c.Value, static c => c.Key, StringComparer.Ordinal);
+            result.Add((seed, rename.All(static r => r.Key == r.Value) ? original : Renamed(original, rename)));
+        }
+
+        result.Sort(static (a, b) => string.CompareOrdinal(a.Seed, b.Seed));
+        return [.. result.Select(static r => r.Component)];
+    }
+
+    private static RecursiveComponent Renamed(RecursiveComponent component, Dictionary<string, string> rename)
+    {
+        string Name(string name) => rename.GetValueOrDefault(name, name);
+        return component with
+        {
+            Members = [.. component.Members.Select(Name).Order(StringComparer.Ordinal)],
+            Representative = Name(component.Representative),
+            Main = Name(component.Main),
+            Order = [.. component.Order.Select(Name)],
+            Reads = component.Reads.ToImmutableDictionary(
+                r => Name(r.Key), r => r.Value.Select(Name).Order(StringComparer.Ordinal).ToImmutableArray(), StringComparer.Ordinal),
+            Stop = component.Stop is null ? null : Name(component.Stop),
+        };
+    }
+
     private static RecursiveComponent Decide(
         DependencyGraph graph,
         ImmutableArray<string> members,

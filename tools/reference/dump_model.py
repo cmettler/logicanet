@@ -13,7 +13,11 @@ manifests that dump_parse.py wrote (artifacts/reference/parse and .../quirks), a
   rules (InscribeOrbits), so they count as mentions; "orbits" lists what that added;
 - "recursion": what the reference decides about each recursive component, as UnfoldRecursion computes it
   (RecursiveAnalysis, then the arguments UnfoldRecursions passes to the recursion library), or
-  "recursion_error". The neural target rewrite (out of scope for Logicanet) is not applied first.
+  "recursion_error". The neural target rewrite (out of scope for Logicanet) is not applied first;
+- "make": for programs with @Make, the rules after Functors.MakeAll (functor expansion, nil pruning, constants),
+  each as json.dumps([rule], sort_keys=True, indent=' ') like dump_parse.py, in the order of extended_rules; or
+  "make_error". Logicanet expands functors before it lowers recursion, so this runs MakeAll as RunMakes does, but on
+  the rules as written (orbits inscribed, recursion not unfolded); the orbits are taken out of the result again.
 
 and <out>/functions.json: the names the compiler treats as functions (expr_translate.QL.BasisFunctions()),
 <out>/duckdb_library.l: the DuckDB dialect's library (dialects.Get('duckdb').LibraryProgram()), and
@@ -128,6 +132,26 @@ def Recursion(rules, universe, functors, recursion_library):
   return direct, closure, orbits, analysis['components']
 
 
+def Make(rules, universe, functors):
+  """Runs RunMakes' functor expansion on the rules as written (orbits inscribed); returns the rules as JSON texts."""
+  rules = copy.deepcopy(rules)
+  annotations = universe.Annotations(rules, {})
+  if '@Make' not in annotations.annotations:
+    return None
+  universe.LogicaProgram.InscribeOrbits(None, rules, annotations.annotations.get('@Recursive', {}))
+  f = functors.Functors(rules)
+  f.MakeAll(list(annotations.annotations['@Make'].items()))
+  result = []
+  for rule in f.extended_rules:
+    conjunction = rule.get('body', {}).get('conjunction')
+    if conjunction is not None and 'satellites' in conjunction:
+      del conjunction['satellites']
+      if not conjunction['conjunct']:
+        del rule['body']  # InscribeOrbits gave a fact a body to hold its satellites.
+    result.append(json.dumps([rule], sort_keys=True, indent=' '))
+  return result
+
+
 def main():
   ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
   ap.add_argument('--logica', default=r'D:\repos\logica', help='Logica checkout')
@@ -199,6 +223,14 @@ def main():
           result['recursion'] = components
         except (functors.FunctorError, rule_translate.RuleCompileException) as e:
           result['recursion_error'] = ANSI.sub('', str(e.message if hasattr(e, 'message') else e))
+        try:
+          made = Make(rules, universe, functors)
+          if made is not None:
+            result['make'] = made
+        except (functors.FunctorError, rule_translate.RuleCompileException) as e:
+          result['make_error'] = ANSI.sub('', str(e.message if hasattr(e, 'message') else e))
+        except Exception as e:  # pylint: disable=broad-except
+          result['make_error'] = '%s: %s' % (type(e).__name__, ANSI.sub('', str(e)))
       target = os.path.join(out, corpus, rel + '.json')
       os.makedirs(os.path.dirname(target), exist_ok=True)
       with open(target, 'w', encoding='utf-8', newline='\n') as f:
@@ -207,7 +239,9 @@ def main():
                       'annotations': 'error' if 'annotations_error' in result else 'ok',
                       'functors': 'error' if 'functors_error' in result else 'ok',
                       'recursion': ('error' if 'recursion_error' in result else
-                                    len(result.get('recursion', [])))})
+                                    len(result.get('recursion', []))),
+                      'make': ('error' if 'make_error' in result else
+                               'ok' if 'make' in result else 'none')})
 
   with open(os.path.join(out, 'manifest.json'), 'w', encoding='utf-8', newline='\n') as f:
     json.dump({'reference': root.replace('\\', '/'), 'commit': commit, 'files': entries}, f, indent=1)
@@ -217,6 +251,8 @@ def main():
   components = sum(e['recursion'] for e in entries if e['recursion'] != 'error')
   print('%d programs, %d with an annotation or graph error; %d recursive (%d components), %d recursion errors'
         % (len(entries), errors, recursive, components, recursion_errors))
+  print('functors: %d programs expanded, %d rejected'
+        % (sum(1 for e in entries if e['make'] == 'ok'), sum(1 for e in entries if e['make'] == 'error')))
 
 
 if __name__ == '__main__':

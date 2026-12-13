@@ -249,6 +249,76 @@ public sealed class ModelTests
             Assert.Throws<LogicaCompileException>(() => Model("T(1);\nNum(x) distinct :- T(x);")).Message);
     }
 
+    // Expected values from the reference (tools/reference/dump_model.py's Make on these programs); the reference
+    // orders the copies of one call by their Python text, Logicanet by program order.
+    [Fact]
+    public void FunctorsCopyWhatDependsOnTheirArguments()
+    {
+        ProgramModel model = Model(
+            "A(1); A(2); B(3);\nTwice(x) :- P(x);\nBoth(x) :- Twice(x);\n@OrderBy(Twice, \"col0\");\n"
+            + "T1 := Both(P: A);\nT2 := Both(P: B);\nT3 := Both(P: A);");
+
+        Assert.Equal(
+            ["A", "A", "B", "Twice", "Both", "@OrderBy", "@Make", "@Make", "@Make", "T1", "Twice_f1", "@OrderBy", "T2", "Twice_f2", "@OrderBy", "T3"],
+            model.Expanded.Clauses.Select(static c => c.Predicate));
+        Assert.Equal("Twice_f1", Assert.IsType<AtomGoal>(Assert.Single(model.Predicates["T3"].Clauses).Body!.Goals[0]).Predicate);
+        Assert.Equal("A", Assert.IsType<AtomGoal>(Assert.Single(model.Predicates["Twice_f1"].Clauses).Body!.Goals[0]).Predicate);
+        Assert.NotNull(model.Annotations.OrderBy("Twice_f2"));
+        Assert.Equal("Both", model.OriginOf("T3"));
+        Assert.Equal("Twice", model.OriginOf("Twice_f2"));
+        Assert.Equal("A", model.OriginOf("A"));
+    }
+
+    [Fact]
+    public void ConstantArgumentsBecomeConstantPredicates()
+    {
+        ProgramModel model = Model("F(x, y) :- x == N(), y == S();\nC := F(N: 5, S: \"x\");\nD := F(N: 5, S: 7);");
+
+        Assert.Equal(
+            ["LogicaCompilerConstant0() = 5", "LogicaCompilerConstant1() = \"x\"", "LogicaCompilerConstant2() = 7"],
+            model.Expanded.Clauses[^3..].Select(static c => c.FullText.ToString()));
+    }
+
+    [Fact]
+    public void PredicatesProvenEmptyAreNullified()
+    {
+        ProgramModel model = Model("P(x) :- R(x);\nQ(x) :- R(x);\nQ(1);\nE_x := P(R: nil);\nF_x := Q(R: nil);\nU(x) :- E_x(x);\nU(2);");
+
+        Assert.Contains("NullifiedE_x", model.Predicates.Keys);
+        Assert.DoesNotContain("E_x", model.Predicates.Keys);
+        Assert.Equal(2, model.Predicates["F_x"].Clauses.Length);
+        Assert.Equal("nil", Assert.IsType<AtomGoal>(model.Predicates["U"].Clauses[0].Body!.Goals[0]).Predicate);
+    }
+
+    [Fact]
+    public void ARecursiveFunctorIsCopiedWithItsComponent()
+    {
+        ProgramModel model = Model(
+            "E(1, 2); E(2, 3);\nTC(x, y) distinct :- R(x, y);\nTC(x, z) distinct :- TC(x, y), R(y, z);\n"
+            + "@Recursive(TC, 5, mode: null);\nFriends := TC(R: E);\nAgain := Friends();");
+
+        Assert.Equal(3, model.Recursion.Length);
+        RecursiveComponent friends = Assert.Single(model.Recursion, static c => c.Members.Contains("Friends"));
+        Assert.Equal(["Friends", "TC_MultBodyAggAux_f1"], friends.Members);
+        Assert.Equal("Friends", friends.Representative);
+        Assert.Equal(RecursionStyle.Vertical, friends.Style);
+        Assert.Equal(5L, friends.Depth);
+
+        // Copying without arguments still copies the whole component, so that the copy is the same recursion.
+        RecursiveComponent again = Assert.Single(model.Recursion, static c => c.Members.Contains("Again"));
+        Assert.Equal(["Again", "TC_MultBodyAggAux_f1_f2"], again.Members);
+        Assert.Equal("TC", model.OriginOf("Again"));
+    }
+
+    [Theory]
+    [InlineData("P(x) :- R(x);\nE := P(R: nil);", "Predicate E was proven to be empty. Most likely initial base condition of recursion is missing, or flat recursion is not given enough steps.")]
+    [InlineData("A(1);\nP(x) :- R(x);\nT := P(Q: A);", "Functor P is applied to arguments Q, which it does not have.")]
+    [InlineData("P(x) :- R(x);\nX := P(R: Y);\nY := P(R: X);", "Could not resolve Make order.")]
+    [InlineData("X := G(R: A);", "Functor G is not defined, so X can not be made from it.")]
+    [InlineData("P(x) :- R(x);\nS := P(R: U);\nU(x) :- S(x);", "Predicates S, U are recursive only after functor expansion; Logicanet does not support that.")]
+    public void FunctorErrors(string program, string message) =>
+        Assert.Equal(message, Assert.Throws<LogicaCompileException>(() => Model(program)).Message);
+
     private static ProgramModel Model(string program, IReadOnlyDictionary<string, string>? flags = null) =>
         ProgramModel.Build(CoreLowering.Lower(LogicaParser.ParseFile(program).Rules), flags);
 }
