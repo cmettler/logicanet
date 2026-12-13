@@ -1,0 +1,7 @@
+integration_tests\duckdb_clingo.l                       adds ['{p: Str}']
+integration_tests\duckdb_clingo_blinking_test.l         adds ['{m: [{args: [Str], predicate: Str}], p: [Str]}', '{arg: {args: [Str], predicate: Str}, value: {args: [Str], predicate: Str}}', '{x: Num}']
+integration_tests\duckdb_diamond_tc_test.l              adds ['{x: Str}']
+integration_tests\duckdb_timeline_test.l                adds ['{a: [{arg: Num, value: Num}]}', '{a: [{arg: Num, value: Num}], b: [{arg: Num, value: Num}]}']
+integration_tests\duckdb_tkp_test.l                     adds ['{v: [{facts: [{args: Str, predicate: Str, probability: Num}]}]}', '{e: [{facts: [{args: Str, predicate: Str, probability: Num}]}]}', '{a: [Str]}', '{a: [{facts: [{args: Str, predicate: Str, probability: Num}]}], b: [{facts: [{args: Str, predicate: Str, probability: Num}]}]}']
+programs compiled: 16; with definitions added by the per-rule pass: 5; type errors only at compile: 0
+TypeInferenceForStructure ran 367 times, 0.16s

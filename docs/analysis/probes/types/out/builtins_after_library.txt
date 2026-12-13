@@ -1,0 +1,7 @@
+built-ins: 65
+cells shared between Any fields, fresh: 2 groups; after the library: 2 groups
+  fresh: ->.left 1.0 1.logica_value <.left <.right <=.left <=.right =.left =.logica_value =.right ==.left ==.right >.left >.right >=.left >=.right Aggr.0 Aggr.logica_value AnyValue.0 AnyValue.logica_value Coalesce.0 Coalesce.1 Coalesce.2 Coalesce.3 Coalesce.logica_value Greatest.0 Greatest.1 Greatest.2 Greatest.3 Greatest.4 Greatest.5 Greatest.6 Greatest.7 Greatest.logica_value Least.0 Least.1 Least.2 Least.3 Least.4 Least.5 Least.6 Least.7 Least.logica_value MagicalEntangle.0 MagicalEntangle.logica_value Max.0 Max.logica_value Min.0 Min.logica_value ValueOfUnnested.0 ValueOfUnnested.logica_value ~.left ~.right
+  fresh: ArgMax.logica_value ArgMin.logica_value
+  after: ->.left 1.0 1.logica_value <.left <.right <=.left <=.right =.left =.logica_value =.right ==.left ==.right >.left >.right >=.left >=.right Aggr.0 Aggr.logica_value AnyValue.0 AnyValue.logica_value Coalesce.0 Coalesce.1 Coalesce.2 Coalesce.3 Coalesce.logica_value Greatest.0 Greatest.1 Greatest.2 Greatest.3 Greatest.4 Greatest.5 Greatest.6 Greatest.7 Greatest.logica_value Least.0 Least.1 Least.2 Least.3 Least.4 Least.5 Least.6 Least.7 Least.logica_value MagicalEntangle.0 MagicalEntangle.logica_value Max.0 Max.logica_value Min.0 Min.logica_value ValueOfUnnested.0 ValueOfUnnested.logica_value ~.left ~.right
+  after: ArgMax.logica_value ArgMin.logica_value
+library predicates that are built-ins: ['->', '=', 'ArgMax', 'ArgMaxK', 'ArgMin', 'ArgMinK', 'Array', 'Fingerprint', 'Num', 'RecordAsJson', 'Str']

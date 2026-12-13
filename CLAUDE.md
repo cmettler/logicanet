@@ -57,6 +57,7 @@ removed. Points still open are marked **Open** there and listed below; the user'
 | `docs/parser.md` | the parser port: file map, how correspondence is tested, deliberate differences, known gaps |
 | `docs/core.md` | rung 2, the core program: vocabulary, negation recovery, conservation test, what is left to rung 3 |
 | `docs/model.md` | rung 3, the program model: annotations, predicates, dependency graph, function table, correspondence |
+| `docs/types.md` | rung 4, types: cells and unification, the walk of a clause, recursion typed per phase without unfolding, fixed defects, correspondence |
 
 ## Layout
 
@@ -66,20 +67,21 @@ removed. Points still open are marked **Open** there and listed below; the user'
 `src/Directory.Build.props`: `net10.0;net11.0`, `IsAotCompatible`, `TreatWarningsAsErrors`.
 
 - `src/Logicanet.Syntax` — rung 1: parser, syntax tree, AST JSON writer.
-- `src/Logicanet.Compiler` — rungs 2-6, one namespace per rung; so far `Core` (rung 2) and `Model` (rung 3).
+- `src/Logicanet.Compiler` — rungs 2-6, one namespace per rung; so far `Core` (rung 2), `Model` (rung 3) and `Types`
+  (rung 4).
 - `test/Logicanet.Syntax.Tests` — xUnit v3; `Quirks/` holds the quirk corpus.
 - `test/Logicanet.Compiler.Tests` — reads the same corpora through the manifests in `artifacts/reference/`.
 - `test/Logicanet.Syntax.Benchmarks` — BenchmarkDotNet over the Logica corpus (`LOGICA_ROOT`).
 - `tools/reference/` — Python drivers that produce the reference's outputs into `artifacts/reference/`
   (gitignored, generated: run them before the tests): `dump_parse.py` (`docs/parser.md`), then `dump_model.py`
-  (`docs/model.md`).
+  (`docs/model.md`) and `dump_types.py` (`docs/types.md`; it imports `dump_model.py`).
 
 Build and test: `dotnet build Logicanet.slnx`; `dotnet test --project test/Logicanet.Syntax.Tests/Logicanet.Syntax.Tests.csproj`
 and `dotnet test --project test/Logicanet.Compiler.Tests/Logicanet.Compiler.Tests.csproj` (both runtimes).
 
 ## State (2026-12-13)
 
-Analysis done (reports 00–07, `docs/analysis/synthesis.md`). The parser is ported (`src/Logicanet.Syntax`):
+Analysis done (reports 00–08, `docs/analysis/synthesis.md`; 08, type inference, written for rung 4). The parser is ported (`src/Logicanet.Syntax`):
 its JSON output equals the reference's byte for byte on all 310 `.l` files of the checkout and on the 97-file
 quirk corpus, errors included (message, location, `ShowMessage()`), on `net10.0` and `net11.0`. Splitting
 questions are answered from a per-statement structure map, checked against the traversal by a differential
@@ -88,8 +90,12 @@ mildly super-linear, parser allocation halved). Rung 2, the core program (`docs/
 are exact on both corpora. Rung 3, the program model, is complete (`docs/model.md`): annotations (typed, `@Recursive`
 and `@Iteration` included), predicates, the dependency graph with the orbits of `@Recursive`, the recursion decisions
 per component (style, depth, order, stop, ...), functor expansion (`@Make`; copies of recursive components keep their
-origin's decisions), the function table and the DuckDB library match the reference on all 351 programs. Next: rung 4,
-types.
+origin's decisions), the function table and the DuckDB library match the reference on all 351 programs. Rung 4, types
+(`docs/types.md`), is in place on branch `types`: every program typed as a DuckDB program gets the reference's outcome
+and type error messages, signatures, the type of every expression of every rule, per phase of the reference's
+unfolding for recursive components (recursion is typed without unfolding it), and the record type definitions, apart
+from the named out-of-scope parts (socratic, neural targets, renumbered functor copies, fixpoint machinery). Eight
+defects of the reference are fixed. Not yet: the per-rule pass after injection, which belongs to rung 5. Next: rung 5.
 
 ## Open questions
 

@@ -1,0 +1,99 @@
+parse/examples/extensions/tkp_tests/tkp_graph_test.l: same {}
+parse/examples/extensions/tkp_tests/tkp_k5.l: same {}
+parse/examples/extensions/tkp_tests/tkp_learn_test.l: same {}
+parse/examples/graph/arrival.l: same {}
+parse/examples/graph/common_ancestors.l: same {}
+parse/examples/graph/connectivity.l: same {}
+parse/examples/graph/distance.l: same {}
+parse/examples/graph/tgdk/sg_tree7.l: same {}
+parse/examples/graph/tgdk/tc_g1k.l: same {}
+parse/examples/graph/transitive_reduction.l: same {}
+parse/examples/graph/winmove.l: same {}
+parse/examples/mnist_topology/mnist_topology.l: same {}
+parse/examples/scripts/path_explanation_demo.l: same {}
+parse/examples/scripts/recursion.l: same {}
+parse/examples/scripts/ticket.l: same {}
+parse/integration_tests/clingo_basic_test.l: same {}
+parse/integration_tests/clingo_recursive_test.l: same {}
+parse/integration_tests/dialects/trino/trino_reachability_test.l: same {}
+parse/integration_tests/duckdb_clingo_blinking_test.l: same {}
+parse/integration_tests/duckdb_diamond_abc_test.l: same {}
+parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l: same {}
+parse/integration_tests/duckdb_diamond_fixpoint_test.l: same {}
+parse/integration_tests/duckdb_diamond_stop_order_test.l: no whole program: FunctorError ""
+parse/integration_tests/duckdb_diamond_tc_test.l: same {}
+parse/integration_tests/duckdb_iteration_closure_test.l: same {}
+parse/integration_tests/duckdb_smoothed_winmove_test.l: same {}
+parse/integration_tests/duckdb_stop_test.l: same {}
+parse/integration_tests/duckdb_tkp_grid_jax_test.l: same {}
+parse/integration_tests/duckdb_tkp_grid_test.l: same {}
+parse/integration_tests/duckdb_tkp_learn_test.l: same {}
+parse/integration_tests/duckdb_tkp_parity_neural_test.l: same {}
+parse/integration_tests/duckdb_tkp_parity_test.l: same {}
+parse/integration_tests/duckdb_tkp_test.l: same {}
+parse/integration_tests/functor_test.l: no whole program: UnboundLocalError ""
+parse/integration_tests/manual_salesman.l: same {}
+parse/integration_tests/neural/neural_basic.l: same {}
+parse/integration_tests/neural/neural_bellman.l: same {}
+parse/integration_tests/neural/neural_const_keys.l: same {}
+parse/integration_tests/neural/neural_counter.l: same {}
+parse/integration_tests/neural/neural_d.l: same {}
+parse/integration_tests/neural/neural_flow.l: same {}
+parse/integration_tests/neural/neural_flow_pairs.l: same {}
+parse/integration_tests/neural/neural_functor_walk.l: no whole program: FunctorError ""
+parse/integration_tests/neural/neural_game_of_life.l: same {}
+parse/integration_tests/neural/neural_heat.l: same {}
+parse/integration_tests/neural/neural_mlp.l: same {}
+parse/integration_tests/neural/neural_pagerank.l: same {}
+parse/integration_tests/neural/neural_static_hoist.l: same {}
+parse/integration_tests/neural/neural_stop.l: same {}
+parse/integration_tests/neural/neural_xor.l: same {}
+parse/integration_tests/psql_flow_test.l: same {}
+parse/integration_tests/psql_game_test.l: no whole program: FunctorError ""
+parse/integration_tests/psql_graph_coloring_test.l: same {}
+parse/integration_tests/psql_recursion_test.l: same {}
+parse/integration_tests/psql_win_move_test.l: same {}
+parse/integration_tests/rec_cycle_test.l: different {"A": {"ref": "0: Any", "shared": "0: Str"}}
+parse/integration_tests/rec_small_cycle_test.l: different {"A": {"ref": "0: Any", "shared": "0: Num"}, "Test": {"ref": "0: Any", "shared": "0: Num"}}
+parse/integration_tests/socratic/custom_shortest_path.l: same {}
+parse/integration_tests/socratic/duckdb_diamond_abc_test.l: same {}
+parse/integration_tests/socratic/duckdb_diamond_fixpoint_tc_test.l: same {}
+parse/integration_tests/socratic/duckdb_diamond_fixpoint_test.l: same {}
+parse/integration_tests/socratic/duckdb_diamond_stop_order_test.l: no whole program: FunctorError ""
+parse/integration_tests/socratic/duckdb_diamond_tc_test.l: reference fails: SocraticCompileException ""
+parse/integration_tests/socratic/duckdb_iteration_closure_test.l: same {}
+parse/integration_tests/socratic/duckdb_smoothed_winmove_test.l: same {}
+parse/integration_tests/socratic/duckdb_stop_test.l: same {}
+parse/integration_tests/socratic/psql_flow_test.l: same {}
+parse/integration_tests/socratic/psql_game_test.l: no whole program: FunctorError ""
+parse/integration_tests/socratic/psql_graph_coloring_test.l: same {}
+parse/integration_tests/socratic/psql_recursion_test.l: same {}
+parse/integration_tests/socratic/rec_cycle_test.l: reference fails: SocraticCompileException ""
+parse/integration_tests/socratic/rec_small_cycle_test.l: different {"A": {"ref": "0: Any", "shared": "0: Num"}, "B": {"ref": "0: Any", "shared": "0: Num"}, "Test": {"ref": "0: Any", "shared": "0: Num"}}
+parse/integration_tests/socratic/sqlite_deep_recursion_test.l: no whole program: FunctorError ""
+parse/integration_tests/socratic/sqlite_pagerank.l: no whole program: FunctorError ""
+parse/integration_tests/socratic/sqlite_reachability.l: same {}
+parse/integration_tests/socratic/sqlite_rec_depth.l: no whole program: RuleCompileException ""
+parse/integration_tests/socratic/sqlite_rec_functor.l: no whole program: FunctorError ""
+parse/integration_tests/socratic/sqlite_recursion.l: same {}
+parse/integration_tests/socratic/sqlite_winmove_test.l: same {}
+parse/integration_tests/socratic/ultra_short_cycle_test.l: reference fails: SocraticCompileException ""
+parse/integration_tests/sqlite_deep_recursion_test.l: no whole program: FunctorError ""
+parse/integration_tests/sqlite_flat_recursion_test.l: same {}
+parse/integration_tests/sqlite_nil_test.l: same {}
+parse/integration_tests/sqlite_pagerank.l: no whole program: FunctorError ""
+parse/integration_tests/sqlite_reachability.l: same {}
+parse/integration_tests/sqlite_rec_depth.l: no whole program: RuleCompileException ""
+parse/integration_tests/sqlite_rec_functor.l: no whole program: FunctorError ""
+parse/integration_tests/sqlite_recursion.l: same {}
+parse/integration_tests/sqlite_shortest_path_test.l: same {}
+parse/integration_tests/sqlite_winmove_test.l: same {}
+parse/integration_tests/ultra_short_cycle_test.l: same {}
+parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l: same {}
+quirks/distinct_mixed_first_plain.l: no whole program: RuleCompileException ""
+quirks/head_denotations.l: no whole program: RuleCompileException ""
+quirks/head_order_by_fact.l: no whole program: RuleCompileException ""
+<unknown>:1: SyntaxWarning: invalid escape sequence '\q'
+quirks/rw_functor.l: no whole program: KeyError ""
+quirks/stmt_only_comments.l: no whole program: UnboundLocalError ""
+{'not recursive': 254, 'same': 72, 'no whole program: FunctorError': 11, 'no whole program: UnboundLocalError': 2, 'different': 3, 'reference fails: SocraticCompileException': 3, 'no whole program: RuleCompileException': 5, 'no whole program: KeyError': 1}

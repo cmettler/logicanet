@@ -1,0 +1,541 @@
+#### progs/a1_aggregations.l
+== signatures (engine duckdb, typecheck True) ==
+type D(Str, Num, Bool);                                       | #0: Str, #1: Num, #2: Bool
+type S(Str) = Num;                                            | #0: Str, logica_value: Num
+type Top2({arg: Singular, value: Any}) = [Singular];          | #0: {arg: Singular, value: Any}, logica_value: [Singular]
+type B(Num);                                                  | #0: Num
+type F(Str) = Num;                                            | #0: Str, logica_value: Num
+type G(Num, Num, [Num]);                                      | #0: Num, #1: Num, #2: [Num]
+type K2(top: [Str]);                                          | top: [Str]
+type K() = [Str];                                             | logica_value: [Str]
+type A(mn: Num, mx: Str, c: Num, av: Num, l: [Str], st: [Num], am: Str, ax: Bool, ar: [Str], any: Bool, cat: Any, o: Any);  | mn: Num, mx: Str, c: Num, av: Num, l: [Str], st: [Num], am: Str, ax: Bool, ar: [Str], any: Bool, cat: An
+#### progs/a2_flow_back.l
+== signatures (engine duckdb, typecheck True) ==
+type T(Num, [Num]);                                           | #0: Num, #1: [Num]
+#### progs/d1_hashseed_message.l
+== type_error ==
+Type analysis:
+T() :- P(r), S(r)
+
+[ Error ] Variable r is a record {a: Num} and it does not have field cc, which is addressed.
+#### progs/d2_hashseed_depth0.l
+== signatures (engine duckdb, typecheck True) ==
+type B(Str);                                                  | #0: Str
+type C(Str);                                                  | #0: Str
+type A(Str);                                                  | #0: Str
+#### progs/e1_num_str.l
+== type_error ==
+Type analysis:
+T("a")
+
+[ Error ] Expression "a" is implied to be Str and simultaneously Num, which is impossible.
+#### progs/e2_list_of_list.l
+== type_error ==
+Type analysis:
+T(x) :- x == [[1]]
+
+[ Error ] Expression [1] belongs to a list, but is implied to be [Num]. Logica has to follow existing DB practice (Posgres, BigQuery) and disallow lists to be elements of lists. This includes ArgMaxK and ArgMinK aggregations, as t
+#### progs/e3_two_errors_var_preferred.l
+== type_error ==
+Type analysis:
+T(x, y) :- x == "a" + 1, y == 1, y == "s"
+
+[ Error ] Variable y is implied to be Num and simultaneously Str, which is impossible.
+#### progs/e4_two_rules_first_in_program_order.l
+== type_error ==
+Type analysis:
+B(x) :- x == 1 + "b"
+
+[ Error ] Expression "b" is implied to be Str and simultaneously Num, which is impossible.
+#### progs/e5_literal_replaced_by_later.l
+== type_error ==
+Type analysis:
+T() :- 1 == "a", true == Length(5)
+
+[ Error ] Expression Length(5) is implied to be Num and simultaneously Bool, which is impossible.
+#### progs/e6_if_condition.l
+== type_error ==
+Type analysis:
+U(x) :- x == (if true then "a" else 2)
+
+[ Error ] Variable x is implied to be Str and simultaneously Num, which is impossible.
+#### progs/e7_concat.l
+== signatures (engine duckdb, typecheck True) ==
+type A(Str);                                                  | #0: Str
+type B([Num]);                                                | #0: [Num]
+type C(Sequential, Sequential, Sequential);                   | #0: Sequential, #1: Sequential, #2: Sequential
+type C2(Str, Str, Str);                                       | #0: Str, #1: Str, #2: Str
+#### progs/e8_concat_singular.l
+== type_error ==
+Type analysis:
+C3(x, y) :- y == x ++ x, x in [1, 2]
+
+[ Error ] Variable x is implied to be Str and simultaneously Num, which is impossible.
+#### progs/e9_concat_num.l
+== type_error ==
+Type analysis:
+D(x) :- x == 1 ++ 2
+
+[ Error ] Expression 1 ++ 2 is implied to be Sequential and simultaneously Num, which is impossible.
+#### progs/i1_injection_specialises.l
+== signatures (engine duckdb, typecheck True) ==
+type Wrap(Singular) = [Singular];                             | #0: Singular, logica_value: [Singular]
+type Rec(Any) = [{a: Any}];                                   | #0: Any, logica_value: [{a: Any}]
+type T([Num], [{a: Str}]);                                    | #0: [Num], #1: [{a: Str}]
+#### progs/o1_orderby.l
+== signatures (engine duckdb, typecheck True) ==
+type T(Num, a: Num);                                          | #0: Num, a: Num
+#### progs/o2_orderby_value.l
+== signatures (engine duckdb, typecheck True) ==
+type T(Num) = Num;                                            | #0: Num, logica_value: Num
+#### progs/o3_orderby_recursive.l
+== signatures (engine duckdb, typecheck True) ==
+type T_ROne(Num);                                             | #0: Num
+type T_portal(Num);                                           | #0: Num
+type T_diamond(Num);                                          | #0: Num
+type T(Num);                                                  | #0: Num
+#### progs/q1_unify_kinds.l
+== signatures (engine duckdb, typecheck True) ==
+type F(Bool, Time);                                           | #0: Bool, #1: Time
+type A_ROne(Num, Str, Bool, Any, [Num], [Singular], {a: Num, b: Str}, Any);  | #0: Num, #1: Str, #2: Bool, #3: Any, #4: [Num], #5: [Singular], #6: {a: Num, b: Str}, #7: Any
+type B(Num);                                                  | #0: Num
+type C([Str]);                                                | #0: [Str]
+type D({a: Num, b: [Time]});                                  | #0: {a: Num, b: [Time]}
+type A_portal(Num, Str, Bool, Any, [Num], [Singular], {a: Num, b: Str}, Any);  | #0: Num, #1: Str, #2: Bool, #3: Any, #4: [Num], #5: [Singular], #6: {a: Num, b: Str}, #7: Any
+type A_diamond(Num, Str, Bool, Any, [Num], [Singular], {a: Num, b: Str}, Any);  | #0: Num, #1: Str, #2: Bool, #3: Any, #4: [Num], #5: [Singular], #6: {a: Num, b: Str}, #7: Any
+type A(Num, Str, Bool, Any, [Num], [Singular], {a: Num, b: Str}, Any);  | #0: Num, #1: Str, #2: Bool, #3: Any, #4: [Num], #5: [Singular], #6: {a: Num, b: Str}, #7: Any
+#### progs/r10_any_poly.l
+== signatures (engine duckdb, typecheck True) ==
+type P_ROne(Any);                                             | #0: Any
+type P_portal(Any);                                           | #0: Any
+type P_diamond(Any);                                          | #0: Any
+type P(Any);                                                  | #0: Any
+#### progs/r11_iterative.l
+== signatures (engine duckdb, typecheck True) ==
+type A_ROne(Any);                                             | #0: Any
+type B_ROne(Any);                                             | #0: Any
+type C_ROne(Num);                                             | #0: Num
+type NullifiedA_ifr0(Any);                                    | #0: Any
+type NullifiedB_ifr0(Any);                                    | #0: Any
+type C_ifr0(Num);                                             | #0: Num
+type C_ifr1(Num);                                             | #0: Num
+type NullifiedA_ifr1(Any);                                    | #0: Any
+type C_ifr2(Num);                                             | #0: Num
+type B_ifr1(Num);                                             | #0: Num
+type B_ifr2(Num);                                             | #0: Num
+type B_ifr3(Num);                                             | #0: Num
+type A_ifr2(Num);                                             | #0: Num
+type A_ifr3(Num);                                             | #0: Num
+type A_ifr4(Num);                                             | #0: Num
+type C_ifr3(Num);                                             | #0: Num
+type C_ifr4(Num);                                             | #0: Num
+type C_ifr5(Num);                                             | #0: Num
+type B_ifr4(Num);                                             | #0: Num
+type B_ifr5(Num);                                             | #0: Num
+type B_ifr6(Num);                                             | #0: Num
+type B(Num);                                                  | #0: Num
+type A_ifr5(Num);                                             | #0: Num
+type A_ifr6(Num);                                             | #0: Num
+type A(Num);                                                  | #0: Num
+type C_ifr6(Num);                                             | #0: Num
+type C(Num);                                                  | #0: Num
+#### progs/r12_horizontal_psql.l
+== signatures (engine psql, typecheck True) ==
+type A_ROne(Any);                                             | #0: Any
+type B_ROne(Any);                                             | #0: Any
+type C_ROne(Num);                                             | #0: Num
+type NullifiedA_fr0(Any);                                     | #0: Any
+type NullifiedB_fr0(Any);                                     | #0: Any
+type C_fr0(Num);                                              | #0: Num
+type C_fr1(Num);                                              | #0: Num
+type A_fr1(Num);                                              | #0: Num
+type NullifiedB_fr1(Num);                                     | #0: Num
+type C_fr2(Num);                                              | #0: Num
+type B_fr2(Num);                                              | #0: Num
+type A_fr2(Num);                                              | #0: Num
+type C_fr3(Num);                                              | #0: Num
+type C(Num);                                                  | #0: Num
+type A_fr3(Num);                                              | #0: Num
+type B_fr3(Num);                                              | #0: Num
+type A(Num);                                                  | #0: Num
+type B(Num);                                                  | #0: Num
+#### progs/r13_vertical_psql.l
+== signatures (engine psql, typecheck True) ==
+type C_recursive_head(Num);                                   | #0: Num
+type C_recursive_head_f1(Num);                                | #0: Num
+type B_recursive_head(Num);                                   | #0: Num
+type B_recursive_head_f1(Num);                                | #0: Num
+type A_recursive_head(Num);                                   | #0: Num
+type A_r0(Num);                                               | #0: Num
+type C_recursive_head_f2(Num);                                | #0: Num
+type B_recursive_head_f2(Num);                                | #0: Num
+type A_r1(Num);                                               | #0: Num
+type C_recursive_head_f3(Num);                                | #0: Num
+type B_recursive_head_f3(Num);                                | #0: Num
+type A_r2(Num);                                               | #0: Num
+type C_recursive_head_f4(Num);                                | #0: Num
+type B_recursive_head_f4(Num);                                | #0: Num
+type A_r3(Num);                                               | #0: Num
+type A(Num);                                                  | #0: Num
+type C_recursive_head_f6(Num);                                | #0: Num
+type C(Num);                                                  | #0: Num
+type B(Num);                                                  | #0: Num
+#### progs/r14_iterative_nil.l
+== signatures (engine duckdb, typecheck True) ==
+type A_ROne(Any);                                             | #0: Any
+type B_ROne(Num);                                             | #0: Num
+type C_ROne(Num);                                             | #0: Num
+type NullifiedA_ifr0(Any);                                    | #0: Any
+type NullifiedB_ifr0(Num);                                    | #0: Num
+type C_ifr0(Num);                                             | #0: Num
+type C_ifr1(Num);                                             | #0: Num
+type NullifiedA_ifr1(Any);                                    | #0: Any
+type C_ifr2(Num);                                             | #0: Num
+type B_ifr1(Num);                                             | #0: Num
+type B_ifr2(Num);                                             | #0: Num
+type B_ifr3(Num);                                             | #0: Num
+type A_ifr2(Num);                                             | #0: Num
+type A_ifr3(Num);                                             | #0: Num
+type A_ifr4(Num);                                             | #0: Num
+type C_ifr3(Num);                                             | #0: Num
+type C_ifr4(Num);                                             | #0: Num
+type C_ifr5(Num);                                             | #0: Num
+type B_ifr4(Num);                                             | #0: Num
+type B_ifr5(Num);                                             | #0: Num
+type B_ifr6(Num);                                             | #0: Num
+type B(Num);                                                  | #0: Num
+type A_ifr5(Num);                                             | #0: Num
+type A_ifr6(Num);                                             | #0: Num
+type A(Num);                                                  | #0: Num
+type C_ifr6(Num);                                             | #0: Num
+type C(Num);                                                  | #0: Num
+#### progs/r15_step_retyped.l
+== signatures (engine duckdb, typecheck True) ==
+type P_ROne(Num);                                             | #0: Num
+type P_portal(Num);                                           | #0: Num
+type P_diamond(Num);                                          | #0: Num
+type P(Num);                                                  | #0: Num
+#### progs/r16_ring_list.l
+== signatures (engine duckdb, typecheck True) ==
+type A_ROne(Any);                                             | #0: Any
+type B_ROne(Any);                                             | #0: Any
+type C_ROne(Num);                                             | #0: Num
+type A_portal(Any);                                           | #0: Any
+type C_portal(Num);                                           | #0: Num
+type B_portal(Num);                                           | #0: Num
+type A_diamond(Any);                                          | #0: Any
+type B_diamond(Any);                                          | #0: Any
+type C_diamond(Num);                                          | #0: Num
+type A(Any);                                                  | #0: Any
+type L([Singular]);                                           | #0: [Singular]
+type C(Num);                                                  | #0: Num
+type B(Num);                                                  | #0: Num
+#### progs/r1_ring3.l
+== signatures (engine duckdb, typecheck True) ==
+type A_ROne(Any);                                             | #0: Any
+type B_ROne(Any);                                             | #0: Any
+type C_ROne(Num);                                             | #0: Num
+type A_portal(Any);                                           | #0: Any
+type C_portal(Num);                                           | #0: Num
+type B_portal(Num);                                           | #0: Num
+type A_diamond(Any);                                          | #0: Any
+type B_diamond(Any);                                          | #0: Any
+type C_diamond(Num);                                          | #0: Num
+type A(Any);                                                  | #0: Any
+type C(Num);                                                  | #0: Num
+type B(Num);                                                  | #0: Num
+#### progs/r2_min_path.l
+== signatures (engine duckdb, typecheck True) ==
+type E(Str, Str, Num);                                        | #0: Str, #1: Str, #2: Num
+type D_MultBodyAggAux(Str) = Num;                             | #0: Str, logica_value: Num
+type D_portal(Str) = Num;                                     | #0: Str, logica_value: Num
+type D_ROne(Str) = Num;                                       | #0: Str, logica_value: Num
+type D_MultBodyAggAux_f1(Str) = Num;                          | #0: Str, logica_value: Num
+type D_diamond(Str) = Num;                                    | #0: Str, logica_value: Num
+type D_MultBodyAggAux_f2(Str) = Num;                          | #0: Str, logica_value: Num
+type D(Str) = Num;                                            | #0: Str, logica_value: Num
+#### progs/r3_counter.l
+== signatures (engine duckdb, typecheck True) ==
+type N_ROne() = Num;                                          | logica_value: Num
+type N_portal() = Num;                                        | logica_value: Num
+type N_diamond() = Num;                                       | logica_value: Num
+type N() = Num;                                               | logica_value: Num
+#### progs/r4_mutual.l
+== signatures (engine duckdb, typecheck True) ==
+type Even_ROne(Num);                                          | #0: Num
+type Odd_ROne(Num);                                           | #0: Num
+type Even_portal(Num);                                        | #0: Num
+type Odd_portal(Num);                                         | #0: Num
+type Even_diamond(Num);                                       | #0: Num
+type Odd_diamond(Num);                                        | #0: Num
+type Even(Num);                                               | #0: Num
+type Odd(Num);                                                | #0: Num
+#### progs/r5_records_lists.l
+== signatures (engine duckdb, typecheck True) ==
+type E(Str, Str);                                             | #0: Str, #1: Str
+type Path_ROne(Str, Str, {hops: Num, via: [Str]});            | #0: Str, #1: Str, #2: {hops: Num, via: [Str]}
+type Path_portal(Str, Str, {hops: Num, via: [Str]});          | #0: Str, #1: Str, #2: {hops: Num, via: [Str]}
+type Path_diamond(Str, Str, {hops: Num, via: [Str]});         | #0: Str, #1: Str, #2: {hops: Num, via: [Str]}
+type Path(Str, Str, {hops: Num, via: [Str]});                 | #0: Str, #1: Str, #2: {hops: Num, via: [Str]}
+#### progs/r6_two_steps.l
+== signatures (engine duckdb, typecheck True) ==
+type P_ROne(Any, Str);                                        | #0: Any, #1: Str
+type P_portal(Str, Str);                                      | #0: Str, #1: Str
+type P_diamond(Any, Str);                                     | #0: Any, #1: Str
+type P(Str, Str);                                             | #0: Str, #1: Str
+type Q(Str);                                                  | #0: Str
+#### progs/r7_three_steps.l
+== signatures (engine duckdb, typecheck True) ==
+type P_ROne(Any, Any, Str);                                   | #0: Any, #1: Any, #2: Str
+type P_portal(Str, Any, Str);                                 | #0: Str, #1: Any, #2: Str
+type P_diamond(Any, Any, Str);                                | #0: Any, #1: Any, #2: Str
+type P(Str, Any, Str);                                        | #0: Str, #1: Any, #2: Str
+#### progs/r8_four_steps.l
+== signatures (engine duckdb, typecheck True) ==
+type P_ROne(Any, Any, Any, Str);                              | #0: Any, #1: Any, #2: Any, #3: Str
+type P_portal(Str, Any, Any, Str);                            | #0: Str, #1: Any, #2: Any, #3: Str
+type P_diamond(Any, Any, Any, Str);                           | #0: Any, #1: Any, #2: Any, #3: Str
+type P(Str, Any, Any, Str);                                   | #0: Str, #1: Any, #2: Any, #3: Str
+type L([Str]);                                                | #0: [Str]
+#### progs/r9_hidden_error.l
+== signatures (engine duckdb, typecheck True) ==
+type P_ROne(Any, Any, Any, Str);                              | #0: Any, #1: Any, #2: Any, #3: Str
+type P_portal(Str, Any, Any, Str);                            | #0: Str, #1: Any, #2: Any, #3: Str
+type P_diamond(Any, Any, Any, Str);                           | #0: Any, #1: Any, #2: Any, #3: Str
+type P(Str, Any, Any, Str);                                   | #0: Str, #1: Any, #2: Any, #3: Str
+type Q(Num);                                                  | #0: Num
+#### progs/re1_inconsistent_recursive.l
+== type_error ==
+Type analysis:
+P(a: x, b: 2) :- P(a: x)
+
+[ Error ] Predicate P_ROne has inconcistent rules, some include field b while others do not.
+#### progs/re2_no_argument_recursive.l
+== type_error ==
+Type analysis:
+P(a: x) :- P(a: x, b: y)
+
+[ Error ] Predicate P_portal does not have argument b, but it was addressed.
+#### progs/re3_not_function_recursive.l
+== type_error ==
+Type analysis:
+P(x) :- x == P(1) + 1
+
+[ Error ] Predicate P_portal is not a function, but was called as such.
+#### progs/re4_error_in_recursive_rule.l
+== type_error ==
+Type analysis:
+Z(x) :- x == 1 + "z"
+
+[ Error ] Expression "z" is implied to be Str and simultaneously Num, which is impossible.
+#### progs/re5_error_only_final.l
+== type_error ==
+Type analysis:
+P(x) :- P(y), x == y ++ "s"
+
+[ Error ] Variable x is implied to be Num and simultaneously Str, which is impossible.
+#### progs/re6_error_only_final.l
+== type_error ==
+Type analysis:
+P(x) :- P(y), x == 2, Length(y) > 0
+
+[ Error ] Variable y is implied to be Num and simultaneously Str, which is impossible.
+#### progs/s10_no_argument.l
+== type_error ==
+Type analysis:
+Q(x) :- P(a: x, b: 2)
+
+[ Error ] Predicate P does not have argument b, but it was addressed.
+#### progs/s10b_no_argument_positional.l
+== type_error ==
+Type analysis:
+Q(x) :- P(x, 2)
+
+[ Error ] Predicate P does not have argument 1, but it was addressed.
+#### progs/s1_combine_scope_leak.l
+== type_error ==
+Type analysis:
+T(a, b, c) :- a = List{x :- x in [1]}, b = List{x :- x in ["s"]}, c = List{x :- x in [true]}
+
+[ Error ] Variable x is implied to be Str and simultaneously Bool, which is impossible.
+#### progs/s1b_combine_scope_two.l
+== signatures (engine duckdb, typecheck True) ==
+type T([Num], [Str]);                                         | #0: [Num], #1: [Str]
+#### progs/s1c_combine_scope_outer.l
+== type_error ==
+Type analysis:
+T(x, a) :- x == 1, a = List{x :- x in ["s"]}
+
+[ Error ] Variable x is implied to be Num and simultaneously Str, which is impossible.
+#### progs/s1d_combine_scope_nested.l
+== type_error ==
+Type analysis:
+U(a) :- a = List{y :- y in [1], "s" == Max{y :- z in [1]}}
+
+[ Error ] Variable y is implied to be Num and simultaneously Str, which is impossible.
+#### progs/s2_record_missing_field.l
+== signatures (engine duckdb, typecheck True) ==
+type P({a: Num, b: Str});                                     | #0: {a: Num, b: Str}
+type Q();                                                     | 
+#### progs/s3_record_field_error_swallowed.l
+== signatures (engine duckdb, typecheck True) ==
+type P({a: Num});                                             | #0: {a: Num}
+type Q({a: Str});                                             | #0: {a: Str}
+type R();                                                     | 
+#### progs/s4_closed_closed_mismatch.l
+== type_error ==
+Type analysis:
+R() :- P(r), Q(r)
+
+[ Error ] Variable r is implied to be {a: Num} and simultaneously {b: Str}, which is impossible.
+#### progs/s4b_open_closed_missing.l
+== type_error ==
+Type analysis:
+R(r.b) :- P(r)
+
+[ Error ] Variable r is a record {a: Num} and it does not have field b, which is addressed.
+#### progs/s4c_literal_literal_mismatch.l
+== type_error ==
+Type analysis:
+R() :- {a: 1} == {a: 1, b: 2}
+
+[ Error ] Expression {a: 1} is implied to be {a: Num} and simultaneously {a: Num, b: Num}, which is impossible.
+#### progs/s5_builtin_pollution.l
+== type_error ==
+Type analysis:
+T() :- U("a" == "b")
+
+[ Error ] Expression "a" is implied to be Str and simultaneously Num, which is impossible.
+#### progs/s5b_builtin_pollution_order.l
+== type_error ==
+Type analysis:
+Epoch(a) = epoch :-
+  epoch = SqlExpr("epoch_ns({a})", {a:}) / 1000000000,
+  a ~ Time, 
+  epoch ~ Num
+
+[ Error ] Variable a is implied to be Num and simultaneously Time, which is impossible.
+#### progs/s6_agg_named_builtin.l
+KeyError: 'expression'
+#### progs/s6b_user_combine.l
+KeyError: 'expression'
+#### progs/s7_rest_eleven.l
+== signatures (engine duckdb, typecheck True) ==
+type P(Num, Num, Num, Num, Num, Num, Num, Num, Num, Num, Num);  | #0: Num, #1: Num, #2: Num, #3: Num, #4: Num, #5: Num, #6: Num, #7: Num, #8: Num, #9: Num, #10: Num
+type Q({0: Num, 1: Num, 2: Num, 3: Num, 4: Num, 5: Num, 6: Num, 7: Num, 8: Num, 9: Num, 10: Num});  | #0: {0: Num, 1: Num, 2: Num, 3: Num, 4: Num, 5: Num, 6: Num, 7: Num, 8: Num, 9: Num, 10: Num}
+#### progs/s7b_rest_three.l
+== signatures (engine duckdb, typecheck True) ==
+type P(Num, Str, c: Bool);                                    | #0: Num, #1: Str, c: Bool
+type Q({0: Num, 1: Str, c: Bool});                            | #0: {0: Num, 1: Str, c: Bool}
+#### progs/s7c_rest_eleven_simple.l
+== signatures (engine duckdb, typecheck True) ==
+type P(Num, Num, Num, Num, Num, Num, Num, Num, Num, Num, Num);  | #0: Num, #1: Num, #2: Num, #3: Num, #4: Num, #5: Num, #6: Num, #7: Num, #8: Num, #9: Num, #10: Num
+type Q({0: Num, 1: Num, 2: Num, 3: Num, 4: Num, 5: Num, 6: Num, 7: Num, 8: Num, 9: Num, 10: Num});  | #0: {0: Num, 1: Num, 2: Num, 3: Num, 4: Num, 5: Num, 6: Num, 7: Num, 8: Num, 9: Num, 10: Num}
+#### progs/s7d_rest_ten.l
+== signatures (engine duckdb, typecheck True) ==
+type P(Num, Num, Num, Num, Num, Num, Num, Num, Num, Num);     | #0: Num, #1: Num, #2: Num, #3: Num, #4: Num, #5: Num, #6: Num, #7: Num, #8: Num, #9: Num
+type Q({0: Num, 1: Num, 2: Num, 3: Num, 4: Num, 5: Num, 6: Num, 7: Num, 8: Num, 9: Num});  | #0: {0: Num, 1: Num, 2: Num, 3: Num, 4: Num, 5: Num, 6: Num, 7: Num, 8: Num, 9: Num}
+#### progs/s8_inconsistent_rules.l
+== type_error ==
+Type analysis:
+P(a: 2, b: 3)
+
+[ Error ] Predicate P has inconcistent rules, some include field b while others do not.
+#### progs/s8b_fewer_fields.l
+== signatures (engine duckdb, typecheck True) ==
+type P(a: Num, b: Num);                                       | a: Num, b: Num
+#### progs/s9_not_a_function.l
+== type_error ==
+Type analysis:
+Q(x) :- x == P(1) + 1
+
+[ Error ] Predicate P is not a function, but was called as such.
+#### progs/shapes.l
+== signatures (engine duckdb, typecheck True) ==
+type Q(Num, Str);                                             | #0: Num, #1: Str
+type P(Num, s: Num, m: Num, n: Num);                          | #0: Num, s: Num, m: Num, n: Num
+#### progs/t1_typerepr_seed.l
+== signatures (engine duckdb, typecheck True) ==
+type P_ROne(Num, Str, Bool, Time, [Num], {a: Num, b: [Str]}, Any, [Singular], [Singular]);  | #0: Num, #1: Str, #2: Bool, #3: Time, #4: [Num], #5: {a: Num, b: [Str]}, #6: Any, #7: [Singular], #8: [Singular]
+type P_portal(Num, Str, Bool, Time, [Num], {a: Num, b: [Str]}, Any, [Singular], [Singular]);  | #0: Num, #1: Str, #2: Bool, #3: Time, #4: [Num], #5: {a: Num, b: [Str]}, #6: Any, #7: [Singular], #8: [Singular]
+type P_diamond(Num, Str, Bool, Time, [Num], {a: Num, b: [Str]}, Any, [Singular], [Singular]);  | #0: Num, #1: Str, #2: Bool, #3: Time, #4: [Num], #5: {a: Num, b: [Str]}, #6: Any, #7: [Singular], #8: [Singular]
+type P(Num, Str, Bool, Time, [Num], {a: Num, b: [Str]}, Any, [Singular], [Singular]);  | #0: Num, #1: Str, #2: Bool, #3: Time, #4: [Num], #5: {a: Num, b: [Str]}, #6: Any, #7: [Singular], #8: [Singular]
+#### progs/t2_cast.l
+== signatures (engine duckdb, typecheck True) ==
+type T(Any, Any, Any);                                        | #0: Any, #1: Any, #2: Any
+#### progs/t3_cast_untyped.l
+== signatures (engine duckdb, typecheck True) ==
+type T(Any);                                                  | #0: Any
+#### progs/tc.l
+== signatures (engine duckdb, typecheck True) ==
+type E(Num, Num);                                             | #0: Num, #1: Num
+type TC_ROne(Num, Num);                                       | #0: Num, #1: Num
+type TC_portal(Num, Num);                                     | #0: Num, #1: Num
+type TC_diamond(Num, Num);                                    | #0: Num, #1: Num
+type TC(Num, Num);                                            | #0: Num, #1: Num
+#### progs/u1_cyclic_record.l
+== signatures (engine duckdb, typecheck True) ==
+type T({a: {a: (... != ...)}});                               | #0: {a: {a: (... != ...)}}
+#### progs/u2_cyclic_caller.l
+RecursionError: maximum recursion depth exceeded
+#### progs/u3_list_mismatch.l
+== type_error ==
+Type analysis:
+T(x) :- x == [1], x == ["a"]
+
+[ Error ] Variable x is implied to be [(Num != Str)] and simultaneously [(Str != Num)], which is impossible.
+#### progs/w1_rest.l
+== signatures (engine duckdb, typecheck True) ==
+type Q(Num, Str, c: Bool) = Num;                              | #0: Num, #1: Str, c: Bool, logica_value: Num
+type A({0: Num, 1: Str, c: Bool, logica_value: Num});         | #0: {0: Num, 1: Str, c: Bool, logica_value: Num}
+type P(*: {0: Num, 1: Str, c: Bool, logica_value: Num});      | *: {0: Num, 1: Str, c: Bool, logica_value: Num}
+type B(Num, Bool);                                            | #0: Num, #1: Bool
+#### progs/w2_rest_missing.l
+== type_error ==
+Type analysis:
+B(x) :- P(d: x)
+
+[ Error ] Predicate P does not have argument d, but it was addressed.
+#### progs/w3_subscript_non_record.l
+== type_error ==
+Type analysis:
+T(x.a) :- x == 1
+
+[ Error ] Variable x is implied to be Num and simultaneously {a: Any}, which is impossible.
+#### progs/w4_unknown_function.l
+== type_error ==
+Type analysis:
+T(x, y, z) :- x == Lower("A"), y == Upper(1) + 1, z == Sqrt("four")
+
+[ Error ] Expression "four" is implied to be Str and simultaneously Num, which is impossible.
+#### progs/w5_not_equal.l
+== signatures (engine duckdb, typecheck True) ==
+type T();                                                     | 
+#### progs/w6_col_names.l
+== signatures (engine duckdb, typecheck True) ==
+type P(col0: Num, col1: Str);                                 | col0: Num, col1: Str
+type Q(Num, Str);                                             | #0: Num, #1: Str
+#### progs/w7_typerepr_unknown.l
+== type_error ==
+TypeRepr references unknown predicate Nope.
+#### progs/w8_typerepr_field.l
+== type_error ==
+TypeRepr references unknown field b of predicate P.
+#### progs/x1_external.l
+== signatures (engine duckdb, typecheck True) ==
+type A(Num, Any);                                             | #0: Num, #1: Any
+type B(Str, Any);                                             | #0: Str, #1: Any
+type C(Num, Str);                                             | #0: Num, #1: Str
+#### progs/x2_any_polymorphism.l
+== signatures (engine duckdb, typecheck True) ==
+type P(Any);                                                  | #0: Any
+type Same(Any, Any);                                          | #0: Any, #1: Any
+type Q();                                                     | 
+type R(Num, Num);                                             | #0: Num, #1: Num
+#### progs/x3_list_of_external.l
+== signatures (engine duckdb, typecheck True) ==
+type L([Singular]);                                           | #0: [Singular]
+#### progs/x4_empty_list.l
+== signatures (engine duckdb, typecheck True) ==
+type L([Singular]);                                           | #0: [Singular]
+type M([Num]);                                                | #0: [Num]

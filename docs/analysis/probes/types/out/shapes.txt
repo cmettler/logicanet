@@ -1,0 +1,655 @@
+== signatures (engine duckdb, typecheck True) ==
+type Q(Num, Str);                                             | #0: Num, #1: Str
+type P(Num, s: Num, m: Num, n: Num);                          | #0: Num, s: Num, m: Num, n: Num
+== inference order (complexity) ==
+@Engine(1), Q(1), Q(1), ->(1), =(1), Arrow(1), PrintToConsole(1), ArgMin(1), ArgMax(1), ArgMaxK(1), ArgMinK(1), Array(1), RecordAsJson(1), ReadFile(1), Chr(1), Ord(1), Num(1), Str(1), ToTime(1), NaturalHash(1), UnsafeToUseUniqueNumber(1), UniqueNumber(1), MergeList(1), RunClingo(1), RunClingoFile(1), RunClingoTemplate(1), RunClingoFileTemplate(1), RenderClingoArgs(1), JoinOrEmpty(1), Fingerprint(2), UniformHash(2), CompileClingo(2), RenderClingoFact(2), QuoteIt(2), ExtractClingoCall(2), ISum(2), P(3), Epoch(3), NormalHash(3), ClingoFact(3), TimeDiffSeconds(4), ProverChoice(4), Clingo(4), RenderClingoModel(4)
+== rules ==
+-- P
+[
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "Q",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "expression_heritage": "x",
+            "type": {
+             "rendered_type": "Num",
+             "the_type": "Num",
+             "type_id": 0
+            },
+            "variable": {
+             "var_name": "x"
+            }
+           }
+          }
+         },
+         {
+          "field": 1,
+          "value": {
+           "expression": {
+            "expression_heritage": "t",
+            "type": {
+             "rendered_type": "Str",
+             "the_type": "Str",
+             "type_id": 1
+            },
+            "variable": {
+             "var_name": "t"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "predicate": {
+       "predicate_name": ">",
+       "record": {
+        "field_value": [
+         {
+          "field": "left",
+          "value": {
+           "expression": {
+            "expression_heritage": "x",
+            "type": {
+             "rendered_type": "Num",
+             "the_type": "Num",
+             "type_id": 0
+            },
+            "variable": {
+             "var_name": "x"
+            }
+           }
+          }
+         },
+         {
+          "field": "right",
+          "value": {
+           "expression": {
+            "expression_heritage": "0",
+            "literal": {
+             "the_number": {
+              "number": "0"
+             }
+            },
+            "type": {
+             "rendered_type": "Num",
+             "the_type": "Num",
+             "type_id": 10
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "predicate": {
+       "predicate_name": "IsNull",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "combine": {
+             "body": {
+              "conjunction": {
+               "conjunct": [
+                {
+                 "predicate": {
+                  "predicate_name": "Q",
+                  "record": {
+                   "field_value": [
+                    {
+                     "field": 0,
+                     "value": {
+                      "expression": {
+                       "expression_heritage": "x",
+                       "type": {
+                        "rendered_type": "Num",
+                        "the_type": "Num",
+                        "type_id": 0
+                       },
+                       "variable": {
+                        "var_name": "x"
+                       }
+                      }
+                     }
+                    },
+                    {
+                     "field": 1,
+                     "value": {
+                      "expression": {
+                       "expression_heritage": "\"zz\"",
+                       "literal": {
+                        "the_string": {
+                         "the_string": "zz"
+                        }
+                       },
+                       "type": {
+                        "rendered_type": "Str",
+                        "the_type": "Str",
+                        "type_id": 12
+                       }
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             "distinct_denoted": true,
+             "full_text": "~Q(x, \"zz\")",
+             "head": {
+              "predicate_name": "Combine",
+              "record": {
+               "field_value": [
+                {
+                 "field": "logica_value",
+                 "value": {
+                  "aggregation": {
+                   "expression": {
+                    "call": {
+                     "predicate_name": "Min",
+                     "record": {
+                      "field_value": [
+                       {
+                        "field": 0,
+                        "value": {
+                         "expression": {
+                          "literal": {
+                           "the_number": {
+                            "number": "1"
+                           }
+                          },
+                          "type": {
+                           "rendered_type": "Num",
+                           "the_type": "Num",
+                           "type_id": 14
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    "expression_heritage": "~Q(x, \"zz\")",
+                    "type": {
+                     "rendered_type": "Num",
+                     "the_type": "Num",
+                     "type_id": 13
+                    }
+                   },
+                   "expression_heritage": "~Q(x, \"zz\")"
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            },
+            "type": {
+             "combine_psql_type": "double",
+             "rendered_type": "Num",
+             "the_type": "Num",
+             "type_id": 11
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "unification": {
+       "left_hand_side": {
+        "expression_heritage": "t",
+        "type": {
+         "rendered_type": "Str",
+         "the_type": "Str",
+         "type_id": 1
+        },
+        "variable": {
+         "var_name": "t"
+        }
+       },
+       "right_hand_side": {
+        "expression_heritage": "\"a\"",
+        "literal": {
+         "the_string": {
+          "the_string": "a"
+         }
+        },
+        "type": {
+         "rendered_type": "Str",
+         "the_type": "Str",
+         "type_id": 15
+        }
+       }
+      }
+     },
+     {
+      "predicate": {
+       "predicate_name": "=",
+       "record": {
+        "field_value": [
+         {
+          "field": "left",
+          "value": {
+           "expression": {
+            "expression_heritage": "u",
+            "type": {
+             "rendered_type": "Str",
+             "the_type": "Str",
+             "type_id": 2
+            },
+            "variable": {
+             "var_name": "u"
+            }
+           }
+          }
+         },
+         {
+          "field": "right",
+          "value": {
+           "expression": {
+            "expression_heritage": "if x == 1 then t else \"q\"",
+            "implication": {
+             "if_then": [
+              {
+               "condition": {
+                "call": {
+                 "predicate_name": "==",
+                 "record": {
+                  "field_value": [
+                   {
+                    "field": "left",
+                    "value": {
+                     "expression": {
+                      "expression_heritage": "x",
+                      "type": {
+                       "rendered_type": "Num",
+                       "the_type": "Num",
+                       "type_id": 0
+                      },
+                      "variable": {
+                       "var_name": "x"
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "field": "right",
+                    "value": {
+                     "expression": {
+                      "expression_heritage": "1",
+                      "literal": {
+                       "the_number": {
+                        "number": "1"
+                       }
+                      },
+                      "type": {
+                       "rendered_type": "Num",
+                       "the_type": "Num",
+                       "type_id": 19
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                },
+                "expression_heritage": "x == 1",
+                "type": {
+                 "rendered_type": "Bool",
+                 "the_type": "Bool",
+                 "type_id": 18
+                }
+               },
+               "consequence": {
+                "expression_heritage": "t",
+                "type": {
+                 "rendered_type": "Str",
+                 "the_type": "Str",
+                 "type_id": 1
+                },
+                "variable": {
+                 "var_name": "t"
+                }
+               }
+              }
+             ],
+             "otherwise": {
+              "expression_heritage": "\"q\"",
+              "literal": {
+               "the_string": {
+                "the_string": "q"
+               }
+              },
+              "type": {
+               "rendered_type": "Str",
+               "the_type": "Str",
+               "type_id": 17
+              }
+             }
+            },
+            "type": {
+             "rendered_type": "Str",
+             "the_type": "Str",
+             "type_id": 16
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "inclusion": {
+       "element": {
+        "expression_heritage": "u",
+        "type": {
+         "rendered_type": "Str",
+         "the_type": "Str",
+         "type_id": 2
+        },
+        "variable": {
+         "var_name": "u"
+        }
+       },
+       "list": {
+        "expression_heritage": "[\"a\", t]",
+        "literal": {
+         "the_list": {
+          "element": [
+           {
+            "expression_heritage": "\"a\"",
+            "literal": {
+             "the_string": {
+              "the_string": "a"
+             }
+            },
+            "type": {
+             "rendered_type": "Str",
+             "the_type": "Str",
+             "type_id": 21
+            }
+           },
+           {
+            "expression_heritage": "t",
+            "type": {
+             "rendered_type": "Str",
+             "the_type": "Str",
+             "type_id": 1
+            },
+            "variable": {
+             "var_name": "t"
+            }
+           }
+          ]
+         }
+        },
+        "type": {
+         "element_type_name": "text",
+         "rendered_type": "[Str]",
+         "the_type": {
+          "list": [
+           "Str"
+          ]
+         },
+         "type_id": 20
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "distinct_denoted": true,
+  "full_text": "P(x, s: Sum{y :- Q(y, z)}, m? Max= x, n? += 1) distinct :- Q(x, t), x > 0, ~Q(x, \"zz\"), t == \"a\", u = (if x == 1 then t else \"q\"), u in [\"a\", t]",
+  "head": {
+   "predicate_name": "P",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "x",
+        "type": {
+         "rendered_type": "Num",
+         "the_type": "Num",
+         "type_id": 0
+        },
+        "variable": {
+         "var_name": "x"
+        }
+       }
+      }
+     },
+     {
+      "field": "s",
+      "value": {
+       "expression": {
+        "combine": {
+         "body": {
+          "conjunction": {
+           "conjunct": [
+            {
+             "predicate": {
+              "predicate_name": "Q",
+              "record": {
+               "field_value": [
+                {
+                 "field": 0,
+                 "value": {
+                  "expression": {
+                   "expression_heritage": "y",
+                   "type": {
+                    "rendered_type": "Num",
+                    "the_type": "Num",
+                    "type_id": 3
+                   },
+                   "variable": {
+                    "var_name": "y"
+                   }
+                  }
+                 }
+                },
+                {
+                 "field": 1,
+                 "value": {
+                  "expression": {
+                   "expression_heritage": "z",
+                   "type": {
+                    "rendered_type": "Str",
+                    "the_type": "Str",
+                    "type_id": 4
+                   },
+                   "variable": {
+                    "var_name": "z"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            }
+           ]
+          }
+         },
+         "distinct_denoted": true,
+         "full_text": "Sum{y :- Q(y, z)}",
+         "head": {
+          "predicate_name": "Combine",
+          "record": {
+           "field_value": [
+            {
+             "field": "logica_value",
+             "value": {
+              "aggregation": {
+               "expression": {
+                "call": {
+                 "predicate_name": "Sum",
+                 "record": {
+                  "field_value": [
+                   {
+                    "field": 0,
+                    "value": {
+                     "expression": {
+                      "expression_heritage": "y",
+                      "type": {
+                       "rendered_type": "Num",
+                       "the_type": "Num",
+                       "type_id": 3
+                      },
+                      "variable": {
+                       "var_name": "y"
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                },
+                "expression_heritage": "Sum{y :- Q(y, z)}",
+                "type": {
+                 "rendered_type": "Num",
+                 "the_type": "Num",
+                 "type_id": 6
+                }
+               },
+               "expression_heritage": "Sum{y :- Q(y, z)}"
+              }
+             }
+            }
+           ]
+          }
+         }
+        },
+        "expression_heritage": "Sum{y :- Q(y, z)}",
+        "type": {
+         "combine_psql_type": "double",
+         "rendered_type": "Num",
+         "the_type": "Num",
+         "type_id": 5
+        }
+       }
+      }
+     },
+     {
+      "field": "m",
+      "value": {
+       "aggregation": {
+        "expression": {
+         "call": {
+          "predicate_name": "Max",
+          "record": {
+           "field_value": [
+            {
+             "field": 0,
+             "value": {
+              "expression": {
+               "expression_heritage": "x",
+               "type": {
+                "rendered_type": "Num",
+                "the_type": "Num",
+                "type_id": 0
+               },
+               "variable": {
+                "var_name": "x"
+               }
+              }
+             }
+            }
+           ]
+          }
+         },
+         "expression_heritage": "Max= x",
+         "type": {
+          "rendered_type": "Num",
+          "the_type": "Num",
+          "type_id": 7
+         }
+        },
+        "expression_heritage": "Max= x"
+       }
+      }
+     },
+     {
+      "field": "n",
+      "value": {
+       "aggregation": {
+        "expression": {
+         "call": {
+          "predicate_name": "Agg+",
+          "record": {
+           "field_value": [
+            {
+             "field": 0,
+             "value": {
+              "expression": {
+               "expression_heritage": "1",
+               "literal": {
+                "the_number": {
+                 "number": "1"
+                }
+               },
+               "type": {
+                "rendered_type": "Num",
+                "the_type": "Num",
+                "type_id": 9
+               }
+              }
+             }
+            }
+           ]
+          }
+         },
+         "expression_heritage": "+= 1",
+         "type": {
+          "rendered_type": "Num",
+          "the_type": "Num",
+          "type_id": 8
+         }
+        },
+        "expression_heritage": "+= 1"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+]
+== typing preamble (after RunTypechecker) ==
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+

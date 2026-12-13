@@ -13,27 +13,37 @@ namespace Logicanet.Syntax;
 public static class AstJsonWriter
 {
     /// <summary>The rules, as the reference prints them.</summary>
-    public static string Write(IEnumerable<Rule> rules)
+    public static string Write(IEnumerable<Rule> rules) => Write(rules, null);
+
+    /// <summary>
+    /// The rules, as the reference prints them, with a <c>"type"</c> member on each expression for which
+    /// <paramref name="annotate"/> gives a value: how the reference prints a rule after type inference.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="annotate">The value of an expression's <c>"type"</c> member, or null for none: a string, an
+    /// <see cref="int"/>, a list of key-value pairs with string keys (an object; its keys are sorted here), or any
+    /// other enumerable of such values (an array).</param>
+    public static string Write(IEnumerable<Rule> rules, Func<Expression, object?>? annotate)
     {
         ArgumentNullException.ThrowIfNull(rules);
         var writer = new PythonJsonWriter();
         writer.StartArray();
         foreach (Rule rule in rules)
         {
-            WriteRule(writer, rule);
+            WriteRule(writer, annotate, rule);
         }
 
         writer.EndArray();
         return writer.ToString();
     }
 
-    private static void WriteRule(PythonJsonWriter w, Rule rule)
+    private static void WriteRule(PythonJsonWriter w, Func<Expression, object?>? a, Rule rule)
     {
         w.StartObject();
         if (rule.Body is not null)
         {
             w.Key("body");
-            WriteProposition(w, rule.Body);
+            WriteProposition(w, a, rule.Body);
         }
 
         WriteFlag(w, rule, RuleDenotations.CantBe, "cantbe_denoted");
@@ -42,17 +52,17 @@ public static class AstJsonWriter
         w.Key("full_text");
         w.String(rule.FullText.Text);
         w.Key("head");
-        WriteCall(w, rule.Head);
+        WriteCall(w, a, rule.Head);
         if (rule.Limit is not null)
         {
             w.Key("limit_denoted");
-            WriteRecord(w, rule.Limit);
+            WriteRecord(w, a, rule.Limit);
         }
 
         if (rule.OrderBy is not null)
         {
             w.Key("orderby_denoted");
-            WriteRecord(w, rule.OrderBy);
+            WriteRecord(w, a, rule.OrderBy);
         }
 
         WriteFlag(w, rule, RuleDenotations.ShouldBe, "shouldbe_denoted");
@@ -68,31 +78,31 @@ public static class AstJsonWriter
         }
     }
 
-    private static void WriteCall(PythonJsonWriter w, Call call)
+    private static void WriteCall(PythonJsonWriter w, Func<Expression, object?>? a, Call call)
     {
         w.StartObject();
         w.Key("predicate_name");
         w.String(call.PredicateName);
         w.Key("record");
-        WriteRecord(w, call.Record);
+        WriteRecord(w, a, call.Record);
         w.EndObject();
     }
 
-    private static void WriteRecord(PythonJsonWriter w, Record record)
+    private static void WriteRecord(PythonJsonWriter w, Func<Expression, object?>? a, Record record)
     {
         w.StartObject();
         w.Key("field_value");
         w.StartArray();
         foreach (FieldValue fieldValue in record.FieldValues)
         {
-            WriteFieldValue(w, fieldValue);
+            WriteFieldValue(w, a, fieldValue);
         }
 
         w.EndArray();
         w.EndObject();
     }
 
-    private static void WriteFieldValue(PythonJsonWriter w, FieldValue fieldValue)
+    private static void WriteFieldValue(PythonJsonWriter w, Func<Expression, object?>? a, FieldValue fieldValue)
     {
         w.StartObject();
         if (!fieldValue.Except.IsDefaultOrEmpty)
@@ -116,7 +126,7 @@ public static class AstJsonWriter
             w.Key("aggregation");
             w.StartObject();
             w.Key("expression");
-            WriteExpression(w, aggregation.Expression);
+            WriteExpression(w, a, aggregation.Expression);
             w.Key("expression_heritage");
             w.String(aggregation.Heritage.Text);
             w.EndObject();
@@ -124,7 +134,7 @@ public static class AstJsonWriter
         else
         {
             w.Key("expression");
-            WriteExpression(w, fieldValue.Expression!);
+            WriteExpression(w, a, fieldValue.Expression!);
         }
 
         w.EndObject();
@@ -144,19 +154,19 @@ public static class AstJsonWriter
     }
 
     // Keys sort as: call, combine, expression_heritage, implication, literal, record, subscript, variable.
-    private static void WriteExpression(PythonJsonWriter w, Expression expression)
+    private static void WriteExpression(PythonJsonWriter w, Func<Expression, object?>? a, Expression expression)
     {
         w.StartObject();
         switch (expression)
         {
             case CallExpression call:
                 w.Key("call");
-                WriteCall(w, call.Call);
+                WriteCall(w, a, call.Call);
                 WriteHeritage(w, expression);
                 break;
             case CombineExpression combine:
                 w.Key("combine");
-                WriteRule(w, combine.Rule);
+                WriteRule(w, a, combine.Rule);
                 WriteHeritage(w, expression);
                 break;
             case ImplicationExpression implication:
@@ -169,33 +179,33 @@ public static class AstJsonWriter
                 {
                     w.StartObject();
                     w.Key("condition");
-                    WriteExpression(w, ifThen.Condition);
+                    WriteExpression(w, a, ifThen.Condition);
                     w.Key("consequence");
-                    WriteExpression(w, ifThen.Consequence);
+                    WriteExpression(w, a, ifThen.Consequence);
                     w.EndObject();
                 }
 
                 w.EndArray();
                 w.Key("otherwise");
-                WriteExpression(w, implication.Otherwise);
+                WriteExpression(w, a, implication.Otherwise);
                 w.EndObject();
                 break;
             case LiteralExpression literal:
                 WriteHeritage(w, expression);
                 w.Key("literal");
-                WriteLiteral(w, literal.Literal);
+                WriteLiteral(w, a, literal.Literal);
                 break;
             case RecordExpression record:
                 WriteHeritage(w, expression);
                 w.Key("record");
-                WriteRecord(w, record.Record);
+                WriteRecord(w, a, record.Record);
                 break;
             case SubscriptExpression subscript:
                 WriteHeritage(w, expression);
                 w.Key("subscript");
                 w.StartObject();
                 w.Key("record");
-                WriteExpression(w, subscript.Record);
+                WriteExpression(w, a, subscript.Record);
                 w.Key("subscript");
                 w.StartObject();
                 w.Key("literal");
@@ -211,6 +221,7 @@ public static class AstJsonWriter
                 break;
             case VariableExpression variable:
                 WriteHeritage(w, expression);
+                WriteAnnotation(w, a, expression);
                 w.Key("variable");
                 w.StartObject();
                 w.Key("var_name");
@@ -221,7 +232,55 @@ public static class AstJsonWriter
                 throw new InvalidOperationException($"Unexpected expression {expression.GetType().Name}.");
         }
 
+        if (expression is not VariableExpression)
+        {
+            WriteAnnotation(w, a, expression);
+        }
+
         w.EndObject();
+    }
+
+    private static void WriteAnnotation(PythonJsonWriter w, Func<Expression, object?>? a, Expression expression)
+    {
+        if (a?.Invoke(expression) is { } value)
+        {
+            w.Key("type");
+            WriteValue(w, value);
+        }
+    }
+
+    private static void WriteValue(PythonJsonWriter w, object value)
+    {
+        switch (value)
+        {
+            case string text:
+                w.String(text);
+                break;
+            case int number:
+                w.Number(number);
+                break;
+            case IEnumerable<KeyValuePair<string, object>> members:
+                w.StartObject();
+                foreach (var (key, member) in members.OrderBy(static m => m.Key, StringComparer.Ordinal))
+                {
+                    w.Key(key);
+                    WriteValue(w, member);
+                }
+
+                w.EndObject();
+                break;
+            case System.Collections.IEnumerable items:
+                w.StartArray();
+                foreach (object item in items)
+                {
+                    WriteValue(w, item);
+                }
+
+                w.EndArray();
+                break;
+            default:
+                throw new ArgumentException($"Cannot write {value.GetType().Name} as JSON.", nameof(value));
+        }
     }
 
     private static void WriteHeritage(PythonJsonWriter w, Expression expression)
@@ -233,7 +292,7 @@ public static class AstJsonWriter
         }
     }
 
-    private static void WriteLiteral(PythonJsonWriter w, Literal literal)
+    private static void WriteLiteral(PythonJsonWriter w, Func<Expression, object?>? a, Literal literal)
     {
         w.StartObject();
         switch (literal)
@@ -248,7 +307,7 @@ public static class AstJsonWriter
                 w.StartArray();
                 foreach (Expression element in list.Elements)
                 {
-                    WriteExpression(w, element);
+                    WriteExpression(w, a, element);
                 }
 
                 w.EndArray();
@@ -283,37 +342,37 @@ public static class AstJsonWriter
     }
 
     // Keys sort as: conjunction, disjunction, inclusion, predicate, unification.
-    private static void WriteProposition(PythonJsonWriter w, Proposition proposition)
+    private static void WriteProposition(PythonJsonWriter w, Func<Expression, object?>? a, Proposition proposition)
     {
         w.StartObject();
         switch (proposition)
         {
             case ConjunctionProposition conjunction:
-                WritePropositions(w, "conjunction", "conjunct", conjunction.Conjuncts);
+                WritePropositions(w, a, "conjunction", "conjunct", conjunction.Conjuncts);
                 break;
             case DisjunctionProposition disjunction:
-                WritePropositions(w, "disjunction", "disjunct", disjunction.Disjuncts);
+                WritePropositions(w, a, "disjunction", "disjunct", disjunction.Disjuncts);
                 break;
             case InclusionProposition inclusion:
                 w.Key("inclusion");
                 w.StartObject();
                 w.Key("element");
-                WriteExpression(w, inclusion.Element);
+                WriteExpression(w, a, inclusion.Element);
                 w.Key("list");
-                WriteExpression(w, inclusion.List);
+                WriteExpression(w, a, inclusion.List);
                 w.EndObject();
                 break;
             case PredicateProposition predicate:
                 w.Key("predicate");
-                WriteCall(w, predicate.Call);
+                WriteCall(w, a, predicate.Call);
                 break;
             case UnificationProposition unification:
                 w.Key("unification");
                 w.StartObject();
                 w.Key("left_hand_side");
-                WriteExpression(w, unification.Left);
+                WriteExpression(w, a, unification.Left);
                 w.Key("right_hand_side");
-                WriteExpression(w, unification.Right);
+                WriteExpression(w, a, unification.Right);
                 w.EndObject();
                 break;
             default:
@@ -324,7 +383,7 @@ public static class AstJsonWriter
     }
 
     private static void WritePropositions(
-        PythonJsonWriter w, string outer, string inner, System.Collections.Immutable.ImmutableArray<Proposition> propositions)
+        PythonJsonWriter w, Func<Expression, object?>? a, string outer, string inner, System.Collections.Immutable.ImmutableArray<Proposition> propositions)
     {
         w.Key(outer);
         w.StartObject();
@@ -332,7 +391,7 @@ public static class AstJsonWriter
         w.StartArray();
         foreach (Proposition proposition in propositions)
         {
-            WriteProposition(w, proposition);
+            WriteProposition(w, a, proposition);
         }
 
         w.EndArray();

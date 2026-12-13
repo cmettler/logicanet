@@ -14,7 +14,8 @@ were written on 2026-12-13; the Logica reports by agents on the Fable model, the
 | [05-fabricator.md](05-fabricator.md) | Fabricator plugin model, `bind_replace` in the Fluid plugin, host queries; integration options ranked, measured on DuckDB 2.0.1 | done |
 | [06-duckdb-recursion-teal.md](06-duckdb-recursion-teal.md) | DuckDB 2.0.1 recursive CTEs (delta semantics, `recurring`, `USING KEY … UNION`, non-linear and mutual recursion, memory), Teal as later host | done |
 | [07-incremental.md](07-incremental.md) | DbspNet and OpenIVM as incremental backends; the IR boundary (Rule IR → relational algebra IR with a Fixpoint node) | done |
+| [08-types.md](08-types.md) | type inference (`type_inference/research/`): cells and unification, built-ins, the walk, how unfolded recursion is typed and a schedule that reproduces it without unfolding, output and preamble, errors, the per-rule pass, determinism, cost, twelve defects, the C# design and the correspondence oracle | done |
 | [synthesis.md](synthesis.md) | the combined conclusions: the reference as a machine, semantics to pin down, the design (a ladder of representations with a Fixpoint node), recursion in DuckDB 2.0.1, integration, scope, testing, DbspNet requirements, questions | done |
 
 `probes/` holds the scripts the agents ran (Fabricator SQL probes; sample ASTs behind 01; programs, generated SQL and profiling drivers behind 02; traces, plan JSONs and DuckDB 2.0.1 SQL behind 03; the recursion cases behind 06 (`h.py` is the harness); the Logica programs and
-generated SQL behind 07). Reports cite them under their original scratchpad paths; the copies here are the durable ones.
+generated SQL behind 07; the dump driver, experiments and 82 small programs behind 08). Reports cite them under their original scratchpad paths; the copies here are the durable ones.

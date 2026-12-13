@@ -1,0 +1,60 @@
+== native 351 programs
+ outcomes: {'typed': 231, 'untyped': 106, 'crash': 5, 'compile_error': 6, 'type_error': 3}
+ engines typed: {'duckdb': 196, 'psql': 31, 'clickhouse': 2, 'sqlite': 2}
+ engines untyped: {'sqlite': 43, 'presto': 6, 'trino': 7, 'bigquery': 50}
+ typing seconds in total 6.6, Walk calls 15576811
+      0.22s    432929 walks   465 rules  parse/integration_tests/psql_flow_test.l
+      0.11s    245677 walks   214 rules  parse/examples/scripts/reachability_use.l
+      0.07s    192597 walks   165 rules  parse/examples/mnist_topology/mnist_topology.l
+      0.06s    114369 walks    79 rules  parse/docs/robots/searcher7.l
+      0.06s    110969 walks   111 rules  parse/integration_tests/socratic/psql_flow_test.l
+      0.06s    128897 walks   119 rules  parse/lib/reachability.l
+      0.05s    134557 walks   191 rules  parse/integration_tests/psql_game_test.l
+      0.05s    129817 walks   210 rules  parse/integration_tests/neural/neural_animal_fights.l
+    crash parse/integration_tests/functor_test.l :: UnboundLocalError: cannot access local variable 'p' where it is not associated with a value
+    compile_error parse/integration_tests/socratic/duckdb_diamond_tc_test.l :: Socrates only supports distinct denoted rules. Predicate Stop is not distinct denoted.
+    compile_error parse/integration_tests/socratic/rec_cycle_test.l :: Socrates only supports distinct denoted rules. Predicate A is not distinct denoted.
+    compile_error parse/integration_tests/socratic/ultra_short_cycle_test.l :: Socrates only supports distinct denoted rules. Predicate Q is not distinct denoted.
+    type_error parse/type_inference/research/integration_tests/typing_heritage_error_demo.l :: Type analysis: | Demo(x: 1) :- |    |    |   y == "π", |    |   Length(str: "abc") |  | [ Error ] Predicate Length does not have argument str, but it was addressed.
+    compile_error quirks/distinct_mixed_first_plain.l :: Either all rules of a predicate must be distinct denoted or none. Predicate Q violates it.
+    crash quirks/head_aggregating_value.l :: KeyError: 'expression'
+    compile_error quirks/head_denotations.l :: Annotation may not use variables, but this one uses variable x.
+    compile_error quirks/head_order_by_fact.l :: Annotation may not use variables, but this one uses variable x.
+    type_error quirks/lex_backtick_names.l :: Type analysis: | Q(`A`: 1, `b c`: 2) :- `a.b-c.d`(x), `=`(x, 1) |  | [ Error ] Predicate = does not have argument 0, but it was addressed.
+    type_error quirks/lit_lists.l :: Type analysis: | Q([], [1], [1, [2, 3]], [a, "b"]) :- T(a) |  | [ Error ] Expression [2, 3] is implied to be Num and simultaneously [Num], which is impossible.
+    crash quirks/rw_functor.l :: KeyError: 'F'
+    crash quirks/stmt_only_comments.l :: UnboundLocalError: cannot access local variable 'p' where it is not associated with a value
+    crash quirks/sub_array.l :: KeyError: 'expression_heritage'
+== duckdb 351 programs
+ outcomes: {'typed': 327, 'type_error': 7, 'crash': 5, 'compile_error': 8, 'untyped': 4}
+ engines typed: {'duckdb': 327}
+ engines untyped: {'duckdb': 4}
+ typing seconds in total 9.7, Walk calls 23066720
+      0.12s    245677 walks   214 rules  parse/examples/scripts/reachability_use.l
+      0.10s    236165 walks   214 rules  parse/integration_tests/dialects/presto/reachability_test.l
+      0.10s    236165 walks   214 rules  parse/integration_tests/dialects/trino/reachability_test.l
+      0.09s    210285 walks   198 rules  parse/integration_tests/reachability_test.l
+      0.07s    192597 walks   165 rules  parse/examples/mnist_topology/mnist_topology.l
+      0.06s    122057 walks    66 rules  parse/docs/robots/stations8.l
+      0.06s    128897 walks   119 rules  parse/lib/reachability.l
+      0.06s    123153 walks    68 rules  parse/docs/robots/stations7.l
+    type_error parse/integration_tests/analytic_test.l :: Type analysis: | DataSum(n, x, y) Aggr= CumulativeSum(y, [n], [n, x]) :- |   Data(n, x, y) |  | [ Error ] Variable n is implied to be Str and simultaneously Num, which is impossible.
+    crash parse/integration_tests/functor_test.l :: UnboundLocalError: cannot access local variable 'p' where it is not associated with a value
+    compile_error parse/integration_tests/psql_udf_test.l :: Semigroup not defined as a UDF for aggregation BareA.
+    compile_error parse/integration_tests/socratic/duckdb_diamond_tc_test.l :: Socrates only supports distinct denoted rules. Predicate Stop is not distinct denoted.
+    compile_error parse/integration_tests/socratic/rec_cycle_test.l :: Socrates only supports distinct denoted rules. Predicate A is not distinct denoted.
+    compile_error parse/integration_tests/socratic/ultra_short_cycle_test.l :: Socrates only supports distinct denoted rules. Predicate Q is not distinct denoted.
+    type_error parse/integration_tests/sqlite_combine_test.l :: Type analysis: | Test("2", x, y) :- P2(x, y) |  | [ Error ] Variable y is implied to be Num and simultaneously [Num], which is impossible.
+    type_error parse/integration_tests/sqlite_functor_over_constant_test.l :: Type analysis: | Test("T3", a, b) :- T3(a:, b:) |  | [ Error ] Variable a is implied to be Str and simultaneously Num, which is impossible.
+    type_error parse/integration_tests/sqlite_math_test.l :: Type analysis: | Test(Split("a,b,cd,ef", ",")) |  | [ Error ] Expression Split("a,b,cd,ef", ",") is implied to be Num and simultaneously [Str], which is impossible.
+    compile_error parse/integration_tests/sqlite_rec_depth.l :: Either all rules of a predicate must be distinct denoted or none. Predicate Num violates it.
+    type_error parse/type_inference/research/integration_tests/typing_heritage_error_demo.l :: Type analysis: | Demo(x: 1) :- |    |    |   y == "π", |    |   Length(str: "abc") |  | [ Error ] Predicate Length does not have argument str, but it was addressed.
+    compile_error quirks/distinct_mixed_first_plain.l :: Either all rules of a predicate must be distinct denoted or none. Predicate Q violates it.
+    crash quirks/head_aggregating_value.l :: KeyError: 'expression'
+    compile_error quirks/head_denotations.l :: Annotation may not use variables, but this one uses variable x.
+    compile_error quirks/head_order_by_fact.l :: Annotation may not use variables, but this one uses variable x.
+    type_error quirks/lex_backtick_names.l :: Type analysis: | Q(`A`: 1, `b c`: 2) :- `a.b-c.d`(x), `=`(x, 1) |  | [ Error ] Predicate = does not have argument 0, but it was addressed.
+    type_error quirks/lit_lists.l :: Type analysis: | Q([], [1], [1, [2, 3]], [a, "b"]) :- T(a) |  | [ Error ] Expression [2, 3] is implied to be Num and simultaneously [Num], which is impossible.
+    crash quirks/rw_functor.l :: KeyError: 'F'
+    crash quirks/stmt_only_comments.l :: UnboundLocalError: cannot access local variable 'p' where it is not associated with a value
+    crash quirks/sub_array.l :: KeyError: 'expression_heritage'

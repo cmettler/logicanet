@@ -1,0 +1,51 @@
+<unknown>:1: SyntaxWarning: invalid escape sequence '\q'
+programs with a diamond: 63; predicates P with P_ROne, P_diamond and P: 107
+    1  nodes ROne != diamond
+  106  nodes ROne == diamond
+   14  nodes diamond != final
+   93  nodes diamond == final
+  107  signature ROne == diamond
+   10  signature diamond != final
+   97  signature diamond == final
+  parse/examples/scripts/ticket.l  Expression
+      diamond: 0: Num, 1: Num, logica_value: {expr: Str, value: Num}
+      final:   0: Num, 1: Num, logica_value: {expr: Str, value: Num}
+  parse/integration_tests/clingo_basic_test.l  Hamlet
+      diamond: 0: Str
+      final:   0: Str
+  parse/integration_tests/duckdb_clingo_blinking_test.l  Out
+      diamond: 0: Singular
+      final:   0: Str
+  parse/integration_tests/duckdb_diamond_stop_order_test.l  PN
+      diamond: logica_value: Any
+      final:   logica_value: Num
+  parse/integration_tests/duckdb_diamond_stop_order_test.l  Stop
+      diamond: 
+      final:   
+  parse/integration_tests/duckdb_diamond_tc_test.l  Stop
+      diamond: 
+      final:   
+  parse/integration_tests/neural/neural_game_of_life.l  Neighbors
+      diamond: 0: Num, 1: Num, 2: Any, logica_value: Num
+      final:   0: Num, 1: Num, 2: Num, logica_value: Num
+  parse/integration_tests/neural/neural_stop.l  Frontier
+      diamond: logica_value: Any
+      final:   logica_value: Num
+  parse/integration_tests/psql_game_test.l  BestMove
+      diamond: 0: Num, target: Num, value: Any
+      final:   0: Num, target: Num, value: Num
+  parse/integration_tests/rec_cycle_test.l  D
+      diamond: 0: Any
+      final:   0: Str
+  parse/integration_tests/rec_cycle_test.l  E
+      diamond: 0: Any
+      final:   0: Str
+  parse/integration_tests/rec_cycle_test.l  B
+      diamond: 0: Any
+      final:   0: Str
+  parse/integration_tests/rec_cycle_test.l  C
+      diamond: 0: Any
+      final:   0: Str
+  parse/integration_tests/rec_small_cycle_test.l  B
+      diamond: 0: Any
+      final:   0: Num

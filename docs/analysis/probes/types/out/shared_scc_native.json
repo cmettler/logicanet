@@ -1,0 +1,978 @@
+{
+ "parse/examples/extensions/tkp_tests/tkp_graph_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Path",
+     "Path_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/examples/extensions/tkp_tests/tkp_k5.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Path",
+     "Path_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/examples/extensions/tkp_tests/tkp_learn_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Path",
+     "Path_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/examples/graph/arrival.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Arrival",
+     "Arrival_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/examples/graph/common_ancestors.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "E",
+     "E_MultBodyAggAux",
+     "FoundCommonAncestor",
+     "NumRoots"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/examples/graph/connectivity.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "C"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/examples/graph/distance.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "D",
+     "D_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/examples/graph/tgdk/sg_tree7.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Done",
+     "PrevSG",
+     "SG",
+     "SG_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/examples/graph/tgdk/tc_g1k.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "OldN",
+     "Stop",
+     "TC",
+     "TC_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/examples/graph/transitive_reduction.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "TC",
+     "TC_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/examples/graph/winmove.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "W"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/examples/mnist_topology/mnist_topology.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "TrainRegion",
+     "TrainRegion_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/clingo_basic_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Hamlet"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/clingo_recursive_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/duckdb_clingo_blinking_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Blocked",
+     "Blocked_MultBodyAggAux",
+     "Facts",
+     "Facts_MultBodyAggAux",
+     "M",
+     "Out"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/duckdb_diamond_abc_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "A",
+     "A_MultBodyAggAux",
+     "B",
+     "C"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "TC"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/duckdb_diamond_fixpoint_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "N"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/duckdb_diamond_stop_order_test.l": {
+  "verdict": "no whole program: FunctorError"
+ },
+ "parse/integration_tests/duckdb_diamond_tc_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "PrevTC",
+     "Stop",
+     "TC",
+     "TC_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/duckdb_iteration_closure_test.l": {
+  "components": [
+   [
+    "iterative_horizontal",
+    [
+     "A",
+     "B",
+     "C"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/duckdb_smoothed_winmove_test.l": {
+  "components": [
+   [
+    "iterative_horizontal",
+    [
+     "N",
+     "N_MultBodyAggAux",
+     "SmoothedWin",
+     "SmoothedWin_MultBodyAggAux",
+     "Win"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/duckdb_stop_test.l": {
+  "components": [
+   [
+    "iterative_horizontal",
+    [
+     "N",
+     "S"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/duckdb_tkp_grid_jax_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Path",
+     "Path_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/duckdb_tkp_grid_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Path",
+     "Path_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/duckdb_tkp_learn_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Path",
+     "Path_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/duckdb_tkp_parity_neural_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Path",
+     "Path_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/duckdb_tkp_parity_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Path",
+     "Path_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/duckdb_tkp_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Path",
+     "Path_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/functor_test.l": {
+  "verdict": "no whole program: UnboundLocalError"
+ },
+ "parse/integration_tests/manual_salesman.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Distance"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/neural/neural_basic.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "V",
+     "V_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/neural/neural_bellman.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Dist",
+     "Dist_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/neural/neural_const_keys.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "P",
+     "P_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/neural/neural_counter.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "N",
+     "N_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/neural/neural_d.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "D",
+     "D_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/neural/neural_flow.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Flow",
+     "Volume",
+     "Volume_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/neural/neural_flow_pairs.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Flow",
+     "InFlow",
+     "InFlow_MultBodyAggAux",
+     "OutFlow",
+     "OutFlow_MultBodyAggAux",
+     "Volume",
+     "Volume_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/neural/neural_functor_walk.l": {
+  "verdict": "no whole program: FunctorError"
+ },
+ "parse/integration_tests/neural/neural_game_of_life.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Life",
+     "Life_MultBodyAggAux",
+     "Neighbors"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/neural/neural_heat.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Heat"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/neural/neural_mlp.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Activation"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/neural/neural_pagerank.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "PageRank",
+     "PageRank_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/neural/neural_static_hoist.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Best",
+     "Best_MultBodyAggAux"
+    ]
+   ],
+   [
+    "diamond",
+    [
+     "Hits",
+     "Hits_MultBodyAggAux"
+    ]
+   ],
+   [
+    "diamond",
+    [
+     "Total",
+     "Total_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/neural/neural_stop.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "D",
+     "D_MultBodyAggAux",
+     "Frontier",
+     "StopNow"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/neural/neural_xor.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Activation"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/psql_flow_test.l": {
+  "components": [
+   [
+    "horizontal",
+    [
+     "ActivePath",
+     "Capacity",
+     "Flow",
+     "Flow_MultBodyAggAux",
+     "Opportunity",
+     "Opportunity_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/psql_game_test.l": {
+  "verdict": "no whole program: FunctorError"
+ },
+ "parse/integration_tests/psql_graph_coloring_test.l": {
+  "components": [
+   [
+    "iterative_horizontal",
+    [
+     "Color",
+     "Color_MultBodyAggAux"
+    ]
+   ],
+   [
+    "iterative_horizontal",
+    [
+     "ComponentOf",
+     "ComponentOf_MultBodyAggAux"
+    ]
+   ],
+   [
+    "iterative_horizontal",
+    [
+     "L",
+     "L_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/psql_recursion_test.l": {
+  "components": [
+   [
+    "iterative_horizontal",
+    [
+     "Distance",
+     "Distance_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/psql_win_move_test.l": {
+  "components": [
+   [
+    "vertical",
+    [
+     "Win"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/socratic/custom_shortest_path.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Path",
+     "Path_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/socratic/duckdb_diamond_abc_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "A",
+     "A_MultBodyAggAux",
+     "B",
+     "C"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/socratic/duckdb_diamond_fixpoint_tc_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "TC",
+     "TC_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/socratic/duckdb_diamond_fixpoint_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "N",
+     "N_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/socratic/duckdb_diamond_stop_order_test.l": {
+  "verdict": "no whole program: FunctorError"
+ },
+ "parse/integration_tests/socratic/duckdb_diamond_tc_test.l": {
+  "verdict": "reference fails: SocraticCompileException"
+ },
+ "parse/integration_tests/socratic/duckdb_iteration_closure_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "A",
+     "B",
+     "C"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/socratic/duckdb_smoothed_winmove_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "N",
+     "N_MultBodyAggAux",
+     "SmoothedWin",
+     "SmoothedWin_MultBodyAggAux",
+     "Win"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/socratic/duckdb_stop_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "N",
+     "S"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/socratic/psql_flow_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "ActivePath",
+     "Capacity",
+     "Flow",
+     "Flow_MultBodyAggAux",
+     "Opportunity",
+     "Opportunity_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/socratic/psql_game_test.l": {
+  "verdict": "no whole program: FunctorError"
+ },
+ "parse/integration_tests/socratic/psql_graph_coloring_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Color",
+     "Color_MultBodyAggAux"
+    ]
+   ],
+   [
+    "diamond",
+    [
+     "ComponentOf",
+     "ComponentOf_MultBodyAggAux"
+    ]
+   ],
+   [
+    "diamond",
+    [
+     "L",
+     "L_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/socratic/psql_recursion_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Distance",
+     "Distance_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/socratic/rec_cycle_test.l": {
+  "verdict": "reference fails: SocraticCompileException"
+ },
+ "parse/integration_tests/socratic/rec_small_cycle_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "A",
+     "B",
+     "C",
+     "C_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {
+   "A": {
+    "ref": "0: Any",
+    "shared": "0: Num"
+   },
+   "B": {
+    "ref": "0: Any",
+    "shared": "0: Num"
+   },
+   "Test": {
+    "ref": "0: Any",
+    "shared": "0: Num"
+   }
+  },
+  "verdict": "different"
+ },
+ "parse/integration_tests/socratic/sqlite_deep_recursion_test.l": {
+  "verdict": "no whole program: FunctorError"
+ },
+ "parse/integration_tests/socratic/sqlite_pagerank.l": {
+  "verdict": "no whole program: FunctorError"
+ },
+ "parse/integration_tests/socratic/sqlite_reachability.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Path",
+     "Path_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/socratic/sqlite_rec_depth.l": {
+  "verdict": "no whole program: RuleCompileException"
+ },
+ "parse/integration_tests/socratic/sqlite_rec_functor.l": {
+  "verdict": "no whole program: FunctorError"
+ },
+ "parse/integration_tests/socratic/sqlite_recursion.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Distance",
+     "Distance_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/socratic/sqlite_winmove_test.l": {
+  "components": [
+   [
+    "diamond",
+    [
+     "Loss",
+     "Loss_MultBodyAggAux",
+     "Win"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/integration_tests/socratic/ultra_short_cycle_test.l": {
+  "verdict": "reference fails: SocraticCompileException"
+ },
+ "parse/integration_tests/sqlite_deep_recursion_test.l": {
+  "verdict": "no whole program: FunctorError"
+ },
+ "parse/integration_tests/sqlite_pagerank.l": {
+  "verdict": "no whole program: FunctorError"
+ },
+ "parse/integration_tests/sqlite_rec_functor.l": {
+  "verdict": "no whole program: FunctorError"
+ },
+ "parse/integration_tests/sqlite_shortest_path_test.l": {
+  "components": [
+   [
+    "vertical",
+    [
+     "OpenPath",
+     "OpenPath_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l": {
+  "components": [
+   [
+    "vertical",
+    [
+     "Palindrome"
+    ]
+   ],
+   [
+    "vertical",
+    [
+     "Path",
+     "Path_MultBodyAggAux"
+    ]
+   ]
+  ],
+  "different": {},
+  "verdict": "same"
+ },
+ "quirks/distinct_mixed_first_plain.l": {
+  "verdict": "no whole program: RuleCompileException"
+ },
+ "quirks/head_denotations.l": {
+  "verdict": "no whole program: RuleCompileException"
+ },
+ "quirks/head_order_by_fact.l": {
+  "verdict": "no whole program: RuleCompileException"
+ },
+ "quirks/rw_functor.l": {
+  "verdict": "no whole program: KeyError"
+ },
+ "quirks/stmt_only_comments.l": {
+  "verdict": "no whole program: UnboundLocalError"
+ }
+}

@@ -1,0 +1,133 @@
+a              b               a after                            b after                            linked
+Any            Any             Any                                Any                                linked
+Any            Singular        Singular                           Singular                           linked
+Any            Sequential      Sequential                         Sequential                         linked
+Any            Num             Num                                Num                                linked
+Any            Str             Str                                Str                                linked
+Any            Bool            Bool                               Bool                               linked
+Any            Time            Time                               Time                               linked
+Any            [Any]           [Any]                              [Any]                              linked
+Any            [Num]           [Num]                              [Num]                              linked
+Any            [Str]           [Str]                              [Str]                              linked
+Any            {a:Num,..}      {a: Num, ...}                      {a: Num, ...}                      linked
+Any            {b:Str,..}      {b: Str, ...}                      {b: Str, ...}                      linked
+Any            {a:Num}         {a: Num}                           {a: Num}                           linked
+Any            {a:Num,b:Str}   {a: Num, b: Str}                   {a: Num, b: Str}                   linked
+Singular       Singular        Singular                           Singular                           linked
+Singular       Sequential      Str                                Str                                linked
+Singular       Num             Num                                Num                                linked
+Singular       Str             Str                                Str                                linked
+Singular       Bool            Bool                               Bool                               linked
+Singular       Time            Time                               Time                               linked
+Singular       [Any]           (Singular != [Any])                ([Any] != Singular)                
+Singular       [Num]           (Singular != [Num])                ([Num] != Singular)                
+Singular       [Str]           (Singular != [Str])                ([Str] != Singular)                
+Singular       {a:Num,..}      {a: Num, ...}                      {a: Num, ...}                      linked
+Singular       {b:Str,..}      {b: Str, ...}                      {b: Str, ...}                      linked
+Singular       {a:Num}         {a: Num}                           {a: Num}                           linked
+Singular       {a:Num,b:Str}   {a: Num, b: Str}                   {a: Num, b: Str}                   linked
+Sequential     Sequential      Sequential                         Sequential                         linked
+Sequential     Num             (Sequential != Num)                (Num != Sequential)                
+Sequential     Str             Str                                Str                                linked
+Sequential     Bool            (Sequential != Bool)               (Bool != Sequential)               
+Sequential     Time            (Sequential != Time)               (Time != Sequential)               
+Sequential     [Any]           [Any]                              [Any]                              linked
+Sequential     [Num]           [Num]                              [Num]                              linked
+Sequential     [Str]           [Str]                              [Str]                              linked
+Sequential     {a:Num,..}      (Sequential != {a: Num, ...})      ({a: Num, ...} != Sequential)      
+Sequential     {b:Str,..}      (Sequential != {b: Str, ...})      ({b: Str, ...} != Sequential)      
+Sequential     {a:Num}         (Sequential != {a: Num})           ({a: Num} != Sequential)           
+Sequential     {a:Num,b:Str}   (Sequential != {a: Num, b: Str})   ({a: Num, b: Str} != Sequential)   
+Num            Num             Num                                Num                                
+Num            Str             (Num != Str)                       (Str != Num)                       
+Num            Bool            (Num != Bool)                      (Bool != Num)                      
+Num            Time            (Num != Time)                      (Time != Num)                      
+Num            [Any]           (Num != [Any])                     ([Any] != Num)                     
+Num            [Num]           (Num != [Num])                     ([Num] != Num)                     
+Num            [Str]           (Num != [Str])                     ([Str] != Num)                     
+Num            {a:Num,..}      (Num != {a: Num, ...})             ({a: Num, ...} != Num)             
+Num            {b:Str,..}      (Num != {b: Str, ...})             ({b: Str, ...} != Num)             
+Num            {a:Num}         (Num != {a: Num})                  ({a: Num} != Num)                  
+Num            {a:Num,b:Str}   (Num != {a: Num, b: Str})          ({a: Num, b: Str} != Num)          
+Str            Str             Str                                Str                                
+Str            Bool            (Str != Bool)                      (Bool != Str)                      
+Str            Time            (Str != Time)                      (Time != Str)                      
+Str            [Any]           (Str != [Any])                     ([Any] != Str)                     
+Str            [Num]           (Str != [Num])                     ([Num] != Str)                     
+Str            [Str]           (Str != [Str])                     ([Str] != Str)                     
+Str            {a:Num,..}      (Str != {a: Num, ...})             ({a: Num, ...} != Str)             
+Str            {b:Str,..}      (Str != {b: Str, ...})             ({b: Str, ...} != Str)             
+Str            {a:Num}         (Str != {a: Num})                  ({a: Num} != Str)                  
+Str            {a:Num,b:Str}   (Str != {a: Num, b: Str})          ({a: Num, b: Str} != Str)          
+Bool           Bool            Bool                               Bool                               
+Bool           Time            (Bool != Time)                     (Time != Bool)                     
+Bool           [Any]           (Bool != [Any])                    ([Any] != Bool)                    
+Bool           [Num]           (Bool != [Num])                    ([Num] != Bool)                    
+Bool           [Str]           (Bool != [Str])                    ([Str] != Bool)                    
+Bool           {a:Num,..}      (Bool != {a: Num, ...})            ({a: Num, ...} != Bool)            
+Bool           {b:Str,..}      (Bool != {b: Str, ...})            ({b: Str, ...} != Bool)            
+Bool           {a:Num}         (Bool != {a: Num})                 ({a: Num} != Bool)                 
+Bool           {a:Num,b:Str}   (Bool != {a: Num, b: Str})         ({a: Num, b: Str} != Bool)         
+Time           Time            Time                               Time                               
+Time           [Any]           (Time != [Any])                    ([Any] != Time)                    
+Time           [Num]           (Time != [Num])                    ([Num] != Time)                    
+Time           [Str]           (Time != [Str])                    ([Str] != Time)                    
+Time           {a:Num,..}      (Time != {a: Num, ...})            ({a: Num, ...} != Time)            
+Time           {b:Str,..}      (Time != {b: Str, ...})            ({b: Str, ...} != Time)            
+Time           {a:Num}         (Time != {a: Num})                 ({a: Num} != Time)                 
+Time           {a:Num,b:Str}   (Time != {a: Num, b: Str})         ({a: Num, b: Str} != Time)         
+[Any]          [Any]           [Any]                              [Any]                              
+[Any]          [Num]           [Num]                              [Num]                              
+[Any]          [Str]           [Str]                              [Str]                              
+[Any]          {a:Num,..}      ([Any] != {a: Num, ...})           ({a: Num, ...} != [Any])           
+[Any]          {b:Str,..}      ([Any] != {b: Str, ...})           ({b: Str, ...} != [Any])           
+[Any]          {a:Num}         ([Any] != {a: Num})                ({a: Num} != [Any])                
+[Any]          {a:Num,b:Str}   ([Any] != {a: Num, b: Str})        ({a: Num, b: Str} != [Any])        
+[Num]          [Num]           [Num]                              [Num]                              
+[Num]          [Str]           ([(Num != Str)] != [(Str != Num)]) ([(Str != Num)] != [(Num != Str)]) 
+[Num]          {a:Num,..}      ([Num] != {a: Num, ...})           ({a: Num, ...} != [Num])           
+[Num]          {b:Str,..}      ([Num] != {b: Str, ...})           ({b: Str, ...} != [Num])           
+[Num]          {a:Num}         ([Num] != {a: Num})                ({a: Num} != [Num])                
+[Num]          {a:Num,b:Str}   ([Num] != {a: Num, b: Str})        ({a: Num, b: Str} != [Num])        
+[Str]          [Str]           [Str]                              [Str]                              
+[Str]          {a:Num,..}      ([Str] != {a: Num, ...})           ({a: Num, ...} != [Str])           
+[Str]          {b:Str,..}      ([Str] != {b: Str, ...})           ({b: Str, ...} != [Str])           
+[Str]          {a:Num}         ([Str] != {a: Num})                ({a: Num} != [Str])                
+[Str]          {a:Num,b:Str}   ([Str] != {a: Num, b: Str})        ({a: Num, b: Str} != [Str])        
+{a:Num,..}     {a:Num,..}      {a: Num, ...}                      {a: Num, ...}                      linked
+{a:Num,..}     {b:Str,..}      {a: Num, b: Str, ...}              {a: Num, b: Str, ...}              linked
+{a:Num,..}     {a:Num}         {a: Num}                           {a: Num}                           linked
+{a:Num,..}     {a:Num,b:Str}   {a: Num, b: Str}                   {a: Num, b: Str}                   linked
+{b:Str,..}     {b:Str,..}      {b: Str, ...}                      {b: Str, ...}                      linked
+{b:Str,..}     {a:Num}         ({b: Str, ...} != {a: Num})        ({a: Num} != {b: Str, ...})        
+{b:Str,..}     {a:Num,b:Str}   {a: Num, b: Str}                   {a: Num, b: Str}                   linked
+{a:Num}        {a:Num}         {a: Num}                           {a: Num}                           linked
+{a:Num}        {a:Num,b:Str}   ({a: Num} != {a: Num, b: Str})     ({a: Num, b: Str} != ({a: Num} != {a: Num, b: Str})) 
+{a:Num,b:Str}  {a:Num}         ({a: Num, b: Str} != {a: Num})     ({a: Num} != ({a: Num, b: Str} != {a: Num})) 
+{a:Num,b:Str}  {a:Num,b:Str}   {a: Num, b: Str}                   {a: Num, b: Str}                   linked
+
+-- direction when both are Any: Unify(a, b) makes a point to b
+   a.target is b: True  b.target: Any
+-- a cell that is already bad absorbs nothing and spreads nothing
+   c after Unify(c, bad): Any
+-- lists: only the first list's element is looked at for a new error
+   Unify([bad], [Num]): ([(Num != Str)] != [Num]) | ([Num] != [(Num != Str)])
+   Unify([Num], [bad]): [Num] | [(Num != Str)]
+-- records with a conflicting field: the record is not bad, its field is
+    {a: (Num != Str)} | IsBadType: False | rendered: {a: (Num != Str)}
+-- closed records with different fields: the second cell's error nests the first
+   a: is implied to be [1m{a: Num}[0m and simultaneously [1m{b: Str}[0m, which is impossible.
+   b: is implied to be [1m{b: Str}[0m and simultaneously [1m({a: Num} != {b: Str})[0m, which is impossible.
+-- a record that contains itself
+    {a: {a: (... != ...)}}
+-- messages
+   Num with Str:  a is implied to be Num and simultaneously Str, which is impossible.
+                           b is implied to be Str and simultaneously Num, which is impossible.
+   Singular with [Num]:  a belongs to a list, but is implied to be [Num]. Logica has to follow existing DB practice (Posgres, BigQuery) and disallow lists to be elements of lists. This includes ArgMaxK and ArgMinK aggregations, as they build lists. Kindly wrap your inner list into a single field record.
+                                  b belongs to a list, but is implied to be [Num]. Logica has to follow existing DB practice (Posgres, BigQuery) and disallow lists to be elements of lists. This includes ArgMaxK and ArgMinK aggregations, as they build lists. Kindly wrap your inner list into a single field record.
+   {a:Num} with {b:Str,..}:  a is a record {a: Num} and it does not have field b, which is addressed.
+                                      b is a record {a: Num} and it does not have field b, which is addressed.
+   Sequential with Num:  a is implied to be Sequential and simultaneously Num, which is impossible.
+                                  b is implied to be Num and simultaneously Sequential, which is impossible.
+   [Num] with {a:Num}:  a is implied to be [Num] and simultaneously {a: Num}, which is impossible.
+                                 b is implied to be {a: Num} and simultaneously [Num], which is impossible.

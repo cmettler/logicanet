@@ -1,0 +1,33 @@
+| `Aggr` `Min` `Max` `ValueOfUnnested` `AnyValue` `1` | `(x) = x` |
+| `==` `~` `>` `<` `<=` `>=` | `(left: x, right: x) = Bool` |
+| `=` | `(left: x, right: x) = x` |
+| `++` | `(left: Sequential, right: Sequential) = Sequential` |
+| `+` `*` `^` `%` `/` | `(left: Num, right: Num) = Num` |
+| `Num` `Agg+` `Sum` `Avg` `Abs` `Sin` `Cos` `Log` `Exp` `Sqrt` `Floor` | `(Num) = Num` |
+| `Str` | `(Str) = Str` |
+| `Time` `CurrentTimestamp` | `() = Time` |
+| `List` `Set` | `(y:Singular) = [y:Singular]` |
+| `->` | `(left: x, right: z) = {arg: x, value: z}` |
+| `ArgMin` `ArgMax` | `({arg: u, value: z}) = u` |
+| `ArgMinK` `ArgMaxK` | `({arg: y:Singular, value: z}, Num) = [y:Singular]` |
+| `Range` | `(Num) = [Num]` |
+| `Length` `Fingerprint` | `(Str) = Num` |
+| `Size` | `([Singular]) = Num` |
+| `-` | `(Num, left: Num, right: Num) = Num` |
+| `Array` | `({arg: x, value: y:Singular}) = [y:Singular]` |
+| `RecordAsJson` | `({...}) = Str` |
+| `ArrayConcat` | `([y:Singular], [y:Singular]) = [y:Singular]` |
+| `Substr` | `(Str, Num, Num) = Str` |
+| `!` | `(Bool) = Bool` |
+| `||` `&&` | `(left: Bool, right: Bool) = Bool` |
+| `IsNull` | `(Any) = Bool` |
+| `ToString` | `(Any) = Str` |
+| `Join` | `(Any, Any) = Str` |
+| `ToInt64` `ToFloat64` `Count` | `(Any) = Num` |
+| `Format` | `(Str, Any, Any, Any, Any, Any, Any) = Str` |
+| `Split` | `(Str, Str) = [Str]` |
+| `Element` | `([y:Singular], Num) = y:Singular` |
+| `MagicalEntangle` | `(x, Any) = x` |
+| `Least` `Greatest` | `(x, x, x, x, x, x, x, x) = x` |
+| `Coalesce` | `(x, x, x, x) = x` |
+65 built-ins; cells named: 4

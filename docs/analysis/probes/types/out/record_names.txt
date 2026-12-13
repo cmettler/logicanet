@@ -1,0 +1,21 @@
+logicarecord893574736        {}
+    duckdb: logicarecord893574736
+logicarecord481217614        {r: {}}
+    duckdb: logicarecord481217614
+logicarecord383307722        {a: Time}
+    duckdb: logicarecord383307722
+logicarecord519939597        {args: [Str], predicate: Str}
+    duckdb: logicarecord519939597
+logicarecord943788025        {model: [{args: [Str], predicate: Str}], model_id: Num}
+    duckdb: logicarecord943788025
+logicarecord897399178        {a: Num, b: Str}
+    duckdb: logicarecord897399178
+logicarecord897399178        {a: Num, b: Str}
+    duckdb: logicarecord897399178
+logicarecord233084085        {0: Num, 1: Str, 2: Num, 10: Num, Z: Num, _x: Num, c: Bool, cast: Num}
+    duckdb: logicarecord233084085
+logicarecord993913275        {é: Num}
+    duckdb: logicarecord993913275
+'-- Logica type: logicarecord233084085\ndrop type if exists logicarecord233084085 cascade; create type logicarecord233084085 as struct(col0 double, col1 text, col2 double, col10 double, Z double, _x double, c bool, "cast" double);\n'
+dict_keys(['the_type', 'rendered_type', 'type_name']) {'the_type': ['Num'], 'rendered_type': '[Num]', 'element_type_name': 'double'} {'the_type': 'Any', 'rendered_type': 'Any'} {'the_type': [{'a': 'Num', 'b': 'Str'}], 'rendered_type': '[{a: Num, b: Str}]', 'element_type_name': 'logicarecord897399178'} {'the_type': {'a': 'Any'}, 'rendered_type': '{a: Any}'}
+psql_type_cache {'{0: Num, 1: Str, 2: Num, 10: Num, Z: Num, _x: Num, c: Bool, cast: Num}': 'logicarecord233084085', '[Num]': 'double[]', '[{a: Num, b: Str}]': 'logicarecord897399178[]'}

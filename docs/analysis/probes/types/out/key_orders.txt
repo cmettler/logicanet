@@ -1,0 +1,69 @@
+programs built: 141, failed: 4
+    725  aggregation
+     16  head, cantbe_denoted, body, full_text
+      9  head, couldbe_denoted, body, full_text
+    113  body, distinct_denoted, full_text, head
+    319  head, body, full_text, distinct_denoted
+    124  head, distinct_denoted, body, full_text
+    171  head, distinct_denoted, full_text, body
+   1747  head, body, full_text
+     11  head, full_text, body
+      1  head, limit_denoted, body, full_text
+      1  head, orderby_denoted, limit_denoted, body, full_text
+      2  head, orderby_denoted, body, full_text
+      3  call
+   2232  call, expression_heritage
+   5188  call, expression_heritage, type
+      4  combine
+     59  combine, expression_heritage
+    125  combine, expression_heritage, type
+    109  combine, type
+     47  condition, consequence
+   2455  conjunct
+     59  conjunct, satellites
+   2514  conjunction
+      7  head, couldbe_denoted, full_text
+     52  head, distinct_denoted, full_text
+    622  element
+    328  list, element
+      7  field, value, except
+  35902  expression
+    725  expression_heritage, expression
+      5  implication, expression_heritage
+     40  implication, expression_heritage, type
+   4618  literal, expression_heritage
+   4856  literal, expression_heritage, type
+    859  record, expression_heritage
+   1690  record, expression_heritage, type
+    632  subscript, expression_heritage
+   1037  subscript, expression_heritage, type
+  11192  variable, expression_heritage, type
+   6808  variable, expression_heritage
+  36620  field, value
+  20099  field_value
+    461  full_text, head
+   3868  head, full_text
+      1  head, shouldbe_denoted, full_text
+     45  if_then, otherwise
+    328  inclusion
+    978  left_hand_side, right_hand_side
+   2134  literal
+    109  literal, type
+   3008  number
+   2763  predicate
+   2715  predicate_name
+  17089  predicate_name, record
+    456  record
+   1669  record, subscript
+   1669  symbol
+    130  the_bool
+    622  the_list
+     50  the_null
+   3008  the_number
+   2646  the_predicate
+   7364  the_string
+   1669  the_symbol
+    844  variable, type
+    978  unification
+  19474  var_name
+    630  variable

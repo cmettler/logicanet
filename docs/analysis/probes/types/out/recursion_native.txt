@@ -1,0 +1,376 @@
+parse/docs/robots/basic1.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/beacon_follow.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/charger.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/crawl_wall.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/crawl_wall_2.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/custom_clock.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/flow_fast.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/flow_home.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/follow_beacon2.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/follow_beacon3.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/follower.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/hamlet-v1.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/hamlet.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/herd1.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/herd2.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/herd3.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/herd4.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/herd5.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/herd6.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/herd7.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/herd8.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/home_sick.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/new_basic.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/no_bumping.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/romeo_and_juliet.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/searcher.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/searcher2.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/searcher3.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/searcher4.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/searcher5.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/searcher6.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/searcher7.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/simple_flow.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/sling.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/sling2.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/sling3.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/stare_beacon.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/stations.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/stations2.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/stations3.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/stations4.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/stations5.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/stations6.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/stations7.l: typed raw=same shared=same phases=same plain
+parse/docs/robots/stations8.l: typed raw=same shared=same phases=same plain
+parse/examples/extensions/timeline.l: typed raw=same shared=same phases=same plain
+parse/examples/extensions/tkp.l: typed raw=same shared=same phases=same plain
+parse/examples/extensions/tkp_tests/tkp_graph_test.l: typed raw=same shared=same phases=same recursive
+parse/examples/extensions/tkp_tests/tkp_k5.l: typed raw=same shared=same phases=same recursive
+parse/examples/extensions/tkp_tests/tkp_learn_test.l: typed raw=same shared=same phases=same recursive
+parse/examples/graph/arrival.l: typed raw=different shared=same phases=same recursive
+parse/examples/graph/common_ancestors.l: typed raw=same shared=same phases=same recursive
+parse/examples/graph/connectivity.l: typed raw=same shared=same phases=same recursive
+parse/examples/graph/distance.l: typed raw=different shared=same phases=same recursive
+parse/examples/graph/graph_rendering.l: typed raw=same shared=same phases=same plain
+parse/examples/graph/tgdk/sg_tree7.l: typed raw=same shared=same phases=same recursive
+parse/examples/graph/tgdk/tc_g1k.l: typed raw=same shared=same phases=same recursive
+parse/examples/graph/transitive_reduction.l: typed raw=same shared=same phases=same recursive
+parse/examples/graph/winmove.l: typed raw=same shared=same phases=same recursive
+parse/examples/mnist/mnist.l: typed raw=same shared=same phases=same plain
+parse/examples/mnist_topology/mnist_topology.l: typed raw=same shared=same phases=same recursive
+parse/examples/peg2026-robots/level10-labyrinth.l: typed raw=same shared=same phases=same plain
+parse/examples/peg2026-robots/level12-charger.l: typed raw=same shared=same phases=same plain
+parse/examples/peg2026-robots/level3-freedom.l: typed raw=same shared=same phases=same plain
+parse/examples/peg2026-robots/level6-beacon.l: typed raw=same shared=same phases=same plain
+parse/examples/peg2026-robots/level8-formation.l: typed raw=same shared=same phases=same plain
+parse/examples/scripts/AdventOfCode2022/day1/solution.l: untyped
+parse/examples/scripts/AdventOfCode2022/day2/solution.l: untyped
+parse/examples/scripts/AdventOfCode2022/day3/solution.l: untyped
+parse/examples/scripts/AdventOfCode2022/day4/solution.l: untyped
+parse/examples/scripts/closure_use.l: typed raw=same shared=same phases=same plain
+parse/examples/scripts/map_lookup.l: untyped
+parse/examples/scripts/map_lookup2.l: untyped
+parse/examples/scripts/outer_join.l: typed raw=same shared=same phases=same plain
+parse/examples/scripts/path_explanation_demo.l: untyped
+parse/examples/scripts/primes.l: typed raw=same shared=same phases=same plain
+parse/examples/scripts/primes_postgresql.l: typed raw=same shared=same phases=same plain
+parse/examples/scripts/primes_presto.l: untyped
+parse/examples/scripts/primes_sqlite.l: untyped
+parse/examples/scripts/primes_trino.l: untyped
+parse/examples/scripts/queen_victoria.l: typed raw=same shared=same phases=same plain
+parse/examples/scripts/reachability_use.l: typed raw=same shared=same phases=same plain
+parse/examples/scripts/records_processing.l: untyped
+parse/examples/scripts/recursion.l: untyped
+parse/examples/scripts/team_contracts_demo.l: untyped
+parse/examples/scripts/ticket.l: untyped
+parse/integration_tests/analytic_test.l: untyped
+parse/integration_tests/arg_min_max_test.l: untyped
+parse/integration_tests/array_test.l: untyped
+parse/integration_tests/bq_plusplus_test.l: untyped
+parse/integration_tests/bulk_functions.l: untyped
+parse/integration_tests/cast_test.l: untyped
+parse/integration_tests/chain.l: untyped
+parse/integration_tests/clingo_basic_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/clingo_models_limit_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/clingo_pipeline_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/clingo_recursive_test.l: typed raw=same shared=same phases=skipped: depth 0 recursive
+parse/integration_tests/clingo_sum_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/clingo_timeout_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/closure_test.l: untyped
+parse/integration_tests/composite_functor_test.l: untyped
+parse/integration_tests/define_aggregation.l: untyped
+parse/integration_tests/dialects/clickhouse/purchase_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/dialects/clickhouse/shipping_funfacts_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/dialects/presto/arg_min_max_test.l: untyped
+parse/integration_tests/dialects/presto/basics_test.l: untyped
+parse/integration_tests/dialects/presto/grounding_test.l: untyped
+parse/integration_tests/dialects/presto/joins_test.l: untyped
+parse/integration_tests/dialects/presto/reachability_test.l: untyped
+parse/integration_tests/dialects/trino/arg_min_max_test.l: untyped
+parse/integration_tests/dialects/trino/basics_test.l: untyped
+parse/integration_tests/dialects/trino/grounding_test.l: untyped
+parse/integration_tests/dialects/trino/joins_test.l: untyped
+parse/integration_tests/dialects/trino/reachability_test.l: untyped
+parse/integration_tests/dialects/trino/trino_reachability_test.l: untyped
+parse/integration_tests/disjunction_test.l: untyped
+parse/integration_tests/duckdb_clingo.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/duckdb_clingo_blinking_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/duckdb_diamond_abc_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/duckdb_diamond_fixpoint_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/duckdb_diamond_stop_order_test.l: typed
+parse/integration_tests/duckdb_diamond_tc_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/duckdb_is_default.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/duckdb_iteration_closure_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/duckdb_json_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/duckdb_negation_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/duckdb_plusplus_agg_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/duckdb_smoothed_winmove_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/duckdb_stop_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/duckdb_timeline_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/duckdb_tkp_grid_jax_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/duckdb_tkp_grid_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/duckdb_tkp_hop_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/duckdb_tkp_learn_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/duckdb_tkp_parity_neural_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/duckdb_tkp_parity_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/duckdb_tkp_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/equals_true_test.l: untyped
+parse/integration_tests/extract_clingo_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/factorial_test.l: untyped
+parse/integration_tests/flags_test.l: untyped
+parse/integration_tests/functor_annotations_test.l: untyped
+parse/integration_tests/functor_arg_update_test.l: untyped
+parse/integration_tests/functor_chain_test.l: untyped
+parse/integration_tests/functor_test.l: crash: UnboundLocalError
+parse/integration_tests/ground_psql_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/ground_test.l: untyped
+parse/integration_tests/if_then.l: untyped
+parse/integration_tests/import_tests/canada.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/import_tests/canada_psql_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/import_tests/canada_test.l: untyped
+parse/integration_tests/import_tests/functor_test.l: untyped
+parse/integration_tests/import_tests/modification_inside.l: untyped
+parse/integration_tests/import_tests/new_canada.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/import_tests/usa.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/in_expr_test.l: untyped
+parse/integration_tests/long_functor_test.l: untyped
+parse/integration_tests/manual_coloring_first_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/manual_coloring_second_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/manual_salesman.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/modification_inside.l: untyped
+parse/integration_tests/multi_body_aggregation.l: untyped
+parse/integration_tests/nested_combines_test.l: untyped
+parse/integration_tests/neural/neural_animal_fights.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/neural/neural_basic.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/neural/neural_bellman.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/neural/neural_const_keys.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/neural/neural_coordinate_use.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/neural/neural_counter.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/neural/neural_d.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/neural/neural_flow.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/neural/neural_flow_pairs.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/neural/neural_functional_macro.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/neural/neural_functor_walk.l: typed
+parse/integration_tests/neural/neural_game_of_life.l: typed raw=different shared=same phases=same recursive
+parse/integration_tests/neural/neural_hash_functions.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/neural/neural_heat.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/neural/neural_mlp.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/neural/neural_pagerank.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/neural/neural_static_hoist.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/neural/neural_stop.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/neural/neural_target_linear.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/neural/neural_xor.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/no_from_test.l: untyped
+parse/integration_tests/noinject_test.l: untyped
+parse/integration_tests/nontrivial_restof_test.l: untyped
+parse/integration_tests/operation_order_test.l: untyped
+parse/integration_tests/orderby_limit_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/outer_join.l: untyped
+parse/integration_tests/outer_join_combine.l: untyped
+parse/integration_tests/outer_join_disjunction.l: untyped
+parse/integration_tests/outer_join_some_value.l: untyped
+parse/integration_tests/outer_join_verbose.l: untyped
+parse/integration_tests/ppq_test.l: untyped
+parse/integration_tests/propositional_implication_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_arg_min_max_k_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_arg_min_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_argmax2_combine_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_argmin_list_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_bool_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_combine2_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_combine_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_explicit_typing_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_flow_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/psql_game_test.l: typed
+parse/integration_tests/psql_graph_coloring_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/psql_pair_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_plusplus_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_purchase2_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_purchase3_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_purchase_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_record_combine_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_recursion_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/psql_simple_structs_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_single_arg_min.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_structs_ground_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_udf_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/psql_win_move_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/psqld_empty_list_type_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/quote_escape_test.l: untyped
+parse/integration_tests/reachability_test.l: untyped
+parse/integration_tests/rec_cycle_test.l: untyped
+parse/integration_tests/rec_small_cycle_test.l: untyped
+parse/integration_tests/simple_functors_test.l: untyped
+parse/integration_tests/single_arg_min.l: untyped
+parse/integration_tests/socratic/closure_test.l: untyped
+parse/integration_tests/socratic/custom_shortest_path.l: typed raw=same shared=same phases=skipped: socratic recursive
+parse/integration_tests/socratic/duckdb_diamond_abc_test.l: typed raw=same shared=same phases=skipped: socratic recursive
+parse/integration_tests/socratic/duckdb_diamond_fixpoint_tc_test.l: typed raw=different shared=same phases=skipped: socratic recursive
+parse/integration_tests/socratic/duckdb_diamond_fixpoint_test.l: typed raw=different shared=same phases=skipped: socratic recursive
+parse/integration_tests/socratic/duckdb_diamond_stop_order_test.l: typed
+parse/integration_tests/socratic/duckdb_diamond_tc_test.l: error
+parse/integration_tests/socratic/duckdb_iteration_closure_test.l: typed raw=same shared=same phases=skipped: socratic recursive
+parse/integration_tests/socratic/duckdb_smoothed_winmove_test.l: typed raw=same shared=same phases=skipped: socratic recursive
+parse/integration_tests/socratic/duckdb_stop_test.l: typed raw=same shared=same phases=skipped: socratic recursive
+parse/integration_tests/socratic/psql_flow_test.l: typed raw=same shared=same phases=skipped: socratic recursive
+parse/integration_tests/socratic/psql_game_test.l: typed
+parse/integration_tests/socratic/psql_graph_coloring_test.l: typed raw=same shared=same phases=skipped: socratic recursive
+parse/integration_tests/socratic/psql_recursion_test.l: typed raw=same shared=same phases=skipped: socratic recursive
+parse/integration_tests/socratic/rec_cycle_test.l: error
+parse/integration_tests/socratic/rec_small_cycle_test.l: typed raw=different shared=different phases=skipped: socratic recursive
+parse/integration_tests/socratic/sqlite_deep_recursion_test.l: typed
+parse/integration_tests/socratic/sqlite_pagerank.l: typed
+parse/integration_tests/socratic/sqlite_reachability.l: typed raw=same shared=same phases=skipped: socratic recursive
+parse/integration_tests/socratic/sqlite_rec_depth.l: typed
+parse/integration_tests/socratic/sqlite_rec_functor.l: typed
+parse/integration_tests/socratic/sqlite_recursion.l: typed raw=same shared=same phases=skipped: socratic recursive
+parse/integration_tests/socratic/sqlite_winmove_test.l: typed raw=same shared=same phases=skipped: socratic recursive
+parse/integration_tests/socratic/ultra_short_cycle_test.l: error
+parse/integration_tests/sql_expr_test.l: untyped
+parse/integration_tests/sql_string_table_test.l: untyped
+parse/integration_tests/sqlite_array_sub_test.l: untyped
+parse/integration_tests/sqlite_array_test.l: untyped
+parse/integration_tests/sqlite_assignment_test.l: untyped
+parse/integration_tests/sqlite_combine_test.l: untyped
+parse/integration_tests/sqlite_composite_test.l: untyped
+parse/integration_tests/sqlite_deep_recursion_test.l: untyped
+parse/integration_tests/sqlite_element_test.l: untyped
+parse/integration_tests/sqlite_file_test.l: untyped
+parse/integration_tests/sqlite_flat_recursion_test.l: untyped
+parse/integration_tests/sqlite_funcs_test.l: untyped
+parse/integration_tests/sqlite_functor_over_constant_test.l: untyped
+parse/integration_tests/sqlite_functors_test.l: untyped
+parse/integration_tests/sqlite_groupby_test.l: untyped
+parse/integration_tests/sqlite_in_expr_test.l: untyped
+parse/integration_tests/sqlite_is_test.l: untyped
+parse/integration_tests/sqlite_math_test.l: untyped
+parse/integration_tests/sqlite_nil_test.l: untyped
+parse/integration_tests/sqlite_pagerank.l: untyped
+parse/integration_tests/sqlite_reachability.l: untyped
+parse/integration_tests/sqlite_rec_depth.l: untyped
+parse/integration_tests/sqlite_rec_functor.l: untyped
+parse/integration_tests/sqlite_record_assembler.l: untyped
+parse/integration_tests/sqlite_records_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/sqlite_recursion.l: untyped
+parse/integration_tests/sqlite_shortest_path_test.l: typed raw=same shared=same phases=same recursive
+parse/integration_tests/sqlite_subquery_test.l: untyped
+parse/integration_tests/sqlite_test.l: untyped
+parse/integration_tests/sqlite_unwrapping_test.l: untyped
+parse/integration_tests/sqlite_winmove_test.l: untyped
+parse/integration_tests/strategic_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/string_screening_test.l: typed raw=same shared=same phases=same plain
+parse/integration_tests/sub_if_test.l: untyped
+parse/integration_tests/testrun_csv_test.l: untyped
+parse/integration_tests/udf_test.l: untyped
+parse/integration_tests/ultra_short_cycle_test.l: untyped
+parse/integration_tests/unary_test.l: untyped
+parse/integration_tests/unification_priority_test.l: untyped
+parse/integration_tests/unnest_order_test.l: untyped
+parse/integration_tests/with_test.l: untyped
+parse/lib/closure.l: typed raw=same shared=same phases=same plain
+parse/lib/random.l: typed raw=same shared=same phases=same plain
+parse/lib/reachability.l: typed raw=same shared=same phases=same plain
+parse/type_inference/research/integration_tests/typing_aggregation_test.l: typed raw=same shared=same phases=same plain
+parse/type_inference/research/integration_tests/typing_basic_test.l: typed raw=same shared=same phases=same plain
+parse/type_inference/research/integration_tests/typing_combine2_test.l: typed raw=same shared=same phases=same plain
+parse/type_inference/research/integration_tests/typing_combines_test.l: typed raw=same shared=same phases=same plain
+parse/type_inference/research/integration_tests/typing_heritage_error_demo.l: type_error raw=both fail shared=both fail phases=both fail plain
+parse/type_inference/research/integration_tests/typing_kitchensync_test.l: typed raw=same shared=same phases=same plain
+parse/type_inference/research/integration_tests/typing_lists_test.l: typed raw=same shared=same phases=same plain
+parse/type_inference/research/integration_tests/typing_nested_test.l: typed raw=same shared=same phases=same plain
+parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l: typed raw=same shared=same phases=same recursive
+quirks/distinct_mixed_first_plain.l: error
+quirks/fun_operators.l: typed raw=same shared=same phases=same plain
+quirks/head_aggregated_fields.l: typed raw=same shared=same phases=same plain
+quirks/head_aggregating_value.l: crash: KeyError
+quirks/head_denotations.l: error
+quirks/head_order_by_fact.l: error
+quirks/head_value.l: typed raw=same shared=same phases=same plain
+quirks/if_then_else.l: typed raw=same shared=same phases=same plain
+quirks/lex_backtick_names.l: type_error raw=both fail shared=both fail phases=both fail plain
+quirks/lex_block_comment_joins.l: typed raw=same shared=same phases=same plain
+quirks/lex_double_quote_raw.l: typed raw=same shared=same phases=same plain
+quirks/lex_hash_comment_keeps_newline.l: typed raw=same shared=same phases=same plain
+quirks/lex_outer_parens.l: typed raw=same shared=same phases=same plain
+quirks/lex_semicolon_in_string.l: typed raw=same shared=same phases=same plain
+quirks/lex_single_quote_continuation.l: typed raw=same shared=same phases=same plain
+<unknown>:1: SyntaxWarning: invalid escape sequence '\q'
+quirks/lex_single_quote_escapes.l: typed raw=same shared=same phases=same plain
+quirks/lex_triple_quote.l: typed raw=same shared=same phases=same plain
+quirks/lex_unicode_text.l: typed raw=same shared=same phases=same plain
+quirks/lit_lists.l: type_error raw=both fail shared=both fail phases=both fail plain
+quirks/lit_numbers.l: typed raw=same shared=same phases=same plain
+quirks/lit_records.l: typed raw=same shared=same phases=same plain
+quirks/lit_unary_minus.l: typed raw=same shared=same phases=same plain
+quirks/name_dotted_and_braced.l: typed raw=same shared=same phases=same plain
+quirks/name_lowercase_head.l: typed raw=same shared=same phases=same plain
+quirks/name_minus_prefix.l: typed raw=same shared=same phases=same plain
+quirks/op_and_or_expression.l: typed raw=same shared=same phases=same plain
+quirks/op_and_or_proposition.l: typed raw=same shared=same phases=same plain
+quirks/op_comparisons.l: typed raw=same shared=same phases=same plain
+quirks/op_deep_nesting.l: typed raw=same shared=same phases=same plain
+quirks/op_in.l: typed raw=same shared=same phases=same plain
+quirks/op_long_chain.l: typed raw=same shared=same phases=same plain
+quirks/op_precedence.l: typed raw=same shared=same phases=same plain
+quirks/op_tilde_type.l: typed raw=same shared=same phases=same plain
+quirks/rec_rest_of.l: typed raw=same shared=same phases=same plain
+quirks/rec_shorthand_field.l: typed raw=same shared=same phases=same plain
+quirks/rw_dnf.l: typed raw=same shared=same phases=same plain
+quirks/rw_dnf_inside_combine.l: typed raw=same shared=same phases=same plain
+quirks/rw_function.l: typed raw=same shared=same phases=same plain
+quirks/rw_functor.l: crash: KeyError
+quirks/rw_implication.l: typed raw=same shared=same phases=same plain
+quirks/rw_multi_body_aggregation.l: typed raw=same shared=same phases=same plain
+quirks/rw_negation.l: typed raw=same shared=same phases=same plain
+quirks/stmt_empty.l: typed raw=same shared=same phases=same plain
+quirks/stmt_only_comments.l: crash: UnboundLocalError
+quirks/sub_array.l: crash: KeyError
+quirks/sub_field_access.l: typed raw=same shared=same phases=same plain
+quirks/sub_newline.l: typed raw=same shared=same phases=same plain
+
+    3  - | ref | crash: KeyError 
+    2  - | ref | crash: UnboundLocalError 
+    6  - | ref | error 
+    2  - | ref | typed failed: FunctorError: Failed to eliminate recursion of BestMove.
+    1  - | ref | typed failed: FunctorError: Failed to eliminate recursion of Closure.
+    3  - | ref | typed failed: FunctorError: Failed to eliminate recursion of N.
+    1  - | ref | typed failed: FunctorError: Failed to eliminate recursion of PageRank.
+    1  - | ref | typed failed: FunctorError: Failed to eliminate recursion of Walk.
+    1  - | ref | typed failed: RuleCompileException: Either all rules of a predicate must be distinct denoted or none. Predicate Num violates it.
+  106  - | ref | untyped 
+    3  plain | phases | both fail
+  159  plain | phases | same
+    3  plain | raw | both fail
+  159  plain | raw | same
+    3  plain | shared | both fail
+  159  plain | shared | same
+   48  recursive | phases | same
+    1  recursive | phases | skipped: depth 0
+   14  recursive | phases | skipped: socratic
+    6  recursive | raw | different
+   57  recursive | raw | same
+    1  recursive | shared | different
+   62  recursive | shared | same

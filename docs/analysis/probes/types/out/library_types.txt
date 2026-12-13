@@ -1,0 +1,26 @@
+logicarecord893574736  {}
+     RecordAsJson: r
+     UnsafeToUseUniqueNumber: {}
+     UniqueNumber: {}
+logicarecord481217614  {r: {}}
+     RecordAsJson: {r:}
+logicarecord383307722  {a: Time}
+     Epoch: {a:}
+logicarecord519939597  {args: [Str], predicate: Str}
+     Clingo: {predicate: Str, args: [Str]}
+     CompileClingo: {predicate: Str, args: [Str]}
+logicarecord943788025  {model: [{args: [Str], predicate: Str}], model_id: Num}
+     Clingo: {model_id: Num, model: [{predicate: Str, args: [Str]}]}
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+
+keys of required_type_definitions: ['{r: {}}', '{a: Time}', '{args: [Str], predicate: Str}', '{model: [{args: [Str], predicate: Str}], model_id: Num}']

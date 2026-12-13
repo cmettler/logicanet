@@ -1,0 +1,6 @@
+typed programs: 327
+D2/D5 conflict inside an accepted type: 0
+D3 defines a predicate named like a built-in: 1
+    parse/integration_tests/socratic/sqlite_rec_depth.l.json (Num)
+D12 a rule with fewer fields than the signature: 1
+    parse/integration_tests/socratic/sqlite_rec_depth.l.json (Num)

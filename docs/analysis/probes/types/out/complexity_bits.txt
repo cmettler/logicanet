@@ -1,0 +1,10 @@
+<unknown>:1: SyntaxWarning: invalid escape sequence '\q'
+typed programs: 231; complexities over 2^63: 0; over 2^31: 0
+    29 bits  parse/integration_tests/psql_flow_test.l                     max at @Ground (166 predicates)
+    16 bits  parse/integration_tests/duckdb_smoothed_winmove_test.l       max at @Make (97 predicates)
+    13 bits  parse/integration_tests/psql_graph_coloring_test.l           max at @Ground (95 predicates)
+    12 bits  parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l max at @Make (52 predicates)
+    12 bits  parse/integration_tests/psql_game_test.l                     max at @Make (92 predicates)
+    10 bits  parse/integration_tests/neural/neural_flow_pairs.l           max at @Make (87 predicates)
+    10 bits  parse/examples/scripts/reachability_use.l                    max at @Ground (128 predicates)
+     9 bits  parse/lib/reachability.l                                     max at @Ground (79 predicates)

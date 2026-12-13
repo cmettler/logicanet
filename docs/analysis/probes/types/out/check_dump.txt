@@ -1,0 +1,14 @@
+       8  compile_error
+       5  crash
+     327  library standard
+    1101  machinery rules by name
+     166  member rules
+      74  recursive programs
+    5086  rules
+    1206  rules under by_origin
+       7  type_error
+     327  typed
+       4  untyped
+phases: {'template': 333, 'step': 316, 'final': 291, 'portal': 128, 'copyN': 7, 'levelN': 131}
+programs where by_origin holds fewer rules than there are machinery heads: 0
+size of the dump: 33.9 MiB

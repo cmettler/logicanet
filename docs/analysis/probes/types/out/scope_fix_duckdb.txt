@@ -1,0 +1,17 @@
+<unknown>:1: SyntaxWarning: invalid escape sequence '\q'
+parse/examples/graph/common_ancestors.l: node types differ in ['@Ground', '@Iteration']
+parse/examples/graph/tgdk/sg_tree7.l: node types differ in ['@Ground', '@Iteration']
+parse/examples/graph/tgdk/tc_g1k.l: node types differ in ['@Ground', '@Iteration']
+parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l: node types differ in ['@Ground', '@Iteration']
+parse/integration_tests/duckdb_diamond_fixpoint_test.l: node types differ in ['@Ground', '@Iteration']
+parse/integration_tests/duckdb_diamond_stop_order_test.l: node types differ in ['@Ground', '@Iteration']
+parse/integration_tests/duckdb_diamond_tc_test.l: node types differ in ['@Ground', '@Iteration']
+parse/integration_tests/duckdb_stop_test.l: node types differ in ['@Ground', '@Iteration']
+parse/integration_tests/neural/neural_stop.l: node types differ in ['@Ground', '@Iteration']
+parse/integration_tests/socratic/duckdb_diamond_stop_order_test.l: node types differ in ['@Ground', '@Iteration']
+parse/integration_tests/socratic/duckdb_stop_test.l: node types differ in ['@Ground', '@Iteration']
+   17  not typed
+    3  programs with a third sibling aggregation reusing a local name
+    7  type error both
+  316  typed, identical
+   11  typed, node types differ

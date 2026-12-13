@@ -1,0 +1,2 @@
+<unknown>:1: SyntaxWarning: invalid escape sequence '\q'
+{'typed': 327, 'library standard': 327, 'type_error': 7, 'library -': 24, 'crash': 5, 'compile_error': 8, 'untyped': 4}
