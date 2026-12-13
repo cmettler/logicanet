@@ -23,8 +23,12 @@ removed. Points still open are marked **Open** there and listed below; the user'
 - Analysed at commit `dd47d3089332cceaec2168a5497b08e6386d307a` (2026-12-07, "Enable stand-alone Logica
   compilation"). Cite source as `file:line` at that commit; if the reference moves, record the new commit here.
 - Golden tests: `D:\repos\logica\integration_tests\` (145 `.l` programs, 140 expected outputs; ~50 are
-  `duckdb_*`). Run the reference with Python 3.12 + duckdb 1.5.2 from `D:\repos\logica`, e.g.
-  `python logica.py <file.l> print <Pred>` (SQL) or `run` (execute).
+  `duckdb_*`). The reference runs on Python 3.12 + duckdb 1.5.2, but **`logica.py` does not start on Windows**
+  (`tools/proposition_repl.py` imports `readline`). Use the driver
+  `docs/analysis/probes/compiler/run_patched.py <file.l> <Pred>`: it stubs `readline`, compiles, runs the plan
+  through Concertina on DuckDB, and redirects the `/tmp/logical_stop_*` stop files next to itself. Delete stale
+  stop files between runs: the reference never does, and a second run of the same plan gives wrong results
+  (report 03 §6).
 - When copying code or text from Logica, keep its Apache-2.0 license header (brief: "Preserve the original
   license header when copying runtime code").
 
@@ -90,6 +94,13 @@ Record each with its date.
   aggregation or negation inside recursion), Feldera and its `dbsp` crate (the Rust reference) may be cloned
   for study, DbspNet enhanced, and the changes offered upstream. That work belongs to the DbspNet projects, not
   to this repository; Logicanet supplies the IR and the lowering to DbspNet's `LogicalPlan`.
+
+## How we work
+
+- Agents that analyse the Logica source run on the Fable model at high effort; other agent work runs on Opus at
+  extra-high effort (the user's instruction for the analysis phase, 2026-12-13).
+- Agents write reports to the session scratchpad, which is temporary: copy finished reports and their probe
+  scripts into `docs/analysis/` (probes under `docs/analysis/probes/`) before they are lost.
 
 ## This machine
 
