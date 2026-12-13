@@ -53,8 +53,9 @@ removed. Points still open are marked **Open** there and listed below; the user'
 
 ## State (2026-12-13)
 
-Analysis phase: no code yet. Reports from the analysis are being collected in `docs/analysis/`; the synthesis
-and the questions for the user follow once all are in.
+Analysis done, no code yet. Reports 00–07 and `docs/analysis/synthesis.md` are complete; the synthesis ends
+with the questions for the user. Next: record the answers below, then start with the parser (faithful port
+plus AST JSON differential tests, see synthesis §7).
 
 ## Open questions
 
@@ -67,7 +68,13 @@ To be completed from the synthesis. Known already:
 
 ## Decisions
 
-(none yet — record each with its date)
+Record each with its date.
+
+- 2026-12-13 — **DbspNet may be extended for Logica.** Where Logica needs more recursion support than DbspNet
+  has (report 07: today one linear, set-semantic relation per recursive CTE; no mutual recursion, no
+  aggregation or negation inside recursion), Feldera and its `dbsp` crate (the Rust reference) may be cloned
+  for study, DbspNet enhanced, and the changes offered upstream. That work belongs to the DbspNet projects, not
+  to this repository; Logicanet supplies the IR and the lowering to DbspNet's `LogicalPlan`.
 
 ## This machine
 

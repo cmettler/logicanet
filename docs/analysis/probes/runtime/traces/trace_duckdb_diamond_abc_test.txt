@@ -1,0 +1,125 @@
+Could not import IPython in Concertina.
+=== iterations:
+   A_diamond_iter {'predicates': ['A_diamond', 'B_diamond', 'C_diamond'], 'repetitions': 10, 'stop_signal': None, 'stop_cadence': None, 'mode': 'diamond'}
+=== table_to_export_map keys: ['B_portal', 'C_diamond', 'A_portal', 'B_diamond', 'C_portal', 'A_diamond', 'Test']
+=== dependency_edges: [('A_portal', 'B_diamond'), ('B_portal', 'C_diamond'), ('C_diamond', 'Test'), ('C_portal', 'A_diamond')]
+=== data_dependency_edges: []
+=== 35 runner calls (each call may hold several ;-separated statements):
+--- call #1 final=False len=957
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+--- call #2 final=False len=144
+CREATE OR REPLACE TABLE logica_home.A_portal AS SELECT
+  0 AS logica_value
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+--- call #3 final=False len=144
+CREATE OR REPLACE TABLE logica_home.B_portal AS SELECT
+  0 AS logica_value
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+--- call #4 final=False len=144
+CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT
+  0 AS logica_value
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+--- call #5 final=False len=410
+CREATE OR REPLACE TABLE logica_home.A_portal AS WITH t_0_A_MultBodyAggAux_f1 AS (SELECT * FROM (
+  
+    SELECT
+      ((C_portal.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_portal AS C_portal
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  MAX(A_MultBodyAggAux_f1.logica_value) AS logica_value
+FROM
+  t_0_A_MultBodyAggAux_f1 AS A_MultBodyAggAux_f1;
+--- call #6 final=False len=150
+CREATE OR REPLACE TABLE logica_home.B_portal AS SELECT
+  MAX(((A_portal.logica_value) + (1))) AS logica_value
+FROM
+  logica_home.A_portal AS A_portal;
+--- call #7 final=False len=150
+CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT
+  MAX(((B_portal.logica_value) + (1))) AS logica_value
+FROM
+  logica_home.B_portal AS B_portal;
+--- call #8 final=False len=410  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.A_portal AS WITH t_0_A_MultBodyAggAux_f1 AS (SELECT * FROM (]
+--- call #9 final=False len=150  == same text as call #6  [CREATE OR REPLACE TABLE logica_home.B_portal AS SELECT]
+--- call #10 final=False len=150  == same text as call #7  [CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT]
+--- call #11 final=False len=410  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.A_portal AS WITH t_0_A_MultBodyAggAux_f1 AS (SELECT * FROM (]
+--- call #12 final=False len=150  == same text as call #6  [CREATE OR REPLACE TABLE logica_home.B_portal AS SELECT]
+--- call #13 final=False len=150  == same text as call #7  [CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT]
+--- call #14 final=False len=410  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.A_portal AS WITH t_0_A_MultBodyAggAux_f1 AS (SELECT * FROM (]
+--- call #15 final=False len=150  == same text as call #6  [CREATE OR REPLACE TABLE logica_home.B_portal AS SELECT]
+--- call #16 final=False len=150  == same text as call #7  [CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT]
+--- call #17 final=False len=410  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.A_portal AS WITH t_0_A_MultBodyAggAux_f1 AS (SELECT * FROM (]
+--- call #18 final=False len=150  == same text as call #6  [CREATE OR REPLACE TABLE logica_home.B_portal AS SELECT]
+--- call #19 final=False len=150  == same text as call #7  [CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT]
+--- call #20 final=False len=410  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.A_portal AS WITH t_0_A_MultBodyAggAux_f1 AS (SELECT * FROM (]
+--- call #21 final=False len=150  == same text as call #6  [CREATE OR REPLACE TABLE logica_home.B_portal AS SELECT]
+--- call #22 final=False len=150  == same text as call #7  [CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT]
+--- call #23 final=False len=410  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.A_portal AS WITH t_0_A_MultBodyAggAux_f1 AS (SELECT * FROM (]
+--- call #24 final=False len=150  == same text as call #6  [CREATE OR REPLACE TABLE logica_home.B_portal AS SELECT]
+--- call #25 final=False len=150  == same text as call #7  [CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT]
+--- call #26 final=False len=410  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.A_portal AS WITH t_0_A_MultBodyAggAux_f1 AS (SELECT * FROM (]
+--- call #27 final=False len=150  == same text as call #6  [CREATE OR REPLACE TABLE logica_home.B_portal AS SELECT]
+--- call #28 final=False len=150  == same text as call #7  [CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT]
+--- call #29 final=False len=410  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.A_portal AS WITH t_0_A_MultBodyAggAux_f1 AS (SELECT * FROM (]
+--- call #30 final=False len=150  == same text as call #6  [CREATE OR REPLACE TABLE logica_home.B_portal AS SELECT]
+--- call #31 final=False len=150  == same text as call #7  [CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT]
+--- call #32 final=False len=410  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.A_portal AS WITH t_0_A_MultBodyAggAux_f1 AS (SELECT * FROM (]
+--- call #33 final=False len=150  == same text as call #6  [CREATE OR REPLACE TABLE logica_home.B_portal AS SELECT]
+--- call #34 final=False len=150  == same text as call #7  [CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT]
+--- call #35 final=True len=438
+WITH t_1_A_MultBodyAggAux_f4 AS (SELECT * FROM (
+  
+    SELECT
+      ((C_diamond.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_portal AS C_diamond
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_A AS (SELECT
+  MAX(A_MultBodyAggAux_f4.logica_value) AS logica_value
+FROM
+  t_1_A_MultBodyAggAux_f4 AS A_MultBodyAggAux_f4)
+SELECT
+  MAX(A.logica_value) AS logica_value
+FROM
+  t_0_A AS A
+=== RESULT
+['logica_value']
+(30,)

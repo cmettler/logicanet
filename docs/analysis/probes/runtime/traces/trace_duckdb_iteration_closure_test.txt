@@ -1,0 +1,230 @@
+Could not import IPython in Concertina.
+=== iterations:
+   A {'predicates': ['A_ifr4', 'B_ifr4', 'C_ifr4', 'A_ifr5', 'B_ifr5', 'C_ifr5'], 'repetitions': 14, 'stop_signal': None, 'stop_cadence': None, 'mode': None}
+=== table_to_export_map keys: ['A_ifr0', 'B_ifr1', 'C_ifr2', 'A_ifr3', 'B_ifr4', 'C_ifr5', 'A', 'A_ifr2', 'B_ifr3', 'C_ifr4', 'A_ifr5', 'A_ifr1', 'B_ifr2', 'C_ifr3', 'A_ifr4', 'B_ifr5', 'Test']
+=== dependency_edges: [('A', 'Test'), ('A_ifr0', 'B_ifr1'), ('A_ifr1', 'B_ifr2'), ('A_ifr2', 'B_ifr3'), ('A_ifr3', 'B_ifr4'), ('A_ifr4', 'B_ifr5'), ('B_ifr1', 'C_ifr2'), ('B_ifr2', 'C_ifr3'), ('B_ifr3', 'C_ifr4'), ('B_ifr4', 'C_ifr5'), ('C_ifr2', 'A_ifr3'), ('C_ifr3', 'A_ifr4'), ('C_ifr4', 'A_ifr5'), ('C_ifr5', 'A')]
+=== data_dependency_edges: []
+=== 96 runner calls (each call may hold several ;-separated statements):
+--- call #1 final=False len=957
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+--- call #2 final=False len=128
+CREATE OR REPLACE TABLE logica_home.A_ifr0 AS SELECT * FROM (
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+--- call #3 final=False len=128
+CREATE OR REPLACE TABLE logica_home.A_ifr1 AS SELECT * FROM (
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+--- call #4 final=False len=128
+CREATE OR REPLACE TABLE logica_home.A_ifr2 AS SELECT * FROM (
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+--- call #5 final=False len=137
+CREATE OR REPLACE TABLE logica_home.B_ifr1 AS SELECT
+  ((A_ifr0.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.A_ifr0 AS A_ifr0;
+--- call #6 final=False len=137
+CREATE OR REPLACE TABLE logica_home.B_ifr2 AS SELECT
+  ((A_ifr1.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.A_ifr1 AS A_ifr1;
+--- call #7 final=False len=137
+CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT
+  ((A_ifr2.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.A_ifr2 AS A_ifr2;
+--- call #8 final=False len=137
+CREATE OR REPLACE TABLE logica_home.C_ifr2 AS SELECT
+  ((B_ifr1.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.B_ifr1 AS B_ifr1;
+--- call #9 final=False len=137
+CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT
+  ((B_ifr2.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.B_ifr2 AS B_ifr2;
+--- call #10 final=False len=251
+CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (
+  
+    SELECT
+      ((C_ifr2.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_ifr2 AS C_ifr2
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+--- call #11 final=False len=251
+CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (
+  
+    SELECT
+      ((C_ifr3.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_ifr3 AS C_ifr3
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+--- call #12 final=False len=137
+CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT
+  ((A_ifr3.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.A_ifr3 AS A_ifr3;
+--- call #13 final=False len=137
+CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT
+  ((B_ifr3.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.B_ifr3 AS B_ifr3;
+--- call #14 final=False len=251
+CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (
+  
+    SELECT
+      ((C_ifr4.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_ifr4 AS C_ifr4
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+--- call #15 final=False len=137
+CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT
+  ((A_ifr4.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.A_ifr4 AS A_ifr4;
+--- call #16 final=False len=137
+CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT
+  ((B_ifr4.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.B_ifr4 AS B_ifr4;
+--- call #17 final=False len=251  == same text as call #11  [CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (]
+--- call #18 final=False len=137  == same text as call #12  [CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT]
+--- call #19 final=False len=137  == same text as call #13  [CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT]
+--- call #20 final=False len=251  == same text as call #14  [CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (]
+--- call #21 final=False len=137  == same text as call #15  [CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT]
+--- call #22 final=False len=137  == same text as call #16  [CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT]
+--- call #23 final=False len=251  == same text as call #11  [CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (]
+--- call #24 final=False len=137  == same text as call #12  [CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT]
+--- call #25 final=False len=137  == same text as call #13  [CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT]
+--- call #26 final=False len=251  == same text as call #14  [CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (]
+--- call #27 final=False len=137  == same text as call #15  [CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT]
+--- call #28 final=False len=137  == same text as call #16  [CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT]
+--- call #29 final=False len=251  == same text as call #11  [CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (]
+--- call #30 final=False len=137  == same text as call #12  [CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT]
+--- call #31 final=False len=137  == same text as call #13  [CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT]
+--- call #32 final=False len=251  == same text as call #14  [CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (]
+--- call #33 final=False len=137  == same text as call #15  [CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT]
+--- call #34 final=False len=137  == same text as call #16  [CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT]
+--- call #35 final=False len=251  == same text as call #11  [CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (]
+--- call #36 final=False len=137  == same text as call #12  [CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT]
+--- call #37 final=False len=137  == same text as call #13  [CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT]
+--- call #38 final=False len=251  == same text as call #14  [CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (]
+--- call #39 final=False len=137  == same text as call #15  [CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT]
+--- call #40 final=False len=137  == same text as call #16  [CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT]
+--- call #41 final=False len=251  == same text as call #11  [CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (]
+--- call #42 final=False len=137  == same text as call #12  [CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT]
+--- call #43 final=False len=137  == same text as call #13  [CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT]
+--- call #44 final=False len=251  == same text as call #14  [CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (]
+--- call #45 final=False len=137  == same text as call #15  [CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT]
+--- call #46 final=False len=137  == same text as call #16  [CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT]
+--- call #47 final=False len=251  == same text as call #11  [CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (]
+--- call #48 final=False len=137  == same text as call #12  [CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT]
+--- call #49 final=False len=137  == same text as call #13  [CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT]
+--- call #50 final=False len=251  == same text as call #14  [CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (]
+--- call #51 final=False len=137  == same text as call #15  [CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT]
+--- call #52 final=False len=137  == same text as call #16  [CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT]
+--- call #53 final=False len=251  == same text as call #11  [CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (]
+--- call #54 final=False len=137  == same text as call #12  [CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT]
+--- call #55 final=False len=137  == same text as call #13  [CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT]
+--- call #56 final=False len=251  == same text as call #14  [CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (]
+--- call #57 final=False len=137  == same text as call #15  [CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT]
+--- call #58 final=False len=137  == same text as call #16  [CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT]
+--- call #59 final=False len=251  == same text as call #11  [CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (]
+--- call #60 final=False len=137  == same text as call #12  [CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT]
+--- call #61 final=False len=137  == same text as call #13  [CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT]
+--- call #62 final=False len=251  == same text as call #14  [CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (]
+--- call #63 final=False len=137  == same text as call #15  [CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT]
+--- call #64 final=False len=137  == same text as call #16  [CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT]
+--- call #65 final=False len=251  == same text as call #11  [CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (]
+--- call #66 final=False len=137  == same text as call #12  [CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT]
+--- call #67 final=False len=137  == same text as call #13  [CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT]
+--- call #68 final=False len=251  == same text as call #14  [CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (]
+--- call #69 final=False len=137  == same text as call #15  [CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT]
+--- call #70 final=False len=137  == same text as call #16  [CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT]
+--- call #71 final=False len=251  == same text as call #11  [CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (]
+--- call #72 final=False len=137  == same text as call #12  [CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT]
+--- call #73 final=False len=137  == same text as call #13  [CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT]
+--- call #74 final=False len=251  == same text as call #14  [CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (]
+--- call #75 final=False len=137  == same text as call #15  [CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT]
+--- call #76 final=False len=137  == same text as call #16  [CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT]
+--- call #77 final=False len=251  == same text as call #11  [CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (]
+--- call #78 final=False len=137  == same text as call #12  [CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT]
+--- call #79 final=False len=137  == same text as call #13  [CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT]
+--- call #80 final=False len=251  == same text as call #14  [CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (]
+--- call #81 final=False len=137  == same text as call #15  [CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT]
+--- call #82 final=False len=137  == same text as call #16  [CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT]
+--- call #83 final=False len=251  == same text as call #11  [CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (]
+--- call #84 final=False len=137  == same text as call #12  [CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT]
+--- call #85 final=False len=137  == same text as call #13  [CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT]
+--- call #86 final=False len=251  == same text as call #14  [CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (]
+--- call #87 final=False len=137  == same text as call #15  [CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT]
+--- call #88 final=False len=137  == same text as call #16  [CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT]
+--- call #89 final=False len=251  == same text as call #11  [CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (]
+--- call #90 final=False len=137  == same text as call #12  [CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT]
+--- call #91 final=False len=137  == same text as call #13  [CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT]
+--- call #92 final=False len=251  == same text as call #14  [CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (]
+--- call #93 final=False len=137  == same text as call #15  [CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT]
+--- call #94 final=False len=137  == same text as call #16  [CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT]
+--- call #95 final=False len=246
+CREATE OR REPLACE TABLE logica_home.A AS SELECT * FROM (
+  
+    SELECT
+      ((C_ifr5.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_ifr3 AS C_ifr5
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+--- call #96 final=True len=70
+SELECT
+  MAX(A.logica_value) AS logica_value
+FROM
+  logica_home.A AS A
+=== RESULT
+['logica_value']
+(30,)

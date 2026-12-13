@@ -1,0 +1,11 @@
+import sys; sys.path.insert(0, r"<scratchpad>\rec")
+from h import case
+case("Q1 table macro over query(<string expr>) = bind_replace substitute", "CREATE MACRO lg(prog, pred) AS TABLE SELECT * FROM query(concat('WITH RECURSIVE ', pred, '(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM ', pred, ' WHERE n < ', prog, ') SELECT * FROM ', pred)); SELECT count(*) FROM lg(5, 'p');", cmp15=True)
+case("Q2 macro args from variable", "SET VARIABLE d = 7; CREATE MACRO lg(prog) AS TABLE SELECT * FROM query('SELECT ' || prog || ' AS x'); SELECT * FROM lg(getvariable('d'));")
+case("Q3 macro args from lateral column (expected refusal)", "CREATE MACRO lg(prog) AS TABLE SELECT * FROM query('SELECT ' || prog || ' AS x'); SELECT * FROM (VALUES (1),(2)) v(a), lg(a);")
+# memory behaviour
+case("MEM1 UNION ALL 30M rows total, streaming count under 200MB limit", "SET memory_limit='200MB'; SET threads=4; WITH RECURSIVE t(i, x) AS (SELECT 0, range FROM range(1000000) UNION ALL SELECT i+1, x FROM t WHERE i < 29) SELECT count(*) FROM t;", timeout=120, cmp15=False)
+case("MEM2 UNION (dedup HT of all rows) 30M distinct rows under 200MB limit", "SET memory_limit='200MB'; SET threads=4; SET temp_directory='<scratchpad>/rec/tmp'; WITH RECURSIVE t(i, x) AS (SELECT 0, range FROM range(1000000) UNION SELECT i+1, x FROM t WHERE i < 29) SELECT count(*) FROM t;", timeout=180, cmp15=False)
+case("MEM2b same with 2GB limit (timing reference)", "SET memory_limit='2GB'; SET threads=4; WITH RECURSIVE t(i, x) AS (SELECT 0, range FROM range(1000000) UNION SELECT i+1, x FROM t WHERE i < 29) SELECT count(*) FROM t;", timeout=180, cmp15=False)
+case("MEM3 UNION ALL + recurring ref (accumulates all rows) under 200MB", "SET memory_limit='200MB'; SET threads=4; SET temp_directory='<scratchpad>/rec/tmp'; WITH RECURSIVE t(i, x) AS (SELECT 0, range FROM range(1000000) UNION ALL SELECT i+1, x FROM t WHERE i < 29 AND (i > 1000 OR NOT EXISTS (SELECT 1 FROM recurring.t r WHERE r.i = -1))) SELECT count(*) FROM t;", timeout=180, cmp15=False)
+case("MEM4 USING KEY UNION 1M keys x 30 epochs under 200MB", "SET memory_limit='200MB'; SET threads=4; WITH RECURSIVE t(k, v) USING KEY (k, min(v)) AS (SELECT range, 100 FROM range(1000000) UNION SELECT k, v-1 FROM t WHERE v > 70) SELECT count(*), sum(v) FROM t;", timeout=180, cmp15=False)

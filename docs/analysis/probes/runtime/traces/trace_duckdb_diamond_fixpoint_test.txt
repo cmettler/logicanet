@@ -1,0 +1,177 @@
+Could not import IPython in Concertina.
+=== iterations:
+   N_diamond_iter {'predicates': ['N_before', 'N_diamond', 'N_fixpoint'], 'repetitions': 1000000000, 'stop_signal': '<scratchpad>/work/logical_stop_1797170544347855_N_fixpoint.json', 'stop_cadence': None, 'mode': 'diamond'}
+=== table_to_export_map keys: ['N_portal', 'N_diamond', 'N_before', 'N_fixpoint', 'Test']
+=== dependency_edges: [('N_before', 'N_fixpoint'), ('N_diamond', 'N_fixpoint'), ('N_diamond', 'Test'), ('N_portal', 'N_before'), ('N_portal', 'N_diamond')]
+=== data_dependency_edges: []
+=== 41 runner calls (each call may hold several ;-separated statements):
+--- call #1 final=False len=1296
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord600342109
+drop type if exists logicarecord600342109 cascade; create type logicarecord600342109 as struct(col0 double);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord489220187
+drop type if exists logicarecord489220187 cascade; create type logicarecord489220187 as struct(arg logicarecord600342109, value logicarecord600342109);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+--- call #2 final=False len=136
+CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT
+  0 AS col0
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+--- call #3 final=False len=108
+CREATE OR REPLACE TABLE logica_home.N_before AS SELECT
+  N_portal.*
+FROM
+  logica_home.N_portal AS N_portal;
+-- [HOST] after N_before (iteration #1): read stop file logical_stop_1797170544347855_N_fixpoint.json -> None => stop=False
+--- call #4 final=False len=272
+CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (
+  
+    SELECT
+      ((N_portal.col0) + (1)) AS col0
+    FROM
+      logica_home.N_portal AS N_portal
+    WHERE
+      (N_portal.col0 < 10)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- [HOST] after N_diamond (iteration #1): read stop file logical_stop_1797170544347855_N_fixpoint.json -> None => stop=False
+--- call #5 final=False len=959
+CREATE OR REPLACE TABLE logica_home.N_fixpoint AS SELECT
+  E'yes' AS atom
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  ((SELECT
+    ARRAY_AGG((CASE WHEN x_7.unnested_pod = 0 THEN {arg: N_before, value: N_before} ELSE NULL END).value order by (CASE WHEN x_7.unnested_pod = 0 THEN {arg: N_before, value: N_before} ELSE NULL END).arg) AS logica_value
+  FROM
+    logica_home.N_before AS N_before, (select unnest([0]::double[]) as unnested_pod) as x_7) = (SELECT
+    ARRAY_AGG((CASE WHEN x_21.unnested_pod = 0 THEN {arg: N_diamond, value: N_diamond} ELSE NULL END).value order by (CASE WHEN x_21.unnested_pod = 0 THEN {arg: N_diamond, value: N_diamond} ELSE NULL END).arg) AS logica_value
+  FROM
+    logica_home.N_portal AS N_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21));COPY logica_home.N_fixpoint TO '<scratchpad>/work/logical_stop_1797170544347855_N_fixpoint.json';
+-- [HOST] after N_fixpoint (iteration #1): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #6 final=False len=108  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.N_before AS SELECT]
+-- [HOST] after N_before (iteration #2): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #7 final=False len=272  == same text as call #4  [CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (]
+-- [HOST] after N_diamond (iteration #2): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #8 final=False len=959  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.N_fixpoint AS SELECT | logica_home.N_portal AS N_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21));COPY logica_home.N_fixpoint TO '<home>/AppData/Local/Temp/claude/s/]
+-- [HOST] after N_fixpoint (iteration #2): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #9 final=False len=108  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.N_before AS SELECT]
+-- [HOST] after N_before (iteration #3): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #10 final=False len=272  == same text as call #4  [CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (]
+-- [HOST] after N_diamond (iteration #3): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #11 final=False len=959  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.N_fixpoint AS SELECT | logica_home.N_portal AS N_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21));COPY logica_home.N_fixpoint TO '<home>/AppData/Local/Temp/claude/s/]
+-- [HOST] after N_fixpoint (iteration #3): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #12 final=False len=108  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.N_before AS SELECT]
+-- [HOST] after N_before (iteration #4): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #13 final=False len=272  == same text as call #4  [CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (]
+-- [HOST] after N_diamond (iteration #4): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #14 final=False len=959  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.N_fixpoint AS SELECT | logica_home.N_portal AS N_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21));COPY logica_home.N_fixpoint TO '<home>/AppData/Local/Temp/claude/s/]
+-- [HOST] after N_fixpoint (iteration #4): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #15 final=False len=108  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.N_before AS SELECT]
+-- [HOST] after N_before (iteration #5): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #16 final=False len=272  == same text as call #4  [CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (]
+-- [HOST] after N_diamond (iteration #5): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #17 final=False len=959  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.N_fixpoint AS SELECT | logica_home.N_portal AS N_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21));COPY logica_home.N_fixpoint TO '<home>/AppData/Local/Temp/claude/s/]
+-- [HOST] after N_fixpoint (iteration #5): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #18 final=False len=108  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.N_before AS SELECT]
+-- [HOST] after N_before (iteration #6): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #19 final=False len=272  == same text as call #4  [CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (]
+-- [HOST] after N_diamond (iteration #6): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #20 final=False len=959  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.N_fixpoint AS SELECT | logica_home.N_portal AS N_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21));COPY logica_home.N_fixpoint TO '<home>/AppData/Local/Temp/claude/s/]
+-- [HOST] after N_fixpoint (iteration #6): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #21 final=False len=108  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.N_before AS SELECT]
+-- [HOST] after N_before (iteration #7): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #22 final=False len=272  == same text as call #4  [CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (]
+-- [HOST] after N_diamond (iteration #7): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #23 final=False len=959  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.N_fixpoint AS SELECT | logica_home.N_portal AS N_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21));COPY logica_home.N_fixpoint TO '<home>/AppData/Local/Temp/claude/s/]
+-- [HOST] after N_fixpoint (iteration #7): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #24 final=False len=108  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.N_before AS SELECT]
+-- [HOST] after N_before (iteration #8): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #25 final=False len=272  == same text as call #4  [CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (]
+-- [HOST] after N_diamond (iteration #8): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #26 final=False len=959  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.N_fixpoint AS SELECT | logica_home.N_portal AS N_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21));COPY logica_home.N_fixpoint TO '<home>/AppData/Local/Temp/claude/s/]
+-- [HOST] after N_fixpoint (iteration #8): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #27 final=False len=108  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.N_before AS SELECT]
+-- [HOST] after N_before (iteration #9): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #28 final=False len=272  == same text as call #4  [CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (]
+-- [HOST] after N_diamond (iteration #9): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #29 final=False len=959  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.N_fixpoint AS SELECT | logica_home.N_portal AS N_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21));COPY logica_home.N_fixpoint TO '<home>/AppData/Local/Temp/claude/s/]
+-- [HOST] after N_fixpoint (iteration #9): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #30 final=False len=108  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.N_before AS SELECT]
+-- [HOST] after N_before (iteration #10): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #31 final=False len=272  == same text as call #4  [CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (]
+-- [HOST] after N_diamond (iteration #10): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #32 final=False len=959  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.N_fixpoint AS SELECT | logica_home.N_portal AS N_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21));COPY logica_home.N_fixpoint TO '<home>/AppData/Local/Temp/claude/s/]
+-- [HOST] after N_fixpoint (iteration #10): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #33 final=False len=108  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.N_before AS SELECT]
+-- [HOST] after N_before (iteration #11): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #34 final=False len=272  == same text as call #4  [CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (]
+-- [HOST] after N_diamond (iteration #11): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #35 final=False len=959  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.N_fixpoint AS SELECT | logica_home.N_portal AS N_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21));COPY logica_home.N_fixpoint TO '<home>/AppData/Local/Temp/claude/s/]
+-- [HOST] after N_fixpoint (iteration #11): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #36 final=False len=108  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.N_before AS SELECT]
+-- [HOST] after N_before (iteration #12): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #37 final=False len=272  == same text as call #4  [CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (]
+-- [HOST] after N_diamond (iteration #12): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '' => stop=False
+--- call #38 final=False len=959  == same text as call #5  [CREATE OR REPLACE TABLE logica_home.N_fixpoint AS SELECT | logica_home.N_portal AS N_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21));COPY logica_home.N_fixpoint TO '<home>/AppData/Local/Temp/claude/s/]
+-- [HOST] after N_fixpoint (iteration #12): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '{"atom":"yes"}\n' => stop=True
+--- call #39 final=False len=108  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.N_before AS SELECT]
+-- [HOST] after N_before (iteration #13): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '{"atom":"yes"}\n' => stop=True
+--- call #40 final=False len=272  == same text as call #4  [CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (]
+-- [HOST] after N_diamond (iteration #13): read stop file logical_stop_1797170544347855_N_fixpoint.json -> '{"atom":"yes"}\n' => stop=True
+--- call #41 final=True len=298
+WITH t_0_N AS (SELECT * FROM (
+  
+    SELECT
+      ((N_diamond.col0) + (1)) AS col0
+    FROM
+      logica_home.N_portal AS N_diamond
+    WHERE
+      (N_diamond.col0 < 10)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  N.col0 AS col0
+FROM
+  t_0_N AS N ORDER BY col0
+=== RESULT
+['col0']
+(0,)
+(1,)
+(2,)
+(3,)
+(4,)
+(5,)
+(6,)
+(7,)
+(8,)
+(9,)
+(10,)

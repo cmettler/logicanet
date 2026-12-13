@@ -1,0 +1,105 @@
+Could not import IPython in Concertina.
+=== iterations:
+=== table_to_export_map keys: ['Mat', 'Test']
+=== dependency_edges: [('Mat', 'Test')]
+=== data_dependency_edges: []
+=== 3 runner calls (each call may hold several ;-separated statements):
+--- call #1 final=False len=957
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+--- call #2 final=False len=593
+CREATE OR REPLACE TABLE logica_home.Mat AS WITH t_2_Edge AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      2 AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      3 AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      1 AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      4 AS col1
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_Two AS (SELECT
+  Edge.col0 AS col0,
+  t_1_Edge.col1 AS col1
+FROM
+  t_2_Edge AS Edge, t_2_Edge AS t_1_Edge
+WHERE
+  (t_1_Edge.col0 = Edge.col1)
+GROUP BY Edge.col0, t_1_Edge.col1)
+SELECT
+  t_3_Two.col0 AS col0
+FROM
+  t_0_Two AS t_3_Two
+GROUP BY t_3_Two.col0;
+--- call #3 final=True len=593
+WITH t_2_Edge AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      2 AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      3 AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      1 AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      4 AS col1
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_Two AS (SELECT
+  Edge.col0 AS col0,
+  t_1_Edge.col1 AS col1
+FROM
+  t_2_Edge AS Edge, t_2_Edge AS t_1_Edge
+WHERE
+  (t_1_Edge.col0 = Edge.col1)
+GROUP BY Edge.col0, t_1_Edge.col1)
+SELECT
+  Two.col0 AS col0,
+  Two.col1 AS col1
+FROM
+  t_0_Two AS Two, logica_home.Mat AS Mat
+WHERE
+  (Mat.col0 = Two.col0)
+=== RESULT
+['col0', 'col1']
+(2, 1)
+(3, 2)
+(1, 3)
+(2, 4)

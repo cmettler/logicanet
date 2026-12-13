@@ -1,0 +1,178 @@
+Could not import IPython in Concertina.
+=== iterations:
+   TC_diamond_iter {'predicates': ['TC_diamond'], 'repetitions': 32, 'stop_signal': None, 'stop_cadence': None, 'mode': 'diamond'}
+=== table_to_export_map keys: ['TC_portal', 'TC_diamond', 'Test']
+=== dependency_edges: [('TC_diamond', 'Test'), ('TC_portal', 'TC_diamond')]
+=== data_dependency_edges: []
+=== 35 runner calls (each call may hold several ;-separated statements):
+--- call #1 final=False len=957
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+--- call #2 final=False len=150
+CREATE OR REPLACE TABLE logica_home.TC_portal AS SELECT
+  0 AS col0,
+  0 AS col1
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+--- call #3 final=False len=925
+CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      2 AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      3 AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      1 AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      4 AS col1
+  
+) AS UNUSED_TABLE_NAME  ),
+t_4_TC_MultBodyAggAux_f1 AS (SELECT * FROM (
+  
+    SELECT
+      t_5_Edge.col0 AS col0,
+      t_5_Edge.col1 AS col1
+    FROM
+      t_2_Edge AS t_5_Edge
+   UNION ALL
+  
+    SELECT
+      TC_portal.col0 AS col0,
+      t_6_Edge.col1 AS col1
+    FROM
+      logica_home.TC_portal AS TC_portal, t_2_Edge AS t_6_Edge
+    WHERE
+      (t_6_Edge.col0 = TC_portal.col1)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  TC_MultBodyAggAux_f1.col0 AS col0,
+  TC_MultBodyAggAux_f1.col1 AS col1
+FROM
+  t_4_TC_MultBodyAggAux_f1 AS TC_MultBodyAggAux_f1
+GROUP BY TC_MultBodyAggAux_f1.col0, TC_MultBodyAggAux_f1.col1;
+--- call #4 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #5 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #6 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #7 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #8 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #9 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #10 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #11 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #12 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #13 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #14 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #15 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #16 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #17 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #18 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #19 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #20 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #21 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #22 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #23 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #24 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #25 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #26 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #27 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #28 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #29 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #30 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #31 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #32 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #33 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #34 final=False len=925  == same text as call #3  [CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_2_Edge AS (SELECT * FROM (]
+--- call #35 final=True len=943
+WITH t_2_Edge AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      2 AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      3 AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      1 AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      4 AS col1
+  
+) AS UNUSED_TABLE_NAME  ),
+t_1_TC_MultBodyAggAux_f2 AS (SELECT * FROM (
+  
+    SELECT
+      Edge.col0 AS col0,
+      Edge.col1 AS col1
+    FROM
+      t_2_Edge AS Edge
+   UNION ALL
+  
+    SELECT
+      TC_diamond.col0 AS col0,
+      t_3_Edge.col1 AS col1
+    FROM
+      logica_home.TC_portal AS TC_diamond, t_2_Edge AS t_3_Edge
+    WHERE
+      (t_3_Edge.col0 = TC_diamond.col1)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_TC AS (SELECT
+  TC_MultBodyAggAux_f2.col0 AS col0,
+  TC_MultBodyAggAux_f2.col1 AS col1
+FROM
+  t_1_TC_MultBodyAggAux_f2 AS TC_MultBodyAggAux_f2
+GROUP BY TC_MultBodyAggAux_f2.col0, TC_MultBodyAggAux_f2.col1)
+SELECT
+  TC.col0 AS col0,
+  TC.col1 AS col1
+FROM
+  t_0_TC AS TC
+=== RESULT
+['col0', 'col1']
+(1, 2)
+(1, 3)
+(3, 1)
+(1, 4)
+(2, 1)
+(2, 3)
+(3, 2)
+(3, 4)
+(2, 4)
+(1, 1)
+(3, 3)
+(2, 2)
