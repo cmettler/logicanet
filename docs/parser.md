@@ -147,7 +147,25 @@ item).
 
 Threshold sweep (`MappedLengthBenchmarks`, corpus parse before these changes): mapping every statement 31.0 ms,
 from 32 characters 32.9 ms, from 64 37.2 ms, from 128 42.2 ms, from 256 48.1 ms, none 57.5 ms. Hence
-`Splitter.DefaultMinimumMappedLength = 0`.
+`Splitter.DefaultMinimumMappedLength = 0`. After the changes the order is the same (26.2 ms mapping all, 52.8 ms
+none).
+
+Measured as in the first round (default job, in-process, .NET 10; before = commit `8cd0853`):
+
+| input | before | after |
+|---|---|---|
+| corpus, parsing only | 36.0 ms, 22.6 MB allocated | 25.8 ms, 11.4 MB |
+| corpus, JSON writing only | 29.4 ms, 39.8 MB | 27.8 ms, 39.8 MB |
+| `docs/robots/searcher6.l` | 564 µs, 354 KB | 438 µs, 171 KB |
+| `integration_tests/disjunction_test.l` | 124 µs, 96 KB | 87 µs, 54 KB |
+| `integration_tests/arg_min_max_test.l` | 83 µs, 58 KB | 45 µs, 30 KB |
+| `integration_tests/neural/neural_animal_fights.l` | 915 µs, 558 KB | 432 µs, 230 KB |
+| infix chain, 25 / 50 / 100 / 200 terms | 28 / 67 / 185 / 552 µs | 24 / 55 / 151 / 432 µs |
+| nesting, depth 25 / 50 / 100 / 200 | 23 / 45 / 98 / 231 µs | 16 / 29 / 54 / 106 µs |
+| conjunction of 25 / 200 calls | 28 / 229 µs | 20 / 145 µs |
+
+Nesting now grows linearly (×1.8–1.9 per doubling); infix chains still ×2.3–2.9. JSON writing allocates what it
+outputs: its strings are the size of the reference's JSON, 10 to 100 times the source.
 
 Next: index separator positions by depth if long chains matter, so that "last occurrence at depth 0" becomes a
 binary search (report 01 §7.1); intern names to cut the string allocations.
