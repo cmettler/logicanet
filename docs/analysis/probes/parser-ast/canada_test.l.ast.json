@@ -1,0 +1,966 @@
+[
+ {
+  "full_text": "@Engine(\"bigquery\")",
+  "head": {
+   "predicate_name": "@Engine",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"bigquery\"",
+        "literal": {
+         "the_string": {
+          "the_string": "bigquery"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "unification": {
+       "left_hand_side": {
+        "expression_heritage": "import_cost",
+        "variable": {
+         "var_name": "import_cost"
+        }
+       },
+       "right_hand_side": {
+        "call": {
+         "predicate_name": "Canada_ImportCost",
+         "record": {
+          "field_value": []
+         }
+        },
+        "expression_heritage": "ImportCost()"
+       }
+      }
+     },
+     {
+      "unification": {
+       "left_hand_side": {
+        "expression_heritage": "domestic_cost",
+        "variable": {
+         "var_name": "domestic_cost"
+        }
+       },
+       "right_hand_side": {
+        "call": {
+         "predicate_name": "Canada_DomesticCost",
+         "record": {
+          "field_value": []
+         }
+        },
+        "expression_heritage": "DomesticCost()"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "TestImportFraction() =\n    Format(\"%.3f\", import_cost / (import_cost + domestic_cost)) :-\n  import_cost == ImportCost(), domestic_cost == DomesticCost()",
+  "head": {
+   "predicate_name": "TestImportFraction",
+   "record": {
+    "field_value": [
+     {
+      "field": "logica_value",
+      "value": {
+       "expression": {
+        "call": {
+         "predicate_name": "Format",
+         "record": {
+          "field_value": [
+           {
+            "field": 0,
+            "value": {
+             "expression": {
+              "expression_heritage": "\"%.3f\"",
+              "literal": {
+               "the_string": {
+                "the_string": "%.3f"
+               }
+              }
+             }
+            }
+           },
+           {
+            "field": 1,
+            "value": {
+             "expression": {
+              "call": {
+               "predicate_name": "/",
+               "record": {
+                "field_value": [
+                 {
+                  "field": "left",
+                  "value": {
+                   "expression": {
+                    "expression_heritage": "import_cost",
+                    "variable": {
+                     "var_name": "import_cost"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "field": "right",
+                  "value": {
+                   "expression": {
+                    "call": {
+                     "predicate_name": "+",
+                     "record": {
+                      "field_value": [
+                       {
+                        "field": "left",
+                        "value": {
+                         "expression": {
+                          "expression_heritage": "import_cost",
+                          "variable": {
+                           "var_name": "import_cost"
+                          }
+                         }
+                        }
+                       },
+                       {
+                        "field": "right",
+                        "value": {
+                         "expression": {
+                          "expression_heritage": "domestic_cost",
+                          "variable": {
+                           "var_name": "domestic_cost"
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    "expression_heritage": "import_cost + domestic_cost"
+                   }
+                  }
+                 }
+                ]
+               }
+              },
+              "expression_heritage": "import_cost / (import_cost + domestic_cost)"
+             }
+            }
+           }
+          ]
+         }
+        },
+        "expression_heritage": "Format(\"%.3f\", import_cost / (import_cost + domestic_cost))"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "@OrderBy(TestConsume, \"col0\")",
+  "head": {
+   "predicate_name": "@OrderBy",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "TestConsume",
+        "literal": {
+         "the_predicate": {
+          "predicate_name": "TestConsume"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": 1,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"col0\"",
+        "literal": {
+         "the_string": {
+          "the_string": "col0"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "Canada_Consume",
+       "record": {
+        "field_value": [
+         {
+          "field": "*",
+          "value": {
+           "expression": {
+            "expression_heritage": "r",
+            "variable": {
+             "var_name": "r"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "TestConsume(..r) :- Consume(..r)",
+  "head": {
+   "predicate_name": "TestConsume",
+   "record": {
+    "field_value": [
+     {
+      "field": "*",
+      "value": {
+       "expression": {
+        "expression_heritage": "r",
+        "variable": {
+         "var_name": "r"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "Canada_ImportedEngineer",
+       "record": {
+        "field_value": [
+         {
+          "field": "name",
+          "value": {
+           "expression": {
+            "expression_heritage": "name",
+            "variable": {
+             "var_name": "name"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "TestImportedEngineer(name:) :- ImportedEngineer(name:)",
+  "head": {
+   "predicate_name": "TestImportedEngineer",
+   "record": {
+    "field_value": [
+     {
+      "field": "name",
+      "value": {
+       "expression": {
+        "expression_heritage": "name",
+        "variable": {
+         "var_name": "name"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "ProductCanada(\"milk\", price: 10)",
+  "head": {
+   "predicate_name": "Canada_ProductCanada",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"milk\"",
+        "literal": {
+         "the_string": {
+          "the_string": "milk"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "price",
+      "value": {
+       "expression": {
+        "expression_heritage": "10",
+        "literal": {
+         "the_number": {
+          "number": "10"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "ProductCanada(\"oil\", price: 150)",
+  "head": {
+   "predicate_name": "Canada_ProductCanada",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"oil\"",
+        "literal": {
+         "the_string": {
+          "the_string": "oil"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "price",
+      "value": {
+       "expression": {
+        "expression_heritage": "150",
+        "literal": {
+         "the_number": {
+          "number": "150"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "ProductCanada(\"doctors\", price: 500)",
+  "head": {
+   "predicate_name": "Canada_ProductCanada",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"doctors\"",
+        "literal": {
+         "the_string": {
+          "the_string": "doctors"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "price",
+      "value": {
+       "expression": {
+        "expression_heritage": "500",
+        "literal": {
+         "the_number": {
+          "number": "500"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "@OrderBy(Consume, \"col0\")",
+  "head": {
+   "predicate_name": "@OrderBy",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "Consume",
+        "literal": {
+         "the_predicate": {
+          "predicate_name": "Canada_Consume"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": 1,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"col0\"",
+        "literal": {
+         "the_string": {
+          "the_string": "col0"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "Canada_ProductCanada",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "expression_heritage": "x",
+            "variable": {
+             "var_name": "x"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "Consume(x) :- ProductCanada(x)",
+  "head": {
+   "predicate_name": "Canada_Consume",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "Usa_ProductUSA",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "expression_heritage": "x",
+            "variable": {
+             "var_name": "x"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "Consume(x) :- ProductUSA(x)",
+  "head": {
+   "predicate_name": "Canada_Consume",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "Usa_ProductUSA",
+       "record": {
+        "field_value": [
+         {
+          "field": "price",
+          "value": {
+           "expression": {
+            "expression_heritage": "cost",
+            "variable": {
+             "var_name": "cost"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "distinct_denoted": true,
+  "full_text": "ImportCost() += cost :- ProductUSA(price: cost)",
+  "head": {
+   "predicate_name": "Canada_ImportCost",
+   "record": {
+    "field_value": [
+     {
+      "field": "logica_value",
+      "value": {
+       "aggregation": {
+        "expression": {
+         "call": {
+          "predicate_name": "Agg+",
+          "record": {
+           "field_value": [
+            {
+             "field": 0,
+             "value": {
+              "expression": {
+               "expression_heritage": "cost",
+               "variable": {
+                "var_name": "cost"
+               }
+              }
+             }
+            }
+           ]
+          }
+         },
+         "expression_heritage": " += cost"
+        },
+        "expression_heritage": " += cost"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "Canada_ProductCanada",
+       "record": {
+        "field_value": [
+         {
+          "field": "price",
+          "value": {
+           "expression": {
+            "expression_heritage": "cost",
+            "variable": {
+             "var_name": "cost"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "distinct_denoted": true,
+  "full_text": "DomesticCost() += cost :- ProductCanada(price: cost)",
+  "head": {
+   "predicate_name": "Canada_DomesticCost",
+   "record": {
+    "field_value": [
+     {
+      "field": "logica_value",
+      "value": {
+       "aggregation": {
+        "expression": {
+         "call": {
+          "predicate_name": "Agg+",
+          "record": {
+           "field_value": [
+            {
+             "field": 0,
+             "value": {
+              "expression": {
+               "expression_heritage": "cost",
+               "variable": {
+                "var_name": "cost"
+               }
+              }
+             }
+            }
+           ]
+          }
+         },
+         "expression_heritage": " += cost"
+        },
+        "expression_heritage": " += cost"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "Usa_SoftwareEngineer",
+       "record": {
+        "field_value": [
+         {
+          "field": "name",
+          "value": {
+           "expression": {
+            "expression_heritage": "name",
+            "variable": {
+             "var_name": "name"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "ImportedEngineer(name:) :- SoftwareEngineer(name:)",
+  "head": {
+   "predicate_name": "Canada_ImportedEngineer",
+   "record": {
+    "field_value": [
+     {
+      "field": "name",
+      "value": {
+       "expression": {
+        "expression_heritage": "name",
+        "variable": {
+         "var_name": "name"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "ProductUSA(\"software\", price: 50)",
+  "head": {
+   "predicate_name": "Usa_ProductUSA",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"software\"",
+        "literal": {
+         "the_string": {
+          "the_string": "software"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "price",
+      "value": {
+       "expression": {
+        "expression_heritage": "50",
+        "literal": {
+         "the_number": {
+          "number": "50"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "ProductUSA(\"movies\", price: 100)",
+  "head": {
+   "predicate_name": "Usa_ProductUSA",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"movies\"",
+        "literal": {
+         "the_string": {
+          "the_string": "movies"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "price",
+      "value": {
+       "expression": {
+        "expression_heritage": "100",
+        "literal": {
+         "the_number": {
+          "number": "100"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "ProductUSA(\"grain\", price: 2)",
+  "head": {
+   "predicate_name": "Usa_ProductUSA",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"grain\"",
+        "literal": {
+         "the_string": {
+          "the_string": "grain"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "price",
+      "value": {
+       "expression": {
+        "expression_heritage": "2",
+        "literal": {
+         "the_number": {
+          "number": "2"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "@Limit(SoftwareEngineer, 2)",
+  "head": {
+   "predicate_name": "@Limit",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "SoftwareEngineer",
+        "literal": {
+         "the_predicate": {
+          "predicate_name": "Usa_SoftwareEngineer"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": 1,
+      "value": {
+       "expression": {
+        "expression_heritage": "2",
+        "literal": {
+         "the_number": {
+          "number": "2"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "@OrderBy(SoftwareEngineer, \"name\")",
+  "head": {
+   "predicate_name": "@OrderBy",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "SoftwareEngineer",
+        "literal": {
+         "the_predicate": {
+          "predicate_name": "Usa_SoftwareEngineer"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": 1,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"name\"",
+        "literal": {
+         "the_string": {
+          "the_string": "name"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "SoftwareEngineer(name: \"Maurice\")",
+  "head": {
+   "predicate_name": "Usa_SoftwareEngineer",
+   "record": {
+    "field_value": [
+     {
+      "field": "name",
+      "value": {
+       "expression": {
+        "expression_heritage": "\"Maurice\"",
+        "literal": {
+         "the_string": {
+          "the_string": "Maurice"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "SoftwareEngineer(name: \"Jean\")",
+  "head": {
+   "predicate_name": "Usa_SoftwareEngineer",
+   "record": {
+    "field_value": [
+     {
+      "field": "name",
+      "value": {
+       "expression": {
+        "expression_heritage": "\"Jean\"",
+        "literal": {
+         "the_string": {
+          "the_string": "Jean"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "SoftwareEngineer(name: \"Cozette\")",
+  "head": {
+   "predicate_name": "Usa_SoftwareEngineer",
+   "record": {
+    "field_value": [
+     {
+      "field": "name",
+      "value": {
+       "expression": {
+        "expression_heritage": "\"Cozette\"",
+        "literal": {
+         "the_string": {
+          "the_string": "Cozette"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+]

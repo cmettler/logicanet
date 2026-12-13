@@ -1,0 +1,963 @@
+[
+ {
+  "full_text": "@Engine(\"bigquery\")",
+  "head": {
+   "predicate_name": "@Engine",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"bigquery\"",
+        "literal": {
+         "the_string": {
+          "the_string": "bigquery"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "Data(v: 10, payload: \"a\")",
+  "head": {
+   "predicate_name": "Data",
+   "record": {
+    "field_value": [
+     {
+      "field": "v",
+      "value": {
+       "expression": {
+        "expression_heritage": "10",
+        "literal": {
+         "the_number": {
+          "number": "10"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "payload",
+      "value": {
+       "expression": {
+        "expression_heritage": "\"a\"",
+        "literal": {
+         "the_string": {
+          "the_string": "a"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "Data(v: 5, payload: \"b\")",
+  "head": {
+   "predicate_name": "Data",
+   "record": {
+    "field_value": [
+     {
+      "field": "v",
+      "value": {
+       "expression": {
+        "expression_heritage": "5",
+        "literal": {
+         "the_number": {
+          "number": "5"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "payload",
+      "value": {
+       "expression": {
+        "expression_heritage": "\"b\"",
+        "literal": {
+         "the_string": {
+          "the_string": "b"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "Data(v: 20, payload: \"c\")",
+  "head": {
+   "predicate_name": "Data",
+   "record": {
+    "field_value": [
+     {
+      "field": "v",
+      "value": {
+       "expression": {
+        "expression_heritage": "20",
+        "literal": {
+         "the_number": {
+          "number": "20"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "payload",
+      "value": {
+       "expression": {
+        "expression_heritage": "\"c\"",
+        "literal": {
+         "the_string": {
+          "the_string": "c"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "Data(v: 100, payload: \"d\")",
+  "head": {
+   "predicate_name": "Data",
+   "record": {
+    "field_value": [
+     {
+      "field": "v",
+      "value": {
+       "expression": {
+        "expression_heritage": "100",
+        "literal": {
+         "the_number": {
+          "number": "100"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "payload",
+      "value": {
+       "expression": {
+        "expression_heritage": "\"d\"",
+        "literal": {
+         "the_string": {
+          "the_string": "d"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "Data(v: 30, payload: \"e\")",
+  "head": {
+   "predicate_name": "Data",
+   "record": {
+    "field_value": [
+     {
+      "field": "v",
+      "value": {
+       "expression": {
+        "expression_heritage": "30",
+        "literal": {
+         "the_number": {
+          "number": "30"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "payload",
+      "value": {
+       "expression": {
+        "expression_heritage": "\"e\"",
+        "literal": {
+         "the_string": {
+          "the_string": "e"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "Data(v: 15, payload: \"f\")",
+  "head": {
+   "predicate_name": "Data",
+   "record": {
+    "field_value": [
+     {
+      "field": "v",
+      "value": {
+       "expression": {
+        "expression_heritage": "15",
+        "literal": {
+         "the_number": {
+          "number": "15"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "payload",
+      "value": {
+       "expression": {
+        "expression_heritage": "\"f\"",
+        "literal": {
+         "the_string": {
+          "the_string": "f"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "Data",
+       "record": {
+        "field_value": [
+         {
+          "field": "v",
+          "value": {
+           "expression": {
+            "expression_heritage": "v",
+            "variable": {
+             "var_name": "v"
+            }
+           }
+          }
+         },
+         {
+          "field": "payload",
+          "value": {
+           "expression": {
+            "expression_heritage": "payload",
+            "variable": {
+             "var_name": "payload"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "distinct_denoted": true,
+  "full_text": "TestArgMax() ArgMax= payload -> v :- Data(v:, payload:)",
+  "head": {
+   "predicate_name": "TestArgMax",
+   "record": {
+    "field_value": [
+     {
+      "field": "logica_value",
+      "value": {
+       "aggregation": {
+        "expression": {
+         "call": {
+          "predicate_name": "ArgMax",
+          "record": {
+           "field_value": [
+            {
+             "field": 0,
+             "value": {
+              "expression": {
+               "call": {
+                "predicate_name": "->",
+                "record": {
+                 "field_value": [
+                  {
+                   "field": "left",
+                   "value": {
+                    "expression": {
+                     "expression_heritage": "payload",
+                     "variable": {
+                      "var_name": "payload"
+                     }
+                    }
+                   }
+                  },
+                  {
+                   "field": "right",
+                   "value": {
+                    "expression": {
+                     "expression_heritage": "v",
+                     "variable": {
+                      "var_name": "v"
+                     }
+                    }
+                   }
+                  }
+                 ]
+                }
+               },
+               "expression_heritage": "payload -> v"
+              }
+             }
+            }
+           ]
+          }
+         },
+         "expression_heritage": " ArgMax= payload -> v"
+        },
+        "expression_heritage": " ArgMax= payload -> v"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "Data",
+       "record": {
+        "field_value": [
+         {
+          "field": "v",
+          "value": {
+           "expression": {
+            "expression_heritage": "v",
+            "variable": {
+             "var_name": "v"
+            }
+           }
+          }
+         },
+         {
+          "field": "payload",
+          "value": {
+           "expression": {
+            "expression_heritage": "payload",
+            "variable": {
+             "var_name": "payload"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "distinct_denoted": true,
+  "full_text": "TestArgMin() ArgMin= payload -> v :- Data(v:, payload:)",
+  "head": {
+   "predicate_name": "TestArgMin",
+   "record": {
+    "field_value": [
+     {
+      "field": "logica_value",
+      "value": {
+       "aggregation": {
+        "expression": {
+         "call": {
+          "predicate_name": "ArgMin",
+          "record": {
+           "field_value": [
+            {
+             "field": 0,
+             "value": {
+              "expression": {
+               "call": {
+                "predicate_name": "->",
+                "record": {
+                 "field_value": [
+                  {
+                   "field": "left",
+                   "value": {
+                    "expression": {
+                     "expression_heritage": "payload",
+                     "variable": {
+                      "var_name": "payload"
+                     }
+                    }
+                   }
+                  },
+                  {
+                   "field": "right",
+                   "value": {
+                    "expression": {
+                     "expression_heritage": "v",
+                     "variable": {
+                      "var_name": "v"
+                     }
+                    }
+                   }
+                  }
+                 ]
+                }
+               },
+               "expression_heritage": "payload -> v"
+              }
+             }
+            }
+           ]
+          }
+         },
+         "expression_heritage": " ArgMin= payload -> v"
+        },
+        "expression_heritage": " ArgMin= payload -> v"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "ArgMax3(x) = ArgMaxK(x, 3)",
+  "head": {
+   "predicate_name": "ArgMax3",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       }
+      }
+     },
+     {
+      "field": "logica_value",
+      "value": {
+       "expression": {
+        "call": {
+         "predicate_name": "ArgMaxK",
+         "record": {
+          "field_value": [
+           {
+            "field": 0,
+            "value": {
+             "expression": {
+              "expression_heritage": "x",
+              "variable": {
+               "var_name": "x"
+              }
+             }
+            }
+           },
+           {
+            "field": 1,
+            "value": {
+             "expression": {
+              "expression_heritage": "3",
+              "literal": {
+               "the_number": {
+                "number": "3"
+               }
+              }
+             }
+            }
+           }
+          ]
+         }
+        },
+        "expression_heritage": "ArgMaxK(x, 3)"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "ArgMin2(x) = ArgMinK(x, 2)",
+  "head": {
+   "predicate_name": "ArgMin2",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       }
+      }
+     },
+     {
+      "field": "logica_value",
+      "value": {
+       "expression": {
+        "call": {
+         "predicate_name": "ArgMinK",
+         "record": {
+          "field_value": [
+           {
+            "field": 0,
+            "value": {
+             "expression": {
+              "expression_heritage": "x",
+              "variable": {
+               "var_name": "x"
+              }
+             }
+            }
+           },
+           {
+            "field": 1,
+            "value": {
+             "expression": {
+              "expression_heritage": "2",
+              "literal": {
+               "the_number": {
+                "number": "2"
+               }
+              }
+             }
+            }
+           }
+          ]
+         }
+        },
+        "expression_heritage": "ArgMinK(x, 2)"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "Data",
+       "record": {
+        "field_value": [
+         {
+          "field": "v",
+          "value": {
+           "expression": {
+            "expression_heritage": "v",
+            "variable": {
+             "var_name": "v"
+            }
+           }
+          }
+         },
+         {
+          "field": "payload",
+          "value": {
+           "expression": {
+            "expression_heritage": "payload",
+            "variable": {
+             "var_name": "payload"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "distinct_denoted": true,
+  "full_text": "TestArgMaxK() ArgMax3= (payload -> v) -> v :- Data(v:, payload:)",
+  "head": {
+   "predicate_name": "TestArgMaxK",
+   "record": {
+    "field_value": [
+     {
+      "field": "logica_value",
+      "value": {
+       "aggregation": {
+        "expression": {
+         "call": {
+          "predicate_name": "ArgMax3",
+          "record": {
+           "field_value": [
+            {
+             "field": 0,
+             "value": {
+              "expression": {
+               "call": {
+                "predicate_name": "->",
+                "record": {
+                 "field_value": [
+                  {
+                   "field": "left",
+                   "value": {
+                    "expression": {
+                     "call": {
+                      "predicate_name": "->",
+                      "record": {
+                       "field_value": [
+                        {
+                         "field": "left",
+                         "value": {
+                          "expression": {
+                           "expression_heritage": "payload",
+                           "variable": {
+                            "var_name": "payload"
+                           }
+                          }
+                         }
+                        },
+                        {
+                         "field": "right",
+                         "value": {
+                          "expression": {
+                           "expression_heritage": "v",
+                           "variable": {
+                            "var_name": "v"
+                           }
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     },
+                     "expression_heritage": "payload -> v"
+                    }
+                   }
+                  },
+                  {
+                   "field": "right",
+                   "value": {
+                    "expression": {
+                     "expression_heritage": "v",
+                     "variable": {
+                      "var_name": "v"
+                     }
+                    }
+                   }
+                  }
+                 ]
+                }
+               },
+               "expression_heritage": "(payload -> v) -> v"
+              }
+             }
+            }
+           ]
+          }
+         },
+         "expression_heritage": " ArgMax3= (payload -> v) -> v"
+        },
+        "expression_heritage": " ArgMax3= (payload -> v) -> v"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "Data",
+       "record": {
+        "field_value": [
+         {
+          "field": "v",
+          "value": {
+           "expression": {
+            "expression_heritage": "v",
+            "variable": {
+             "var_name": "v"
+            }
+           }
+          }
+         },
+         {
+          "field": "payload",
+          "value": {
+           "expression": {
+            "expression_heritage": "payload",
+            "variable": {
+             "var_name": "payload"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "distinct_denoted": true,
+  "full_text": "TestArgMinK() ArgMin2= (payload -> v) -> v :- Data(v:, payload:)",
+  "head": {
+   "predicate_name": "TestArgMinK",
+   "record": {
+    "field_value": [
+     {
+      "field": "logica_value",
+      "value": {
+       "aggregation": {
+        "expression": {
+         "call": {
+          "predicate_name": "ArgMin2",
+          "record": {
+           "field_value": [
+            {
+             "field": 0,
+             "value": {
+              "expression": {
+               "call": {
+                "predicate_name": "->",
+                "record": {
+                 "field_value": [
+                  {
+                   "field": "left",
+                   "value": {
+                    "expression": {
+                     "call": {
+                      "predicate_name": "->",
+                      "record": {
+                       "field_value": [
+                        {
+                         "field": "left",
+                         "value": {
+                          "expression": {
+                           "expression_heritage": "payload",
+                           "variable": {
+                            "var_name": "payload"
+                           }
+                          }
+                         }
+                        },
+                        {
+                         "field": "right",
+                         "value": {
+                          "expression": {
+                           "expression_heritage": "v",
+                           "variable": {
+                            "var_name": "v"
+                           }
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     },
+                     "expression_heritage": "payload -> v"
+                    }
+                   }
+                  },
+                  {
+                   "field": "right",
+                   "value": {
+                    "expression": {
+                     "expression_heritage": "v",
+                     "variable": {
+                      "var_name": "v"
+                     }
+                    }
+                   }
+                  }
+                 ]
+                }
+               },
+               "expression_heritage": "(payload -> v) -> v"
+              }
+             }
+            }
+           ]
+          }
+         },
+         "expression_heritage": " ArgMin2= (payload -> v) -> v"
+        },
+        "expression_heritage": " ArgMin2= (payload -> v) -> v"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "@OrderBy(Test, \"arg_opt\")",
+  "head": {
+   "predicate_name": "@OrderBy",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "Test",
+        "literal": {
+         "the_predicate": {
+          "predicate_name": "Test"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": 1,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"arg_opt\"",
+        "literal": {
+         "the_string": {
+          "the_string": "arg_opt"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "Test(opt: \"Max\", arg_opt: TestArgMax(), arg_opt_k:  TestArgMaxK())",
+  "head": {
+   "predicate_name": "Test",
+   "record": {
+    "field_value": [
+     {
+      "field": "opt",
+      "value": {
+       "expression": {
+        "expression_heritage": "\"Max\"",
+        "literal": {
+         "the_string": {
+          "the_string": "Max"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "arg_opt",
+      "value": {
+       "expression": {
+        "call": {
+         "predicate_name": "TestArgMax",
+         "record": {
+          "field_value": []
+         }
+        },
+        "expression_heritage": "TestArgMax()"
+       }
+      }
+     },
+     {
+      "field": "arg_opt_k",
+      "value": {
+       "expression": {
+        "call": {
+         "predicate_name": "TestArgMaxK",
+         "record": {
+          "field_value": []
+         }
+        },
+        "expression_heritage": "TestArgMaxK()"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "Test(opt: \"Max\", arg_opt: TestArgMin(), arg_opt_k:  TestArgMinK())",
+  "head": {
+   "predicate_name": "Test",
+   "record": {
+    "field_value": [
+     {
+      "field": "opt",
+      "value": {
+       "expression": {
+        "expression_heritage": "\"Max\"",
+        "literal": {
+         "the_string": {
+          "the_string": "Max"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "arg_opt",
+      "value": {
+       "expression": {
+        "call": {
+         "predicate_name": "TestArgMin",
+         "record": {
+          "field_value": []
+         }
+        },
+        "expression_heritage": "TestArgMin()"
+       }
+      }
+     },
+     {
+      "field": "arg_opt_k",
+      "value": {
+       "expression": {
+        "call": {
+         "predicate_name": "TestArgMinK",
+         "record": {
+          "field_value": []
+         }
+        },
+        "expression_heritage": "TestArgMinK()"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+]

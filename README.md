@@ -1,0 +1,11 @@
+# Logicanet
+
+A C# port of [Logica](https://logica-lang.github.io/), a logic programming language in the Datalog family that
+compiles to SQL. Logicanet targets the DuckDB SQL dialect only and is meant to run inside DuckDB as an
+extension, so that a Logica program can be queried like a view.
+
+Status: analysis. There is no code yet. The analysis of the reference implementation and of the integration
+targets is in [`docs/analysis/`](docs/analysis/README.md).
+
+Logica is Copyright Google LLC and licensed under the Apache License 2.0. Code and text taken from it keep its
+license header.

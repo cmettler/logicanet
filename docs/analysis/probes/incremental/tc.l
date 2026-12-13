@@ -1,0 +1,10 @@
+@Engine("duckdb");
+Edge(1, 2);
+Edge(2, 3);
+Edge(3, 4);
+TC(x, y) :- Edge(x, y);
+TC(x, z) :- TC(x, y), Edge(y, z);
+Isolated(x) :- Edge(x, y), ~Edge(y, z);
+Degree(x) += 1 :- Edge(x, y);
+Dist(y) Min= 0 :- y == 1;
+Dist(y) Min= Dist(x) + 1 :- Edge(x, y);

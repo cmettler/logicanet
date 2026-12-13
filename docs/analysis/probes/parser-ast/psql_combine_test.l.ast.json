@@ -1,0 +1,942 @@
+[
+ {
+  "full_text": "@Engine(\"psql\")",
+  "head": {
+   "predicate_name": "@Engine",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"psql\"",
+        "literal": {
+         "the_string": {
+          "the_string": "psql"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "T(1)",
+  "head": {
+   "predicate_name": "T",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "1",
+        "literal": {
+         "the_number": {
+          "number": "1"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "T(2)",
+  "head": {
+   "predicate_name": "T",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "2",
+        "literal": {
+         "the_number": {
+          "number": "2"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "T(3)",
+  "head": {
+   "predicate_name": "T",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "3",
+        "literal": {
+         "the_number": {
+          "number": "3"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "T(4)",
+  "head": {
+   "predicate_name": "T",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "4",
+        "literal": {
+         "the_number": {
+          "number": "4"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "@With(R)",
+  "head": {
+   "predicate_name": "@With",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "R",
+        "literal": {
+         "the_predicate": {
+          "predicate_name": "R"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "T",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "expression_heritage": "x",
+            "variable": {
+             "var_name": "x"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "unification": {
+       "left_hand_side": {
+        "expression_heritage": "l",
+        "variable": {
+         "var_name": "l"
+        }
+       },
+       "right_hand_side": {
+        "expression_heritage": "if x == 2 || x == 3 then [x] else []",
+        "implication": {
+         "if_then": [
+          {
+           "condition": {
+            "call": {
+             "predicate_name": "||",
+             "record": {
+              "field_value": [
+               {
+                "field": "left",
+                "value": {
+                 "expression": {
+                  "call": {
+                   "predicate_name": "==",
+                   "record": {
+                    "field_value": [
+                     {
+                      "field": "left",
+                      "value": {
+                       "expression": {
+                        "expression_heritage": "x",
+                        "variable": {
+                         "var_name": "x"
+                        }
+                       }
+                      }
+                     },
+                     {
+                      "field": "right",
+                      "value": {
+                       "expression": {
+                        "expression_heritage": "2",
+                        "literal": {
+                         "the_number": {
+                          "number": "2"
+                         }
+                        }
+                       }
+                      }
+                     }
+                    ]
+                   }
+                  },
+                  "expression_heritage": "x == 2"
+                 }
+                }
+               },
+               {
+                "field": "right",
+                "value": {
+                 "expression": {
+                  "call": {
+                   "predicate_name": "==",
+                   "record": {
+                    "field_value": [
+                     {
+                      "field": "left",
+                      "value": {
+                       "expression": {
+                        "expression_heritage": "x",
+                        "variable": {
+                         "var_name": "x"
+                        }
+                       }
+                      }
+                     },
+                     {
+                      "field": "right",
+                      "value": {
+                       "expression": {
+                        "expression_heritage": "3",
+                        "literal": {
+                         "the_number": {
+                          "number": "3"
+                         }
+                        }
+                       }
+                      }
+                     }
+                    ]
+                   }
+                  },
+                  "expression_heritage": "x == 3"
+                 }
+                }
+               }
+              ]
+             }
+            },
+            "expression_heritage": "x == 2 || x == 3"
+           },
+           "consequence": {
+            "expression_heritage": "[x]",
+            "literal": {
+             "the_list": {
+              "element": [
+               {
+                "expression_heritage": "x",
+                "variable": {
+                 "var_name": "x"
+                }
+               }
+              ]
+             }
+            }
+           }
+          }
+         ],
+         "otherwise": {
+          "expression_heritage": "[]",
+          "literal": {
+           "the_list": {
+            "element": []
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "R(x, l) :- T(x), l == (if x == 2 || x == 3 then [x] else [])",
+  "head": {
+   "predicate_name": "R",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       }
+      }
+     },
+     {
+      "field": 1,
+      "value": {
+       "expression": {
+        "expression_heritage": "l",
+        "variable": {
+         "var_name": "l"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "T",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "expression_heritage": "x",
+            "variable": {
+             "var_name": "x"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "unification": {
+       "left_hand_side": {
+        "expression_heritage": "y",
+        "variable": {
+         "var_name": "y"
+        }
+       },
+       "right_hand_side": {
+        "combine": {
+         "distinct_denoted": true,
+         "full_text": "y Array= x -> x",
+         "head": {
+          "predicate_name": "Combine",
+          "record": {
+           "field_value": [
+            {
+             "field": "logica_value",
+             "value": {
+              "aggregation": {
+               "expression": {
+                "call": {
+                 "predicate_name": "Array",
+                 "record": {
+                  "field_value": [
+                   {
+                    "field": 0,
+                    "value": {
+                     "expression": {
+                      "call": {
+                       "predicate_name": "->",
+                       "record": {
+                        "field_value": [
+                         {
+                          "field": "left",
+                          "value": {
+                           "expression": {
+                            "expression_heritage": "x",
+                            "variable": {
+                             "var_name": "x"
+                            }
+                           }
+                          }
+                         },
+                         {
+                          "field": "right",
+                          "value": {
+                           "expression": {
+                            "expression_heritage": "x",
+                            "variable": {
+                             "var_name": "x"
+                            }
+                           }
+                          }
+                         }
+                        ]
+                       }
+                      },
+                      "expression_heritage": "x -> x"
+                     }
+                    }
+                   }
+                  ]
+                 }
+                },
+                "expression_heritage": "y Array= x -> x"
+               },
+               "expression_heritage": "y Array= x -> x"
+              }
+             }
+            }
+           ]
+          }
+         }
+        },
+        "expression_heritage": "y Array= x -> x"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "P1(x, y) :- T(x), y Array= x -> x",
+  "head": {
+   "predicate_name": "P1",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       }
+      }
+     },
+     {
+      "field": 1,
+      "value": {
+       "expression": {
+        "expression_heritage": "y",
+        "variable": {
+         "var_name": "y"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "T",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "expression_heritage": "x",
+            "variable": {
+             "var_name": "x"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "inclusion": {
+       "element": {
+        "expression_heritage": "y",
+        "variable": {
+         "var_name": "y"
+        }
+       },
+       "list": {
+        "expression_heritage": "[1,2,3,4]",
+        "literal": {
+         "the_list": {
+          "element": [
+           {
+            "expression_heritage": "1",
+            "literal": {
+             "the_number": {
+              "number": "1"
+             }
+            }
+           },
+           {
+            "expression_heritage": "2",
+            "literal": {
+             "the_number": {
+              "number": "2"
+             }
+            }
+           },
+           {
+            "expression_heritage": "3",
+            "literal": {
+             "the_number": {
+              "number": "3"
+             }
+            }
+           },
+           {
+            "expression_heritage": "4",
+            "literal": {
+             "the_number": {
+              "number": "4"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "predicate": {
+       "predicate_name": "R",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "expression_heritage": "x",
+            "variable": {
+             "var_name": "x"
+            }
+           }
+          }
+         },
+         {
+          "field": 1,
+          "value": {
+           "expression": {
+            "expression_heritage": "l",
+            "variable": {
+             "var_name": "l"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "predicate": {
+       "predicate_name": "IsNull",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "combine": {
+             "body": {
+              "conjunction": {
+               "conjunct": [
+                {
+                 "inclusion": {
+                  "element": {
+                   "expression_heritage": "y",
+                   "variable": {
+                    "var_name": "y"
+                   }
+                  },
+                  "list": {
+                   "expression_heritage": "l",
+                   "variable": {
+                    "var_name": "l"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             "distinct_denoted": true,
+             "full_text": "~(y in l)",
+             "head": {
+              "predicate_name": "Combine",
+              "record": {
+               "field_value": [
+                {
+                 "field": "logica_value",
+                 "value": {
+                  "aggregation": {
+                   "expression": {
+                    "call": {
+                     "predicate_name": "Min",
+                     "record": {
+                      "field_value": [
+                       {
+                        "field": 0,
+                        "value": {
+                         "expression": {
+                          "literal": {
+                           "the_number": {
+                            "number": "1"
+                           }
+                          }
+                         }
+                        }
+                       }
+                      ]
+                     }
+                    },
+                    "expression_heritage": "~(y in l)"
+                   },
+                   "expression_heritage": "~(y in l)"
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "distinct_denoted": true,
+  "full_text": "P2(x, col1? Array= y -> y) distinct :- T(x), y in [1,2,3,4], R(x, l), ~(y in l)",
+  "head": {
+   "predicate_name": "P2",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       }
+      }
+     },
+     {
+      "field": "col1",
+      "value": {
+       "aggregation": {
+        "expression": {
+         "call": {
+          "predicate_name": "Array",
+          "record": {
+           "field_value": [
+            {
+             "field": 0,
+             "value": {
+              "expression": {
+               "call": {
+                "predicate_name": "->",
+                "record": {
+                 "field_value": [
+                  {
+                   "field": "left",
+                   "value": {
+                    "expression": {
+                     "expression_heritage": "y",
+                     "variable": {
+                      "var_name": "y"
+                     }
+                    }
+                   }
+                  },
+                  {
+                   "field": "right",
+                   "value": {
+                    "expression": {
+                     "expression_heritage": "y",
+                     "variable": {
+                      "var_name": "y"
+                     }
+                    }
+                   }
+                  }
+                 ]
+                }
+               },
+               "expression_heritage": "y -> y"
+              }
+             }
+            }
+           ]
+          }
+         },
+         "expression_heritage": "Array= y -> y"
+        },
+        "expression_heritage": "Array= y -> y"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "@OrderBy(Test, \"col0\", \"col1\")",
+  "head": {
+   "predicate_name": "@OrderBy",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "Test",
+        "literal": {
+         "the_predicate": {
+          "predicate_name": "Test"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": 1,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"col0\"",
+        "literal": {
+         "the_string": {
+          "the_string": "col0"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": 2,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"col1\"",
+        "literal": {
+         "the_string": {
+          "the_string": "col1"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "P1",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "expression_heritage": "x",
+            "variable": {
+             "var_name": "x"
+            }
+           }
+          }
+         },
+         {
+          "field": 1,
+          "value": {
+           "expression": {
+            "expression_heritage": "y",
+            "variable": {
+             "var_name": "y"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "Test(\"test1\", x, y) :- P1(x, y)",
+  "head": {
+   "predicate_name": "Test",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"test1\"",
+        "literal": {
+         "the_string": {
+          "the_string": "test1"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": 1,
+      "value": {
+       "expression": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       }
+      }
+     },
+     {
+      "field": 2,
+      "value": {
+       "expression": {
+        "expression_heritage": "y",
+        "variable": {
+         "var_name": "y"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "P2",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "expression_heritage": "x",
+            "variable": {
+             "var_name": "x"
+            }
+           }
+          }
+         },
+         {
+          "field": 1,
+          "value": {
+           "expression": {
+            "expression_heritage": "y",
+            "variable": {
+             "var_name": "y"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "Test(\"test2\", x, y) :- P2(x, y)",
+  "head": {
+   "predicate_name": "Test",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"test2\"",
+        "literal": {
+         "the_string": {
+          "the_string": "test2"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": 1,
+      "value": {
+       "expression": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       }
+      }
+     },
+     {
+      "field": 2,
+      "value": {
+       "expression": {
+        "expression_heritage": "y",
+        "variable": {
+         "var_name": "y"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+]

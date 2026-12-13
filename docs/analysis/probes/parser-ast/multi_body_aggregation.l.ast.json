@@ -1,0 +1,998 @@
+[
+ {
+  "full_text": "@Engine(\"bigquery\")",
+  "head": {
+   "predicate_name": "@Engine",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"bigquery\"",
+        "literal": {
+         "the_string": {
+          "the_string": "bigquery"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "A() += 1",
+  "head": {
+   "predicate_name": "A_MultBodyAggAux",
+   "record": {
+    "field_value": [
+     {
+      "field": "logica_value",
+      "value": {
+       "expression": {
+        "expression_heritage": "1",
+        "literal": {
+         "the_number": {
+          "number": "1"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "A() += 2",
+  "head": {
+   "predicate_name": "A_MultBodyAggAux",
+   "record": {
+    "field_value": [
+     {
+      "field": "logica_value",
+      "value": {
+       "expression": {
+        "expression_heritage": "2",
+        "literal": {
+         "the_number": {
+          "number": "2"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "inclusion": {
+       "element": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       },
+       "list": {
+        "expression_heritage": "[\"e1\", \"e2\", \"ed1\"]",
+        "literal": {
+         "the_list": {
+          "element": [
+           {
+            "expression_heritage": "\"e1\"",
+            "literal": {
+             "the_string": {
+              "the_string": "e1"
+             }
+            }
+           },
+           {
+            "expression_heritage": "\"e2\"",
+            "literal": {
+             "the_string": {
+              "the_string": "e2"
+             }
+            }
+           },
+           {
+            "expression_heritage": "\"ed1\"",
+            "literal": {
+             "the_string": {
+              "the_string": "ed1"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "Engineer(x) :- x in [\"e1\", \"e2\", \"ed1\"]",
+  "head": {
+   "predicate_name": "Engineer",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "inclusion": {
+       "element": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       },
+       "list": {
+        "expression_heritage": "[\"d1\", \"ed1\"]",
+        "literal": {
+         "the_list": {
+          "element": [
+           {
+            "expression_heritage": "\"d1\"",
+            "literal": {
+             "the_string": {
+              "the_string": "d1"
+             }
+            }
+           },
+           {
+            "expression_heritage": "\"ed1\"",
+            "literal": {
+             "the_string": {
+              "the_string": "ed1"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "Doctor(x) :- x in [\"d1\", \"ed1\"]",
+  "head": {
+   "predicate_name": "Doctor",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "Engineer",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "expression_heritage": "p",
+            "variable": {
+             "var_name": "p"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "PeopleCount() Count= p :- Engineer(p)",
+  "head": {
+   "predicate_name": "PeopleCount_MultBodyAggAux",
+   "record": {
+    "field_value": [
+     {
+      "field": "logica_value",
+      "value": {
+       "expression": {
+        "expression_heritage": "p",
+        "variable": {
+         "var_name": "p"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "Doctor",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "expression_heritage": "p",
+            "variable": {
+             "var_name": "p"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "PeopleCount() Count= p :- Doctor(p)",
+  "head": {
+   "predicate_name": "PeopleCount_MultBodyAggAux",
+   "record": {
+    "field_value": [
+     {
+      "field": "logica_value",
+      "value": {
+       "expression": {
+        "expression_heritage": "p",
+        "variable": {
+         "var_name": "p"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "inclusion": {
+       "element": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       },
+       "list": {
+        "expression_heritage": "[1,2,3]",
+        "literal": {
+         "the_list": {
+          "element": [
+           {
+            "expression_heritage": "1",
+            "literal": {
+             "the_number": {
+              "number": "1"
+             }
+            }
+           },
+           {
+            "expression_heritage": "2",
+            "literal": {
+             "the_number": {
+              "number": "2"
+             }
+            }
+           },
+           {
+            "expression_heritage": "3",
+            "literal": {
+             "the_number": {
+              "number": "3"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "S(\"1\", n? += x) distinct :- x in [1,2,3]",
+  "head": {
+   "predicate_name": "S_MultBodyAggAux",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"1\"",
+        "literal": {
+         "the_string": {
+          "the_string": "1"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "n",
+      "value": {
+       "expression": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "inclusion": {
+       "element": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       },
+       "list": {
+        "expression_heritage": "[10, 20]",
+        "literal": {
+         "the_list": {
+          "element": [
+           {
+            "expression_heritage": "10",
+            "literal": {
+             "the_number": {
+              "number": "10"
+             }
+            }
+           },
+           {
+            "expression_heritage": "20",
+            "literal": {
+             "the_number": {
+              "number": "20"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "S(\"1\", n? += x) distinct :- x in [10, 20]",
+  "head": {
+   "predicate_name": "S_MultBodyAggAux",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"1\"",
+        "literal": {
+         "the_string": {
+          "the_string": "1"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "n",
+      "value": {
+       "expression": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "inclusion": {
+       "element": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       },
+       "list": {
+        "expression_heritage": "[4,5]",
+        "literal": {
+         "the_list": {
+          "element": [
+           {
+            "expression_heritage": "4",
+            "literal": {
+             "the_number": {
+              "number": "4"
+             }
+            }
+           },
+           {
+            "expression_heritage": "5",
+            "literal": {
+             "the_number": {
+              "number": "5"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "S(\"2\", n? += x) distinct :- x in [4,5]",
+  "head": {
+   "predicate_name": "S_MultBodyAggAux",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"2\"",
+        "literal": {
+         "the_string": {
+          "the_string": "2"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": "n",
+      "value": {
+       "expression": {
+        "expression_heritage": "x",
+        "variable": {
+         "var_name": "x"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "@OrderBy(TestOutput, \"col0\")",
+  "head": {
+   "predicate_name": "@OrderBy",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "TestOutput",
+        "literal": {
+         "the_predicate": {
+          "predicate_name": "TestOutput"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": 1,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"col0\"",
+        "literal": {
+         "the_string": {
+          "the_string": "col0"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "TestOutput(\"A\", A())",
+  "head": {
+   "predicate_name": "TestOutput",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"A\"",
+        "literal": {
+         "the_string": {
+          "the_string": "A"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": 1,
+      "value": {
+       "expression": {
+        "call": {
+         "predicate_name": "A",
+         "record": {
+          "field_value": []
+         }
+        },
+        "expression_heritage": "A()"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "full_text": "TestOutput(\"PeopleCount\", PeopleCount())",
+  "head": {
+   "predicate_name": "TestOutput",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"PeopleCount\"",
+        "literal": {
+         "the_string": {
+          "the_string": "PeopleCount"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": 1,
+      "value": {
+       "expression": {
+        "call": {
+         "predicate_name": "PeopleCount",
+         "record": {
+          "field_value": []
+         }
+        },
+        "expression_heritage": "PeopleCount()"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "S",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "expression_heritage": "\"1\"",
+            "literal": {
+             "the_string": {
+              "the_string": "1"
+             }
+            }
+           }
+          }
+         },
+         {
+          "field": "n",
+          "value": {
+           "expression": {
+            "expression_heritage": "n",
+            "variable": {
+             "var_name": "n"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "TestOutput(\"S1\", n) :- S(\"1\", n:)",
+  "head": {
+   "predicate_name": "TestOutput",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"S1\"",
+        "literal": {
+         "the_string": {
+          "the_string": "S1"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": 1,
+      "value": {
+       "expression": {
+        "expression_heritage": "n",
+        "variable": {
+         "var_name": "n"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "S",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "expression_heritage": "\"2\"",
+            "literal": {
+             "the_string": {
+              "the_string": "2"
+             }
+            }
+           }
+          }
+         },
+         {
+          "field": "n",
+          "value": {
+           "expression": {
+            "expression_heritage": "n",
+            "variable": {
+             "var_name": "n"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "full_text": "TestOutput(\"S2\", n) :- S(\"2\", n:)",
+  "head": {
+   "predicate_name": "TestOutput",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "expression_heritage": "\"S2\"",
+        "literal": {
+         "the_string": {
+          "the_string": "S2"
+         }
+        }
+       }
+      }
+     },
+     {
+      "field": 1,
+      "value": {
+       "expression": {
+        "expression_heritage": "n",
+        "variable": {
+         "var_name": "n"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "A_MultBodyAggAux",
+       "record": {
+        "field_value": [
+         {
+          "field": "logica_value",
+          "value": {
+           "expression": {
+            "variable": {
+             "var_name": "logica_value"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "distinct_denoted": true,
+  "full_text": "A() += 2",
+  "head": {
+   "predicate_name": "A",
+   "record": {
+    "field_value": [
+     {
+      "field": "logica_value",
+      "value": {
+       "aggregation": {
+        "expression": {
+         "call": {
+          "predicate_name": "Agg+",
+          "record": {
+           "field_value": [
+            {
+             "field": 0,
+             "value": {
+              "expression": {
+               "variable": {
+                "var_name": "logica_value"
+               }
+              }
+             }
+            }
+           ]
+          }
+         },
+         "expression_heritage": " += 1"
+        },
+        "expression_heritage": " += 1"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "PeopleCount_MultBodyAggAux",
+       "record": {
+        "field_value": [
+         {
+          "field": "logica_value",
+          "value": {
+           "expression": {
+            "variable": {
+             "var_name": "logica_value"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "distinct_denoted": true,
+  "full_text": "PeopleCount() Count= p :- Doctor(p)",
+  "head": {
+   "predicate_name": "PeopleCount",
+   "record": {
+    "field_value": [
+     {
+      "field": "logica_value",
+      "value": {
+       "aggregation": {
+        "expression": {
+         "call": {
+          "predicate_name": "Count",
+          "record": {
+           "field_value": [
+            {
+             "field": 0,
+             "value": {
+              "expression": {
+               "variable": {
+                "var_name": "logica_value"
+               }
+              }
+             }
+            }
+           ]
+          }
+         },
+         "expression_heritage": " Count= p"
+        },
+        "expression_heritage": " Count= p"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "body": {
+   "conjunction": {
+    "conjunct": [
+     {
+      "predicate": {
+       "predicate_name": "S_MultBodyAggAux",
+       "record": {
+        "field_value": [
+         {
+          "field": 0,
+          "value": {
+           "expression": {
+            "variable": {
+             "var_name": 0
+            }
+           }
+          }
+         },
+         {
+          "field": "n",
+          "value": {
+           "expression": {
+            "variable": {
+             "var_name": "n"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "distinct_denoted": true,
+  "full_text": "S(\"2\", n? += x) distinct :- x in [4,5]",
+  "head": {
+   "predicate_name": "S",
+   "record": {
+    "field_value": [
+     {
+      "field": 0,
+      "value": {
+       "expression": {
+        "variable": {
+         "var_name": 0
+        }
+       }
+      }
+     },
+     {
+      "field": "n",
+      "value": {
+       "aggregation": {
+        "expression": {
+         "call": {
+          "predicate_name": "Agg+",
+          "record": {
+           "field_value": [
+            {
+             "field": 0,
+             "value": {
+              "expression": {
+               "variable": {
+                "var_name": "n"
+               }
+              }
+             }
+            }
+           ]
+          }
+         },
+         "expression_heritage": "+= x"
+        },
+        "expression_heritage": "+= x"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+]
