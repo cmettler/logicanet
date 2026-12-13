@@ -56,6 +56,7 @@ removed. Points still open are marked **Open** there and listed below; the user'
 | `docs/analysis/0N-*.md` | one report per area, with `file:line` citations into the reference |
 | `docs/parser.md` | the parser port: file map, how correspondence is tested, deliberate differences, known gaps |
 | `docs/core.md` | rung 2, the core program: vocabulary, negation recovery, conservation test, what is left to rung 3 |
+| `docs/model.md` | rung 3, the program model: annotations, predicates, dependency graph, function table, correspondence |
 
 ## Layout
 
@@ -65,12 +66,13 @@ removed. Points still open are marked **Open** there and listed below; the user'
 `src/Directory.Build.props`: `net10.0;net11.0`, `IsAotCompatible`, `TreatWarningsAsErrors`.
 
 - `src/Logicanet.Syntax` — rung 1: parser, syntax tree, AST JSON writer.
-- `src/Logicanet.Compiler` — rungs 2-6, one namespace per rung; so far `Core` (rung 2).
+- `src/Logicanet.Compiler` — rungs 2-6, one namespace per rung; so far `Core` (rung 2) and `Model` (rung 3).
 - `test/Logicanet.Syntax.Tests` — xUnit v3; `Quirks/` holds the quirk corpus.
 - `test/Logicanet.Compiler.Tests` — reads the same corpora through the manifests in `artifacts/reference/`.
 - `test/Logicanet.Syntax.Benchmarks` — BenchmarkDotNet over the Logica corpus (`LOGICA_ROOT`).
 - `tools/reference/` — Python drivers that produce the reference's outputs into `artifacts/reference/`
-  (gitignored, generated: run them before the tests, see `docs/parser.md`).
+  (gitignored, generated: run them before the tests): `dump_parse.py` (`docs/parser.md`), then `dump_model.py`
+  (`docs/model.md`).
 
 Build and test: `dotnet build Logicanet.slnx`; `dotnet test --project test/Logicanet.Syntax.Tests/Logicanet.Syntax.Tests.csproj`
 and `dotnet test --project test/Logicanet.Compiler.Tests/Logicanet.Compiler.Tests.csproj` (both runtimes).
@@ -82,9 +84,10 @@ its JSON output equals the reference's byte for byte on all 310 `.l` files of th
 quirk corpus, errors included (message, location, `ShowMessage()`), on `net10.0` and `net11.0`. Splitting
 questions are answered from a per-statement structure map, checked against the traversal by a differential
 test; splits count before they build part lists (`docs/parser.md`, Cost: nesting near linear, infix chains still
-mildly super-linear, parser allocation halved). Rung 2, the core program, is started (`docs/core.md`): lowering
-and raising are exact on both corpora. Next: rung 3, the program model (predicate table, typed annotations,
-built-in vs predicate calls, functors, dependency graph and strata).
+mildly super-linear, parser allocation halved). Rung 2, the core program (`docs/core.md`): lowering and raising
+are exact on both corpora. Rung 3, the program model, is started (`docs/model.md`): annotations, predicates,
+dependency graph and the function table match the reference on all 351 programs. Next in rung 3: typed
+`@Recursive`/`@Iteration`, functor expansion (`@Make`), the DuckDB dialect library, the recursion strategy.
 
 ## Open questions
 

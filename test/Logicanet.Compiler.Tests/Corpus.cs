@@ -28,6 +28,9 @@ internal static class Corpus
 
     public static int Count => Programs.Value.Count;
 
+    /// <summary>Where the reference's outputs are: <c>artifacts/reference</c>.</summary>
+    public static string ReferenceDirectory => Path.Combine(Root.Value, "artifacts", "reference");
+
     public static ParsedFile Parse(string name)
     {
         Assert.True(name != Missing, Instructions);
