@@ -59,7 +59,7 @@ plus AST JSON differential tests, see synthesis §7).
 
 ## Open questions
 
-- License of Logicanet (Apache-2.0 like the reference?). Needed before the first code is copied from Logica.
+(none)
 
 ## Decisions
 
@@ -79,6 +79,9 @@ Record each with its date.
   `net10.0;net11.0` with C# 14 and reference no host. Each DuckDB adapter is a separate project that uses what its
   host needs (the Teal adapter `net11.0`/C# 15). Fabricator's framework-dependent `net8.0` payload is not
   supported. No PolySharp.
+- 2026-12-13 — **License: Apache-2.0**, like the reference. `LICENSE` is Logica's text unchanged; `NOTICE`
+  credits Logica. A file ported or derived from Logica keeps Google's original header and adds a line saying
+  it was changed (Apache-2.0 §4(b)), e.g. "Ported to C# for Logicanet; changed from the original."
 - 2026-12-13 — **The Fabricator adapter lives here**: a `Logicanet.Fabricator` project referencing
   `Fabricator.Abstractions`, deployed as a folder plugin with a `fabricator-plugin.json` manifest (report 05 §6).
 

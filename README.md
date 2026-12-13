@@ -7,5 +7,7 @@ extension, so that a Logica program can be queried like a view.
 Status: analysis. There is no code yet. The analysis of the reference implementation and of the integration
 targets is in [`docs/analysis/`](docs/analysis/README.md).
 
-Logica is Copyright Google LLC and licensed under the Apache License 2.0. Code and text taken from it keep its
-license header.
+## License
+
+Logicanet is licensed under the [Apache License 2.0](LICENSE). It is a port of Logica, Copyright Google LLC,
+also Apache-2.0; see [NOTICE](NOTICE). Files derived from Logica keep their original license header.

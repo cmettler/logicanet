@@ -1,0 +1,7 @@
+Logicanet
+Copyright 2026 The Logicanet Authors
+
+This product is a C# port of Logica (https://github.com/EvgSkv/logica),
+Copyright Google LLC, licensed under the Apache License, Version 2.0.
+Files derived from Logica keep their original license header and state
+that they were changed.

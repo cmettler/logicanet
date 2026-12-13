@@ -52,8 +52,9 @@ design for the worst case.
 
 ## License
 
-Logica is Apache-2.0, Copyright Google LLC. When code or text is taken from it, keep its license header. Keep
-such copies minimal and focused: only what is needed.
+Logicanet is Apache-2.0 (`LICENSE`, `NOTICE`). Logica is Apache-2.0, Copyright Google LLC. When code or text is
+taken from it, keep its license header and add a line saying the file was changed (Apache-2.0 §4(b)). Keep such
+copies minimal and focused: only what is needed.
 
 ## Code style
 

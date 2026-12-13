@@ -236,4 +236,4 @@ Answered on 2026-12-13; the full wording is in `CLAUDE.md` → "Decisions".
 3. **Target frameworks** → `net10.0;net11.0`; Fabricator's `net8.0` payload is not supported.
 4. **C# version** → C# 14 in the core; host adapters use what their host needs (Teal: C# 15).
 5. **Fabricator adapter** → in this repository, `Logicanet.Fabricator`, as a folder plugin.
-6. **License** → still open (`CLAUDE.md` → "Open questions").
+6. **License** → Apache-2.0, like the reference.
