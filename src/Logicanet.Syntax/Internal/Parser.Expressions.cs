@@ -15,7 +15,6 @@
 // Ported to C# for Logicanet from parser_py/parse.py (ParseRecord .. ParseArraySub); changed from the original.
 
 using System.Collections.Immutable;
-using static Logicanet.Syntax.Internal.Splitting;
 
 namespace Logicanet.Syntax.Internal;
 
@@ -25,7 +24,8 @@ namespace Logicanet.Syntax.Internal;
 /// </summary>
 /// <param name="funMode">The reference's <c>TOO_MUCH == 'fun'</c>: extra infix operators, enabled by an incantation
 /// in the main file. Per parse here, where the reference keeps it for the rest of the process.</param>
-internal sealed partial class Parser(bool funMode)
+/// <param name="minimumMappedLength">See <see cref="Splitter"/>; tests vary it to compare the two paths.</param>
+internal sealed partial class Parser(bool funMode, int minimumMappedLength = Splitter.DefaultMinimumMappedLength)
 {
     private static readonly string[] Operators =
     [
@@ -41,7 +41,25 @@ internal sealed partial class Parser(bool funMode)
 
     private static readonly string[] PropositionOperators = ["&&", "||"];
 
+    private readonly Splitter splitter = new Splitter(minimumMappedLength);
+
     public bool FunMode { get; } = funMode;
+
+    /// <summary>Releases what the parse of the last statement cached.</summary>
+    public void EndStatement() => splitter.Clear();
+
+    private SourceSpan Strip(SourceSpan s) => splitter.Strip(s);
+
+    private bool IsWhole(SourceSpan s) => splitter.IsWhole(s);
+
+    private List<SourceSpan> Split(SourceSpan s, string separator) => splitter.Split(s, separator);
+
+    private (SourceSpan First, SourceSpan Second) SplitInTwo(SourceSpan s, string separator) => splitter.SplitInTwo(s, separator);
+
+    private bool SplitInOneOrTwo(SourceSpan s, string separator, out SourceSpan first, out SourceSpan second) =>
+        splitter.SplitInOneOrTwo(s, separator, out first, out second);
+
+    private List<SourceSpan> SplitOnWhitespace(SourceSpan s) => splitter.SplitOnWhitespace(s);
 
     private Record? ParseRecord(SourceSpan s)
     {
@@ -57,7 +75,7 @@ internal sealed partial class Parser(bool funMode)
     private Record ParseRecordInternals(SourceSpan s, bool isRecordLiteral = false, bool isAggregationAllowed = false)
     {
         s = Strip(s);
-        if (Split(s, ":-").Count > 1)
+        if (splitter.SplitCount(s, ":-", out _) > 0)
         {
             throw new LogicaParseException(
                 "Unexpected >>:-<< in record internals. If you apply a function to a >>combine<< statement, place "
@@ -356,12 +374,11 @@ internal sealed partial class Parser(bool funMode)
                 continue;
             }
 
-            List<SourceSpan> parts = SplitRaw(s, op);
-            if (parts.Count > 1)
+            if (splitter.SplitCount(s, op, out int last) > 0)
             {
                 // Right is the rightmost operand and left is all the other operands: a / b / c -> (a / b) / c.
-                SourceSpan left = s[..(parts[^2].End - s.Start)];
-                SourceSpan right = s[(parts[^1].Start - s.Start)..];
+                SourceSpan left = s[..last];
+                SourceSpan right = s[(last + op.Length)..];
 
                 // Prefer special-casing to introducing unary `!~`.
                 if (op == "~" && left.Length > 0 && left[^1] == '!')
@@ -604,16 +621,16 @@ internal sealed partial class Parser(bool funMode)
         }
 
         SourceSpan predicate;
-        int idx = 0;
+        int idx;
         // Special-casing the -> operator for definition.
         if (s.StartsWith("->"))
         {
             idx = 2;
             predicate = new SourceSpan("->");
         }
-        else if (FindCallName(s, opening, out idx, out SourceSpan name))
+        else if ((idx = splitter.CallOpenIndex(s, opening)) >= 0 && IsCallName(s, idx))
         {
-            predicate = name;
+            predicate = s[..idx];
             if (predicate.StartsWith("-") && predicate.Text.ContainsAny(AsciiAlphanumericOrUnderscore))
             {
                 // A minus may occur inside a name, but an alphanumeric name never starts with one: -A() is the
@@ -660,45 +677,15 @@ internal sealed partial class Parser(bool funMode)
         System.Buffers.SearchValues.Create(
             "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@_.${}+-`*^%/◇○♡⊕⊗");
 
-    // The Traverse loop of ParseGenericCall: the name is the text before the first `opening` at depth 0, scanned
-    // only through braces and backticks.
-    private bool FindCallName(SourceSpan s, char opening, out int idx, out SourceSpan name)
+    // The name is the text before the opening found by the scan: name characters only, or '!', '++?', or
+    // anything in backticks.
+    private bool IsCallName(SourceSpan s, int idx)
     {
-        Span<char> buffer = stackalloc char[Traversal.InlineDepth];
-        using var traverse = new Traversal(s.Text, buffer);
-        idx = 0;
-        name = default;
-        while (traverse.MoveNext())
-        {
-            idx = traverse.Index;
-            if (traverse.Status != TraversalStatus.Ok)
-            {
-                throw LogicaParseException.Crash("AssertionError", "Parenthesis matches nothing.", s.Slice(idx, 1));
-            }
-
-            if (traverse.StateIs(opening))
-            {
-                SourceSpan candidate = s[..idx];
-                ReadOnlySpan<char> text = candidate.Text;
-                if ((idx > 0 && !text.ContainsAnyExcept(FunMode ? FunNameChars : NameChars))
-                    || text.SequenceEqual("!")
-                    || text.SequenceEqual("++?")
-                    || (idx >= 2 && s[0] == '`' && s[idx - 1] == '`'))
-                {
-                    name = candidate;
-                    return true;
-                }
-
-                return false;
-            }
-
-            if (!traverse.IsTopLevel && !traverse.StateIs('{') && traverse.Outermost != '`')
-            {
-                return false;
-            }
-        }
-
-        return false;
+        ReadOnlySpan<char> text = s[..idx].Text;
+        return (idx > 0 && !text.ContainsAnyExcept(FunMode ? FunNameChars : NameChars))
+            || text.SequenceEqual("!")
+            || text.SequenceEqual("++?")
+            || (idx >= 2 && s[0] == '`' && s[idx - 1] == '`');
     }
 
     private Call? ParseCall(SourceSpan s, bool isAggregationAllowed)
@@ -750,15 +737,14 @@ internal sealed partial class Parser(bool funMode)
 
     private (Expression Record, string Symbol)? ParseSubscript(SourceSpan s)
     {
-        List<SourceSpan> path = SplitRaw(s, ".");
-        if (path.Count < 2)
+        if (splitter.SplitCount(s, ".", out int last) == 0)
         {
             return null;
         }
 
-        SourceSpan recordText = s[..(path[^2].End - s.Start)];
+        SourceSpan recordText = s[..last];
         Expression record = ParseExpression(Strip(recordText));
-        SourceSpan symbol = path[^1];
+        SourceSpan symbol = s[(last + 1)..];
         foreach (char c in symbol.Text)
         {
             if (c is not ((>= 'a' and <= 'z') or (>= '0' and <= '9') or '_'))

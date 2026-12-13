@@ -36,12 +36,27 @@ public static class LogicaParser
 
     /// <summary>Parses a main file and everything it imports.</summary>
     /// <exception cref="LogicaParseException">The program does not parse.</exception>
-    public static ParsedFile ParseFile(string text, ParseOptions? options = null)
+    public static ParsedFile ParseFile(string text, ParseOptions? options = null) =>
+        ParseFile(text, options, Splitter.DefaultMinimumMappedLength);
+
+    /// <param name="text">The main file.</param>
+    /// <param name="options">Import resolution.</param>
+    /// <param name="minimumMappedLength">Which statements get a structure map (see <see cref="Splitter"/>): tests
+    /// parse with 0 (all) and <see cref="int.MaxValue"/> (none) to check that both paths agree.</param>
+    internal static ParsedFile ParseFile(string text, ParseOptions? options, int minimumMappedLength)
     {
         ArgumentNullException.ThrowIfNull(text);
         bool funMode = text.Contains(Incantation, StringComparison.Ordinal);
-        var fileParser = new FileParser(new Parser(funMode), options ?? ParseOptions.Default);
-        return Guard(() => fileParser.ParseMain(text));
+        var parser = new Parser(funMode, minimumMappedLength);
+        var fileParser = new FileParser(parser, options ?? ParseOptions.Default);
+        try
+        {
+            return Guard(() => fileParser.ParseMain(text));
+        }
+        finally
+        {
+            parser.EndStatement();
+        }
     }
 
     /// <summary>
@@ -53,7 +68,14 @@ public static class LogicaParser
     {
         ArgumentNullException.ThrowIfNull(text);
         var parser = new Parser(funMode);
-        return Guard(() => parser.ParseRule(new SourceSpan(text)));
+        try
+        {
+            return Guard(() => parser.ParseRule(new SourceSpan(text)));
+        }
+        finally
+        {
+            parser.EndStatement();
+        }
     }
 
     private static T Guard<T>(Func<T> parse)

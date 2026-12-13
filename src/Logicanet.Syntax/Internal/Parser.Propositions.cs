@@ -16,7 +16,6 @@
 // original.
 
 using System.Collections.Immutable;
-using static Logicanet.Syntax.Internal.Splitting;
 
 namespace Logicanet.Syntax.Internal;
 

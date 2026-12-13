@@ -76,9 +76,10 @@ Build and test: `dotnet build Logicanet.slnx`;
 
 Analysis done (reports 00–07, `docs/analysis/synthesis.md`). The parser is ported (`src/Logicanet.Syntax`):
 its JSON output equals the reference's byte for byte on all 310 `.l` files of the checkout and on the 97-file
-quirk corpus, errors included (message, location, `ShowMessage()`), on `net10.0` and `net11.0`. It still has
-the reference's quadratic algorithm. Next: the structure map that removes it (report 01 §7.1 step 2, measured
-with the benchmarks), then rung 2, the core program.
+quirk corpus, errors included (message, location, `ShowMessage()`), on `net10.0` and `net11.0`. Splitting
+questions are answered from a per-statement structure map, checked against the traversal by a differential
+test (`docs/parser.md`, Cost: corpus 89 → 69 ms, nesting near linear, infix chains still mildly super-linear).
+Next: profile what remains, then rung 2, the core program.
 
 ## Open questions
 

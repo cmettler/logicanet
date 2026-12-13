@@ -71,6 +71,44 @@ public class ParseCorpusBenchmarks
     }
 }
 
+/// <summary>The shapes where the reference's algorithm is quadratic (report 01 §4): long infix chains and deep
+/// nesting. The reference takes 1.53 s for an 80-term chain and 0.37 s for depth 80.</summary>
+[MemoryDiagnoser]
+public class ParseScalingBenchmarks
+{
+    public enum Shape
+    {
+        /// <summary><c>x == a + a + ... + a</c>, N terms.</summary>
+        InfixChain,
+
+        /// <summary><c>x == F(F(...F(a)...))</c>, depth N.</summary>
+        Nesting,
+
+        /// <summary><c>Q(x) :- T1(x), ..., TN(x)</c>, for contrast: linear in the reference too.</summary>
+        Conjunction,
+    }
+
+    private string text = "";
+
+    [Params(Shape.InfixChain, Shape.Nesting, Shape.Conjunction)]
+    public Shape Kind { get; set; }
+
+    [Params(25, 50, 100, 200)]
+    public int N { get; set; }
+
+    [GlobalSetup]
+    public void Setup() =>
+        text = Kind switch
+        {
+            Shape.InfixChain => $"Q(x) :- T(a), x == {string.Join(" + ", Enumerable.Repeat("a", N))};",
+            Shape.Nesting => $"Q(x) :- T(a), x == {string.Concat(Enumerable.Repeat("F(", N))}a{new string(')', N)};",
+            _ => $"Q(x) :- {string.Join(", ", Enumerable.Range(1, N).Select(static i => $"T{i}(x)"))};",
+        };
+
+    [Benchmark]
+    public ParsedFile Parse() => LogicaParser.ParseFile(text);
+}
+
 public static class Program
 {
     public static void Main(string[] args) => BenchmarkSwitcher.FromAssembly(typeof(Program).Assembly).Run(args);

@@ -78,13 +78,16 @@ internal sealed class ReferenceCorpus
     public string Expected(string path) => File.ReadAllText(Path.Combine(Directory, path + ".json"), Encoding.UTF8);
 
     /// <summary>Logicanet's output for <paramref name="path"/>, in the same format.</summary>
-    public string Actual(string path)
+    /// <param name="path">The source file, relative to <see cref="SourceRoot"/>.</param>
+    /// <param name="minimumMappedLength">Which statements the parser answers from a structure map: the default,
+    /// 0 for all, <see cref="int.MaxValue"/> for none.</param>
+    public string Actual(string path, int minimumMappedLength = Splitter.DefaultMinimumMappedLength)
     {
         string source = PhysicalFileSystem.ReadLikePython(Path.Combine(SourceRoot, path));
         var options = new ParseOptions { ImportRoots = [""], FileSystem = new PhysicalFileSystem(ImportRoot) };
         try
         {
-            return AstJsonWriter.Write(LogicaParser.ParseFile(source, options).Rules);
+            return AstJsonWriter.Write(LogicaParser.ParseFile(source, options, minimumMappedLength).Rules);
         }
         catch (LogicaParseException e) when (e.ReferenceCrash is null)
         {

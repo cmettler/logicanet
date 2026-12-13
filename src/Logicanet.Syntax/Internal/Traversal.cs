@@ -87,6 +87,12 @@ internal ref struct Traversal
     /// <summary>The reference's <c>state[0]</c>: the outermost open thing. Only meaningful when something is open.</summary>
     public readonly char Outermost => stack[0];
 
+    /// <summary>The reference's <c>len(state)</c>: how many things are open.</summary>
+    public readonly int Depth => depth;
+
+    /// <summary>The reference's <c>state[-1]</c>: the innermost open thing, or <c>'\0'</c> when nothing is.</summary>
+    public readonly char Top => depth == 0 ? '\0' : stack[depth - 1];
+
     public bool MoveNext()
     {
         if (owedOkAtSameIndex)

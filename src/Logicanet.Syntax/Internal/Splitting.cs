@@ -13,16 +13,18 @@
 // limitations under the License.
 //
 // Ported to C# for Logicanet from parser_py/parse.py (RemoveComments, IsWhole, Strip, StripSpaces, SplitRaw,
-// Split, SplitInTwo, SplitInOneOrTwo, SplitMany, SplitOnWhitespace); changed from the original.
+// Split, SplitInTwo, SplitInOneOrTwo, SplitMany, SplitOnWhitespace, and the Traverse loops of ParseGenericCall and
+// ParseHeadCall); changed from the original.
 
 using System.Text;
 
 namespace Logicanet.Syntax.Internal;
 
 /// <summary>
-/// Splitting text at bracket depth 0, the cornerstone of the reference parser. Every function re-traverses its
-/// argument, as the reference does: this is the faithful (quadratic) algorithm, kept until a structure map can
-/// replace it behind the same differential tests.
+/// Splitting text at bracket depth 0, the cornerstone of the reference parser, exactly as the reference does it:
+/// every function re-traverses its argument from an empty state. This is the specification of
+/// <see cref="Splitter"/>, which answers the same questions from a <see cref="StructureMap"/>, and its fallback
+/// wherever the map does not apply.
 /// </summary>
 internal static class Splitting
 {
@@ -102,17 +104,31 @@ internal static class Splitting
         return s[left..Math.Max(left, right + 1)];
     }
 
+    /// <summary><see cref="SplitRawCore"/>, collecting the parts.</summary>
+    public static List<SourceSpan> SplitRaw(SourceSpan s, string separator)
+    {
+        var parts = new List<SourceSpan>();
+        SplitRawCore(s, separator, parts, out _);
+        return parts;
+    }
+
     /// <summary>
     /// Splits <paramref name="s"/> on <paramref name="separator"/> at depth 0. A separator next to <c>|</c> does not
     /// split (the reference's hack for <c>||</c>, applied to every separator), and an alphanumeric separator does
     /// not split inside a word (<c>_</c> is not alphanumeric, so <c>Speed_limit</c> splits on <c>limit</c>).
     /// </summary>
-    public static List<SourceSpan> SplitRaw(SourceSpan s, string separator)
+    /// <param name="s">The text.</param>
+    /// <param name="separator">The separator.</param>
+    /// <param name="parts">Receives the parts, if not null.</param>
+    /// <param name="lastMatch">The offset in <paramref name="s"/> of the last separator, or -1.</param>
+    /// <returns>The number of separators split on: one less than the number of parts.</returns>
+    public static int SplitRawCore(SourceSpan s, string separator, List<SourceSpan>? parts, out int lastMatch)
     {
-        var parts = new List<SourceSpan>();
         ReadOnlySpan<char> text = s.Text;
         int l = separator.Length;
         int partStart = 0;
+        int count = 0;
+        lastMatch = -1;
         bool separatorAlphanumeric = PythonText.IsAlnum(separator);
         Span<char> buffer = stackalloc char[Traversal.InlineDepth];
         using var traverse = new Traversal(text, buffer);
@@ -136,7 +152,9 @@ internal static class Splitting
                     continue;
                 }
 
-                parts.Add(s[partStart..idx]);
+                parts?.Add(s[partStart..idx]);
+                lastMatch = idx;
+                count++;
                 for (int i = 0; i < l - 1; i++)
                 {
                     traverse.MoveNext();
@@ -146,8 +164,8 @@ internal static class Splitting
             }
         }
 
-        parts.Add(s[partStart..]);
-        return parts;
+        parts?.Add(s[partStart..]);
+        return count;
     }
 
     /// <summary><see cref="SplitRaw"/>, then <see cref="Strip"/> on every part.</summary>
@@ -165,35 +183,80 @@ internal static class Splitting
     public static (SourceSpan First, SourceSpan Second) SplitInTwo(SourceSpan s, string separator)
     {
         List<SourceSpan> parts = Split(s, separator);
-        if (parts.Count != 2)
-        {
-            throw new LogicaParseException($"I expected string to be split by >>{separator}<< in two.", s);
-        }
-
-        return (parts[0], parts[1]);
+        return parts.Count == 2 ? (parts[0], parts[1]) : throw NotInTwo(s, separator);
     }
 
-    /// <summary>True with the two parts when <paramref name="s"/> splits in two; false when it does not split.</summary>
-    public static bool SplitInOneOrTwo(SourceSpan s, string separator, out SourceSpan first, out SourceSpan second)
+    public static LogicaParseException NotInTwo(SourceSpan s, string separator) =>
+        new LogicaParseException($"I expected string to be split by >>{separator}<< in two.", s);
+
+    public static LogicaParseException NotInOneOrTwo(SourceSpan s, string separator) =>
+        new LogicaParseException($"String should have been split by >>{separator}<< in 1 or 2 pieces.", s);
+
+    /// <summary>
+    /// The scan of the reference's <c>ParseGenericCall</c>: the offset of the first <paramref name="opening"/>
+    /// reached at depth 0 while nothing but braces and backticks is open, or -1 if the scan gives up or ends.
+    /// </summary>
+    public static int CallOpenIndex(SourceSpan s, char opening)
     {
-        List<SourceSpan> parts = Split(s, separator);
-        switch (parts.Count)
+        Span<char> buffer = stackalloc char[Traversal.InlineDepth];
+        using var traverse = new Traversal(s.Text, buffer);
+        while (traverse.MoveNext())
         {
-            case 1:
-                first = parts[0];
-                second = default;
-                return false;
-            case 2:
-                first = parts[0];
-                second = parts[1];
-                return true;
-            default:
-                throw new LogicaParseException($"String should have been split by >>{separator}<< in 1 or 2 pieces.", s);
+            int idx = traverse.Index;
+            if (traverse.Status != TraversalStatus.Ok)
+            {
+                throw LogicaParseException.Crash("AssertionError", "Parenthesis matches nothing.", s.Slice(idx, 1));
+            }
+
+            if (traverse.StateIs(opening))
+            {
+                return idx;
+            }
+
+            if (!traverse.IsTopLevel && !traverse.StateIs('{') && traverse.Outermost != '`')
+            {
+                return -1;
+            }
         }
+
+        return -1;
     }
+
+    /// <summary>
+    /// The scan of the reference's <c>ParseHeadCall</c>: the offset of the character that closes the first
+    /// <c>(</c> opened at depth 0.
+    /// </summary>
+    public static int HeadCallEnd(SourceSpan s)
+    {
+        Span<char> buffer = stackalloc char[Traversal.InlineDepth];
+        using var traverse = new Traversal(s.Text, buffer);
+        bool sawOpen = false;
+        while (traverse.MoveNext())
+        {
+            int idx = traverse.Index;
+            if (traverse.Status != TraversalStatus.Ok)
+            {
+                throw new LogicaParseException("Parenthesis matches nothing.", s.Slice(idx, 1));
+            }
+
+            if (traverse.StateIs('('))
+            {
+                sawOpen = true;
+            }
+
+            if (sawOpen && traverse.IsTopLevel)
+            {
+                return idx;
+            }
+        }
+
+        throw NoHeadCall(s);
+    }
+
+    public static LogicaParseException NoHeadCall(SourceSpan s) => new LogicaParseException("Found no call in rule head.", s);
 
     /// <summary>Splits on whitespace (space, newline, tab, in that order) at depth 0; only non-empty parts.</summary>
-    public static List<SourceSpan> SplitOnWhitespace(SourceSpan s)
+    public static List<SourceSpan> SplitOnWhitespace(SourceSpan s, Func<SourceSpan, string, List<SourceSpan>> split)
     {
         List<SourceSpan> parts = [s];
         foreach (string separator in (ReadOnlySpan<string>)[" ", "\n", "\t"])
@@ -201,7 +264,7 @@ internal static class Splitting
             var next = new List<SourceSpan>();
             foreach (SourceSpan part in parts)
             {
-                next.AddRange(Split(part, separator));
+                next.AddRange(split(part, separator));
             }
 
             parts = next;

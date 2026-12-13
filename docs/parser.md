@@ -27,7 +27,8 @@ A typed, immutable tree that mirrors the reference's dict schema (report 01 §2.
 | `HeritageAwareString` | `SourceSpan` (heritage string + offsets, 16 bytes) |
 | `ParsingException`, `ShowMessage` | `LogicaParseException` |
 | `Traverse` | `Internal/Traversal.cs` (ref struct, stack in a stackalloc'd buffer) |
-| `RemoveComments` … `SplitOnWhitespace` | `Internal/Splitting.cs` |
+| `RemoveComments` … `SplitOnWhitespace` | `Internal/Splitting.cs`: the reference's algorithm, re-traversing each span; the specification and the fallback |
+| (the same questions, without re-traversal) | `Internal/StructureMap.cs`, `Internal/Splitter.cs`: answered from a per-statement structure map (see Cost) |
 | `ParseRecord` … `ParseSubscript` | `Internal/Parser.Expressions.cs` |
 | `ParseUnification` … `NegationTree` | `Internal/Parser.Propositions.cs` |
 | `ParseHeadCall` … `ParseRule` | `Internal/Parser.Rules.cs` |
@@ -49,6 +50,12 @@ byte, on both runtimes:
 A rejected file must give the same message, the same location (text before, at and after) and the same
 `ShowMessage()` text. Where the reference crashes with a Python exception instead (`TypeError`, `SyntaxError`,
 `AssertionError`), Logicanet raises `LogicaParseException` with `ReferenceCrash` naming that exception.
+
+Both corpora are checked three times: as the parser runs by default, with every statement answered from a
+structure map, and with none (pure re-traversal). `StructureMapTests` checks the two splitting paths against each
+other directly: every function, on every span of 15 hand-picked texts, on random spans of every statement of both
+corpora and of 600 generated texts (nested groups, all four string kinds, escapes, `"""`, and mutations that cut
+strings, unbalance brackets and form comments), must return the same result or throw the same exception.
 
 The reference output is generated, not committed (11 MB), into `artifacts/reference/` (gitignored). From the
 repository root, with the reference's Python 3.12:
@@ -90,9 +97,37 @@ differing line and saves Logicanet's output under `artifacts/actual/`. A new qui
 
 ## Cost
 
-Still the reference's algorithm: every helper re-traverses its argument, so parsing is quadratic in infix-chain
-length and nesting depth, and exponential in the DNF of a body (inherent). What the port removed is the constant
-factor: `Traversal` allocates nothing per character where the reference allocates three slices. Next step
-(report 01 §7.1, step 2): a per-statement structure map (depth and innermost opener per character), built in one
-pass, so that `SplitRaw`, `IsWhole` and `Strip` need no re-traversal, admitted only if both corpora still match and
-`test/Logicanet.Syntax.Benchmarks` shows the gain.
+The parser keeps the reference's algorithm, asking the same questions of the same spans in the same order, but
+answers the splitting questions from a structure map (`Internal/StructureMap.cs`). One traversal per statement
+records where the state is at code level and, for every bracket, string or backtick name that opens, where it
+closes. A span that starts at code level traverses exactly like the statement restricted to it (the argument is in
+the remarks on `StructureMap`), so `SplitRaw`, `IsWhole`, `Strip` and the call scans jump over groups and search
+only the runs between them, vectorised. The traversal answers instead for statements with comments, a newline
+inside `"..."`, an unmatched bracket or an escaped bracket inside `'...'`; for spans that start inside a string or
+cut a `"""`; and for statements under 64 characters (`Splitter.DefaultMinimumMappedLength`, not tuned yet).
+`ParseInfix`, `ParseSubscript` and `ParseFunctionRule` ask only for the last separator instead of building every
+part: an N-term chain used to allocate N parts per level.
+
+Measured with `test/Logicanet.Syntax.Benchmarks` (BenchmarkDotNet default job, in-process, .NET 10, same machine;
+before = commit `479218a`):
+
+| input | before | after |
+|---|---|---|
+| corpus: 310 files parsed and written as JSON | 89.0 ms, 71.0 MB allocated | 69.4 ms, 62.8 MB |
+| `docs/robots/searcher6.l` (5 KB, long rules) | 1,312 µs | 564 µs |
+| `integration_tests/disjunction_test.l` | 197 µs | 120 µs |
+| `integration_tests/arg_min_max_test.l` | 100 µs | 83 µs |
+| `integration_tests/neural/neural_animal_fights.l` (8 KB) | 1,002 µs | 896 µs |
+| infix chain `a + a + …`, 25 / 50 / 100 / 200 terms | 223 / 803 / 3,042 / 11,667 µs | 28 / 67 / 185 / 552 µs |
+| nesting `F(F(…))`, depth 25 / 50 / 100 / 200 | 71 / 227 / 800 / 2,986 µs | 23 / 45 / 98 / 231 µs |
+| conjunction of 25 / 200 calls | 36 / 296 µs | 28 / 229 µs |
+
+Per doubling, infix chains now grow ×2.4–3.0 (before ×3.6–3.8) and nesting ×1.9–2.4 (before ×3.2–3.7). Chains are
+still super-linear: each level scans its whole span once per operator tried and once in `ParseNumber`'s `float()`
+check, now with a small constant. The exponential growth of DNF is inherent in the language.
+
+Next: profile the corpus (it gained least, 22 %); make `PythonText.IsFloat` stop at the first character that
+cannot be part of a number instead of copying the span; tune the 64-character threshold; and, if long chains
+matter, index separator positions by depth so that "last occurrence at depth 0" becomes a binary search
+(report 01 §7.1). .NET 11 was not measured for this comparison (BenchmarkDotNet 0.15.8 runs .NET 11 only
+in-process).

@@ -80,6 +80,7 @@ internal sealed class FileParser(Parser parser, ParseOptions options)
             }
 
             rules.Add(rule);
+            parser.EndStatement();
         }
 
         // Eliminate explicit disjunctions via DNF reduction.

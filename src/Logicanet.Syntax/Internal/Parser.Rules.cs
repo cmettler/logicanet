@@ -14,8 +14,6 @@
 //
 // Ported to C# for Logicanet from parser_py/parse.py (ParseHeadCall .. ParseRule); changed from the original.
 
-using static Logicanet.Syntax.Internal.Splitting;
-
 namespace Logicanet.Syntax.Internal;
 
 internal sealed partial class Parser
@@ -30,38 +28,7 @@ internal sealed partial class Parser
     /// <returns>The call, and whether it has an aggregating value (which makes the rule distinct).</returns>
     private (Call Call, bool IsDistinct) ParseHeadCall(SourceSpan s, bool distinctFromOutside)
     {
-        int idx = -1;
-        bool found = false;
-        Span<char> buffer = stackalloc char[Traversal.InlineDepth];
-        using (var traverse = new Traversal(s.Text, buffer))
-        {
-            bool sawOpen = false;
-            while (traverse.MoveNext())
-            {
-                idx = traverse.Index;
-                if (traverse.Status != TraversalStatus.Ok)
-                {
-                    throw new LogicaParseException("Parenthesis matches nothing.", s.Slice(idx, 1));
-                }
-
-                if (traverse.StateIs('('))
-                {
-                    sawOpen = true;
-                }
-
-                if (sawOpen && traverse.IsTopLevel)
-                {
-                    found = true;
-                    break;
-                }
-            }
-        }
-
-        if (!found)
-        {
-            throw new LogicaParseException("Found no call in rule head.", s);
-        }
-
+        int idx = splitter.HeadCallEnd(s);
         SourceSpan callText = s[..(idx + 1)];
         SourceSpan postCallText = s[(idx + 1)..];
         Call call = ParseCall(callText, isAggregationAllowed: true)
@@ -156,20 +123,21 @@ internal sealed partial class Parser
     /// <summary><c>F(x) --&gt; e</c>, as <c>@CompileAsUdf(F)</c> and <c>F(x) = e</c>.</summary>
     public (Rule Annotation, Rule Rule)? ParseFunctionRule(SourceSpan s)
     {
-        List<SourceSpan> parts = SplitRaw(s, "-->");
-        if (parts.Count != 2)
+        if (splitter.SplitCount(s, "-->", out int last) != 1)
         {
             return null;
         }
 
-        Call thisPredicateCall = ParseCall(parts[0], isAggregationAllowed: false)
-            ?? throw new LogicaParseException("Left hand side of function definition must be a predicate call.", parts[0]);
+        SourceSpan call = s[..last];
+        SourceSpan value = s[(last + "-->".Length)..];
+        Call thisPredicateCall = ParseCall(call, isAggregationAllowed: false)
+            ?? throw new LogicaParseException("Left hand side of function definition must be a predicate call.", call);
         Rule annotation = ParseRule(new SourceSpan($"@CompileAsUdf({thisPredicateCall.PredicateName})"));
-        Rule rule = ParseRule(new SourceSpan(parts[0].ToString() + " = " + parts[1].ToString()));
+        Rule rule = ParseRule(new SourceSpan(call.ToString() + " = " + value.ToString()));
         return (annotation, rule);
     }
 
-    private static (SourceSpan Head, bool Found) GrabDenotation(SourceSpan head, string denotation)
+    private (SourceSpan Head, bool Found) GrabDenotation(SourceSpan head, string denotation)
     {
         List<SourceSpan> parts = Split(head, denotation);
         if (parts.Count > 2)
