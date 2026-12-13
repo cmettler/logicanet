@@ -85,9 +85,11 @@ quirk corpus, errors included (message, location, `ShowMessage()`), on `net10.0`
 questions are answered from a per-statement structure map, checked against the traversal by a differential
 test; splits count before they build part lists (`docs/parser.md`, Cost: nesting near linear, infix chains still
 mildly super-linear, parser allocation halved). Rung 2, the core program (`docs/core.md`): lowering and raising
-are exact on both corpora. Rung 3, the program model, is started (`docs/model.md`): annotations, predicates,
-dependency graph and the function table match the reference on all 351 programs. Next in rung 3: typed
-`@Recursive`/`@Iteration`, functor expansion (`@Make`), the DuckDB dialect library, the recursion strategy.
+are exact on both corpora. Rung 3, the program model (`docs/model.md`): annotations (typed, `@Recursive` and
+`@Iteration` included), predicates, the dependency graph with the orbits of `@Recursive`, the recursion decisions per
+component (style, depth, order, stop, ...), the function table and the DuckDB library match the reference on all 351
+programs. Next, the last step of rung 3: functor expansion (`@Make`), with copies of recursive components keeping
+their origin's decisions.
 
 ## Open questions
 

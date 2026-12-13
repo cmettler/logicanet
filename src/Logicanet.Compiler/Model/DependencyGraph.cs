@@ -29,6 +29,9 @@ namespace Logicanet.Compiler.Model;
 /// <c>IsNull</c>, <c>Combine</c>, <c>Min</c> of a negation too, because the reference collects every
 /// <c>predicate_name</c> of the syntax tree. Names that no clause defines have no edges, so they do not change the
 /// recursion.</para>
+/// <para>As in the reference's <c>UnfoldRecursion</c>, the orbits of <c>@Recursive</c> count as mentions: an annotated
+/// predicate mentions its satellites and its stop predicate, a satellite its master
+/// (<see cref="RecursionAnalysis.Orbits"/>), so that they join its recursive component.</para>
 /// <para><see cref="Closure"/> is the reference's <c>args_of</c>; a predicate is recursive when it is in its own
 /// closure. Here both come from the strongly connected components (Tarjan), computed once: O(predicates + mentions)
 /// plus the size of the closures, where the reference squares a dense matrix until it is stable.</para>
@@ -68,7 +71,10 @@ public sealed class DependencyGraph
     public int ComponentOf(string predicate) => componentOf[predicate];
 
     /// <summary>Builds the graph of the clauses' head predicates.</summary>
-    public static DependencyGraph Build(IReadOnlyList<Clause> clauses)
+    /// <param name="clauses">The clauses.</param>
+    /// <param name="orbits">More names a defined predicate mentions: the orbits of <c>@Recursive</c>.</param>
+    public static DependencyGraph Build(
+        IReadOnlyList<Clause> clauses, IReadOnlyDictionary<string, ImmutableArray<string>>? orbits = null)
     {
         ArgumentNullException.ThrowIfNull(clauses);
 
@@ -85,6 +91,17 @@ public sealed class DependencyGraph
             }
 
             References.Collect(clause, names);
+        }
+
+        if (orbits is not null)
+        {
+            foreach (var (predicate, names) in mentions)
+            {
+                if (orbits.TryGetValue(predicate, out ImmutableArray<string> extra))
+                {
+                    names.UnionWith(extra);
+                }
+            }
         }
 
         var index = new Dictionary<string, int>(predicates.Count, StringComparer.Ordinal);

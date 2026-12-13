@@ -119,8 +119,134 @@ public sealed class ModelTests
         Assert.False(graph.IsRecursive("C"));
         Assert.True(graph.IsRecursive("D"));
         Assert.True(graph.ComponentOf("A") < graph.ComponentOf("C"));
-        Assert.Equal(new[] { "A", "B", "C", "D" }, model.PredicateOrder);
+        Assert.Equal(new[] { "A", "B", "C", "D" }, model.PredicateOrder[..4]); // then the library
         Assert.Equal(2, model.Predicates["B"].Clauses.Length);
+    }
+
+    // Transitive closure; its two rules are distinct, so they become TC_MultBodyAggAux plus one aggregating rule.
+    private const string Closure = "E(1, 2); TC(x, y) distinct :- E(x, y); TC(x, z) distinct :- TC(x, y), E(y, z);\n";
+
+    private const string EvenOdd = "Even(0); Odd(x + 1) :- Even(x), x < 6; Even(x + 1) :- Odd(x), x < 6;\n";
+
+    // Expected values from the reference (tools/reference/dump_model.py's Recursion on these programs).
+    [Theory]
+    [InlineData(Closure, RecursionStyle.Diamond, 32L, 32L)]
+    [InlineData(Closure + "@Recursive(TC, 5, mode: null);", RecursionStyle.Vertical, 5L, null)]
+    [InlineData(Closure + "@Recursive(TC, 25, mode: null, iterative: false);", RecursionStyle.Vertical, 25L, null)]
+    [InlineData(Closure + "@Recursive(TC, ∞, mode: null);", RecursionStyle.Iterative, RecursiveComponent.Unbounded, 499_999_999L)]
+    [InlineData(EvenOdd + "@Recursive(Even, 6, mode: \"iterative\");", RecursionStyle.Iterative, 6L, 2L)]
+    [InlineData(EvenOdd + "@Recursive(Even, 6, mode: \"iterative\", ignition: 8);", RecursionStyle.Iterative, 6L, 0L)]
+    [InlineData("@Engine(\"psql\");\n" + Closure, RecursionStyle.Vertical, 8L, null)]
+    public void RecursionStyleAndDepthAreTheReferences(string program, RecursionStyle style, long depth, long? repetitions)
+    {
+        RecursiveComponent component = Assert.Single(Model(program).Recursion);
+
+        Assert.Equal(style, component.Style);
+        Assert.Equal(depth, component.Depth);
+        Assert.Equal(repetitions, component.Repetitions);
+    }
+
+    [Fact]
+    public void ADiamondHasAMainAnOrderAndAStop()
+    {
+        ProgramModel model = Model(Closure + "Stop() :- TC(1, 3);\n@Recursive(TC, 7, stop: Stop);");
+        RecursiveComponent component = Assert.Single(model.Recursion);
+
+        // The stop predicate is an orbit of TC: TC mentions it, so it joins the component.
+        Assert.Equal(["Stop", "TC", "TC_MultBodyAggAux"], component.Members);
+        Assert.Equal("TC", component.Main);
+        Assert.Equal(["TC", "Stop"], component.Order);
+        Assert.Equal("Stop", component.Stop);
+        Assert.False(component.Fixpoint);
+        Assert.Same(component, model.RecursionOf("TC_MultBodyAggAux"));
+        Assert.Null(model.RecursionOf("E"));
+    }
+
+    [Fact]
+    public void ARingIsOrderedByWhatIsAlreadyComputed()
+    {
+        RecursiveComponent component = Assert.Single(
+            Model("A(0); A(x) :- C(x), x < 5; B(x + 1) :- A(x); C(x) :- B(x);\n@Recursive(A, 3, stop_cadence: 2);").Recursion);
+
+        Assert.Equal(["A", "B", "C"], component.Order);
+        Assert.Equal(["C"], component.Reads["A"]);
+        Assert.Equal(2L, component.StopCadence);
+    }
+
+    [Fact]
+    public void AnUnboundedDiamondStopsAtItsFixpoint()
+    {
+        RecursiveComponent component = Assert.Single(Model(Closure + "@Recursive(TC, -1);").Recursion);
+
+        Assert.Equal(RecursiveComponent.Unbounded, component.Depth);
+        Assert.True(component.Fixpoint);
+    }
+
+    [Fact]
+    public void DepthZeroIsNotUnfolded() =>
+        Assert.False(Assert.Single(Model(Closure + "@Recursive(TC, 0);").Recursion).IsUnfolded);
+
+    [Fact]
+    public void SatellitesJoinTheComponent()
+    {
+        ProgramModel model = Model(Closure + "Seen(x) distinct :- E(x, y);\n@Recursive(TC, 5, satellites: [Seen]);");
+        RecursiveComponent component = Assert.Single(model.Recursion);
+
+        Assert.Equal(["Seen", "TC", "TC_MultBodyAggAux"], component.Members);
+        Assert.Equal(["TC", "Seen"], component.Order);
+        Assert.Contains("TC", model.Dependencies.Direct["Seen"]);
+        Assert.Equal(["Seen"], Assert.Single(model.Annotations.Recursive).Satellites!.Value);
+    }
+
+    [Fact]
+    public void ACycleThatAvoidsTheRepresentativeIsUnrolledHorizontally()
+    {
+        RecursiveComponent component = Assert.Single(Model(
+            "@Recursive(A, 2, mode: null);\nA(0) distinct;\nA(x) distinct :- B(x);\nB(x + 1) distinct :- A(x), x < 3;\n"
+            + "B(x) distinct :- C(x);\nC(x) distinct :- B(x);").Recursion);
+
+        Assert.Equal(RecursionStyle.Horizontal, component.Style);
+        Assert.Equal(["A", "B", "C"], component.Order);
+        Assert.Equal(["A", "C"], component.Reads["B"]);
+    }
+
+    [Theory]
+    [InlineData(Closure + "@Recursive(TC, 5, mode: \"fast\");", "Recursive predicate TC has unknown mode fast. Valid modes: diamond, iterative.")]
+    [InlineData(Closure + "Stop() :- E(1, 2);\n@Recursive(TC, 5, stop: Stop);", "Recursive predicate TC uses stop signal Stop that does not belong to its recursive component.")]
+    [InlineData(Closure + "Stop() :- E(1, 2);\n@Recursive(TC, 5, mode: \"iterative\", stop: Stop);", "Recursive predicate TC uses stop signal Stop that does not exist or is outside of the recurvisve component. This means that Stop does not depend on TC which means it would not change over iteration. There is a bug in rules, or you need to specify satellites of TC which should run in the iteration as well and which Stop monitors.")]
+    [InlineData(Closure + "@Recursive(TC, \"5\");", "The depth of @Recursive(TC) must be an integer.")]
+    [InlineData(Closure + "@Recursive(TC, 5, stop: \"S\");", "The stop of @Recursive(TC) must be a predicate.")]
+    public void RecursionErrors(string program, string message) =>
+        Assert.Equal(message, Assert.Throws<LogicaCompileException>(() => Model(program)).Message);
+
+    [Fact]
+    public void IterationsAttachmentsAndExtensions()
+    {
+        Annotations annotations = Model(
+            "@Iteration(Loop, predicates: [A, B], repetitions: 3, stop_signal: \"s.json\");\n"
+            + "@AttachDatabase(\"db\", \"file.sqlite\");\n@Extension(\"spatial\");\nA(1); B(1);").Annotations;
+
+        IterationSpec loop = Assert.Single(annotations.Iterations);
+        Assert.Equal(["A", "B"], loop.Predicates);
+        Assert.Equal(3L, loop.Repetitions);
+        Assert.Equal("s.json", loop.StopSignal);
+        Assert.Equal([new KeyValuePair<string, string>("db", "file.sqlite")], annotations.AttachedDatabases);
+        Assert.Equal(["spatial"], annotations.Extensions);
+    }
+
+    [Fact]
+    public void TheLibraryIsAppended()
+    {
+        ProgramModel model = Model("Q(x) = ArgMin(x) :- T(x);\nStr(x) = x ++ \"!\";");
+
+        Assert.Contains("ArgMin", model.Predicates.Keys);
+        Assert.Equal(2, model.Predicates["Str"].Clauses.Length); // the program's clause, then the library's
+        Assert.Equal("Q", model.PredicateOrder[0]);
+        Assert.DoesNotContain("ArgMin", model.Dependencies.Direct.Keys);
+        Assert.Empty(Model("@Engine(\"psql\");\nQ(1);").Library.Clauses);
+        Assert.Equal(
+            "Either all rules of a predicate must be distinct denoted or none. Predicate Num violates it.",
+            Assert.Throws<LogicaCompileException>(() => Model("T(1);\nNum(x) distinct :- T(x);")).Message);
     }
 
     private static ProgramModel Model(string program, IReadOnlyDictionary<string, string>? flags = null) =>

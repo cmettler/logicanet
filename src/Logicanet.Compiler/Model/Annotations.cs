@@ -32,6 +32,17 @@ public sealed record Annotation(string Name, string Subject, RecordValue Argumen
 /// <summary>Where a grounded predicate is stored: <c>@Ground(P[, table][, overwrite:][, copy_to_file:])</c>.</summary>
 public sealed record GroundSpec(string TableName, bool Overwrite, string? CopyToFile);
 
+/// <summary>A loop the runtime runs over grounded predicates:
+/// <c>@Iteration(Name, predicates: [P, ...], repetitions: n[, stop_signal:][, stop_cadence:][, mode:])</c>.</summary>
+public sealed record IterationSpec(
+    string Name,
+    ImmutableArray<string> Predicates,
+    long Repetitions,
+    string? StopSignal,
+    long? StopCadence,
+    string? Mode,
+    SourceSpan Text);
+
 /// <summary>
 /// The program's annotations, evaluated and checked as the reference's <c>Annotations</c> does, with typed accessors.
 /// </summary>
@@ -203,6 +214,60 @@ public sealed class Annotations
 
     /// <summary>The predicates compiled as user-defined functions (<c>@CompileAsUdf</c>, <c>F(x) --&gt; e</c>).</summary>
     public IEnumerable<string> CompileAsUdf => All("@CompileAsUdf").Select(static a => a.Subject);
+
+    /// <summary>The <c>@Recursive</c> annotations, typed, in program order.</summary>
+    public ImmutableArray<RecursionSpec> Recursive => RecursionAnalysis.Specs(this);
+
+    /// <summary>The <c>@Iteration</c> loops, in program order.</summary>
+    public ImmutableArray<IterationSpec> Iterations =>
+        [.. All("@Iteration").Select(static a => new IterationSpec(
+            a.Subject,
+            a.Arguments["predicates"] switch
+            {
+                null => throw new LogicaCompileException("Iteration must specify list of predicates.", a.Text),
+                ListValue list when list.Elements.All(static e => e is PredicateValue) =>
+                    [.. list.Elements.Select(static e => ((PredicateValue)e).Predicate)],
+                _ => throw new LogicaCompileException("The predicates of an iteration must be a list of predicates.", a.Text),
+            },
+            a.Arguments["repetitions"] switch
+            {
+                null => throw new LogicaCompileException("Iteration must specify number of repetitions.", a.Text),
+                IntegerValue { Value: var n } when n >= long.MinValue && n <= long.MaxValue => (long)n,
+                _ => throw new LogicaCompileException("The repetitions of an iteration must be an integer.", a.Text),
+            },
+            a.Arguments["stop_signal"] is StringValue { Value: var signal } ? signal : null,
+            a.Arguments["stop_cadence"] is IntegerValue { Value: var cadence } && cadence >= long.MinValue && cadence <= long.MaxValue
+                ? (long)cadence
+                : null,
+            a.Arguments["mode"] is StringValue { Value: var mode } ? mode : null,
+            a.Text))];
+
+    /// <summary>The databases to attach, <c>@AttachDatabase("alias", "path")</c>: alias and path, in program order.
+    /// On SQLite a program with grounded predicates also attaches <c>logica_test</c> in memory.</summary>
+    public ImmutableArray<KeyValuePair<string, string>> AttachedDatabases
+    {
+        get
+        {
+            var result = ImmutableArray.CreateBuilder<KeyValuePair<string, string>>();
+            foreach (Annotation annotation in All("@AttachDatabase"))
+            {
+                string path = annotation.Arguments["1"] is StringValue { Value: var p }
+                    ? p
+                    : throw new LogicaCompileException("@AttachDatabase must have a single argument.", annotation.Text);
+                result.Add(new KeyValuePair<string, string>(annotation.Subject, path));
+            }
+
+            if (Engine == "sqlite" && !result.Any(static a => a.Key == "logica_test") && All("@Ground").Count > 0)
+            {
+                result.Add(new KeyValuePair<string, string>("logica_test", ":memory:"));
+            }
+
+            return result.ToImmutable();
+        }
+    }
+
+    /// <summary>The DuckDB extensions to load, <c>@Extension("name")</c>, in program order.</summary>
+    public IEnumerable<string> Extensions => All("@Extension").Select(static a => a.Subject);
 
     private string Singleton(string name, string defaultValue)
     {

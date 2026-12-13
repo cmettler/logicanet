@@ -13,7 +13,8 @@
 // limitations under the License.
 //
 // Ported to C# for Logicanet from compiler/universe.py (LogicaProgram: rule index, CheckDistinctConsistency,
-// annotations) and compiler/rule_translate.py (NamesAllocator.FunctionExists); changed from the original.
+// annotations, UnfoldRecursion) and compiler/rule_translate.py (NamesAllocator.FunctionExists); changed from the
+// original.
 
 using System.Collections.Immutable;
 using Logicanet.Compiler.Core;
@@ -34,40 +35,67 @@ public sealed record Predicate(string Name, ImmutableArray<Clause> Clauses)
 public sealed class ProgramModel
 {
     private readonly HashSet<string> userFunctions;
+    private readonly Dictionary<string, RecursiveComponent> recursionOf;
 
     private ProgramModel(
         CoreProgram program,
+        CoreProgram library,
         Annotations annotations,
         ImmutableDictionary<string, Predicate> predicates,
         ImmutableArray<string> predicateOrder,
-        DependencyGraph dependencies)
+        DependencyGraph dependencies,
+        ImmutableArray<RecursiveComponent> recursion)
     {
         Program = program;
+        Library = library;
         Annotations = annotations;
         Predicates = predicates;
         PredicateOrder = predicateOrder;
         Dependencies = dependencies;
+        Recursion = recursion;
         userFunctions = new HashSet<string>(annotations.CompileAsUdf, StringComparer.Ordinal);
+        recursionOf = new Dictionary<string, RecursiveComponent>(StringComparer.Ordinal);
+        foreach (RecursiveComponent component in recursion)
+        {
+            foreach (string member in component.Members)
+            {
+                recursionOf[member] = component;
+            }
+        }
     }
 
     /// <summary>The core program.</summary>
     public CoreProgram Program { get; }
 
+    /// <summary>The dialect's library, appended to the program: <see cref="DuckDbLibrary"/> on DuckDB, empty for the
+    /// other engines (Logicanet compiles only for DuckDB).</summary>
+    public CoreProgram Library { get; }
+
     /// <summary>The annotations, evaluated.</summary>
     public Annotations Annotations { get; }
 
-    /// <summary>The defined predicates (annotation clauses excluded).</summary>
+    /// <summary>The defined predicates (annotation clauses excluded), the library's included. A program that defines a
+    /// library predicate adds its clauses to the library's, as in the reference.</summary>
     public ImmutableDictionary<string, Predicate> Predicates { get; }
 
     /// <summary>The defined predicates in order of first appearance.</summary>
     public ImmutableArray<string> PredicateOrder { get; }
 
-    /// <summary>What each predicate mentions, and the recursion.</summary>
+    /// <summary>What each predicate of the program mentions (the orbits of <c>@Recursive</c> included), and its
+    /// components. The library is not in it: the reference appends the library after its recursion and functor
+    /// passes.</summary>
     public DependencyGraph Dependencies { get; }
 
+    /// <summary>The recursive components and how the reference evaluates each, in the reference's order.</summary>
+    public ImmutableArray<RecursiveComponent> Recursion { get; }
+
+    /// <summary>The recursive component <paramref name="predicate"/> belongs to, or null.</summary>
+    public RecursiveComponent? RecursionOf(string predicate) => recursionOf.GetValueOrDefault(predicate);
+
     /// <summary>
-    /// Builds the model: evaluates the annotations, indexes the predicates, checks that each predicate's clauses
-    /// agree on <c>distinct</c>, and builds the dependency graph.
+    /// Builds the model: evaluates the annotations, builds the dependency graph with the orbits of <c>@Recursive</c>,
+    /// decides how each recursive component is evaluated, appends the dialect's library, indexes the predicates and
+    /// checks that each predicate's clauses agree on <c>distinct</c>.
     /// </summary>
     /// <param name="program">The core program.</param>
     /// <param name="userFlags">The user's flag values (<c>--name=value</c>), each declared by <c>@DefineFlag</c>.</param>
@@ -77,9 +105,15 @@ public sealed class ProgramModel
         ArgumentNullException.ThrowIfNull(program);
         Annotations annotations = Annotations.Collect(program.Clauses, userFlags);
 
+        // The reference analyses recursion before it checks the clauses of each predicate.
+        ImmutableArray<RecursionSpec> specs = annotations.Recursive;
+        DependencyGraph dependencies = DependencyGraph.Build(program.Clauses, RecursionAnalysis.Orbits(specs));
+        ImmutableArray<RecursiveComponent> recursion = RecursionAnalysis.Analyse(dependencies, specs, annotations.Engine);
+
+        CoreProgram library = annotations.Engine == "duckdb" ? DuckDbLibrary.Program : new CoreProgram([]);
         var clausesOf = new Dictionary<string, ImmutableArray<Clause>.Builder>(StringComparer.Ordinal);
         var order = ImmutableArray.CreateBuilder<string>();
-        foreach (Clause clause in program.Clauses)
+        foreach (Clause clause in program.Clauses.Concat(library.Clauses))
         {
             if (!clausesOf.TryGetValue(clause.Predicate, out var clauses))
             {
@@ -106,7 +140,7 @@ public sealed class ProgramModel
             predicates[name] = new Predicate(name, clausesOf[name].ToImmutable());
         }
 
-        return new ProgramModel(program, annotations, predicates.ToImmutable(), order.ToImmutable(), DependencyGraph.Build(program.Clauses));
+        return new ProgramModel(program, library, annotations, predicates.ToImmutable(), order.ToImmutable(), dependencies, recursion);
     }
 
     /// <summary>
