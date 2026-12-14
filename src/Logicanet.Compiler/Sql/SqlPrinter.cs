@@ -311,6 +311,25 @@ public sealed class SqlPrinter
         }
     }
 
+    // A call's arguments: the positional ones, then name := value.
+    private void Arguments(ImmutableArray<SqlExpression> positional, ImmutableArray<KeyValuePair<string, SqlExpression>> named)
+    {
+        bool first = true;
+        foreach (SqlExpression argument in positional)
+        {
+            text.Append(first ? string.Empty : ", ");
+            Expression(argument);
+            first = false;
+        }
+
+        foreach (var (name, value) in named)
+        {
+            text.Append(first ? string.Empty : ", ").Append(Name(name)).Append(" := ");
+            Expression(value);
+            first = false;
+        }
+    }
+
     private void Source(SqlSource source)
     {
         switch (source)
@@ -326,6 +345,11 @@ public sealed class SqlPrinter
                 text.Append("(select unnest(");
                 Expression(unnest.List);
                 text.Append(") as unnested_pod) as ").Append(Name(unnest.Alias));
+                break;
+            case SqlFunctionSource function:
+                text.Append(Name(function.Function)).Append('(');
+                Arguments(function.Arguments, function.Named);
+                text.Append(") AS ").Append(Name(function.Alias));
                 break;
             default:
                 throw new ArgumentException($"Unexpected source {source.GetType().Name}.", nameof(source));
@@ -357,6 +381,11 @@ public sealed class SqlPrinter
                 break;
             case SqlTemplate template:
                 Template(template);
+                break;
+            case SqlCall call:
+                text.Append(Name(call.Function)).Append('(');
+                Arguments(call.Arguments, call.Named);
+                text.Append(')');
                 break;
             case SqlSameBag same:
                 text.Append("NOT EXISTS ((SELECT * FROM ").Append(same.Left).Append(" EXCEPT ALL SELECT * FROM ").Append(same.Right)

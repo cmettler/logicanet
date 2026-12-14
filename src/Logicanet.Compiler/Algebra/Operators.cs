@@ -31,7 +31,12 @@ public sealed record EmptyRelation(ImmutableArray<FieldKey> Columns) : Operator;
 
 /// <summary>The rows of a relation; <paramref name="Columns"/> are those the reader uses, in the order it bound
 /// them.</summary>
-public sealed record Read(RelationRef Relation, ImmutableArray<FieldKey> Columns) : Operator;
+public sealed record Read(RelationRef Relation, ImmutableArray<FieldKey> Columns) : Operator
+{
+    /// <summary>For a DuckDB table function (<see cref="TableFunctionRelation"/>): the arguments of the call, which may
+    /// use the columns of the reads before it in a <see cref="Join"/>.</summary>
+    public ImmutableArray<KeyValuePair<FieldKey, QueryTerm>> Inputs { get; init; } = [];
+}
 
 /// <summary>The product of its inputs, in FROM order (the reference prints a comma list and a WHERE).</summary>
 public sealed record Join(ImmutableArray<Read> Inputs) : Operator;

@@ -5,7 +5,7 @@ other form a **recursive component**. Logicanet computes a component as the refe
 asks for something else with `@Recursive`. This page says what each mode means, shows it on a small example with its
 result, and says how DuckDB runs it, in particular which modes use **DuckDB's native recursion** (`WITH RECURSIVE`).
 
-Every example below is run by the tests (`RecursionDocTests`): the `text` block after a program is its result, one row
+Every example below is run by the tests (`DocExampleTests`): the `text` block after a program is its result, one row
 per line, the columns joined by `|`.
 
 ## At a glance

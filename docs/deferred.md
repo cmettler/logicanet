@@ -85,7 +85,11 @@ setup is also one SELECT, its loops recursive CTEs, the column types asked of th
 plan fits (decision of 2026-12-14), `run := 'execute'` otherwise. **T2 done** for that lowering: `OneStatementTests` gives the host loop's rows on all 178 corpus goals that
 fit. **F1 done** (`docs/recursion.md`, the user's guide to every mode): `@Recursive(P, mode: "fixpoint")`, the least
 fixpoint as DuckDB's native recursion, monotone components only; the faithful iteration run to convergence gives the
-same rows on every qualifying corpus component. Next: U2, F9.
+same rows on every qualifying corpus component. **U2 done** (`docs/duckdb-functions.md`, the user's guide): DuckDB's
+scalar functions, aggregates and macros in expressions, its table functions and table macros as predicates, by the
+exact name or in CamelCase, after Logica's own functions and the program's predicates; the adapter reads the calling
+database's `duckdb_functions()` at bind, a compile without a host uses DuckDB 2.0.1's list shipped with the compiler.
+The notation U3 was not needed: the parser takes lowercase calls already. Next: F9.
 
 The test database is now capped at 2 GB with spilling off: a first run of T1 met a runaway query that filled memory and
 137 GB of disk (cleaned up); with the cap such a query fails instead.

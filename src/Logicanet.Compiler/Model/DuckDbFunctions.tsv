@@ -1,0 +1,1057 @@
+abs	scalar	x	
+acos	scalar	x	DOUBLE
+acosh	scalar	x	DOUBLE
+add	scalar	left,right,x	
+add_grammar_extension	table	col0	
+age	scalar	timestamp,timestamp1,timestamp2	INTERVAL
+aggregate	scalar	list,function_name	ANY
+ago	macro	i	
+alias	scalar	expr	VARCHAR
+any_value	aggregate	arg	
+apply	scalar	list,lambda	ANY[]
+approx_count_distinct	aggregate	any	BIGINT
+approx_quantile	aggregate	x,pos	
+approx_top_k	aggregate	val,k	ANY[]
+arbitrary	aggregate	arg	
+arg_max	aggregate	arg,val,N	
+arg_max_null	aggregate	arg,val	
+arg_max_nulls_last	aggregate	arg,val,N	
+arg_min	aggregate	arg,val,N	
+arg_min_null	aggregate	arg,val	
+arg_min_nulls_last	aggregate	arg,val,N	
+argmax	aggregate	arg,val,N	
+argmin	aggregate	arg,val,N	
+array_agg	aggregate	arg	T[]
+array_aggr	scalar	list,function_name	ANY
+array_aggregate	scalar	list,function_name	ANY
+array_append	macro	arr,el	
+array_apply	scalar	list,lambda	ANY[]
+array_cat	scalar		ANY[]
+array_concat	scalar		ANY[]
+array_contains	scalar	list,element	BOOLEAN
+array_cosine_distance	scalar	array1,array2	
+array_cosine_similarity	scalar	array1,array2	
+array_cross_product	scalar	array1,array2	
+array_distance	scalar	array1,array2	
+array_distinct	scalar	list	T[]
+array_dot_product	scalar	array1,array2	
+array_extract	scalar	list,index,string,struct,entry,tuple	
+array_filter	scalar	list,lambda	ANY[]
+array_grade_up	scalar	list,sort_order,null_order	BIGINT[]
+array_has	scalar	list,element	BOOLEAN
+array_has_all	scalar	list1,list2	BOOLEAN
+array_has_any	scalar	list1,list2	BOOLEAN
+array_indexof	scalar	list,element	INTEGER
+array_inner_product	scalar	array1,array2	
+array_intersect	scalar	list1,list2	T[]
+array_length	scalar	list,dimension	BIGINT
+array_negative_dot_product	scalar	array1,array2	
+array_negative_inner_product	scalar	array1,array2	
+array_pop_back	macro	arr	
+array_pop_front	macro	arr	
+array_position	scalar	list,element	INTEGER
+array_prepend	macro	el,arr	
+array_push_back	macro	arr,e	
+array_push_front	macro	arr,e	
+array_reduce	scalar	list,lambda,initial_value	ANY
+array_resize	scalar	list,size,value	ANY[]
+array_reverse	macro	l	
+array_reverse_sort	scalar	list,null_order	ANY[]
+array_select	scalar	value_list,index_list	T[]
+array_slice	scalar	list,begin,end,step	ANY
+array_sort	scalar	list,sort_order,null_order	ANY[]
+array_to_json	scalar		JSON
+array_to_string	macro	arr,sep	
+array_to_string_comma_default	macro	arr,sep	
+array_transform	scalar	list,lambda	ANY[]
+array_unique	scalar	list	UBIGINT
+array_value	scalar		ARRAY
+array_where	scalar	value_list,mask_list	T[]
+array_zip	scalar		STRUCT[]
+arrow_scan	table		
+arrow_scan_dumb	table		
+ascii	scalar	string	INTEGER
+asin	scalar	x	DOUBLE
+asinh	scalar	x	DOUBLE
+assert_true	macro	condition,message	
+atan	scalar	x	DOUBLE
+atan2	scalar	y,x	DOUBLE
+atanh	scalar	x	DOUBLE
+avg	aggregate	x	
+bar	scalar	x,min,max,width	VARCHAR
+base64	scalar	blob	VARCHAR
+bin	scalar	string,value	VARCHAR
+binom	scalar	n,k	HUGEINT
+bit_and	aggregate	arg	
+bit_count	scalar	x	
+bit_length	scalar	bit,string	BIGINT
+bit_or	aggregate	arg	
+bit_position	scalar	substring,bitstring	INTEGER
+bit_xor	aggregate	arg	
+bitstring	scalar	bitstring,length	BIT
+bitstring_agg	aggregate	arg,min,max	BIT
+bitstring_byte_comparable	scalar	bitstring	BLOB
+bool_and	aggregate	arg	BOOLEAN
+bool_or	aggregate	arg	BOOLEAN
+can_cast_implicitly	scalar	source_type,target_type	BOOLEAN
+cardinality	scalar	map	UBIGINT
+cast_to_type	scalar	param,type	ANY
+cbrt	scalar	x	DOUBLE
+ceil	scalar	x	
+ceiling	scalar	x	
+century	scalar	ts	BIGINT
+char_length	scalar	bit,list,string	BIGINT
+character_length	scalar	bit,list,string	BIGINT
+check_peg_parser	table	sql	
+checkpoint	table	database	
+chr	scalar	code_point	VARCHAR
+col_description	macro	table_oid,column_number	
+collate_aa	scalar	str	BLOB
+collate_af	scalar	str	BLOB
+collate_am	scalar	str	BLOB
+collate_ar	scalar	str	BLOB
+collate_ar_sa	scalar	str	BLOB
+collate_as	scalar	str	BLOB
+collate_az	scalar	str	BLOB
+collate_bal	scalar	str	BLOB
+collate_be	scalar	str	BLOB
+collate_bg	scalar	str	BLOB
+collate_blo	scalar	str	BLOB
+collate_bn	scalar	str	BLOB
+collate_bo	scalar	str	BLOB
+collate_br	scalar	str	BLOB
+collate_bs	scalar	str	BLOB
+collate_ca	scalar	str	BLOB
+collate_ceb	scalar	str	BLOB
+collate_chr	scalar	str	BLOB
+collate_cs	scalar	str	BLOB
+collate_cu	scalar	str	BLOB
+collate_cy	scalar	str	BLOB
+collate_da	scalar	str	BLOB
+collate_de	scalar	str	BLOB
+collate_de_at	scalar	str	BLOB
+collate_dsb	scalar	str	BLOB
+collate_dz	scalar	str	BLOB
+collate_ee	scalar	str	BLOB
+collate_el	scalar	str	BLOB
+collate_en	scalar	str	BLOB
+collate_en_us	scalar	str	BLOB
+collate_eo	scalar	str	BLOB
+collate_es	scalar	str	BLOB
+collate_et	scalar	str	BLOB
+collate_fa	scalar	str	BLOB
+collate_fa_af	scalar	str	BLOB
+collate_ff	scalar	str	BLOB
+collate_fi	scalar	str	BLOB
+collate_fil	scalar	str	BLOB
+collate_fo	scalar	str	BLOB
+collate_fr	scalar	str	BLOB
+collate_fr_ca	scalar	str	BLOB
+collate_fy	scalar	str	BLOB
+collate_ga	scalar	str	BLOB
+collate_gl	scalar	str	BLOB
+collate_gu	scalar	str	BLOB
+collate_ha	scalar	str	BLOB
+collate_haw	scalar	str	BLOB
+collate_he	scalar	str	BLOB
+collate_he_il	scalar	str	BLOB
+collate_hi	scalar	str	BLOB
+collate_hr	scalar	str	BLOB
+collate_hsb	scalar	str	BLOB
+collate_hu	scalar	str	BLOB
+collate_hy	scalar	str	BLOB
+collate_id	scalar	str	BLOB
+collate_id_id	scalar	str	BLOB
+collate_ig	scalar	str	BLOB
+collate_is	scalar	str	BLOB
+collate_it	scalar	str	BLOB
+collate_ja	scalar	str	BLOB
+collate_ka	scalar	str	BLOB
+collate_kk	scalar	str	BLOB
+collate_kl	scalar	str	BLOB
+collate_km	scalar	str	BLOB
+collate_kn	scalar	str	BLOB
+collate_ko	scalar	str	BLOB
+collate_kok	scalar	str	BLOB
+collate_ku	scalar	str	BLOB
+collate_ky	scalar	str	BLOB
+collate_lb	scalar	str	BLOB
+collate_lij	scalar	str	BLOB
+collate_lkt	scalar	str	BLOB
+collate_ln	scalar	str	BLOB
+collate_lo	scalar	str	BLOB
+collate_lt	scalar	str	BLOB
+collate_lv	scalar	str	BLOB
+collate_mk	scalar	str	BLOB
+collate_ml	scalar	str	BLOB
+collate_mn	scalar	str	BLOB
+collate_mr	scalar	str	BLOB
+collate_ms	scalar	str	BLOB
+collate_mt	scalar	str	BLOB
+collate_my	scalar	str	BLOB
+collate_nb	scalar	str	BLOB
+collate_nb_no	scalar	str	BLOB
+collate_ne	scalar	str	BLOB
+collate_nl	scalar	str	BLOB
+collate_nn	scalar	str	BLOB
+collate_no	scalar	str	BLOB
+collate_noaccent	scalar	str	BLOB
+collate_nso	scalar	str	BLOB
+collate_om	scalar	str	BLOB
+collate_or	scalar	str	BLOB
+collate_pa	scalar	str	BLOB
+collate_pa_in	scalar	str	BLOB
+collate_pl	scalar	str	BLOB
+collate_ps	scalar	str	BLOB
+collate_pt	scalar	str	BLOB
+collate_ro	scalar	str	BLOB
+collate_ru	scalar	str	BLOB
+collate_sa	scalar	str	BLOB
+collate_se	scalar	str	BLOB
+collate_sgs	scalar	str	BLOB
+collate_si	scalar	str	BLOB
+collate_sk	scalar	str	BLOB
+collate_sl	scalar	str	BLOB
+collate_smn	scalar	str	BLOB
+collate_sq	scalar	str	BLOB
+collate_sr	scalar	str	BLOB
+collate_sr_ba	scalar	str	BLOB
+collate_sr_me	scalar	str	BLOB
+collate_sr_rs	scalar	str	BLOB
+collate_ssy	scalar	str	BLOB
+collate_st	scalar	str	BLOB
+collate_sv	scalar	str	BLOB
+collate_sw	scalar	str	BLOB
+collate_ta	scalar	str	BLOB
+collate_te	scalar	str	BLOB
+collate_th	scalar	str	BLOB
+collate_tk	scalar	str	BLOB
+collate_tn	scalar	str	BLOB
+collate_to	scalar	str	BLOB
+collate_tr	scalar	str	BLOB
+collate_ug	scalar	str	BLOB
+collate_uk	scalar	str	BLOB
+collate_ur	scalar	str	BLOB
+collate_uz	scalar	str	BLOB
+collate_vi	scalar	str	BLOB
+collate_vo	scalar	str	BLOB
+collate_wae	scalar	str	BLOB
+collate_wo	scalar	str	BLOB
+collate_xh	scalar	str	BLOB
+collate_yi	scalar	str	BLOB
+collate_yo	scalar	str	BLOB
+collate_zh	scalar	str	BLOB
+collate_zh_cn	scalar	str	BLOB
+collate_zh_hk	scalar	str	BLOB
+collate_zh_mo	scalar	str	BLOB
+collate_zh_sg	scalar	str	BLOB
+collate_zh_tw	scalar	str	BLOB
+collate_zu	scalar	str	BLOB
+combine	scalar	state1,state2	ANY
+combine_aggr	aggregate	arg,multiplicities	ANY
+concat	scalar	value	ANY
+concat_ws	scalar	separator,string	VARCHAR
+constant_or_null	scalar	arg1,arg2	ANY
+contains	scalar	list,element,map,key,string,search_string,struct,entry	BOOLEAN
+corr	aggregate	y,x	DOUBLE
+cos	scalar	x	DOUBLE
+cosh	scalar	x	DOUBLE
+cot	scalar	x	DOUBLE
+count	aggregate	arg	BIGINT
+count_if	aggregate	arg	HUGEINT
+count_star	aggregate		BIGINT
+countif	aggregate	arg	HUGEINT
+covar_pop	aggregate	y,x	DOUBLE
+covar_samp	aggregate	y,x	DOUBLE
+create_external_resource	table	type,params,resource_name,handle,teardown_on_failure,timeout_seconds,poll_interval_seconds	
+create_sort_key	scalar	key1	BLOB
+current_catalog	macro		
+current_connection_id	scalar		UBIGINT
+current_database	macro		
+current_date	scalar		DATE
+current_localtime	scalar		TIME
+current_localtimestamp	scalar		TIMESTAMP
+current_query	macro		
+current_query_id	scalar		UBIGINT
+current_role	macro		
+current_schema	macro		
+current_schemas	macro	include_implicit	
+current_setting	scalar	setting_name	ANY
+current_transaction_id	scalar		UBIGINT
+current_user	macro		
+currval	scalar	sequence_name	BIGINT
+damerau_levenshtein	scalar	s1,s2	BIGINT
+date_add	macro	date,interval	
+date_diff	scalar	part,startdate,enddate	BIGINT
+date_part	scalar	part,ts,part_list	
+date_sub	scalar	part,startdate,enddate	BIGINT
+date_trunc	scalar	part,timestamp	
+datediff	scalar	part,startdate,enddate	BIGINT
+datepart	scalar	part,ts,part_list	
+datesub	scalar	part,startdate,enddate	BIGINT
+datetrunc	scalar	part,timestamp	
+day	scalar	ts	BIGINT
+dayname	scalar	ts	VARCHAR
+dayofmonth	scalar	ts	BIGINT
+dayofweek	scalar	ts	BIGINT
+dayofyear	scalar	ts	BIGINT
+days_in_month	macro	date	
+decade	scalar	ts	BIGINT
+decimal_average	aggregate	arg	DECIMAL
+decimal_division	scalar	x,y,scale	DECIMAL
+decode	scalar	blob,error_option	VARCHAR
+degrees	scalar	x	DOUBLE
+deregister_external_resource	table	name	
+destroy_external_resource	table	deleter_function,payload	
+disable_logging	table		
+disable_profiling	table		
+divide	scalar	left,right	
+duckdb_approx_database_count	table		
+duckdb_available_metrics	table		
+duckdb_columns	table		
+duckdb_connection_count	table		
+duckdb_constraints	table		
+duckdb_coordinate_systems	table		
+duckdb_databases	table		
+duckdb_dependencies	table		
+duckdb_dialects	table		
+duckdb_eviction_queues	table		
+duckdb_extension_repositories	table		
+duckdb_extensions	table		
+duckdb_external_file_cache	table		
+duckdb_external_resource_types	table		
+duckdb_external_resources	table	discover,type	
+duckdb_format_sql	scalar	sql,config	VARCHAR
+duckdb_functions	table		
+duckdb_grammar_extensions	table		
+duckdb_indexes	table		
+duckdb_keywords	table		
+duckdb_live_query_metrics	table		
+duckdb_log_contexts	table		
+duckdb_logs	table	denormalized_table	
+duckdb_logs_parsed	table_macro	log_type	
+duckdb_memory	table		
+duckdb_optimizers	table		
+duckdb_prepared_statements	table		
+duckdb_profiling_settings	table_macro		
+duckdb_schemas	table		
+duckdb_secret_type_parameters	table		
+duckdb_secret_types	table		
+duckdb_secrets	table	redact	
+duckdb_sequences	table		
+duckdb_settings	table	debug,deprecated,include_all	
+duckdb_table_sample	table	table_name	
+duckdb_tables	table		
+duckdb_temporary_files	table		
+duckdb_triggers	table		
+duckdb_types	table		
+duckdb_variables	table		
+duckdb_views	table		
+editdist3	scalar	s1,s2	BIGINT
+element_at	scalar	map,key	V[]
+enable_logging	table	level,storage,storage_config,storage_path,storage_normalize,storage_buffer_size	
+enable_profiling	table	metrics,format,coverage,save_location,mode	
+encode	scalar	string	BLOB
+ends_with	scalar	string,search_string	BOOLEAN
+entropy	aggregate	x	DOUBLE
+enum_code	scalar	enum	ANY
+enum_first	scalar	enum	VARCHAR
+enum_last	scalar	enum	VARCHAR
+enum_range	scalar	enum	VARCHAR[]
+enum_range_boundary	scalar	start,end	VARCHAR[]
+epoch	scalar	temporal,ts	DOUBLE
+epoch_ms	scalar	temporal	
+epoch_ns	scalar	temporal	BIGINT
+epoch_us	scalar	temporal	BIGINT
+equi_width_bins	scalar	min,max,bin_count,nice_rounding	ANY[]
+era	scalar	ts	BIGINT
+error	scalar	message	"NULL"
+even	scalar	x	DOUBLE
+exp	scalar	x	DOUBLE
+factorial	scalar	x	HUGEINT
+favg	aggregate	x	DOUBLE
+fdiv	macro	x,y	
+filter	scalar	list,lambda	ANY[]
+finalize	scalar	state	INVALID
+first	aggregate	arg	
+flatten	scalar	nested_list	T[]
+floor	scalar	x	
+fmod	scalar	x,y	
+force_checkpoint	table	database	
+format	scalar	format	VARCHAR
+format_bytes	scalar	integer	VARCHAR
+format_pg_type	macro	logical_type,type_name	
+format_type	macro	type_oid,typemod	
+formatreadabledecimalsize	scalar	integer	VARCHAR
+formatreadablesize	scalar	integer	VARCHAR
+from_base64	scalar	string	BLOB
+from_binary	scalar	value	BLOB
+from_hex	scalar	value	BLOB
+from_json	scalar	json,structure	ANY
+from_json_strict	scalar	json,structure	ANY
+fsum	aggregate	arg	DOUBLE
+gamma	scalar	x	DOUBLE
+gcd	scalar	x,y	
+gen_random_uuid	scalar		UUID
+generate_series	scalar	start,stop,step	
+generate_series	table	start,stop,step	
+generate_subscripts	macro	arr,dim	
+geomean	macro	x	
+geometric_mean	macro	x	
+get_bit	scalar	bitstring,index	INTEGER
+get_block_size	macro	db_name	
+get_current_time	scalar		TIME WITH TIME ZONE
+get_current_timestamp	scalar		TIMESTAMP WITH TIME ZONE
+get_type	scalar	expression	TYPE
+getvariable	scalar	variable_name	ANY
+glob	table	pattern	
+grade_up	scalar	list,sort_order,null_order	BIGINT[]
+greatest	scalar	arg1	ANY
+greatest_common_divisor	scalar	x,y	
+group_concat	aggregate	str,arg	VARCHAR
+hamming	scalar	s1,s2	BIGINT
+has_any_column_privilege	macro	table,privilege,user	
+has_column_privilege	macro	table,column,privilege,user	
+has_database_privilege	macro	database,privilege,user	
+has_foreign_data_wrapper_privilege	macro	fdw,privilege,user	
+has_function_privilege	macro	function,privilege,user	
+has_language_privilege	macro	language,privilege,user	
+has_schema_privilege	macro	schema,privilege,user	
+has_sequence_privilege	macro	sequence,privilege,user	
+has_server_privilege	macro	server,privilege,user	
+has_table_privilege	macro	table,privilege,user	
+has_tablespace_privilege	macro	tablespace,privilege,user	
+hash	scalar	value	UBIGINT
+hex	scalar	blob,string,value	VARCHAR
+histogram	aggregate	arg,bins	MAP
+histogram	table_macro	source,col_name,bin_count,technique	
+histogram_exact	aggregate	arg,bins	MAP
+histogram_values	table_macro	source,col_name,bin_count,technique	
+hive_partition_component	scalar	name,value	VARCHAR
+hour	scalar	ts	BIGINT
+icu_calendar_names	table		
+icu_collate_aa	scalar	str	VARCHAR
+icu_collate_af	scalar	str	VARCHAR
+icu_collate_am	scalar	str	VARCHAR
+icu_collate_ar	scalar	str	VARCHAR
+icu_collate_ar_sa	scalar	str	VARCHAR
+icu_collate_as	scalar	str	VARCHAR
+icu_collate_az	scalar	str	VARCHAR
+icu_collate_bal	scalar	str	VARCHAR
+icu_collate_be	scalar	str	VARCHAR
+icu_collate_bg	scalar	str	VARCHAR
+icu_collate_blo	scalar	str	VARCHAR
+icu_collate_bn	scalar	str	VARCHAR
+icu_collate_bo	scalar	str	VARCHAR
+icu_collate_br	scalar	str	VARCHAR
+icu_collate_bs	scalar	str	VARCHAR
+icu_collate_ca	scalar	str	VARCHAR
+icu_collate_ceb	scalar	str	VARCHAR
+icu_collate_chr	scalar	str	VARCHAR
+icu_collate_cs	scalar	str	VARCHAR
+icu_collate_cu	scalar	str	VARCHAR
+icu_collate_cy	scalar	str	VARCHAR
+icu_collate_da	scalar	str	VARCHAR
+icu_collate_de	scalar	str	VARCHAR
+icu_collate_de_at	scalar	str	VARCHAR
+icu_collate_dsb	scalar	str	VARCHAR
+icu_collate_dz	scalar	str	VARCHAR
+icu_collate_ee	scalar	str	VARCHAR
+icu_collate_el	scalar	str	VARCHAR
+icu_collate_en	scalar	str	VARCHAR
+icu_collate_en_us	scalar	str	VARCHAR
+icu_collate_eo	scalar	str	VARCHAR
+icu_collate_es	scalar	str	VARCHAR
+icu_collate_et	scalar	str	VARCHAR
+icu_collate_fa	scalar	str	VARCHAR
+icu_collate_fa_af	scalar	str	VARCHAR
+icu_collate_ff	scalar	str	VARCHAR
+icu_collate_fi	scalar	str	VARCHAR
+icu_collate_fil	scalar	str	VARCHAR
+icu_collate_fo	scalar	str	VARCHAR
+icu_collate_fr	scalar	str	VARCHAR
+icu_collate_fr_ca	scalar	str	VARCHAR
+icu_collate_fy	scalar	str	VARCHAR
+icu_collate_ga	scalar	str	VARCHAR
+icu_collate_gl	scalar	str	VARCHAR
+icu_collate_gu	scalar	str	VARCHAR
+icu_collate_ha	scalar	str	VARCHAR
+icu_collate_haw	scalar	str	VARCHAR
+icu_collate_he	scalar	str	VARCHAR
+icu_collate_he_il	scalar	str	VARCHAR
+icu_collate_hi	scalar	str	VARCHAR
+icu_collate_hr	scalar	str	VARCHAR
+icu_collate_hsb	scalar	str	VARCHAR
+icu_collate_hu	scalar	str	VARCHAR
+icu_collate_hy	scalar	str	VARCHAR
+icu_collate_id	scalar	str	VARCHAR
+icu_collate_id_id	scalar	str	VARCHAR
+icu_collate_ig	scalar	str	VARCHAR
+icu_collate_is	scalar	str	VARCHAR
+icu_collate_it	scalar	str	VARCHAR
+icu_collate_ja	scalar	str	VARCHAR
+icu_collate_ka	scalar	str	VARCHAR
+icu_collate_kk	scalar	str	VARCHAR
+icu_collate_kl	scalar	str	VARCHAR
+icu_collate_km	scalar	str	VARCHAR
+icu_collate_kn	scalar	str	VARCHAR
+icu_collate_ko	scalar	str	VARCHAR
+icu_collate_kok	scalar	str	VARCHAR
+icu_collate_ku	scalar	str	VARCHAR
+icu_collate_ky	scalar	str	VARCHAR
+icu_collate_lb	scalar	str	VARCHAR
+icu_collate_lij	scalar	str	VARCHAR
+icu_collate_lkt	scalar	str	VARCHAR
+icu_collate_ln	scalar	str	VARCHAR
+icu_collate_lo	scalar	str	VARCHAR
+icu_collate_lt	scalar	str	VARCHAR
+icu_collate_lv	scalar	str	VARCHAR
+icu_collate_mk	scalar	str	VARCHAR
+icu_collate_ml	scalar	str	VARCHAR
+icu_collate_mn	scalar	str	VARCHAR
+icu_collate_mr	scalar	str	VARCHAR
+icu_collate_ms	scalar	str	VARCHAR
+icu_collate_mt	scalar	str	VARCHAR
+icu_collate_my	scalar	str	VARCHAR
+icu_collate_nb	scalar	str	VARCHAR
+icu_collate_nb_no	scalar	str	VARCHAR
+icu_collate_ne	scalar	str	VARCHAR
+icu_collate_nl	scalar	str	VARCHAR
+icu_collate_nn	scalar	str	VARCHAR
+icu_collate_no	scalar	str	VARCHAR
+icu_collate_noaccent	scalar	str	VARCHAR
+icu_collate_nso	scalar	str	VARCHAR
+icu_collate_om	scalar	str	VARCHAR
+icu_collate_or	scalar	str	VARCHAR
+icu_collate_pa	scalar	str	VARCHAR
+icu_collate_pa_in	scalar	str	VARCHAR
+icu_collate_pl	scalar	str	VARCHAR
+icu_collate_ps	scalar	str	VARCHAR
+icu_collate_pt	scalar	str	VARCHAR
+icu_collate_ro	scalar	str	VARCHAR
+icu_collate_ru	scalar	str	VARCHAR
+icu_collate_sa	scalar	str	VARCHAR
+icu_collate_se	scalar	str	VARCHAR
+icu_collate_sgs	scalar	str	VARCHAR
+icu_collate_si	scalar	str	VARCHAR
+icu_collate_sk	scalar	str	VARCHAR
+icu_collate_sl	scalar	str	VARCHAR
+icu_collate_smn	scalar	str	VARCHAR
+icu_collate_sq	scalar	str	VARCHAR
+icu_collate_sr	scalar	str	VARCHAR
+icu_collate_sr_ba	scalar	str	VARCHAR
+icu_collate_sr_me	scalar	str	VARCHAR
+icu_collate_sr_rs	scalar	str	VARCHAR
+icu_collate_ssy	scalar	str	VARCHAR
+icu_collate_st	scalar	str	VARCHAR
+icu_collate_sv	scalar	str	VARCHAR
+icu_collate_sw	scalar	str	VARCHAR
+icu_collate_ta	scalar	str	VARCHAR
+icu_collate_te	scalar	str	VARCHAR
+icu_collate_th	scalar	str	VARCHAR
+icu_collate_tk	scalar	str	VARCHAR
+icu_collate_tn	scalar	str	VARCHAR
+icu_collate_to	scalar	str	VARCHAR
+icu_collate_tr	scalar	str	VARCHAR
+icu_collate_ug	scalar	str	VARCHAR
+icu_collate_uk	scalar	str	VARCHAR
+icu_collate_ur	scalar	str	VARCHAR
+icu_collate_uz	scalar	str	VARCHAR
+icu_collate_vi	scalar	str	VARCHAR
+icu_collate_vo	scalar	str	VARCHAR
+icu_collate_wae	scalar	str	VARCHAR
+icu_collate_wo	scalar	str	VARCHAR
+icu_collate_xh	scalar	str	VARCHAR
+icu_collate_yi	scalar	str	VARCHAR
+icu_collate_yo	scalar	str	VARCHAR
+icu_collate_zh	scalar	str	VARCHAR
+icu_collate_zh_cn	scalar	str	VARCHAR
+icu_collate_zh_hk	scalar	str	VARCHAR
+icu_collate_zh_mo	scalar	str	VARCHAR
+icu_collate_zh_sg	scalar	str	VARCHAR
+icu_collate_zh_tw	scalar	str	VARCHAR
+icu_collate_zu	scalar	str	VARCHAR
+icu_sort_key	scalar	str,collator	VARCHAR
+if	macro	a,b,c	
+ilike_escape	scalar	string,like_specifier,escape_character	BOOLEAN
+in_search_path	scalar	database_name,schema_name	BOOLEAN
+index_key	scalar	path,name	BLOB
+inet_client_addr	macro		
+inet_client_port	macro		
+inet_server_addr	macro		
+inet_server_port	macro		
+instr	scalar	string,search_string	BIGINT
+invoke	scalar	lambda,arg1	ANY
+is_histogram_other_bin	scalar	val	BOOLEAN
+isfinite	scalar	x	BOOLEAN
+isinf	scalar	x	BOOLEAN
+isnan	scalar	x	BOOLEAN
+isodow	scalar	ts	BIGINT
+isoyear	scalar	ts	BIGINT
+jaccard	scalar	s1,s2	DOUBLE
+jaro_similarity	scalar	s1,s2,score_cutoff	DOUBLE
+jaro_winkler_similarity	scalar	s1,s2,score_cutoff	DOUBLE
+json	macro	x	
+json_array	scalar		JSON
+json_array_length	scalar	json,path	
+json_contains	scalar	haystack,needle	BOOLEAN
+json_copy_strftime_if_date	macro	x,format	
+json_copy_strftime_if_timestamp	macro	x,format	
+json_deep_merge	scalar	json1,json2	JSON
+json_deserialize_sql	scalar	json	VARCHAR
+json_each	table	json,path	
+json_execute_serialized_sql	table	serialized_sql	
+json_exists	scalar	json,path	
+json_extract	scalar	json,index,path	
+json_extract_path	scalar	json,index,path	
+json_extract_path_text	scalar	json,index,path	
+json_extract_string	scalar	json,index,path	
+json_group_array	macro	x	
+json_group_object	macro	n,v	
+json_group_structure	macro	x	
+json_insert	scalar	json,path,value	JSON
+json_keys	scalar	json,path	
+json_merge_patch	scalar	json1,json2	JSON
+json_merge_patch_diff	scalar	old,new	JSON
+json_normalize	scalar	json	VARCHAR
+json_object	scalar		JSON
+json_pretty	scalar	json	VARCHAR
+json_quote	scalar		JSON
+json_remove	scalar	json,path	JSON
+json_replace	scalar	json,path,value	JSON
+json_serialize_plan	scalar	sql,skip_null,skip_empty,skip_default,format,optimize	JSON
+json_serialize_sql	scalar	sql,skip_null,skip_empty,skip_default,format	JSON
+json_set	scalar	json,path,value	JSON
+json_strip_nulls	scalar	json	JSON
+json_structure	scalar	json	JSON
+json_transform	scalar	json,structure	ANY
+json_transform_strict	scalar	json,structure	ANY
+json_tree	table	json,path	
+json_type	scalar	json,path	
+json_valid	scalar	json	BOOLEAN
+json_value	scalar	json,index,path	
+julian	scalar	ts	DOUBLE
+kahan_sum	aggregate	arg	DOUBLE
+kurtosis	aggregate	x	DOUBLE
+kurtosis_pop	aggregate	x	DOUBLE
+last	aggregate	arg	
+last_day	scalar	ts	DATE
+lcase	scalar	string	VARCHAR
+lcm	scalar	x,y	
+least	scalar	arg1	ANY
+least_common_multiple	scalar	x,y	
+left	scalar	string,count	VARCHAR
+left_grapheme	scalar	string,count	VARCHAR
+len	scalar	bit,list,string	BIGINT
+length	scalar	bit,list,string	BIGINT
+length_grapheme	scalar	string	BIGINT
+levenshtein	scalar	s1,s2	BIGINT
+lgamma	scalar	x	DOUBLE
+like_escape	scalar	string,like_specifier,escape_character	BOOLEAN
+list	aggregate	arg	T[]
+list_aggr	scalar	list,function_name	ANY
+list_aggregate	scalar	list,function_name	ANY
+list_any_value	macro	l	
+list_append	macro	l,e	
+list_apply	scalar	list,lambda	ANY[]
+list_approx_count_distinct	macro	l	
+list_avg	macro	l	
+list_bit_and	macro	l	
+list_bit_or	macro	l	
+list_bit_xor	macro	l	
+list_bool_and	macro	l	
+list_bool_or	macro	l	
+list_cat	scalar		ANY[]
+list_concat	scalar		ANY[]
+list_contains	scalar	list,element	BOOLEAN
+list_cosine_distance	scalar	list1,list2	
+list_cosine_similarity	scalar	list1,list2	
+list_count	macro	l	
+list_distance	scalar	list1,list2	
+list_distinct	scalar	list	T[]
+list_dot_product	scalar	list1,list2	
+list_element	scalar	list,index,string	
+list_entropy	macro	l	
+list_extract	scalar	list,index,string	
+list_filter	scalar	list,lambda	ANY[]
+list_first	macro	l	
+list_grade_up	scalar	list,sort_order,null_order	BIGINT[]
+list_has	scalar	list,element	BOOLEAN
+list_has_all	scalar	list1,list2	BOOLEAN
+list_has_any	scalar	list1,list2	BOOLEAN
+list_histogram	macro	l	
+list_indexof	scalar	list,element	INTEGER
+list_inner_product	scalar	list1,list2	
+list_intersect	scalar	list1,list2	T[]
+list_kurtosis	macro	l	
+list_kurtosis_pop	macro	l	
+list_last	macro	l	
+list_mad	macro	l	
+list_max	macro	l	
+list_median	macro	l	
+list_min	macro	l	
+list_mode	macro	l	
+list_negative_dot_product	scalar	list1,list2	
+list_negative_inner_product	scalar	list1,list2	
+list_pack	scalar	value	
+list_position	scalar	list,element	INTEGER
+list_prepend	macro	e,l	
+list_product	macro	l	
+list_reduce	scalar	list,lambda,initial_value	ANY
+list_resize	scalar	list,size,value	ANY[]
+list_reverse	macro	l	
+list_reverse_sort	scalar	list,null_order	ANY[]
+list_select	scalar	value_list,index_list	T[]
+list_sem	macro	l	
+list_skewness	macro	l	
+list_slice	scalar	list,begin,end,step	ANY
+list_sort	scalar	list,sort_order,null_order	ANY[]
+list_stddev_pop	macro	l	
+list_stddev_samp	macro	l	
+list_string_agg	macro	l	
+list_sum	macro	l	
+list_transform	scalar	list,lambda	ANY[]
+list_unique	scalar	list	UBIGINT
+list_value	scalar	value	
+list_var_pop	macro	l	
+list_var_samp	macro	l	
+list_where	scalar	value_list,mask_list	T[]
+list_zip	scalar		STRUCT[]
+listagg	aggregate	str,arg	VARCHAR
+ln	scalar	x	DOUBLE
+log	scalar	b,x	DOUBLE
+log10	scalar	x	DOUBLE
+log2	scalar	x	DOUBLE
+lower	scalar	string	VARCHAR
+lpad	scalar	string,count,character	VARCHAR
+ltrim	scalar	string,characters	VARCHAR
+lttb	aggregate	x,y,n	
+mad	aggregate	x	
+make_date	scalar	date-struct,days,year,month,day	DATE
+make_time	scalar	hour,minute,seconds	TIME
+make_timestamp	scalar	micros,year,month,day,hour,minute,seconds	TIMESTAMP
+make_timestamp_ms	scalar	nanos	TIMESTAMP
+make_timestamp_ns	scalar	nanos	TIMESTAMP_NS
+make_timestamptz	scalar	micros,year,month,day,hour,minute,seconds,timezone	TIMESTAMP WITH TIME ZONE
+make_type	scalar	name	TYPE
+map	scalar	keys,values	
+map_concat	scalar		LIST
+map_contains	scalar	map,key	BOOLEAN
+map_contains_entry	macro	map,key,value	
+map_contains_value	macro	map,value	
+map_entries	scalar	map	STRUCT("key" K, "value" V)[]
+map_extract	scalar	map,key	V[]
+map_extract_value	scalar	map,key	V
+map_from_entries	scalar	map	MAP(K, V)
+map_keys	scalar	map	K[]
+map_to_pg_oid	macro	type_name	
+map_type_id_to_pg_oid	macro	type_id	
+map_values	scalar	map	V[]
+max	aggregate	arg,n	
+max_by	aggregate	arg,val,N	
+md5	scalar	blob,string	VARCHAR
+md5_number	scalar	blob,string	UHUGEINT
+md5_number_lower	macro	param	
+md5_number_upper	macro	param	
+mean	aggregate	x	
+median	aggregate	x	ANY
+microsecond	scalar	ts	BIGINT
+millennium	scalar	ts	BIGINT
+millisecond	scalar	ts	BIGINT
+min	aggregate	arg,n	
+min_by	aggregate	arg,val,N	
+minute	scalar	ts	BIGINT
+mismatches	scalar	s1,s2	BIGINT
+mod	scalar	left,right	
+mode	aggregate	x	ANY
+month	scalar	ts	BIGINT
+monthname	scalar	ts	VARCHAR
+multiply	scalar	left,right	
+nanosecond	scalar	tsns	BIGINT
+nextafter	scalar	x,y	
+nextval	scalar	sequence_name	BIGINT
+nfc_normalize	scalar	string	VARCHAR
+normalized_interval	scalar	interval	INTERVAL
+not_ilike_escape	scalar	string,like_specifier,escape_character	BOOLEAN
+not_like_escape	scalar	string,like_specifier,escape_character	BOOLEAN
+now	scalar		TIMESTAMP WITH TIME ZONE
+nullif	macro	a,b	
+obj_description	macro	object_oid,catalog_name	
+octet_length	scalar	bitstring,blob	BIGINT
+ord	scalar	string	INTEGER
+overlay	scalar	string,replacement,start,count	VARCHAR
+parquet_bloom_probe	table	path,column_name,value,paths	
+parquet_file_metadata	table	path,paths	
+parquet_full_metadata	table	path,paths	
+parquet_kv_metadata	table	path,paths	
+parquet_metadata	table	path,paths	
+parquet_page_index	table	path,paths	
+parquet_scan	table	path,filename,hive_partitioning,union_by_name,hive_types,hive_types_autocast,schema,file_row_number,column_statistics,allow_empty,binary_as_string,debug_use_openssl,compression,explicit_cardinality,encryption_config,parquet_version,can_have_nan,prefetch_strategy,utf8_validation,int96_as,maximum_files_for_stats,bound_schema,paths	
+parquet_schema	table	path,paths	
+parse_dirname	scalar	path,separator	VARCHAR
+parse_dirpath	scalar	path,separator	VARCHAR
+parse_duckdb_log_message	scalar	type,message	ANY
+parse_filename	scalar	string,separator,trim_extension	VARCHAR
+parse_formatted_bytes	scalar	string	UBIGINT
+parse_path	scalar	path,separator	VARCHAR[]
+path_join	scalar	path	VARCHAR
+pg_collation_is_visible	macro	collation_oid	
+pg_conf_load_time	macro		
+pg_conversion_is_visible	macro	conversion_oid	
+pg_function_is_visible	macro	function_oid	
+pg_get_constraintdef	macro	constraint_oid,pretty_bool	
+pg_get_expr	macro	pg_node_tree,relation_oid	
+pg_get_viewdef	macro	oid	
+pg_has_role	macro	role,privilege,user	
+pg_is_other_temp_schema	macro	schema_id	
+pg_my_temp_schema	macro		
+pg_opclass_is_visible	macro	opclass_oid	
+pg_operator_is_visible	macro	operator_oid	
+pg_opfamily_is_visible	macro	opclass_oid	
+pg_postmaster_start_time	macro		
+pg_size_pretty	macro	bytes	
+pg_sleep	macro	seconds	
+pg_table_is_visible	macro	table_oid	
+pg_timezone_names	table		
+pg_ts_config_is_visible	macro	config_oid	
+pg_ts_dict_is_visible	macro	dict_oid	
+pg_ts_parser_is_visible	macro	parser_oid	
+pg_ts_template_is_visible	macro	template_oid	
+pg_type_is_visible	macro	type_oid	
+pg_typeof	macro	expression	
+pi	scalar		DOUBLE
+position	scalar	string,search_string	BIGINT
+pow	scalar	x,y	DOUBLE
+power	scalar	x,y	DOUBLE
+pragma_collations	table		
+pragma_database_size	table		
+pragma_metadata_info	table	database	
+pragma_platform	table		
+pragma_show	table	table_name	
+pragma_storage_info	table	table_name,include_segment_info,loaded_segments_only	
+pragma_table_info	table	table_name	
+pragma_user_agent	table		
+pragma_version	table		
+prefix	scalar	string,search_string	BOOLEAN
+printf	scalar	format	VARCHAR
+product	aggregate	arg	DOUBLE
+quantile	aggregate	x,quantile	ANY
+quantile_cont	aggregate	x,quantile	
+quantile_disc	aggregate	x,quantile	ANY
+quarter	scalar	ts	BIGINT
+query	table	query	
+query_table	table	table_name,by_name,table_names	
+radians	scalar	x	DOUBLE
+random	scalar		DOUBLE
+range	scalar	start,stop,step	
+range	table	start,stop,step	
+read_blob	table	path,allow_empty,paths	
+read_csv	table	path,filename,hive_partitioning,union_by_name,hive_types,hive_types_autocast,schema,file_row_number,column_statistics,allow_empty,sep,delim,separator,delimiter,null,date_format,timestamp_format,quote,new_line,escape,nullstr,columns,auto_type_candidates,header,auto_detect,sample_size,all_varchar,dateformat,timestampformat,normalize_names,compression,skip,max_line_size,maximum_line_size,ignore_errors,store_rejects,rejects_table,rejects_scan,rejects_limit,rejects_line_size_limit,force_not_null,buffer_size,decimal_separator,parallel,null_padding,allow_quoted_nulls,column_types,dtypes,types,names,column_names,comment,encoding,strict_mode,thousands,files_to_sniff,paths	
+read_csv_auto	table	path,filename,hive_partitioning,union_by_name,hive_types,hive_types_autocast,schema,file_row_number,column_statistics,allow_empty,sep,delim,separator,delimiter,null,date_format,timestamp_format,quote,new_line,escape,nullstr,columns,auto_type_candidates,header,auto_detect,sample_size,all_varchar,dateformat,timestampformat,normalize_names,compression,skip,max_line_size,maximum_line_size,ignore_errors,store_rejects,rejects_table,rejects_scan,rejects_limit,rejects_line_size_limit,force_not_null,buffer_size,decimal_separator,parallel,null_padding,allow_quoted_nulls,column_types,dtypes,types,names,column_names,comment,encoding,strict_mode,thousands,files_to_sniff,paths	
+read_duckdb	table	path,filename,hive_partitioning,union_by_name,hive_types,hive_types_autocast,schema,file_row_number,column_statistics,allow_empty,schema_name,table_name,paths	
+read_json	table	path,filename,hive_partitioning,union_by_name,hive_types,hive_types_autocast,schema,file_row_number,column_statistics,allow_empty,maximum_object_size,ignore_errors,format,compression,columns,auto_detect,geojson,sample_size,dateformat,date_format,timestampformat,timestamp_format,records,array,maximum_sample_files,case_insensitive_keys,maximum_depth,field_appearance_threshold,convert_strings_to_integers,map_inference_threshold,paths	
+read_json_auto	table	path,filename,hive_partitioning,union_by_name,hive_types,hive_types_autocast,schema,file_row_number,column_statistics,allow_empty,maximum_object_size,ignore_errors,format,compression,columns,auto_detect,geojson,sample_size,dateformat,date_format,timestampformat,timestamp_format,records,array,maximum_sample_files,case_insensitive_keys,maximum_depth,field_appearance_threshold,convert_strings_to_integers,map_inference_threshold,paths	
+read_json_objects	table	path,filename,hive_partitioning,union_by_name,hive_types,hive_types_autocast,schema,file_row_number,column_statistics,allow_empty,maximum_object_size,ignore_errors,format,compression,paths	
+read_json_objects_auto	table	path,filename,hive_partitioning,union_by_name,hive_types,hive_types_autocast,schema,file_row_number,column_statistics,allow_empty,maximum_object_size,ignore_errors,format,compression,paths	
+read_ndjson	table	path,filename,hive_partitioning,union_by_name,hive_types,hive_types_autocast,schema,file_row_number,column_statistics,allow_empty,maximum_object_size,ignore_errors,format,compression,columns,auto_detect,geojson,sample_size,dateformat,date_format,timestampformat,timestamp_format,records,array,maximum_sample_files,case_insensitive_keys,maximum_depth,field_appearance_threshold,convert_strings_to_integers,map_inference_threshold,paths	
+read_ndjson_auto	table	path,filename,hive_partitioning,union_by_name,hive_types,hive_types_autocast,schema,file_row_number,column_statistics,allow_empty,maximum_object_size,ignore_errors,format,compression,columns,auto_detect,geojson,sample_size,dateformat,date_format,timestampformat,timestamp_format,records,array,maximum_sample_files,case_insensitive_keys,maximum_depth,field_appearance_threshold,convert_strings_to_integers,map_inference_threshold,paths	
+read_ndjson_objects	table	path,filename,hive_partitioning,union_by_name,hive_types,hive_types_autocast,schema,file_row_number,column_statistics,allow_empty,maximum_object_size,ignore_errors,format,compression,paths	
+read_parquet	table	path,filename,hive_partitioning,union_by_name,hive_types,hive_types_autocast,schema,file_row_number,column_statistics,allow_empty,binary_as_string,debug_use_openssl,compression,explicit_cardinality,encryption_config,parquet_version,can_have_nan,prefetch_strategy,utf8_validation,int96_as,maximum_files_for_stats,bound_schema,paths	
+read_single_csv_file	table	file,sep,delim,separator,delimiter,null,date_format,timestamp_format,quote,new_line,escape,nullstr,columns,auto_type_candidates,header,auto_detect,sample_size,all_varchar,dateformat,timestampformat,normalize_names,compression,skip,max_line_size,maximum_line_size,ignore_errors,store_rejects,rejects_table,rejects_scan,rejects_limit,rejects_line_size_limit,force_not_null,buffer_size,decimal_separator,parallel,null_padding,allow_quoted_nulls,column_types,dtypes,types,names,column_names,comment,encoding,strict_mode,thousands,files_to_sniff	
+read_single_json_file	table	file,maximum_object_size,ignore_errors,format,compression,columns,auto_detect,geojson,sample_size,dateformat,date_format,timestampformat,timestamp_format,records,array,maximum_sample_files,case_insensitive_keys,maximum_depth,field_appearance_threshold,convert_strings_to_integers,map_inference_threshold	
+read_single_parquet_file	table	file,binary_as_string,debug_use_openssl,compression,explicit_cardinality,encryption_config,parquet_version,can_have_nan,prefetch_strategy,utf8_validation,int96_as,maximum_files_for_stats	
+read_text	table	path,allow_empty,paths	
+reduce	scalar	list,lambda,initial_value	ANY
+regexp_escape	scalar	string	VARCHAR
+regexp_extract	scalar	string,regex,group,options,name_list	VARCHAR
+regexp_extract_all	scalar	string,regex,group,options,name_list	VARCHAR[]
+regexp_full_match	scalar	string,regex,options	BOOLEAN
+regexp_matches	scalar	string,regex,options	BOOLEAN
+regexp_replace	scalar	string,regex,replacement,options	VARCHAR
+regexp_split_to_array	scalar	string,regex,options	VARCHAR[]
+regexp_split_to_table	macro	text,pattern	
+register_external_resource	table	type,name,handle,uri,attached_db_type,deleter_function	
+register_external_resource_type	table	name,kind,create_function,status_function,destroy_function,resolve_function,list_function	
+regr_avgx	aggregate	y,x	DOUBLE
+regr_avgy	aggregate	y,x	DOUBLE
+regr_count	aggregate	y,x	UINTEGER
+regr_intercept	aggregate	y,x	DOUBLE
+regr_r2	aggregate	y,x	DOUBLE
+regr_slope	aggregate	y,x	DOUBLE
+regr_sxx	aggregate	y,x	DOUBLE
+regr_sxy	aggregate	y,x	DOUBLE
+regr_syy	aggregate	y,x	DOUBLE
+remap_struct	scalar	input,target_type,mapping,defaults	ANY
+remove_grammar_extension	table	col0	
+repeat	scalar	blob,count,list,string	
+repeat	table	value,count	
+repeat_row	table	num_rows	
+replace	scalar	string,source,target	VARCHAR
+replace_type	scalar	param,type1,type2	ANY
+reservoir_quantile	aggregate	x,quantile,sample_size	
+reverse	scalar	string	VARCHAR
+right	scalar	string,count	VARCHAR
+right_grapheme	scalar	string,count	VARCHAR
+round	scalar	x,precision	
+round_even	scalar	x,precision	
+roundbankers	scalar	x,precision	
+row	scalar		TUPLE
+row_to_json	scalar		JSON
+rpad	scalar	string,count,character	VARCHAR
+rtrim	scalar	string,characters	VARCHAR
+second	scalar	ts	BIGINT
+sem	aggregate	x	DOUBLE
+seq_scan	table		
+session_user	macro		
+set_bit	scalar	bitstring,index,new_value	BIT
+setseed	scalar	seed	"NULL"
+setval	scalar	sequence_name,value,is_called	BIGINT
+sha1	scalar	blob,value	VARCHAR
+sha256	scalar	blob,value	VARCHAR
+shobj_description	macro	object_oid,catalog_name	
+sign	scalar	x	TINYINT
+signbit	scalar	x	BOOLEAN
+sin	scalar	x	DOUBLE
+sinh	scalar	x	DOUBLE
+skewness	aggregate	x	DOUBLE
+sleep_ms	scalar	milliseconds	"NULL"
+sniff_csv	table	path,sep,delim,separator,delimiter,null,date_format,timestamp_format,quote,new_line,escape,nullstr,columns,auto_type_candidates,header,auto_detect,sample_size,all_varchar,dateformat,timestampformat,normalize_names,compression,skip,max_line_size,maximum_line_size,ignore_errors,store_rejects,rejects_table,rejects_scan,rejects_limit,rejects_line_size_limit,force_not_null,buffer_size,decimal_separator,parallel,null_padding,allow_quoted_nulls,column_types,dtypes,types,names,column_names,comment,encoding,strict_mode,thousands,files_to_sniff,filename,hive_partitioning,union_by_name,hive_types,hive_types_autocast,schema,file_row_number,column_statistics,allow_empty,force_match	
+split	scalar	string,separator	VARCHAR[]
+split_part	macro	string,delimiter,position	
+sql_auto_complete	table	sql,max_suggestion_count,max_file_suggestion_count,max_exact_suggestion_count	
+sql_tokenize	table	sql	
+sqrt	scalar	x	DOUBLE
+st_asbinary	scalar	geom	BLOB
+st_asgeojson	scalar	geom	JSON
+st_astext	scalar	geom	VARCHAR
+st_aswkb	scalar	geom	BLOB
+st_aswkt	scalar	geom	VARCHAR
+st_crs	scalar	geom	VARCHAR
+st_geomfromgeojson	scalar	geojson	GEOMETRY
+st_geomfromwkb	scalar	wkb	GEOMETRY
+st_intersects_extent	scalar	geom1,geom2	BOOLEAN
+st_setcrs	scalar	geom,crs	GEOMETRY
+starts_with	scalar	string,search_string	BOOLEAN
+stats	scalar	expression	VARIANT
+stddev	aggregate	x	DOUBLE
+stddev_pop	aggregate	x	DOUBLE
+stddev_samp	aggregate	x	DOUBLE
+str_split	scalar	string,separator	VARCHAR[]
+str_split_regex	scalar	string,regex,options	VARCHAR[]
+strftime	scalar	data,format	VARCHAR
+string_agg	aggregate	str,arg	VARCHAR
+string_split	scalar	string,separator	VARCHAR[]
+string_split_regex	scalar	string,regex,options	VARCHAR[]
+string_to_array	scalar	string,separator	VARCHAR[]
+strip_accents	scalar	string	VARCHAR
+strlen	scalar	string	BIGINT
+strpos	scalar	string,search_string	BIGINT
+strptime	scalar	text,format,format-list	TIMESTAMP
+struct_concat	scalar		STRUCT
+struct_contains	scalar	struct,entry	BOOLEAN
+struct_extract	scalar	struct,entry,tuple,index	ANY
+struct_extract_at	scalar	struct,index	ANY
+struct_has	scalar	struct,entry	BOOLEAN
+struct_indexof	scalar	struct,entry	INTEGER
+struct_insert	scalar	struct	STRUCT
+struct_keys	scalar	struct	VARCHAR[]
+struct_pack	scalar		STRUCT
+struct_position	scalar	struct,entry	INTEGER
+struct_update	scalar	struct	STRUCT
+struct_values	scalar	struct	TUPLE
+substr	scalar	string,start,length	VARCHAR
+substring	scalar	string,start,length	VARCHAR
+substring_grapheme	scalar	string,start,length	VARCHAR
+subtract	scalar	left,right,x	
+suffix	scalar	string,search_string	BOOLEAN
+sum	aggregate	arg	
+sum_no_overflow	aggregate	arg	
+sumkahan	aggregate	arg	DOUBLE
+summary	table	input	
+switch	scalar	key,map,value	V
+tan	scalar	x	DOUBLE
+tanh	scalar	x	DOUBLE
+test_all_types	table	use_large_enum,use_large_bignum	
+test_vector_types	table	column,all_flat	
+time_bucket	scalar	bucket_width,timestamp,offset,origin,timezone	
+timetz_byte_comparable	scalar	time_tz	UBIGINT
+timezone	scalar	offset,time_tz,timezone,date,timestamp,ts	
+timezone_hour	scalar	ts	BIGINT
+timezone_minute	scalar	ts	BIGINT
+to_aggregate_state	scalar	data,name,signature,constant_parameters,order_by	ANY
+to_base	scalar	number,radix,min_length	VARCHAR
+to_base64	scalar	blob	VARCHAR
+to_binary	scalar	string,value	VARCHAR
+to_centuries	scalar	integer	INTERVAL
+to_days	scalar	integer	INTERVAL
+to_decades	scalar	integer	INTERVAL
+to_hex	scalar	blob,string,value	VARCHAR
+to_hours	scalar	integer	INTERVAL
+to_json	scalar		JSON
+to_microseconds	scalar	integer	INTERVAL
+to_millennia	scalar	integer	INTERVAL
+to_milliseconds	scalar	double	INTERVAL
+to_minutes	scalar	integer	INTERVAL
+to_months	scalar	integer	INTERVAL
+to_quarters	scalar	integer	INTERVAL
+to_seconds	scalar	double	INTERVAL
+to_timestamp	scalar	sec	TIMESTAMP WITH TIME ZONE
+to_weeks	scalar	integer	INTERVAL
+to_years	scalar	integer	INTERVAL
+today	scalar		DATE
+transaction_timestamp	scalar		TIMESTAMP WITH TIME ZONE
+translate	scalar	string,from,to	VARCHAR
+trim	scalar	string,characters	VARCHAR
+trunc	scalar	x,precision	
+truncate_duckdb_logs	table		
+try_strptime	scalar	text,format	TIMESTAMP
+txid_current	scalar		UBIGINT
+typeof	scalar	expression	VARCHAR
+ucase	scalar	string	VARCHAR
+unbin	scalar	value	BLOB
+unhex	scalar	value	BLOB
+unicode	scalar	string	INTEGER
+union_extract	scalar	union,tag	ANY
+union_tag	scalar	union	ANY
+union_value	scalar		UNION
+unnest	table	list	
+unpivot_list	scalar		LIST
+upper	scalar	string	VARCHAR
+url_decode	scalar	string	VARCHAR
+url_encode	scalar	string	VARCHAR
+user	macro		
+uuid	scalar		UUID
+uuid_extract_timestamp	scalar	uuid	TIMESTAMP WITH TIME ZONE
+uuid_extract_version	scalar	uuid	UINTEGER
+uuidv4	scalar		UUID
+uuidv7	scalar		UUID
+var_pop	aggregate	x	DOUBLE
+var_samp	aggregate	x	DOUBLE
+variance	aggregate	x	DOUBLE
+variant_array_length	scalar	input_variant,path	
+variant_bytes_to_variant	scalar	blob	VARIANT
+variant_comparator	scalar	input_variant	BLOB
+variant_contains	scalar	variant_haystack,variant_needle	BOOLEAN
+variant_exists	scalar	input_variant,path	
+variant_extract	scalar	input_variant,field,index	VARIANT
+variant_extract_string	scalar	input_variant,path	
+variant_group_array	macro	x	
+variant_group_object	aggregate	key,value	VARIANT
+variant_keys	scalar	input_variant,path	
+variant_normalize	scalar	input_variant	VARIANT
+variant_to_parquet_variant	scalar	variant	ANY
+variant_type	scalar	input_variant,path	
+variant_typeof	scalar	input_variant	VARCHAR
+vector_type	scalar	col	VARCHAR
+version	scalar		VARCHAR
+vertex_extract	scalar	geom,coordinate	DOUBLE
+wavg	macro	value,weight	
+week	scalar	ts	BIGINT
+weekday	scalar	ts	BIGINT
+weekofyear	scalar	ts	BIGINT
+weighted_avg	macro	value,weight	
+which_secret	table	path,type	
+write_log	scalar	string	ANY
+xor	scalar	left,right	
+year	scalar	ts	BIGINT
+yearweek	scalar	ts	BIGINT

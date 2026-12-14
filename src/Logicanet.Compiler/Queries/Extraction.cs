@@ -504,10 +504,26 @@ internal static class Extraction
                 case DAtom atom:
                 {
                     DTable table = resolve(atom.Predicate);
+                    if (table.Function is not null && atom.CallHeritage is not null)
+                    {
+                        // The value of a predicate, F(x) for F(x, logica_value: v), is a table's: a table function is
+                        // an atom as written (U2).
+                        table = new DTable(atom.Predicate, new PredicateRelation(atom.Predicate));
+                    }
+
                     s.Tables.Add(table);
                     for (int i = 0; i < atom.Arguments.Length; i++)
                     {
                         var (field, value) = atom.Arguments[i];
+
+                        // A DuckDB table function (U2): positional arguments and named ones that are its parameters go
+                        // into the call; the other named arguments are its result's columns.
+                        if (table.Function is { } function && field != FieldKey.Rest
+                            && (field.IsIndex || function.Parameters.Contains(field.Name, StringComparer.OrdinalIgnoreCase)))
+                        {
+                            table.Inputs.Add(new KeyValuePair<FieldKey, DTerm>(field, value));
+                            continue;
+                        }
 
                         // ..r after other fields is the row without them; the reference names the column with BigQuery's
                         // SELECT AS STRUCT ... EXCEPT, which DuckDB does not have (defect C3 of report 09, fixed).

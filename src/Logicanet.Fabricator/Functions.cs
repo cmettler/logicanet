@@ -24,7 +24,7 @@ internal sealed class LogicaFunction(bool file) : ISqlTableFunction
     public string GenerateSql(RecordBatch args)
     {
         LogicaCall call = Calls.Read(args, file, Name);
-        ExecutionPlan plan = Programs.Get(call.Program).Plan(call.Predicate, Materialization.Temporary);
+        ExecutionPlan plan = Programs.Get(call.Program, () => Catalogs.Of(Name)).Plan(call.Predicate, Materialization.Temporary);
         if (plan.IsSingleStatement)
         {
             return SqlPrinter.Print(plan.Result!);
@@ -106,7 +106,7 @@ internal sealed class LogicaExecuteFunction : ITableFunction
         string predicate = Calls.Text(args.Column(1)) ?? throw new LogicaException($"{Name}: the predicate is NULL.");
         string importRoot = Path.GetFullPath(Calls.Text(args.Column(2)) ?? Environment.CurrentDirectory);
         var source = new ProgramSource(program, importRoot, Calls.FlagsOfJson(Calls.Text(args.Column(3))));
-        ExecutionPlan plan = Programs.Get(source).Plan(predicate, Materialization.Temporary);
+        ExecutionPlan plan = Programs.Get(source, () => Catalogs.Of(Name)).Plan(predicate, Materialization.Temporary);
         Schema schema;
         using (ConnectionHost host = ConnectionHost.Open(Name))
         {
@@ -169,7 +169,7 @@ internal sealed class LogicaRunFunction(bool file) : ITableFunction
     public ITableFunctionBinding Bind(RecordBatch args)
     {
         LogicaCall call = Calls.Read(args, file, Name);
-        return new Binding(Programs.Get(call.Program).Plan(call.Predicate, Materialization.Persistent), Name);
+        return new Binding(Programs.Get(call.Program, () => Catalogs.Of(Name)).Plan(call.Predicate, Materialization.Persistent), Name);
     }
 
     private sealed class Binding(ExecutionPlan plan, string function) : ITableFunctionBinding

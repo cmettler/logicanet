@@ -34,6 +34,14 @@ internal sealed class DTable(string predicate, RelationRef relation)
     /// <summary>The instance of the clause the atom is written in: what the second type pass reads its signature
     /// from.</summary>
     public QueryContext? ReadIn { get; set; }
+
+    /// <summary>For a DuckDB table function (U2): the function, whose parameters say which named arguments are its
+    /// inputs.</summary>
+    public Model.DuckDbFunction? Function { get; init; }
+
+    /// <summary>For a DuckDB table function: the arguments of the call (positional ones, and named ones that are
+    /// parameters of the function); substitution changes them in place.</summary>
+    public List<KeyValuePair<FieldKey, DTerm>> Inputs { get; } = [];
 }
 
 /// <summary>An entry of <c>vars_map</c>: a column of a table (or an unnesting's variable, table null).</summary>
@@ -145,6 +153,14 @@ internal sealed class Structure
             Terms.Mentioned(list, all, false);
         }
 
+        foreach (DTable table in Tables)
+        {
+            foreach (var (_, input) in table.Inputs)
+            {
+                Terms.Mentioned(input, all, false);
+            }
+        }
+
         all.RemoveWhere(IsExtracted);
         return all;
     }
@@ -171,6 +187,14 @@ internal sealed class Structure
         for (int i = 0; i < Unnestings.Count; i++)
         {
             Unnestings[i] = new KeyValuePair<DVar, DTerm>(Unnestings[i].Key, Terms.Replace(Unnestings[i].Value, variable, value));
+        }
+
+        foreach (DTable table in Tables)
+        {
+            for (int i = 0; i < table.Inputs.Count; i++)
+            {
+                table.Inputs[i] = new KeyValuePair<FieldKey, DTerm>(table.Inputs[i].Key, Terms.Replace(table.Inputs[i].Value, variable, value));
+            }
         }
 
         for (int i = 0; i < Select.Count; i++)

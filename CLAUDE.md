@@ -66,6 +66,7 @@ removed. Points still open are marked **Open** there and listed below; the user'
 | `docs/sql.md` | rung 7, DuckDB SQL and the execution plan: the tree, printer and function table, statements and loops, setup, macros, the host interface, choices, fixed defects, correspondence on results |
 | `docs/fabricator.md` | the Fabricator adapter: `logica`, `logica_file`, `logica_execute`, `CALL logica_run`; how a call runs (one SELECT, at execution, at bind), building and deploying, how it is checked, limits |
 | `docs/recursion.md` | for users: the modes of `@Recursive`, each with a tested example, and which run natively in DuckDB |
+| `docs/duckdb-functions.md` | for users: calling DuckDB's functions, macros, aggregates and table functions from Logica, which name wins, arguments, limits; tested examples |
 | `docs/deferred.md` | the review of the deferred items of all rungs: features not built, the user's ideas, divergences, test gaps, cost; the decision per item |
 
 ## Layout
@@ -77,7 +78,8 @@ removed. Points still open are marked **Open** there and listed below; the user'
 
 - `src/Logicanet.Syntax` — rung 1: parser, syntax tree, AST JSON writer.
 - `src/Logicanet.Compiler` — rungs 2-7, one namespace per rung: `Core` (rung 2), `Model` (rung 3), `Types` (rung 4),
-  `Queries` (rung 5), `Algebra` (rung 6) and `Sql` (rung 7).
+  `Queries` (rung 5), `Algebra` (rung 6) and `Sql` (rung 7). `Model/DuckDbFunctions.tsv` is DuckDB 2.0.1's function
+  list (U2), embedded; `DuckDbCatalogTests` keeps it equal to DuckDB.NET's (`LOGICANET_WRITE_CATALOG=1` rewrites it).
 - `src/Logicanet.Fabricator` — the Fabricator adapter (`docs/fabricator.md`): references `Fabricator.Abstractions.dll`
   from the host's payload (`FabricatorPayloadDir`, default `../fabricator-extension/build/release-v2/…`) and
   Apache.Arrow 23.0.0, neither copied; packs `bin/<configuration>/Logicanet.Fabricator.<framework>.plugin.zip`.
@@ -134,8 +136,9 @@ bound on DuckDB (four printer defects fixed), flags end to end; merged into `mai
 `CALL logica_run`, every corpus goal giving rung 7's rows through it in both run modes. F2 (a plan as one SELECT, each loop a
 recursive CTE, report 12) is built and is the adapter's default where a plan fits:
 the host loop's rows on all 178 corpus goals that fit; merged into `main`. F1 (`mode: "fixpoint"`, the least fixpoint
-as DuckDB's native recursion, `docs/recursion.md`) is built, merged into `main`. The reference's programs are copied
-into `corpus/logica/`. Next (decision of 2026-12-14): U2, F9.
+as DuckDB's native recursion, `docs/recursion.md`) is built, merged into `main`. U2 (DuckDB's functions, macros,
+aggregates and table functions called from Logica, `docs/duckdb-functions.md`) is built on branch `duckdb-objects`,
+with the copy of the reference's programs into `corpus/logica/`. Next (decision of 2026-12-14): F9.
 
 ## Open questions
 
@@ -210,6 +213,22 @@ Record each with its date.
   `stop:` is an error, rung 6 D9), lowered to DuckDB's native recursion. A component that does not qualify (a member
   not `distinct`, negation or an aggregation other than `Min=`/`Max=` through a member) is a compile error. The first
   version covers everything monotone: linear and non-linear rules, mutual recursion, `Min=`/`Max=`.
+
+- 2026-12-14 — **DuckDB's functions in Logica (U2)**:
+  - A function, macro, aggregate or table function DuckDB knows and Logica does not is called by its exact name
+    (`levenshtein(a, b)`; the parser takes lowercase calls) or in Logica's CamelCase (`JaroWinklerSimilarity(a, b)` is
+    `jaro_winkler_similarity`, as the reference's catalogue maps `RegexpExtract` to `REGEXP_EXTRACT`).
+  - What DuckDB has: the adapter asks the calling database's `duckdb_functions()` at bind (its macros, loaded
+    extensions); a compile without a host uses a list of DuckDB 2.0.1's functions shipped with the compiler.
+  - Precedence: Logica's own functions (built-ins, mapped names, `@CompileAsUdf`), which as in the reference also come
+    before a predicate of the program of the same name; then a predicate of the program; then DuckDB's. A lowercase
+    name never meets a Logica name; it is also how to reach DuckDB's version of one. An unknown lowercase name is an
+    error; an unknown capitalized name stays a predicate's value. (Built 2026-12-14; the order of Logica's and the
+    program's names is the reference's, unchanged.)
+  - Arguments: positional stay positional; a named one is `name := value` for macros and table functions, an error for
+    scalar functions (DuckDB has none). A table function is a predicate in a body: positional arguments and named
+    ones that are parameters of the function go into the call, the other named arguments are its result's columns
+    (Claude's proposal, the user may change it).
 
 - 2026-12-13 — **Own host functions where SQL falls short.** Where a construct cannot be expressed in DuckDB SQL,
   Logicanet may supply its own functions through the host: Fabricator scalar, table, in-out, lateral and aggregate

@@ -106,7 +106,7 @@ public sealed class ProgramAlgebra
     public RelationNode? Node(RelationRef relation)
     {
         ArgumentNullException.ThrowIfNull(relation);
-        if (relation is NilRelation)
+        if (relation is NilRelation or TableFunctionRelation)
         {
             return null;
         }
@@ -858,6 +858,10 @@ public sealed class ProgramAlgebra
             foreach (QueryTable table in query.Tables)
             {
                 Reach(table.Relation);
+                foreach (var (_, input) in table.Inputs)
+                {
+                    WalkTerm(input, text);
+                }
             }
 
             if (rule.Stage == "sql")

@@ -302,6 +302,11 @@ public static class OneStatement
             SqlTableSource table when names.TryGetValue(table.Table, out string? name) => table with { Table = name },
             SqlDerived derived => derived with { Query = Rename(derived.Query, names) },
             SqlUnnestSource unnest => unnest with { List = Rename(unnest.List, names) },
+            SqlFunctionSource function => function with
+            {
+                Arguments = [.. function.Arguments.Select(a => Rename(a, names))],
+                Named = [.. function.Named.Select(n => new KeyValuePair<string, SqlExpression>(n.Key, Rename(n.Value, names)))],
+            },
             _ => source,
         };
 
@@ -321,6 +326,11 @@ public static class OneStatement
                 Otherwise = Rename(conditional.Otherwise, names),
             },
             SqlCast cast => cast with { Operand = Rename(cast.Operand, names) },
+            SqlCall call => call with
+            {
+                Arguments = [.. call.Arguments.Select(a => Rename(a, names))],
+                Named = [.. call.Named.Select(n => new KeyValuePair<string, SqlExpression>(n.Key, Rename(n.Value, names)))],
+            },
             _ => expression,
         };
 }

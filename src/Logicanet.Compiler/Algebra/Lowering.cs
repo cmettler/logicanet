@@ -17,6 +17,8 @@ public static class Lowering
     {
         ArgumentNullException.ThrowIfNull(query);
         QueryTerm Term(QueryTerm term) => Lowering.Term(term, strings);
+        Read ReadOf(QueryTable table) =>
+            new Read(table.Relation, table.Columns) { Inputs = [.. table.Inputs.Select(i => new KeyValuePair<FieldKey, QueryTerm>(i.Key, Term(i.Value)))] };
         Operator from = query.Tables.Length switch
         {
             0 => Unit.Instance,
@@ -104,14 +106,14 @@ public static class Lowering
         }
     }
 
-    /// <summary>Every term of a query: unnestings, constraints, select, in that order.</summary>
+    /// <summary>Every term of a query: the arguments of its table functions, unnestings, constraints, select, in that
+    /// order.</summary>
     public static IEnumerable<QueryTerm> Terms(ConjunctiveQuery query)
     {
         ArgumentNullException.ThrowIfNull(query);
-        return query.Unnestings.Concat(query.Constraints).Concat(query.Select.Select(static c => c.Term));
+        return query.Tables.SelectMany(static t => t.Inputs.Select(static i => i.Value))
+            .Concat(query.Unnestings).Concat(query.Constraints).Concat(query.Select.Select(static c => c.Term));
     }
-
-    private static Read ReadOf(QueryTable table) => new Read(table.Relation, table.Columns);
 
     // A term with its subqueries lowered.
     /// <summary>A term outside a rule, such as a function's value: its aggregations and negations as subqueries, its
@@ -167,11 +169,13 @@ public static class Lowering
             input = unnest.Input;
         }
 
+        QueryTable TableOf(Read r) =>
+            new QueryTable(r.Relation, r.Columns) { Inputs = [.. r.Inputs.Select(i => new KeyValuePair<FieldKey, QueryTerm>(i.Key, Up(i.Value, head)))] };
         ImmutableArray<QueryTable> tables = input switch
         {
             Unit => [],
-            Read read => [new QueryTable(read.Relation, read.Columns)],
-            Join join => [.. join.Inputs.Select(static r => new QueryTable(r.Relation, r.Columns))],
+            Read read => [TableOf(read)],
+            Join join => [.. join.Inputs.Select(TableOf)],
             _ => throw new ArgumentException($"Not the source of a rule: {input.GetType().Name}.", nameof(rule)),
         };
 

@@ -5,6 +5,7 @@ using Logicanet.Compiler;
 using Logicanet.Compiler.Algebra;
 using Logicanet.Compiler.Core;
 using Logicanet.Compiler.Model;
+using Logicanet.Compiler.Queries;
 using Logicanet.Compiler.Sql;
 using Logicanet.Compiler.Types;
 using Logicanet.Syntax;
@@ -35,10 +36,11 @@ internal sealed class CompiledProgram
     private readonly SqlCompiler persistent;
     private readonly ConcurrentDictionary<(string Goal, Materialization Materialization), ExecutionPlan> plans = new();
 
-    public CompiledProgram(ProgramSource source)
+    public CompiledProgram(ProgramSource source, DuckDbCatalog functions)
     {
         ArgumentNullException.ThrowIfNull(source);
         Source = source;
+        Catalog = DuckDbCatalog.Recording(functions);
         ParsedFile parsed;
         try
         {
@@ -55,7 +57,7 @@ internal sealed class CompiledProgram
 
         try
         {
-            ProgramModel model = ProgramModel.Build(CoreLowering.Lower(parsed.Rules), source.Flags);
+            ProgramModel model = ProgramModel.Build(CoreLowering.Lower(parsed.Rules), source.Flags, Catalog);
             if (model.Annotations.Engine != "duckdb")
             {
                 throw new LogicaException($"The program is written for @Engine(\"{model.Annotations.Engine}\"); Logicanet runs DuckDB programs.");
@@ -65,6 +67,16 @@ internal sealed class CompiledProgram
             var algebra = new ProgramAlgebra(model, types);
             temporary = new SqlCompiler(model, types, algebra, Materialization.Temporary);
             persistent = new SqlCompiler(model, types, algebra, Materialization.Persistent);
+
+            // Every rule now, so that every question of DuckDB's functions is asked of the catalog this bind read: a
+            // later bind that compiles a goal finds them answered (the rules are kept; their errors wait for a goal).
+            foreach (Clause clause in model.Predicates.Values.SelectMany(static p => p.Clauses))
+            {
+                foreach (QueryContext context in algebra.Queries.ContextsOf(clause))
+                {
+                    _ = algebra.Queries.Rule(context);
+                }
+            }
         }
         catch (LogicaCompileException e)
         {
@@ -73,6 +85,9 @@ internal sealed class CompiledProgram
     }
 
     public ProgramSource Source { get; }
+
+    /// <summary>The functions of the database it was compiled for, with the questions the compiler asked of them.</summary>
+    public DuckDbCatalog Catalog { get; }
 
     /// <summary>The plan of <paramref name="goal"/>; its compile error as a <see cref="LogicaException"/>.</summary>
     public ExecutionPlan Plan(string goal, Materialization materialization)
@@ -83,21 +98,42 @@ internal sealed class CompiledProgram
     }
 }
 
-/// <summary>The programs compiled so far, by text, import root and flags. Bounded: a long session that compiles many
-/// programs drops the cache and starts again rather than growing without end.</summary>
+/// <summary>
+/// The programs compiled so far, by text, import root and flags. A program is compiled for the functions of the
+/// database (U2), which a bind reads with <c>duckdb_functions()</c> (about 20 ms): the first bind of a program reads
+/// them; a later bind reads them again only where the program asked for more than DuckDB's own functions (a macro, an
+/// extension's function, a name DuckDB lacks, such as an external table's), and compiles the program again when the
+/// answers changed. Bounded: a long session that compiles many programs drops the cache and starts again rather than
+/// growing without end.
+/// </summary>
 internal static class Programs
 {
     private const int Capacity = 64;
     private static readonly ConcurrentDictionary<ProgramSource, Lazy<CompiledProgram>> Cache = new();
 
-    public static CompiledProgram Get(ProgramSource source)
+    public static CompiledProgram Get(ProgramSource source, Func<DuckDbCatalog> functions)
     {
         if (Cache.Count >= Capacity)
         {
             Cache.Clear();
         }
 
-        Lazy<CompiledProgram> entry = Cache.GetOrAdd(source, static s => new Lazy<CompiledProgram>(() => new CompiledProgram(s)));
+        DuckDbCatalog? read = null;
+        DuckDbCatalog Read() => read ??= functions();
+        CompiledProgram compiled = Value(source, Cache.GetOrAdd(source, s => new Lazy<CompiledProgram>(() => new CompiledProgram(s, Read()))));
+        if (read is null && compiled.Catalog.DependsOnHost && !compiled.Catalog.Agrees(Read()))
+        {
+            // The database's functions changed since the program was compiled: compile it again.
+            var again = new Lazy<CompiledProgram>(() => new CompiledProgram(source, Read()));
+            Cache[source] = again;
+            compiled = Value(source, again);
+        }
+
+        return compiled;
+    }
+
+    private static CompiledProgram Value(ProgramSource source, Lazy<CompiledProgram> entry)
+    {
         try
         {
             return entry.Value;
@@ -105,7 +141,7 @@ internal static class Programs
         catch (LogicaException)
         {
             // A program that does not compile is not kept: the next call, perhaps with another import root's files
-            // changed, compiles it again.
+            // or the database's functions changed, compiles it again.
             Cache.TryRemove(new KeyValuePair<ProgramSource, Lazy<CompiledProgram>>(source, entry));
             throw;
         }

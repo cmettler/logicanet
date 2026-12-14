@@ -2,6 +2,7 @@ using Apache.Arrow;
 using Apache.Arrow.Ipc;
 using Fabricator.Bridge;
 using Logicanet.Compiler.Algebra;
+using Logicanet.Compiler.Model;
 using Logicanet.Compiler.Sql;
 
 namespace Logicanet.Fabricator;
@@ -55,6 +56,37 @@ internal sealed class ConnectionHost(IHostConnection connection) : ISqlHost, IDi
         IHostQuery host = FabricatorServices.Get<IHostQuery>()
             ?? throw new LogicaException($"{function} needs the hosting DuckDB, which is not available here.");
         return new ConnectionHost(host.OpenConnection(inheritSession: true));
+    }
+}
+
+/// <summary>The functions of the hosting database (U2, decision of 2026-12-14): <c>duckdb_functions()</c> as a
+/// connection of the caller's session sees it, its macros and loaded extensions included (<see cref="Programs"/> says
+/// when it is asked).</summary>
+internal static class Catalogs
+{
+    public static DuckDbCatalog Of(string function)
+    {
+        var rows = new List<(string, string, IReadOnlyList<string>, string?)>();
+        using (ConnectionHost host = ConnectionHost.Open(function))
+        {
+            using IArrowArrayStream stream = host.Connection.Query(
+                "SELECT function_name, function_type, array_to_string(parameters, chr(31)), return_type FROM duckdb_functions() "
+                + "WHERE function_type IN ('scalar', 'aggregate', 'macro', 'table', 'table_macro')");
+            while (stream.ReadNextRecordBatchAsync().AsTask().GetAwaiter().GetResult() is { } batch)
+            {
+                for (int i = 0; i < batch.Length; i++)
+                {
+                    string parameters = Calls.Cell(batch.Column(2), i) ?? string.Empty;
+                    rows.Add((
+                        Calls.Cell(batch.Column(0), i)!,
+                        Calls.Cell(batch.Column(1), i)!,
+                        parameters.Length == 0 ? [] : parameters.Split('\u001f'),
+                        Calls.Cell(batch.Column(3), i)));
+                }
+            }
+        }
+
+        return DuckDbCatalog.FromRows(rows);
     }
 }
 

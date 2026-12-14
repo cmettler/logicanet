@@ -47,9 +47,11 @@ public sealed class ProgramModel
         ImmutableDictionary<string, Predicate> predicates,
         ImmutableArray<string> predicateOrder,
         DependencyGraph dependencies,
-        ImmutableArray<RecursiveComponent> recursion)
+        ImmutableArray<RecursiveComponent> recursion,
+        DuckDbCatalog catalog)
     {
         Program = program;
+        Catalog = catalog;
         Expanded = expanded;
         this.originOf = originOf;
         Library = library;
@@ -113,6 +115,9 @@ public sealed class ProgramModel
     /// as written, and the copies functors made of them, which are evaluated as their origin is.</summary>
     public ImmutableArray<RecursiveComponent> Recursion { get; }
 
+    /// <summary>The functions DuckDB has (U2): the calling database's, or DuckDB 2.0.1's own without a host.</summary>
+    public DuckDbCatalog Catalog { get; }
+
     /// <summary>The recursive component <paramref name="predicate"/> belongs to, or null.</summary>
     public RecursiveComponent? RecursionOf(string predicate) => recursionOf.GetValueOrDefault(predicate);
 
@@ -124,8 +129,9 @@ public sealed class ProgramModel
     /// </summary>
     /// <param name="program">The core program.</param>
     /// <param name="userFlags">The user's flag values (<c>--name=value</c>), each declared by <c>@DefineFlag</c>.</param>
+    /// <param name="catalog">The functions DuckDB has; <see cref="DuckDbCatalog.BuiltIn"/> when null.</param>
     /// <exception cref="LogicaCompileException">An annotation or a predicate's clauses are inconsistent.</exception>
-    public static ProgramModel Build(CoreProgram program, IReadOnlyDictionary<string, string>? userFlags = null)
+    public static ProgramModel Build(CoreProgram program, IReadOnlyDictionary<string, string>? userFlags = null, DuckDbCatalog? catalog = null)
     {
         ArgumentNullException.ThrowIfNull(program);
         Annotations written = Annotations.Collect(program.Clauses, userFlags);
@@ -186,13 +192,35 @@ public sealed class ProgramModel
 
         return new ProgramModel(
             program, new CoreProgram(expansion.Clauses), expansion.OriginOf, library, annotations, indexed,
-            order.ToImmutable(), dependencies, recursion);
+            order.ToImmutable(), dependencies, recursion, catalog ?? DuckDbCatalog.BuiltIn);
     }
 
     /// <summary>
     /// True when a call of <paramref name="name"/> in an expression is a function: one of the reference's built-in
-    /// functions and operators, or a predicate compiled as a user-defined function. Any other call is the value of a
-    /// predicate: <c>F(x)</c> stands for <c>F(x, logica_value: v)</c> in the body and <c>v</c> in its place.
+    /// functions and operators, a predicate compiled as a user-defined function, or, where the program does not define
+    /// the name, a scalar function, aggregate or macro of DuckDB (<see cref="DuckDbFunction(string)"/>). Any other call
+    /// is the value of a predicate: <c>F(x)</c> stands for <c>F(x, logica_value: v)</c> in the body and <c>v</c> in its
+    /// place.
     /// </summary>
-    public bool IsFunction(string name) => BasisFunctions.Names.Contains(name) || userFunctions.Contains(name);
+    public bool IsFunction(string name) => IsLogicaFunction(name) || DuckDbFunction(name) is not null;
+
+    /// <summary>True for a function of Logica's own: a built-in function or operator, or a predicate compiled as a
+    /// user-defined function. These come before DuckDB's (U2).</summary>
+    public bool IsLogicaFunction(string name) => BasisFunctions.Names.Contains(name) || userFunctions.Contains(name);
+
+    /// <summary>The DuckDB function a call of <paramref name="name"/> is (U2, decision of 2026-12-14): a scalar function,
+    /// aggregate or macro of <see cref="Catalog"/> by its exact name or in CamelCase, where the name is neither one of
+    /// Logica's functions nor a predicate of the program; else null.</summary>
+    public DuckDbFunction? DuckDbFunction(string name) =>
+        IsLogicaFunction(name) || Predicates.ContainsKey(name) ? null : Catalog.Function(name);
+
+    /// <summary>The DuckDB table function or table macro an atom of <paramref name="name"/> reads (U2): one of
+    /// <see cref="Catalog"/>, where the program does not define the name; else null (an external table).</summary>
+    public DuckDbFunction? DuckDbTable(string name) =>
+        Predicates.ContainsKey(name) || BasisFunctions.Names.Contains(name) ? null : Catalog.Table(name);
+
+    /// <summary>True for a call of a lowercase name that is neither a function of Logica's or DuckDB's nor a predicate
+    /// of the program: an error (U2), where a capitalized name is the value of an external table.</summary>
+    public bool IsUnknownFunction(string name) =>
+        name.Length > 0 && char.IsAsciiLetterLower(name[0]) && !IsFunction(name) && !Predicates.ContainsKey(name);
 }

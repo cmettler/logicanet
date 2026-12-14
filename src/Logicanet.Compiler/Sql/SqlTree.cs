@@ -28,6 +28,9 @@ public sealed record SqlColumn(string Alias, string? Column) : SqlExpression
 /// joined by commas.</summary>
 public sealed record SqlTemplate(string Template, ImmutableArray<SqlExpression> Arguments) : SqlExpression;
 
+/// <summary>A call of a DuckDB function, aggregate or macro (U2): <c>function(a, b, name := c)</c>.</summary>
+public sealed record SqlCall(string Function, ImmutableArray<SqlExpression> Arguments, ImmutableArray<KeyValuePair<string, SqlExpression>> Named) : SqlExpression;
+
 /// <summary><c>SqlExpr(template, {args})</c>: text with the arguments' SQL in its holes.</summary>
 public sealed record SqlText(ImmutableArray<object> Parts) : SqlExpression;
 
@@ -106,6 +109,11 @@ public sealed record SqlDerived(SqlQuery Query, string Alias) : SqlSource(Alias)
 
 /// <summary><c>(select unnest(list) as unnested_pod) as alias</c>: the element is <c>alias.unnested_pod</c>.</summary>
 public sealed record SqlUnnestSource(SqlExpression List, string Alias) : SqlSource(Alias);
+
+/// <summary>A call of a DuckDB table function or table macro (U2): <c>function(a, b, name := c) AS alias</c>; its
+/// arguments may use the items of FROM before it (DuckDB's lateral call).</summary>
+public sealed record SqlFunctionSource(string Function, ImmutableArray<SqlExpression> Arguments, ImmutableArray<KeyValuePair<string, SqlExpression>> Named, string Alias)
+    : SqlSource(Alias);
 
 /// <summary>A statement.</summary>
 public abstract record SqlStatement;

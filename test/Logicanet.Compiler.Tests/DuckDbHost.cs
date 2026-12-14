@@ -111,6 +111,27 @@ internal sealed class DuckDbHost : ISqlHost, IDisposable
         return lines;
     }
 
+    /// <summary>The rows of a query over <c>duckdb_functions()</c> (name, type, parameters, return type), for a
+    /// catalog of DuckDB's functions.</summary>
+    public List<(string Name, string Type, IReadOnlyList<string> Parameters, string? ReturnType)> FunctionRows(string sql)
+    {
+        using DuckDBCommand command = connection.CreateCommand();
+        command.CommandText = $"SELECT function_name, function_type, array_to_string(parameters, chr(31)), return_type FROM ({sql})";
+        using var reader = command.ExecuteReader();
+        var rows = new List<(string, string, IReadOnlyList<string>, string?)>();
+        while (reader.Read())
+        {
+            string parameters = reader.IsDBNull(2) ? string.Empty : reader.GetString(2);
+            rows.Add((
+                reader.GetString(0),
+                reader.GetString(1),
+                parameters.Length == 0 ? [] : parameters.Split('\u001f'),
+                reader.IsDBNull(3) ? null : reader.GetString(3)));
+        }
+
+        return rows;
+    }
+
     public void Dispose() => connection.Dispose();
 
     private static string Quote(string name) => "\"" + name.Replace("\"", "\"\"", StringComparison.Ordinal) + "\"";

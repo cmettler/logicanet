@@ -27,8 +27,8 @@ CALL logica_run_file('etl.l', 'Report');
 
 ## How a call runs
 
-`logica` and `logica_file` compile the program (cached by text, import root and flags; binds repeat, §2.3) and plan
-the goal with **temporary materialisation** (`Materialization.Temporary` of rung 7): a `@Ground` relation is a
+`logica` and `logica_file` compile the program (cached by text, import root and flags; binds repeat, §2.3) for the
+functions of the calling database, and plan the goal with **temporary materialisation** (`Materialization.Temporary` of rung 7): a `@Ground` relation is a
 temporary table of the plan's connection, nothing is copied to a file, and a read of a table the program itself stores
 (`@Ground(D, "logica_home.T")` after `@Ground(T)`) reads that temporary table. Then:
 
@@ -59,6 +59,14 @@ an `ISqlHost` over the connection.
 
 `logica_run` compiles with **persistent materialisation** and runs the plan on such a connection when the `CALL`
 executes. What it writes is committed by the host connection and visible from the next statement.
+
+**DuckDB's functions** (U2, `docs/duckdb-functions.md`): a program may call what the database has, its macros and its
+loaded extensions' functions included. At bind the adapter reads `duckdb_functions()` on a host connection (about
+20 ms) and compiles the program for those functions, every rule at once, keeping each question the compiler asked
+(`DuckDbCatalog.Recording`). A later bind of the same program reads them again only where a question went beyond
+DuckDB 2.0.1's own functions (a name DuckDB lacks, such as an external table's, or a macro's or an extension's), and
+compiles again if an answer changed: a macro created after a call is seen by the next. A program that only uses
+Logica's functions, its own predicates and DuckDB's built-ins binds again in a millisecond or two.
 
 ## Building and deploying
 
@@ -91,10 +99,13 @@ with the adapter's build output as the plugin directory (skipped where there is 
 - **`AdapterTests`**: one SELECT replaces the call (`EXPLAIN`); a loop runs at execution and at bind with the same
   rows; `EXPLAIN` of a loop runs nothing; reading leaves no table or schema behind; `CALL logica_run` keeps the
   `@Ground` table and drops the loop state; flags as STRUCT and MAP and an undeclared one; a file with an import
-  beside it; a view over a call; the plugin archive installs and works from the next start; errors name what is
-  wrong without terminal colours. On this machine the install test is skipped: Windows refuses to load the freshly
+  beside it; a view over a call; the database's macros and table macros, one created after a first call included,
+  and a temporary macro that is not seen; the plugin archive installs and works from the next start; errors name
+  what is wrong without terminal colours. The install test is skipped where Windows refuses to load the freshly
   installed, unsigned assemblies from the temporary plugin root ("the file contains a virus or potentially unwanted
-  software", 0x800700E1), the antivirus policy, not worked around; the same assemblies load from the build output.
+  software", 0x800700E1), an antivirus policy, not worked around; on 2026-12-14 it ran through on this machine, and
+  its expectation of the install's detail was corrected (Fabricator notes that global functions appear at the next
+  start).
 
 The corpus run found one gap, fixed: a program reading its own stored table under another name in temporary mode.
 
@@ -113,5 +124,8 @@ dotnet test --project test/Logicanet.Fabricator.Tests/Logicanet.Fabricator.Tests
   statement) and the producer is read serially (§3.3, §5.2); there is no pushdown into it.
 - `logica_run` is not part of the caller's transaction: what it writes stays even if the caller rolls back.
 - Imports are read from the file system of the DuckDB process, not through DuckDB's file system (no `s3://`).
-- Next (decision of 2026-12-14): F1 (the opt-in fixpoint with native recursion), U2 (DuckDB functions and macros
-  looked up at bind time), F9 (TKP and timeline functions). F2 is researched and built (report 12) and is the default.
+- A **temporary macro** (`CREATE TEMP MACRO`) lives in the caller's connection alone; the host connection that reads
+  `duckdb_functions()` does not see it, so a program cannot call it.
+- A program that reads a table of the database, or calls a macro, reads `duckdb_functions()` at every bind (about
+  20 ms), since a macro created under that name would change its meaning.
+- Next (decision of 2026-12-14): F9 (TKP and timeline functions). F1, F2 and U2 are built.

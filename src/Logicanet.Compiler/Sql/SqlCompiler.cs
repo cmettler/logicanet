@@ -700,6 +700,7 @@ public sealed class SqlCompiler
                 {
                     case Read read:
                         aliases.UnionWith(read.Columns.Where(static c => c != FieldKey.Rest).Select(ColumnName));
+                        read.Inputs.ToList().ForEach(i => ReserveColumns(i.Value));
                         break;
                     case Join join:
                         join.Inputs.ToList().ForEach(ReserveColumns);
@@ -820,6 +821,16 @@ public sealed class SqlCompiler
                     var sources = new List<SqlSource>();
                     for (int i = 0; i < reads.Length; i++)
                     {
+                        if (reads[i].Relation is TableFunctionRelation function)
+                        {
+                            var (positional, named) = DuckDbArguments(
+                                function.Function,
+                                Compiler.model.Catalog.Table(function.Function)!,
+                                reads[i].Inputs);
+                            sources.Add(new SqlFunctionSource(function.Function, positional, named, scope.Tables[i]));
+                            continue;
+                        }
+
                         sources.Add(overrides is not null && overrides.TryGetValue(reads[i], out Func<string, SqlSource>? source)
                             ? source(scope.Tables[i])
                             : Source(reads[i].Relation, scope.Tables[i]));
@@ -848,11 +859,97 @@ public sealed class SqlCompiler
                     }
 
                     var where = conditions.Select(Expression).ToImmutableArray();
-                    return new SqlSelect([.. items], [.. sources], where, [.. keys]);
+                    return new SqlSelect([.. items], [.. Lateral(sources, reads, unnests)], where, [.. keys]);
                 }
                 finally
                 {
                     scopes.RemoveAt(scopes.Count - 1);
+                }
+            }
+
+            // FROM in an order DuckDB can bind: a table function's call, and an unnesting, after the items its arguments
+            // use (a lateral item sees only those before it); else the reads, then the unnestings, as they are.
+            private static List<SqlSource> Lateral(List<SqlSource> sources, ImmutableArray<Read> reads, List<Unnest> unnests)
+            {
+                if (!reads.Any(static r => r.Relation is TableFunctionRelation))
+                {
+                    return sources;
+                }
+
+                var uses = new List<(HashSet<int> Tables, HashSet<int> Unnests)>();
+                foreach (Read read in reads)
+                {
+                    var used = (new HashSet<int>(), new HashSet<int>());
+                    read.Inputs.ToList().ForEach(i => Used(i.Value, used));
+                    uses.Add(used);
+                }
+
+                foreach (Unnest unnest in unnests)
+                {
+                    var used = (new HashSet<int>(), new HashSet<int>());
+                    Used(unnest.List, used);
+                    uses.Add(used);
+                }
+
+                var placed = new bool[sources.Count];
+                var placedTables = new HashSet<int>();
+                var placedUnnests = new HashSet<int>();
+                var order = new List<SqlSource>(sources.Count);
+                while (order.Count < sources.Count)
+                {
+                    int next = Enumerable.Range(0, sources.Count).FirstOrDefault(
+                        i => !placed[i] && uses[i].Tables.IsSubsetOf(placedTables) && uses[i].Unnests.IsSubsetOf(placedUnnests), -1);
+                    if (next < 0)
+                    {
+                        throw new LogicaCompileException("The arguments of table functions and unnestings use each other in a cycle.", default);
+                    }
+
+                    placed[next] = true;
+                    order.Add(sources[next]);
+                    if (next < reads.Length)
+                    {
+                        placedTables.Add(next);
+                    }
+                    else
+                    {
+                        placedUnnests.Add(unnests[next - reads.Length].Index);
+                    }
+                }
+
+                return order;
+            }
+
+            // The tables and unnestings of this query a term uses (not inside its subqueries).
+            private static void Used(QueryTerm term, (HashSet<int> Tables, HashSet<int> Unnests) used)
+            {
+                switch (term)
+                {
+                    case QueryColumn { Up: 0 } c:
+                        used.Tables.Add(c.Table);
+                        break;
+                    case QueryUnnest { Up: 0 } u:
+                        used.Unnests.Add(u.Index);
+                        break;
+                    case QueryList l:
+                        l.Elements.ToList().ForEach(e => Used(e, used));
+                        break;
+                    case QueryCall c:
+                        c.Arguments.ToList().ForEach(a => Used(a.Value, used));
+                        break;
+                    case QueryRecord r:
+                        r.Fields.ToList().ForEach(f => Used(f.Value, used));
+                        break;
+                    case QueryField f:
+                        Used(f.Record, used);
+                        break;
+                    case QueryIf i:
+                        i.Branches.ToList().ForEach(b =>
+                        {
+                            Used(b.Key, used);
+                            Used(b.Value, used);
+                        });
+                        Used(i.Otherwise, used);
+                        break;
                 }
             }
 
@@ -886,6 +983,7 @@ public sealed class SqlCompiler
                 relation switch
                 {
                     PredicateRelation p => p.Predicate,
+                    TableFunctionRelation t => t.Function,
                     FinalRelation f => f.Member,
                     StateRelation s => s.Member,
                     LevelRelation l => l.Member,
@@ -1070,7 +1168,46 @@ public sealed class SqlCompiler
                     return new SqlTemplate(infix, [Expression(left), Expression(right)]);
                 }
 
+                if (Compiler.model.DuckDbFunction(name) is { } duckDb)
+                {
+                    var (positional, named) = DuckDbArguments(name, duckDb, arguments);
+                    return new SqlCall(duckDb.Name, positional, named);
+                }
+
                 throw new LogicaCompileException($"Unsupported supposedly built-in function: {name}.", default);
+            }
+
+            // The arguments of a call of a DuckDB function (U2): the positional ones in order, without gaps, then the named
+            // ones as written; a named one only where DuckDB takes it (a macro, a table function).
+            private (ImmutableArray<SqlExpression> Positional, ImmutableArray<KeyValuePair<string, SqlExpression>> Named) DuckDbArguments(
+                string name, Model.DuckDbFunction function, IEnumerable<KeyValuePair<FieldKey, QueryTerm>> arguments)
+            {
+                var positional = new SortedDictionary<int, QueryTerm>();
+                var named = new List<KeyValuePair<string, SqlExpression>>();
+                foreach (var (key, value) in arguments)
+                {
+                    if (key.IsIndex)
+                    {
+                        positional[key.Index] = value;
+                    }
+                    else if (!function.TakesNamedArguments)
+                    {
+                        string kind = function.Kind == Model.DuckDbFunctionKind.Aggregate ? "aggregate" : "scalar function";
+                        throw new LogicaCompileException(
+                            $"DuckDB's {kind} {function.Name} takes no named arguments, but {name} was given {key}: pass it by position.", default);
+                    }
+                    else
+                    {
+                        named.Add(new KeyValuePair<string, SqlExpression>(key.Name, Expression(value)));
+                    }
+                }
+
+                if (positional.Keys.Select((k, i) => k != i).Any(static gap => gap))
+                {
+                    throw new LogicaCompileException($"The positional arguments of {name} must be 0, 1, 2, … without a gap.", default);
+                }
+
+                return ([.. positional.Values.Select(Expression)], [.. named]);
             }
 
             // SqlExpr(template, {args}): Python's str.format with named holes; {{ and }} are braces.

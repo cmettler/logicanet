@@ -105,6 +105,14 @@ internal sealed class StructureTyping
             }
 
             events[at] = new ShapeEvent(ShapeEventKind.Atom, 0, 0, key, [.. arguments], null) { Scope = TableScope.Instance };
+
+            // A DuckDB table function's arguments (U2) are expressions of the rule.
+            foreach (var (_, input) in dTable.Inputs)
+            {
+                int node = Allocate(input, context);
+                Yield(node);
+                Visit(node, context);
+            }
         }
 
         // select: the record's field values yield their expressions.

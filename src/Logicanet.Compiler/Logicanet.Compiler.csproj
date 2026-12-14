@@ -14,4 +14,9 @@
     <InternalsVisibleTo Include="Logicanet.Compiler.Tests" />
   </ItemGroup>
 
+  <!-- DuckDB 2.0.1's functions, for a compile without a host (U2; DuckDbCatalogTests keeps the list current). -->
+  <ItemGroup>
+    <EmbeddedResource Include="Model\DuckDbFunctions.tsv" LogicalName="Logicanet.Compiler.Model.DuckDbFunctions.tsv" />
+  </ItemGroup>
+
 </Project>

@@ -29,6 +29,14 @@ public sealed record FixpointRelation(string Main) : RelationRef
     public override string Key => "Fixpoint(" + Main + ")";
 }
 
+/// <summary>A table function or table macro of DuckDB (U2), by DuckDB's name; the table that reads it has its
+/// arguments (<see cref="QueryTable.Inputs"/>).</summary>
+public sealed record TableFunctionRelation(string Function) : RelationRef
+{
+    /// <inheritdoc/>
+    public override string Key => "TableFunction(" + Function + ")";
+}
+
 /// <summary>Recursion: a member's table as it is during the loop (the reference's <c>X_portal</c>, <c>X_diamond</c>).</summary>
 public sealed record StateRelation(string Member) : RelationRef
 {
@@ -131,7 +139,13 @@ public sealed record QueryIf(ImmutableArray<KeyValuePair<QueryTerm, QueryTerm>> 
 public sealed record QuerySubquery(RuleQuery? Query, bool IsNegation) : QueryTerm;
 
 /// <summary>A table of a query and the columns the query uses, in the order they were bound.</summary>
-public sealed record QueryTable(RelationRef Relation, ImmutableArray<FieldKey> Columns);
+public sealed record QueryTable(RelationRef Relation, ImmutableArray<FieldKey> Columns)
+{
+    /// <summary>For a <see cref="TableFunctionRelation"/>: the arguments of the call, positional ones by position and
+    /// named ones by the parameter's name, as written; they may use the columns of the tables before it (a lateral
+    /// call). Empty for any other relation.</summary>
+    public ImmutableArray<KeyValuePair<FieldKey, QueryTerm>> Inputs { get; init; } = [];
+}
 
 /// <summary>A column of the select list; <paramref name="IsAggregated"/> for a head aggregation.</summary>
 public sealed record SelectColumn(FieldKey Field, QueryTerm Term, bool IsAggregated);

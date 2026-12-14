@@ -142,6 +142,51 @@ public sealed class AdapterTests
         }
     }
 
+    // U2: DuckDB's functions and the database's macros, asked of duckdb_functions() at bind; a macro created after a
+    // call is seen by the next one (the program is compiled again for the new functions).
+    [Fact]
+    public void TheDatabasesFunctionsAreCalled()
+    {
+        const string Scalars = "Test(score(2, b: 3)); Test(Score(4)); Test(levenshtein(\"kitten\", \"sitting\"));";
+        const string Table = "Test(i, s) :- squares(4, i:, sq: s), i > 1;";
+        var (lines, errors) = Duck.Run(
+            $"SELECT * FROM logica({Duck.Literal(Scalars)}, 'Test');\n"
+            + "CREATE MACRO score(a, b := 1) AS a * 10 + b;\n"
+            + "CREATE MACRO squares(n) AS TABLE SELECT i, i * i AS sq FROM range(n) AS r(i);\n"
+            + $"SELECT col0 FROM logica({Duck.Literal(Scalars)}, 'Test') ORDER BY 1;\n"
+            + $"SELECT * FROM logica({Duck.Literal(Table)}, 'Test') ORDER BY 1;\n");
+        Assert.Contains("Function score is neither one of Logica's nor one of DuckDB's", errors, StringComparison.Ordinal);
+
+        // The first call's error is printed to the output as well, as a warning, before the rows.
+        Assert.Equal(["3", "23", "41", "2|4", "3|9"], lines.TakeLast(5));
+    }
+
+    // A database's macro may replace a built-in function (DuckDB prefers it): the adapter takes it as the macro, named
+    // arguments included, and a program compiled before the macro existed is compiled again.
+    [Fact]
+    public void AMacroReplacesABuiltIn()
+    {
+        const string Program = "Test(levenshtein(\"ab\", \"ac\"));";
+        var (lines, errors) = Duck.Run(
+            $"SELECT * FROM logica({Duck.Literal(Program)}, 'Test');\n"
+            + "CREATE MACRO levenshtein(a, b, c := 40) AS c + 2;\n"
+            + $"SELECT * FROM logica({Duck.Literal(Program)}, 'Test');\n"
+            + $"SELECT * FROM logica({Duck.Literal("Test(levenshtein(\"ab\", \"ac\", c: 0));")}, 'Test');\n");
+        Assert.Equal("", errors);
+        Assert.Equal(["1", "42", "2"], lines);
+    }
+
+    // A temporary macro lives in the caller's connection alone: the adapter's own connections, which ask for the
+    // functions, do not see it (a limit, docs/duckdb-functions.md).
+    [Fact]
+    public void ATemporaryMacroIsNotSeen()
+    {
+        var (_, errors) = Duck.Run(
+            "CREATE TEMP MACRO twice(a) AS 2 * a;\n"
+            + "SELECT * FROM logica('Test(twice(4));', 'Test');\n");
+        Assert.Contains("Function twice is neither one of Logica's nor one of DuckDB's", errors, StringComparison.Ordinal);
+    }
+
     // A view over a call keeps working: every use binds the call again.
     [Fact]
     public void AViewOverACall()
@@ -174,7 +219,9 @@ public sealed class AdapterTests
                 Assert.Skip("The antivirus refused to load the installed assemblies (0x800700E1).");
             }
 
-            Assert.Equal(["logica|0.1.0|3|true|"], installed);
+            // The detail is Fabricator's note that the plugin's global functions appear at the next start.
+            Assert.Single(installed);
+            Assert.StartsWith("logica|0.1.0|3|true|", installed[0], StringComparison.Ordinal);
             var (lines, errors) = Duck.Run("SELECT * FROM logica('Test(41 + 1);', 'Test');\n", pluginDirectory: root);
             Assert.Equal("", errors);
             Assert.Equal(["42"], lines);

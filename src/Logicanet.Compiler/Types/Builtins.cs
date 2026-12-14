@@ -83,6 +83,18 @@ internal static class Builtins
 
     public static FrozenDictionary<string, Signature> Table { get; } = Build();
 
+    /// <summary>The signature of a DuckDB function (U2): its value has the Logica type of DuckDB's return type where
+    /// that is a number, a string or a boolean, else any; its arguments, positional or named, are any.</summary>
+    public static Signature OfDuckDb(Model.DuckDbFunction function)
+    {
+        ArgumentNullException.ThrowIfNull(function);
+        var signature = new Signature();
+        object value = Model.DuckDbCatalog.LogicaType(function.ReturnType) is { } type ? Atom.Named(type)! : Atom.Any;
+        signature.Add(FieldKey.LogicaValue, new Cell(value));
+        signature.Add(FieldKey.Rest, new Cell(RecordOf.Open()));
+        return signature;
+    }
+
     private static FieldKey P(int position) => FieldKey.Of(position);
 
     private static FieldKey N(string name) => FieldKey.Of(name);

@@ -249,7 +249,8 @@ internal sealed class TypeInference
             return instance.Signature;
         }
 
-        return Builtins.Table.GetValueOrDefault(name);
+        return Builtins.Table.GetValueOrDefault(name)
+            ?? (model.DuckDbFunction(name) is { } duckDb ? Builtins.OfDuckDb(duckDb) : null);
     }
 
     private void TypeInstance(string predicate, Instance instance, Dictionary<string, Signature?>? environment, TypingPhase phase, int level, string? reader)

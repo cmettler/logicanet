@@ -74,7 +74,7 @@ member only from the working table (without `recurring`) makes 9 of them fail. `
 qualifying corpus component (no stop, no satellites, not a copy, accepted by the check) to fixpoint and compares every
 goal with the same component at `-1` run as the host loop (capped): 9 components in 9 programs qualify, 22 goals of 6
 of them converge and agree in header, types and rows (most of the corpus's recursion is not `distinct`). The examples of
-`docs/recursion.md` run too (`RecursionDocTests`).
+`docs/recursion.md` run too (`DocExampleTests`).
 
 **Setup**: only what the units need (S19 fixed): `ATTACH` for `@AttachDatabase`, the schema of `@Ground` tables in
 the dataset (`logica_home` by default; a dotted `@Dataset("memory.logica")` names a catalog and a schema, quoted part
@@ -103,7 +103,10 @@ Report 11 §8 asked ten questions; the user answered D3, D4, D6 and D8 on 2026-1
    returns a DATE.
 7. **D7**: `LogicalOr`, `LogicalAnd`, `RegexpContains`, `Div`, `ToJsonString`, `JsonExtractScalar`, `ParseTimestamp`,
    `FormatTimestamp` and `DateTrunc` map to DuckDB's functions; every other name of the catalogue that DuckDB lacks is
-   a compile error.
+   a compile error. Since U2 (`docs/duckdb-functions.md`) a name that is neither Logica's nor the program's calls
+   DuckDB's function of that name (exact or CamelCase): `SqlCall` prints it with positional arguments and
+   `name := value` for a macro's; a table function or table macro is a FROM item (`SqlFunctionSource`) after the items
+   its arguments use (DuckDB's lateral call).
 8. **D8**: functions of `@CompileAsUdf` are DuckDB macros.
 9. **D9**: `PrintToConsole` is a compile error.
 10. **D10**: the oracle covers every predicate of every program as a goal.

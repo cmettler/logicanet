@@ -311,6 +311,12 @@ public sealed class ConjunctiveQueries
             return new DTable(predicate, new PredicateRelation(predicate)) { Context = new QueryContext(rules[0], TypingPhase.Rule, 0, null) };
         }
 
+        // A predicate without rules that names a DuckDB table function or table macro reads it (U2).
+        if (rules is null && model.DuckDbTable(predicate) is { } function)
+        {
+            return new DTable(predicate, new TableFunctionRelation(function.Name)) { Function = function };
+        }
+
         return new DTable(predicate, new PredicateRelation(predicate));
     }
 
@@ -339,12 +345,20 @@ public sealed class ConjunctiveQueries
             : new DTable(member, new FinalRelation(member));
     }
 
+    // Whether a call is a function (U2): a lowercase name that is neither a function nor a predicate is an error, where
+    // a capitalized one is the value of an external table.
+    private bool IsFunction(string name) =>
+        model.IsFunction(name) || (model.IsUnknownFunction(name)
+            ? throw new LogicaCompileException(
+                $"Function {name} is neither one of Logica's nor one of DuckDB's (a lowercase name is DuckDB's: see duckdb_functions()).", default)
+            : false);
+
     // Injection: exactly one rule, not distinct, none of @OrderBy, @Limit, @Ground, @NoInject, @With.
     private bool Injectable(string predicate, List<Clause> rules) =>
         rules.Count == 1 && !rules[0].IsDistinct && model.Annotations.OkInjection(predicate);
 
     private Structure Extract(DRule rule, Structure? outer, QueryContext context) =>
-        Extraction.Extract(rule, outer, model.IsFunction, p =>
+        Extraction.Extract(rule, outer, IsFunction, p =>
         {
             DTable table = Resolve(p, context);
             table.ReadIn = context;
@@ -359,7 +373,9 @@ public sealed class ConjunctiveQueries
         return relation switch
         {
             NilRelation => null,
-            PredicateRelation p => types.PublishedCells.GetValueOrDefault(p.Predicate) ?? Builtins.Table.GetValueOrDefault(p.Predicate),
+            PredicateRelation p => types.PublishedCells.GetValueOrDefault(p.Predicate) ?? Builtins.Table.GetValueOrDefault(p.Predicate)
+                ?? (model.DuckDbFunction(p.Predicate) is { } duckDb ? Builtins.OfDuckDb(duckDb) : null),
+            TableFunctionRelation t => model.DuckDbFunction(t.Function) is { } scalar ? Builtins.OfDuckDb(scalar) : null,
             StateRelation s when readIn.Phase == TypingPhase.Final => types.InstanceCells.GetValueOrDefault(new InstanceKey(s.Member, TypingPhase.Step, 0, null)),
             StateRelation s => types.PublishedCells.GetValueOrDefault(s.Member),
             FinalRelation f => types.PublishedCells.GetValueOrDefault(f.Member),
@@ -623,7 +639,10 @@ public sealed class ConjunctiveQueries
 
         var tables = s.Tables.Select(t => new QueryTable(
             t.Relation,
-            [.. s.Columns.Where(c => ReferenceEquals(c.Table, t)).Select(static c => c.Field)])).ToImmutableArray();
+            [.. s.Columns.Where(c => ReferenceEquals(c.Table, t)).Select(static c => c.Field)])
+        {
+            Inputs = [.. t.Inputs.Select(i => new KeyValuePair<FieldKey, QueryTerm>(i.Key, Term(i.Value, true)))],
+        }).ToImmutableArray();
         var select = s.Select.Select(f => new SelectColumn(f.Key, Term(f.Value, true), s.Aggregated.Contains(f.Key))).ToImmutableArray();
         var unnestings = s.Unnestings.Select(u => Term(u.Value, true)).ToImmutableArray();
         var constraints = s.Constraints.Select(c => Term(c, c is not DNode { Kind: DKind.Call, Name: "~" })).ToImmutableArray();
