@@ -265,7 +265,7 @@ public sealed class ConjunctiveQueries
 
             // A vertical recursion's helpers are members like the others (the reference's C_recursive_head; rung 4 types
             // them so).
-            bool helper = !own.Order.Contains(predicate) && own.Style != RecursionStyle.Vertical;
+            bool helper = !own.Order.Contains(predicate) && own.Style is not (RecursionStyle.Vertical or RecursionStyle.Fixpoint);
             if (helper)
             {
                 return InstanceIsNil(predicate, context.Phase, context.Level, reader)
@@ -276,6 +276,8 @@ public sealed class ConjunctiveQueries
             switch (context.Phase)
             {
                 case TypingPhase.Step:
+                case TypingPhase.Final when own.Style == RecursionStyle.Fixpoint:
+                    // The least fixpoint (F1): a member is read from the component's recursive CTE, its helpers too.
                     return new DTable(predicate, new StateRelation(predicate));
                 case TypingPhase.Final when own.Style == RecursionStyle.Diamond:
                     return own.Order.IndexOf(predicate) < own.Order.IndexOf(reader)

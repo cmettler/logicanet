@@ -36,7 +36,11 @@ Fixpoint node); `RecursiveComponent` is that decision, field by field:
 - **Representative**: the least member with `@Recursive`, else the least member; its annotation governs the
   component. **Depth**: its depth, `-1`/`∞` → `RecursiveComponent.Unbounded` (10⁹), default 32 on DuckDB and 8
   elsewhere, `-1` for neural and socratic modes; `0` leaves the component as it is.
-- **Style**: diamond when the mode (or the engine's default) is diamond, neural or socratic; else iterative when
+- **Style**: **fixpoint** for `mode: "fixpoint"`, Logicanet's opt-in least fixpoint (F1, decision of 2026-12-14; the
+  depth is ignored, a `stop:` is an error, and `FixpointCheck` refuses a component that is not monotone: a member not
+  `distinct` except a `_MultBodyAggAux` helper, a head aggregation other than `Min=`/`Max=`, a member read under a
+  negation or inside a body's aggregation; the user's guide is `docs/recursion.md`); diamond when the mode (or the
+  engine's default) is diamond, neural or socratic; else iterative when
   asked for, or when `iterative:` is not false and the depth exceeds 20; else vertical when every cycle passes through
   the representative (`IsCutOfCover`, here a depth-first search instead of the reference's path enumeration); else
   horizontal.

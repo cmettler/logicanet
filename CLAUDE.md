@@ -62,6 +62,7 @@ removed. Points still open are marked **Open** there and listed below; the user'
 | `docs/algebra.md` | rung 6, relational algebra: operators, placement, the Fixpoint node and its loop rule, plans, choices, fixed defects, correspondence |
 | `docs/sql.md` | rung 7, DuckDB SQL and the execution plan: the tree, printer and function table, statements and loops, setup, macros, the host interface, choices, fixed defects, correspondence on results |
 | `docs/fabricator.md` | the Fabricator adapter: `logica`, `logica_file`, `logica_execute`, `CALL logica_run`; how a call runs (one SELECT, at execution, at bind), building and deploying, how it is checked, limits |
+| `docs/recursion.md` | for users: the modes of `@Recursive`, each with a tested example, and which run natively in DuckDB |
 | `docs/deferred.md` | the review of the deferred items of all rungs: features not built, the user's ideas, divergences, test gaps, cost; the decision per item |
 
 ## Layout
@@ -126,8 +127,10 @@ fields, vertical recursion fixed and checked on results, expectations for the fi
 bound on DuckDB (four printer defects fixed), flags end to end; merged into `main`. The Fabricator adapter
 (`docs/fabricator.md`) is in place, merged into `main`: `logica`, `logica_file`, `logica_execute` and
 `CALL logica_run`, every corpus goal giving rung 7's rows through it in both run modes. F2 (a plan as one SELECT, each loop a
-recursive CTE, report 12) is built on branch `one-statement-loops` and is the adapter's default where a plan fits:
-the host loop's rows on all 178 corpus goals that fit. Next (decision of 2026-12-14): F1, U2, F9.
+recursive CTE, report 12) is built and is the adapter's default where a plan fits:
+the host loop's rows on all 178 corpus goals that fit; merged into `main`. F1 (`mode: "fixpoint"`, the least fixpoint
+as DuckDB's native recursion, `docs/recursion.md`) is built on branch `fixpoint-mode`. Next (decision of 2026-12-14):
+U2, F9.
 
 ## Open questions
 
@@ -196,6 +199,12 @@ Record each with its date.
 - 2026-12-14 — **One statement is the default** (F2, report 12): `logica` and `logica_file` lower a plan of several
   statements to one SELECT, each loop a recursive CTE with its column types asked of the host at bind, where the plan
   fits (no setup, types that settle); else they run it at execution. `run := 'execute'` and `'bind'` stay available.
+
+- 2026-12-14 — **The opt-in fixpoint (F1)**: `@Recursive(P, mode: "fixpoint")` switches a recursive component to
+  least-fixpoint semantics (until nothing changes, set semantics, no bound, no final pass; the depth is irrelevant and a
+  `stop:` is an error, rung 6 D9), lowered to DuckDB's native recursion. A component that does not qualify (a member
+  not `distinct`, negation or an aggregation other than `Min=`/`Max=` through a member) is a compile error. The first
+  version covers everything monotone: linear and non-linear rules, mutual recursion, `Min=`/`Max=`.
 
 - 2026-12-13 — **Own host functions where SQL falls short.** Where a construct cannot be expressed in DuckDB SQL,
   Logicanet may supply its own functions through the host: Fabricator scalar, table, in-out, lateral and aggregate

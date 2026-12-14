@@ -429,6 +429,7 @@ public sealed class SqlCompiler
         private static string CteName(RelationRef relation) =>
             relation switch
             {
+                FixpointRelation f => "logicanet_fixpoint_" + f.Main,
                 HelperRelation h => h.Helper + "__" + h.Key[(h.Key.LastIndexOf(',') + 1)..^1],
                 LevelRelation l => l.Member + "__level" + l.Level.ToString(CultureInfo.InvariantCulture),
                 _ => relation.Key,
@@ -451,6 +452,232 @@ public sealed class SqlCompiler
         {
             private readonly HashSet<string> aliases = new(StringComparer.OrdinalIgnoreCase);
             private readonly List<Scope> scopes = [];
+
+            // Where a rule's reads come from instead of their relation's own source: a member of a least fixpoint read as
+            // the working table, as recurring, or as a typed empty relation. By the Read itself, not its value.
+            private Dictionary<Read, Func<string, SqlSource>>? overrides;
+
+            // The least fixpoint (F1) as one recursive CTE: a tag and one column per member field (m__c); base rules
+            // (reading no member) as its anchor; each rule reading k members as k semi-naive variants, one read from the
+            // working table, the others from recurring, as its step. Min=/Max= members keyed by their other columns
+            // (USING KEY … UNION, the changed-key frontier); else a plain UNION, deduplicating.
+            // A recursive CTE takes its column types from its anchor. They are DuckDB's, found in the statement itself:
+            // the anchor unites the base rows with every recursive rule evaluated over no rows of the level before, as
+            // many levels as the component has members and one more, so that each member's types reach every other.
+            private SqlRecursive Fixpoint(NativeFixpoint fixpoint)
+            {
+                string self = SqlPrinter.Name(CteName(new FixpointRelation(fixpoint.Main)));
+                var members = new HashSet<string>(fixpoint.Members.Select(static m => m.Member), StringComparer.Ordinal);
+                var aggregates = new Dictionary<(string, FieldKey), string>();
+                foreach (NativeMember member in fixpoint.Members)
+                {
+                    foreach (GroupBy group in member.Rules.OfType<GroupBy>())
+                    {
+                        foreach (SelectColumn column in group.Columns.Where(static c => c.IsAggregated))
+                        {
+                            string function = column.Term is QueryCall call ? call.Function : string.Empty;
+                            aggregates[(member.Member, column.Field)] = function.Equals("Max", StringComparison.OrdinalIgnoreCase) ? "max" : "min";
+                        }
+                    }
+                }
+
+                var baseRows = new List<SqlQuery>();
+                var recursiveRules = new List<(NativeMember Member, Operator Rule, List<Read> Reads)>();
+                foreach (NativeMember member in fixpoint.Members)
+                {
+                    foreach (Operator rule in member.Rules)
+                    {
+                        Operator candidate = Candidate(rule);
+                        List<Read> recursive = [.. Reads(candidate).Where(r => r.Relation is StateRelation s && members.Contains(s.Member))];
+                        if (recursive.Count == 0)
+                        {
+                            baseRows.Add(Tagged(fixpoint, member, candidate, []));
+                        }
+                        else
+                        {
+                            recursiveRules.Add((member, candidate, recursive));
+                        }
+                    }
+                }
+
+                SqlQuery Union(List<SqlQuery> queries) => queries.Count == 1 ? queries[0] : new SqlUnionAll([.. queries]);
+
+                // The anchor: level 0 the base rows; level i level i - 1 and the recursive rules over none of its rows,
+                // those only whose members are typed below (a member's columns are NULL until a rule of it is in, and
+                // arithmetic on an untyped NULL would type it at random).
+                var levels = new List<KeyValuePair<string, SqlQuery>>();
+                string Level(int i) => self.Trim('"') + "_level" + i.ToString(CultureInfo.InvariantCulture);
+                levels.Add(new KeyValuePair<string, SqlQuery>(Level(0), baseRows.Count == 0 ? Nothing(fixpoint) : Union(baseRows)));
+                var typed = new HashSet<string>(
+                    fixpoint.Members.Where(m => m.Rules.Any(r => !Reads(Candidate(r)).Any(read => read.Relation is StateRelation s && members.Contains(s.Member)))).Select(static m => m.Member),
+                    StringComparer.Ordinal);
+                for (int i = 1; i <= fixpoint.Members.Length + 1 && recursiveRules.Count > 0; i++)
+                {
+                    string below = SqlPrinter.Name(Level(i - 1));
+                    var branches = new List<SqlQuery> { new SqlSelect([new SqlItem(new SqlColumn("below", null), null)], [new SqlTableSource(below, "below")], [], []) };
+                    var eligible = recursiveRules.Where(r => r.Reads.All(read => typed.Contains(((StateRelation)read.Relation).Member))).ToList();
+                    foreach (var (member, rule, reads) in eligible)
+                    {
+                        var sources = new Dictionary<Read, Func<string, SqlSource>>(ReferenceEqualityComparer.Instance);
+                        foreach (Read read in reads)
+                        {
+                            string m = ((StateRelation)read.Relation).Member;
+                            sources[read] = alias => MemberSource(fixpoint, m, below, alias, empty: true);
+                        }
+
+                        branches.Add(Tagged(fixpoint, member, rule, sources));
+                    }
+
+                    levels.Add(new KeyValuePair<string, SqlQuery>(Level(i), Union(branches)));
+                    typed.UnionWith(eligible.Select(static r => r.Member.Member));
+                }
+
+                SqlQuery anchor = new SqlSelect(
+                    [new SqlItem(new SqlColumn("anchor", null), null)],
+                    [new SqlDerived(new SqlWith([.. levels], new SqlSelect([new SqlItem(new SqlColumn("top", null), null)], [new SqlTableSource(SqlPrinter.Name(levels[^1].Key), "top")], [], [])), "anchor")],
+                    [],
+                    []);
+
+                var step = new List<SqlQuery>();
+                foreach (var (member, rule, reads) in recursiveRules)
+                {
+                    for (int i = 0; i < reads.Count; i++)
+                    {
+                        var sources = new Dictionary<Read, Func<string, SqlSource>>(ReferenceEqualityComparer.Instance);
+                        for (int j = 0; j < reads.Count; j++)
+                        {
+                            string table = j == i ? self : "recurring." + self;
+                            string m = ((StateRelation)reads[j].Relation).Member;
+                            sources[reads[j]] = alias => MemberSource(fixpoint, m, table, alias, empty: false);
+                        }
+
+                        step.Add(Tagged(fixpoint, member, rule, sources));
+                    }
+                }
+
+                if (step.Count == 0)
+                {
+                    step.Add(Nothing(fixpoint));
+                }
+
+                var names = new List<string> { "tag" };
+                names.AddRange(fixpoint.Members.SelectMany(static m => m.Columns.Select(c => MemberColumn(m.Member, c))));
+                var key = new List<string>();
+                if (aggregates.Count > 0)
+                {
+                    key.Add("tag");
+                    foreach (NativeMember member in fixpoint.Members)
+                    {
+                        key.AddRange(member.Columns.Where(c => !aggregates.ContainsKey((member.Member, c))).Select(c => SqlPrinter.Name(MemberColumn(member.Member, c))));
+                    }
+
+                    foreach (var ((member, column), function) in aggregates)
+                    {
+                        key.Add($"{function}({SqlPrinter.Name(MemberColumn(member, column))})");
+                    }
+                }
+
+                return new SqlRecursive([.. names], [.. key], anchor, Union(step));
+            }
+
+            // No rows, with the CTE's columns.
+            private static SqlSelect Nothing(NativeFixpoint fixpoint) =>
+                new SqlSelect([.. Columns(fixpoint, null, null)], [], [new SqlRaw("false")], []);
+
+            // A member's rows of its component's CTE: SELECT m__c AS c, … FROM it WHERE tag = 'm'.
+            private SqlSelect MemberSelect(MemberRows rows)
+            {
+                string alias = Alias("fixpoint");
+                return new SqlSelect(
+                    [.. rows.Columns.Select(c => new SqlItem(new SqlColumn(alias, MemberColumn(rows.Member, c)), ColumnName(c)))],
+                    [Source(rows.Source.Relation, alias)],
+                    [new SqlRaw($"{SqlPrinter.Name(alias)}.tag = {SqlPrinter.StringLiteral(rows.Member)}")],
+                    []);
+            }
+
+            private static string MemberColumn(string member, FieldKey column) => member + "__" + ColumnName(column);
+
+            // A member's rows as one of the CTE's sources: its tag's rows of the CTE (the working table) or of recurring.
+            private static SqlSource MemberSource(NativeFixpoint fixpoint, string member, string table, string alias, bool empty)
+            {
+                NativeMember own = fixpoint.Members.First(m => m.Member == member);
+                return new SqlDerived(
+                    new SqlSelect(
+                        [.. own.Columns.Select(c => new SqlItem(new SqlColumn("w", MemberColumn(member, c)), ColumnName(c)))],
+                        [new SqlTableSource(table, "w")],
+                        [new SqlRaw($"w.tag = {SqlPrinter.StringLiteral(member)}{(empty ? " AND false" : string.Empty)}")],
+                        []),
+                    alias);
+            }
+
+            // A rule's candidates: an aggregated head without its aggregation (USING KEY aggregates across epochs).
+            private static Operator Candidate(Operator rule) =>
+                rule is GroupBy group && group.Columns.Any(static c => c.IsAggregated)
+                    ? new Project(group.Input, [.. group.Columns.Select(static c =>
+                        c.IsAggregated && c.Term is QueryCall { Arguments: [var first, ..] } ? c with { Term = first.Value, IsAggregated = false } : c)])
+                    : rule;
+
+            private static IEnumerable<Read> Reads(Operator rule)
+            {
+                Operator input = rule switch
+                {
+                    Project p => p.Input,
+                    GroupBy g => g.Input,
+                    _ => rule,
+                };
+                while (true)
+                {
+                    switch (input)
+                    {
+                        case Filter filter:
+                            input = filter.Input;
+                            continue;
+                        case Unnest unnest:
+                            input = unnest.Input;
+                            continue;
+                        case Read read:
+                            return [read];
+                        case Join join:
+                            return join.Inputs;
+                        default:
+                            return [];
+                    }
+                }
+            }
+
+            // One rule's rows tagged as its member's: SELECT 'm' AS tag, CAST(r.c AS T) AS m__c, CAST(NULL AS U) AS n__d, …
+            private SqlSelect Tagged(NativeFixpoint fixpoint, NativeMember member, Operator rule, Dictionary<Read, Func<string, SqlSource>> sources)
+            {
+                Dictionary<Read, Func<string, SqlSource>>? saved = overrides;
+                overrides = sources;
+                SqlSelect inner;
+                try
+                {
+                    inner = Rule(rule);
+                }
+                finally
+                {
+                    overrides = saved;
+                }
+
+                string alias = Alias("candidate");
+                return new SqlSelect([.. Columns(fixpoint, member.Member, alias)], [new SqlDerived(inner, alias)], [], []);
+            }
+
+            // The CTE's columns: the tag, then every member's fields; the rows' own member from the candidate, the others
+            // NULL. The recursive CTE casts its step to the anchor's types.
+            private static IEnumerable<SqlItem> Columns(NativeFixpoint fixpoint, string? member, string? alias)
+            {
+                yield return new SqlItem(member is null ? new SqlRaw("CAST(NULL AS VARCHAR)") : new SqlString(member), "tag");
+                foreach (NativeMember other in fixpoint.Members)
+                {
+                    foreach (FieldKey column in other.Columns)
+                    {
+                        SqlExpression value = other.Member == member ? new SqlColumn(alias!, ColumnName(column)) : new SqlRaw("NULL");
+                        yield return new SqlItem(value, MemberColumn(other.Member, column));
+                    }
+                }
+            }
 
             private SqlCompiler Compiler => builder.Compiler;
 
@@ -538,6 +765,8 @@ public sealed class SqlCompiler
                     UnionAll union => new SqlUnionAll([.. union.Inputs.Select(Relation)]),
                     OrderLimit ordered => new SqlOrdered(Relation(ordered.Input), ordered.Order.IsEmpty ? null : OrderText(ordered.Order), ordered.Limit),
                     Project or GroupBy => Rule(op),
+                    NativeFixpoint fixpoint => Fixpoint(fixpoint),
+                    MemberRows rows => MemberSelect(rows),
                     EmptyRelation empty => new SqlSelect(
                         empty.Columns.IsEmpty
                             ? [new SqlItem(new SqlRaw("NULL"), "logica_value")]
@@ -591,7 +820,9 @@ public sealed class SqlCompiler
                     var sources = new List<SqlSource>();
                     for (int i = 0; i < reads.Length; i++)
                     {
-                        sources.Add(Source(reads[i].Relation, scope.Tables[i]));
+                        sources.Add(overrides is not null && overrides.TryGetValue(reads[i], out Func<string, SqlSource>? source)
+                            ? source(scope.Tables[i])
+                            : Source(reads[i].Relation, scope.Tables[i]));
                     }
 
                     var items = new List<SqlItem>();

@@ -93,6 +93,9 @@ internal sealed class DuckDbHost : ISqlHost, IDisposable
         return columns;
     }
 
+    /// <summary>A query's result columns as DESCRIBE prints them.</summary>
+    public List<ColumnType> DescribeQuery(string sql) => Describe("(" + sql + ")");
+
     /// <summary>The first column of a query's rows, as text (NULL as null).</summary>
     public List<string?> Lines(string sql)
     {

@@ -66,3 +66,17 @@ public sealed record OrderKey(string Column, string? Direction);
 /// <summary>An aggregation or negation (<paramref name="IsNegation"/>) as a correlated scalar subquery: an aggregate
 /// over the rows of <paramref name="Body"/> that match the outer row; a negation is <c>IS NULL</c> of it.</summary>
 public sealed record SubqueryValue(Operator Body, bool IsNegation) : QueryTerm;
+
+/// <summary>The least fixpoint of a component (F1, <c>mode: "fixpoint"</c>): every member's rules, each reading the
+/// members as <see cref="StateRelation"/>s; rung 7 prints one recursive CTE with a tag per member, base rules as its
+/// anchor, the others semi-naively as its step.</summary>
+/// <param name="Main">The component's main predicate, which names it.</param>
+/// <param name="Members">The members, helpers included.</param>
+public sealed record NativeFixpoint(string Main, ImmutableArray<NativeMember> Members) : Operator;
+
+/// <summary>A member of a <see cref="NativeFixpoint"/>: its columns and its rules (a <see cref="Project"/> or a
+/// <see cref="GroupBy"/> each; an aggregated column's term is the call of <c>Min</c> or <c>Max</c>).</summary>
+public sealed record NativeMember(string Member, ImmutableArray<FieldKey> Columns, ImmutableArray<Operator> Rules);
+
+/// <summary>The rows of one member of a native fixpoint, read from the component's CTE.</summary>
+public sealed record MemberRows(Read Source, string Member, ImmutableArray<FieldKey> Columns) : Operator;

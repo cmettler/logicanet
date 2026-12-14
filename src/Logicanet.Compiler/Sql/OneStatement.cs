@@ -171,7 +171,7 @@ public static class OneStatement
             SqlQuery body = Rename(result, current);
             if (body is SqlWith with)
             {
-                ctes.AddRange(with.Ctes.Select(static c => $"{SqlPrinter.Name(c.Key)} AS ({SqlPrinter.Print(c.Value)})"));
+                ctes.AddRange(with.Ctes.Select(static c => SqlPrinter.Cte(c.Key, c.Value)));
                 body = with.Body;
             }
 

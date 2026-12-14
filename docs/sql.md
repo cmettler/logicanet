@@ -59,6 +59,23 @@ round per iteration, the latch and overshoot of `Fixpoint.Run`), each stored rel
 types asked of a host (`ProbeTypes`: the statements run with nothing read, each loop's round until its types
 settle). `OneStatementTests` gives the host loop's header, types and rows on all 178 corpus goals that fit.
 
+**The least fixpoint** (F1, `mode: "fixpoint"`, user's guide `docs/recursion.md`): a `NativeFixpoint` prints as one
+`WITH RECURSIVE` CTE, `logicanet_fixpoint_<main>(tag, m__c, …)`: a tag per member, one column per member field. Base
+rules (reading no member) form its anchor; a rule reading k members gives k semi-naive variants in its step, one read
+of the working table and the others of `recurring` (DuckDB's accumulated rows). A member aggregating with
+`Min=`/`Max=` makes it `USING KEY (tag, every other column, min(…)) UNION` (the changed-key frontier), else a plain
+`UNION`. Its column types are DuckDB's, found in the statement: the anchor unites the base rows with the recursive
+rules evaluated over no rows of the level below, as many levels as the component has members and one more, each level
+taking only the rules whose members are typed below. A member's final is `SELECT m__c AS c … FROM it WHERE tag = 'm'`.
+`FixpointTests` runs closures (linear, non-linear, past the default bound), mutual recursion, `Min=` and the
+refusals, and compares the least fixpoint with the faithful iteration at `-1` on random graphs (8 seeds × 5 shapes:
+linear and non-linear closure, mutual recursion, shortest path `Min=`, longest path `Max=` without cycles); reading a
+member only from the working table (without `recurring`) makes 9 of them fail. `FixpointCorpusTests` switches every
+qualifying corpus component (no stop, no satellites, not a copy, accepted by the check) to fixpoint and compares every
+goal with the same component at `-1` run as the host loop (capped): 9 components in 9 programs qualify, 22 goals of 6
+of them converge and agree in header, types and rows (most of the corpus's recursion is not `distinct`). The examples of
+`docs/recursion.md` run too (`RecursionDocTests`).
+
 **Setup**: only what the units need (S19 fixed): `ATTACH` for `@AttachDatabase`, the schema of `@Ground` tables in
 the dataset (`logica_home` by default; a dotted `@Dataset("memory.logica")` names a catalog and a schema, quoted part
 by part), the sequence when `UniqueNumber` is printed, `SET threads`, `LOAD` for extensions, and the macros of the
@@ -158,8 +175,7 @@ loops (rewriting a table per step and round, report 03 §7.2); compiling is mill
 ## Known gaps
 
 - Window functions print the reference's templates; no corpus program runs them on DuckDB.
-- Not built: the Concertina JSON export, a loop as one statement and the native lowerings of the opt-in fixpoint,
-  `table_aliases`, `@DifferentiallyPrivate`, an `ArtisticTable` port, Teal as a host, the user's ideas on what a run
+- Not built: the Concertina JSON export, `table_aliases`, `@DifferentiallyPrivate`, an `ArtisticTable` port, Teal as a host, the user's ideas on what a run
   leaves in DuckDB and on reading DuckDB's own objects. Each has its place in the review of the deferred items
   (`docs/deferred.md`).
 - Vertical and horizontal recursion print their levels as CTEs; no corpus program typed as DuckDB uses them, the ten

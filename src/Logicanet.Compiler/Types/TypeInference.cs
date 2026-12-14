@@ -366,6 +366,8 @@ internal sealed class TypeInference
         switch (component.Style)
         {
             case RecursionStyle.Diamond:
+            case RecursionStyle.Fixpoint:
+                // The least fixpoint is typed as a diamond that converges: the types of its step and final.
                 schedule.Diamond();
                 break;
             case RecursionStyle.Iterative:

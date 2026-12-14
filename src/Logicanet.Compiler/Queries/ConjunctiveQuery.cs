@@ -21,6 +21,14 @@ public sealed record PredicateRelation(string Predicate) : RelationRef
     public override string Key => Predicate;
 }
 
+/// <summary>The least fixpoint of a component in <c>mode: "fixpoint"</c> (F1): one recursive CTE that holds every
+/// member, tagged, named after the component's main predicate.</summary>
+public sealed record FixpointRelation(string Main) : RelationRef
+{
+    /// <inheritdoc/>
+    public override string Key => "Fixpoint(" + Main + ")";
+}
+
 /// <summary>Recursion: a member's table as it is during the loop (the reference's <c>X_portal</c>, <c>X_diamond</c>).</summary>
 public sealed record StateRelation(string Member) : RelationRef
 {

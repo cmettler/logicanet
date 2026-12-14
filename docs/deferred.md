@@ -83,7 +83,9 @@ With the Fabricator adapter (`docs/fabricator.md`, 2026-12-14): **U1 done**, as 
 without side effects (`@Ground` temporary), `CALL logica_run` materialises. **F2 done** (report 12): every plan without
 setup is also one SELECT, its loops recursive CTEs, the column types asked of the host; the adapter's default where a
 plan fits (decision of 2026-12-14), `run := 'execute'` otherwise. **T2 done** for that lowering: `OneStatementTests` gives the host loop's rows on all 178 corpus goals that
-fit. Next: F1, U2, F9.
+fit. **F1 done** (`docs/recursion.md`, the user's guide to every mode): `@Recursive(P, mode: "fixpoint")`, the least
+fixpoint as DuckDB's native recursion, monotone components only; the faithful iteration run to convergence gives the
+same rows on every qualifying corpus component. Next: U2, F9.
 
 The test database is now capped at 2 GB with spilling off: a first run of T1 met a runaway query that filled memory and
 137 GB of disk (cleaned up); with the cap such a query fails instead.

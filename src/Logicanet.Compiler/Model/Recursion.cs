@@ -43,6 +43,9 @@ public enum RecursionMode
 
     /// <summary><c>mode: "socratic"</c> (Socrates' engine; out of scope, recorded only).</summary>
     Socratic,
+
+    /// <summary><c>mode: "fixpoint"</c>: Logicanet's opt-in least fixpoint (decision of 2026-12-14, F1).</summary>
+    Fixpoint,
 }
 
 /// <summary>How the reference evaluates a recursive component (report 02 §3).</summary>
@@ -63,6 +66,11 @@ public enum RecursionStyle
     /// <summary>Unrolled in one statement: <see cref="RecursiveComponent.Depth"/> + 1 levels, every member advancing
     /// one step per level (Jacobi).</summary>
     Horizontal,
+
+    /// <summary>The least fixpoint, Logicanet's opt-in (<c>mode: "fixpoint"</c>, decision of 2026-12-14): every member a
+    /// set, until nothing changes, no bound and no final pass; DuckDB's native recursion. Typed as a diamond that
+    /// converges.</summary>
+    Fixpoint,
 }
 
 /// <summary><c>@Recursive(P, depth, mode:, iterative:, stop:, satellites:, ignition:, stop_cadence:)</c>, typed.</summary>
@@ -315,7 +323,19 @@ internal static class RecursionAnalysis
 
         RecursionMode effective = mode == RecursionMode.Default ? defaultMode : mode;
         RecursionStyle style;
-        if (effective is RecursionMode.Diamond or RecursionMode.Neural or RecursionMode.Socratic)
+        if (effective == RecursionMode.Fixpoint)
+        {
+            style = RecursionStyle.Fixpoint;
+            depth = RecursiveComponent.Unbounded;
+            if (spec?.Stop is { } signal)
+            {
+                // Rung 6 D9: a stop speaks of rounds, which the least fixpoint does not have.
+                throw new LogicaCompileException(
+                    $"Recursive predicate {representative} is in mode \"fixpoint\", which has no rounds to stop: remove stop: {signal}.",
+                    spec.Text);
+            }
+        }
+        else if (effective is RecursionMode.Diamond or RecursionMode.Neural or RecursionMode.Socratic)
         {
             style = RecursionStyle.Diamond;
         }
@@ -361,6 +381,9 @@ internal static class RecursionAnalysis
                 members, representative, style, depth, main, DiamondOrder(visible, reads, main, stop), reads, stop,
                 spec?.StopCadence, Fixpoint: !neural && !socratic && stop is null && depth == RecursiveComponent.Unbounded,
                 Ignition: null, Repetitions: depth, neural, socratic),
+            RecursionStyle.Fixpoint => new RecursiveComponent(
+                members, representative, style, depth, main, DiamondOrder(visible, reads, main, null), reads, null,
+                StopCadence: null, Fixpoint: false, Ignition: null, Repetitions: null, neural, socratic),
             RecursionStyle.Iterative => new RecursiveComponent(
                 members, representative, style, depth, representative, visible, reads, stop, StopCadence: null,
                 Fixpoint: false, ignition, Repetitions: FloorDiv(depth + 1 - ignition, 2) + 1, neural, socratic),
@@ -532,6 +555,7 @@ internal static class RecursionAnalysis
             StringValue { Value: "iterative" } => RecursionMode.Iterative,
             StringValue { Value: "neural" } => RecursionMode.Neural,
             StringValue { Value: "socratic" } => RecursionMode.Socratic,
+            StringValue { Value: "fixpoint" } => RecursionMode.Fixpoint,
             var other => throw new LogicaCompileException(
                 $"Recursive predicate {annotation.Subject} has unknown mode {PythonText(other)}. Valid modes: diamond, iterative.",
                 annotation.Text),

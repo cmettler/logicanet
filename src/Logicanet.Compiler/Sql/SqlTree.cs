@@ -85,6 +85,12 @@ public sealed record SqlUnionAll(ImmutableArray<SqlQuery> Branches) : SqlQuery;
 /// <summary>A query ordered and limited: <c>@OrderBy</c> as written, <c>@Limit</c>.</summary>
 public sealed record SqlOrdered(SqlQuery Input, string? OrderBy, long? Limit) : SqlQuery;
 
+/// <summary>A recursive CTE's definition (F1, the least fixpoint): <c>name(columns) [USING KEY (key)] AS (anchor UNION
+/// (step))</c>; only the value of a CTE of a <see cref="SqlWith"/>, which is then <c>WITH RECURSIVE</c>.
+/// <paramref name="Key"/> holds the key columns and aggregates as printed (<c>tag</c>, <c>min("d__v")</c>); empty for a
+/// plain semi-naive <c>UNION</c>.</summary>
+public sealed record SqlRecursive(ImmutableArray<string> Columns, ImmutableArray<string> Key, SqlQuery Anchor, SqlQuery Step) : SqlQuery;
+
 /// <summary><c>WITH name AS (query), … body</c>.</summary>
 public sealed record SqlWith(ImmutableArray<KeyValuePair<string, SqlQuery>> Ctes, SqlQuery Body) : SqlQuery;
 

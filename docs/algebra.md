@@ -32,7 +32,10 @@ state, a level, a snapshot, owned by a `Fixpoint`). A relation rung 5 injects is
 
 **`Fixpoint`** (§6.5): `Component` (rung 3's decisions), `Members`, `Prelude` (steps run once), `Round` (the steps of
 one round, in order), `Repetitions`, `Stop` (`NoStop`, `StopWhenNotEmpty(member)`, `StopWhenConverged(members)`),
-`StopCadence`, `Semantics` (`Reference`; `LeastFixpoint` is the opt-in of 2026-12-13, not built yet). A `LoopStep` has
+`StopCadence`. A component in `mode: "fixpoint"` (F1, decision of 2026-12-14) has no `Fixpoint`: it is one relation,
+`FixpointRelation(main)`, whose operator `NativeFixpoint` holds every member's rules in the step phase (members read as
+their `StateRelation`), each member's final its rows of it (`MemberRows`), placed as one CTE; rung 7 prints DuckDB's
+native recursion (`docs/sql.md`). A `LoopStep` has
 a `Kind` (`Step`, `Level`, `Snapshot`, `Compare`), the `Relation` it computes, the table it `Writes`, and whether that
 is the stop relation. `Run(execute)` is the loop's rule, executable: the prelude once, then the round's steps from a
 queue; after its n-th run a step leaves if n ≥ `Repetitions`, or if n is a multiple of the cadence and the stop is
@@ -116,7 +119,7 @@ others follow the decisions already recorded.
 7. **D7**: flags are substituted in string literals and table names, to their fixed point, not in finished SQL text
    (R16 fixed): a value cannot change a statement's structure.
 8. **D8**: the iterative style's depth quirks are kept (R17): depth 1 applies the rules six times.
-9. **D9**: a `stop:` predicate is an error in the opt-in fixpoint mode, when that mode is built.
+9. **D9**: a `stop:` predicate is an error in the opt-in fixpoint mode (built with F1, `mode: "fixpoint"`).
 
 ## Deliberate differences
 
@@ -184,7 +187,7 @@ reaches once per statement that reaches it, as the reference does.
   In the vertical style the prelude lists, per level, the other members (helpers included) and then the
   representative, and the other members once more at level `depth`, which the representative's final reads (F4 of the
   review; ten probe programs check both styles on results, `docs/sql.md`).
-- The opt-in fixpoint semantics (`LeastFixpoint`), user-written `@Iteration`, window functions, `table_aliases`, the
-  setup statements (preamble) and the record type definitions are not built; the setup is rung 7's. Their place is
+- User-written `@Iteration`, window functions, `table_aliases`, the setup statements (preamble) and the record type
+  definitions are not built; the setup is rung 7's. Their place is
   decided by the review of the deferred items (`docs/deferred.md`).
 - Messages that name the reference's machinery (`N_ifr3`) name the member here.

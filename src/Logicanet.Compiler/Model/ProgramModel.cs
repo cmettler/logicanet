@@ -178,8 +178,14 @@ public sealed class ProgramModel
         }
 
         ImmutableArray<RecursiveComponent> recursion = RecursionAnalysis.Carry(dependencies, writtenRecursion, Origin);
+        ImmutableDictionary<string, Predicate> indexed = predicates.ToImmutable();
+        foreach (RecursiveComponent component in recursion.Where(static c => c.Style == RecursionStyle.Fixpoint))
+        {
+            FixpointCheck.Check(component, indexed);
+        }
+
         return new ProgramModel(
-            program, new CoreProgram(expansion.Clauses), expansion.OriginOf, library, annotations, predicates.ToImmutable(),
+            program, new CoreProgram(expansion.Clauses), expansion.OriginOf, library, annotations, indexed,
             order.ToImmutable(), dependencies, recursion);
     }
 

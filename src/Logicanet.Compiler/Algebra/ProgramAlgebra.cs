@@ -124,8 +124,9 @@ public sealed class ProgramAlgebra
     public Fixpoint? FixpointOf(string predicate)
     {
         ArgumentNullException.ThrowIfNull(predicate);
-        if (Unfolded(predicate) is not { } component)
+        if (Unfolded(predicate) is not { } component || component.Style == RecursionStyle.Fixpoint)
         {
+            // The least fixpoint (F1) is no loop: one recursive CTE (FixpointRelation).
             return null;
         }
 
@@ -222,7 +223,9 @@ public sealed class ProgramAlgebra
         relation switch
         {
             PredicateRelation p => Ordinary(p),
+            FinalRelation f when Unfolded(f.Member) is { Style: RecursionStyle.Fixpoint } component => FixpointFinal(f, component),
             FinalRelation f => Final(f),
+            FixpointRelation f => FixpointNode(f),
             StateRelation s => Make(s, s.Member, Contexts(s.Member, TypingPhase.Step, 0, false), Placement.LoopState, false, null, null, null),
             LevelRelation l => Level(l),
             HelperRelation h => Make(h, h.Helper, Contexts(h.Helper, h.Phase, h.Level, true), Placement.Shared, false, null, null, null),
@@ -300,6 +303,66 @@ public sealed class ProgramAlgebra
         StoredTable? stored = ground is null ? null : new StoredTable(Substitute(ground.TableName), ground.Overwrite, ground.CopyToFile);
         bool injectable = component.Style == RecursionStyle.Diamond && Injectable(m, clauses);
         return Make(relation, m, contexts, placement, injectable, stored, m, setup);
+    }
+
+    // The least fixpoint of a component (F1): every member's rules in its step phase, members read as their state, as
+    // one recursive CTE. Its error is the first of a member's, in member order.
+    private RelationNode FixpointNode(FixpointRelation relation)
+    {
+        RecursiveComponent component = Unfolded(relation.Main)!;
+        var contexts = ImmutableArray.CreateBuilder<QueryContext>();
+        var rules = ImmutableArray.CreateBuilder<RuleQuery>();
+        var members = ImmutableArray.CreateBuilder<NativeMember>();
+        LogicaCompileException? error = null;
+        bool isTypeError = false;
+        foreach (string member in component.Members)
+        {
+            ImmutableArray<QueryContext> own = Contexts(member, TypingPhase.Step, 0, true);
+            ImmutableArray<RuleQuery> queries = [.. own.Select(Queries.Rule)];
+            contexts.AddRange(own);
+            rules.AddRange(queries);
+            if (error is null)
+            {
+                (error, isTypeError) = RulesError(member, own, queries);
+            }
+
+            ImmutableArray<FieldKey> columns = queries.FirstOrDefault(static r => r.Query is not null)?.Query!.Select.Select(static c => c.Field).ToImmutableArray() ?? [];
+            ImmutableArray<Operator> lowered = error is null
+                ? [.. queries.Where(static r => !r.IsNil && r.Query is not null).Select(r => Lowering.Lower(r.Query!, Substitute))]
+                : [];
+            members.Add(new NativeMember(member, columns, lowered));
+        }
+
+        Operator? body = error is null ? new NativeFixpoint(relation.Main, members.ToImmutable()) : null;
+        return new RelationNode(relation, relation.Main, contexts.ToImmutable(), rules.ToImmutable(), [], body, Placement.Shared, false, null, [], null, null, error, isTypeError);
+    }
+
+    // A member's final in the least fixpoint: its rows of the component's CTE, then its @OrderBy and @Limit.
+    private RelationNode FixpointFinal(FinalRelation relation, RecursiveComponent component)
+    {
+        string m = relation.Member;
+        RelationNode fixpoint = Node(new FixpointRelation(component.Main))!;
+        ImmutableArray<FieldKey> columns = fixpoint.Body is NativeFixpoint native
+            ? native.Members.First(n => n.Member == m).Columns
+            : [];
+        ImmutableArray<string> orderBy = [];
+        long? limit = null;
+        LogicaCompileException? before = null;
+        try
+        {
+            orderBy = [.. (model.Annotations.OrderBy(m) ?? []).Select(OrderText)];
+            limit = model.Annotations.Limit(m);
+            before = CheckOrderBy(m);
+        }
+        catch (LogicaCompileException e)
+        {
+            before = e;
+        }
+
+        Operator rows = new MemberRows(new Read(new FixpointRelation(component.Main), []), m, columns);
+        Operator body = orderBy.Length > 0 || limit is not null ? new OrderLimit(rows, OrderKeys(orderBy), limit) : rows;
+        LogicaCompileException? error = before ?? fixpoint.Error;
+        return new RelationNode(relation, m, [], [], columns, error is null ? body : null, Placement.Shared, false, null, orderBy, limit, before, error, before is null && fixpoint.IsTypeError);
     }
 
     // A level of flat recursion: a step of the loop in the iterative style, a CTE when unrolled. Every level inherits
@@ -703,6 +766,33 @@ public sealed class ProgramAlgebra
                     throw new Failure(before, false);
                 }
 
+                if (node.Ref is FinalRelation final && algebra.Unfolded(final.Member) is { Style: RecursionStyle.Fixpoint } component)
+                {
+                    // A member of a least fixpoint (F1): its rows of the component's one recursive CTE.
+                    if (node.Error is { } failed)
+                    {
+                        throw new Failure(failed, node.IsTypeError);
+                    }
+
+                    Reach(new FixpointRelation(component.Main));
+                    return;
+                }
+
+                if (node.Ref is FixpointRelation)
+                {
+                    if (node.Error is { } failed)
+                    {
+                        throw new Failure(failed, node.IsTypeError);
+                    }
+
+                    for (int i = 0; i < node.Rules.Length; i++)
+                    {
+                        WalkRule(node.Rules[i], node.Contexts[i].Clause.FullText);
+                    }
+
+                    return;
+                }
+
                 if (node.Contexts.Length == 0)
                 {
                     throw new Failure(NoRules(node.Predicate), false);
@@ -907,6 +997,12 @@ public sealed class ProgramAlgebra
         // TranslateTable: place what a rule reads.
         private void Reach(RelationRef relation)
         {
+            if (relation is StateRelation state && algebra.Unfolded(state.Member) is { Style: RecursionStyle.Fixpoint })
+            {
+                // A member read inside a least fixpoint: the recursive CTE itself.
+                return;
+            }
+
             if (algebra.Node(relation) is not { } node)
             {
                 return;

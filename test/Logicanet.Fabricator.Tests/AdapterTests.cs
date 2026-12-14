@@ -67,6 +67,21 @@ public sealed class AdapterTests
         Assert.Contains("cannot be one statement", errors, StringComparison.Ordinal);
     }
 
+    // The least fixpoint (F1, mode: "fixpoint") is DuckDB's native recursion inside the calling statement.
+    [Fact]
+    public void TheLeastFixpointIsNative()
+    {
+        const string Program = "Edge(x, x + 1) :- x in Range(100); @Recursive(Reach, mode: \"fixpoint\"); "
+            + "Reach(x, y) distinct :- Edge(x, y); Reach(x, z) distinct :- Reach(x, y), Edge(y, z);";
+        var (lines, errors) = Duck.Run(
+            $"SELECT count(*) FROM logica({Duck.Literal(Program)}, 'Reach');\n"
+            + $"EXPLAIN SELECT * FROM logica({Duck.Literal(Program)}, 'Reach');\n");
+        Assert.Equal("", errors);
+        Assert.Equal("5050", lines[0]);
+        Assert.Contains(lines, static l => l.Contains("Rec CTE", StringComparison.Ordinal));
+        Assert.DoesNotContain(lines, static l => l.Contains("LOGICA_EXECUTE", StringComparison.Ordinal));
+    }
+
     // Reading leaves nothing behind: a @Ground table is temporary (the user's idea U1).
     [Fact]
     public void ReadingLeavesNothing()

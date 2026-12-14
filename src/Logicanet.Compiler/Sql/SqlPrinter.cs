@@ -170,7 +170,7 @@ public sealed class SqlPrinter
             case SqlWith with:
                 if (with.Ctes.Length > 0)
                 {
-                    text.Append("WITH ");
+                    text.Append(with.Ctes.Any(static c => c.Value is SqlRecursive) ? "WITH RECURSIVE " : "WITH ");
                     for (int i = 0; i < with.Ctes.Length; i++)
                     {
                         if (i > 0)
@@ -179,8 +179,7 @@ public sealed class SqlPrinter
                             NewLine();
                         }
 
-                        text.Append(Name(with.Ctes[i].Key)).Append(" AS ");
-                        Nested(with.Ctes[i].Value);
+                        WriteCte(with.Ctes[i].Key, with.Ctes[i].Value);
                     }
 
                     NewLine();
@@ -191,6 +190,44 @@ public sealed class SqlPrinter
             default:
                 throw new ArgumentException($"Unexpected query {query.GetType().Name}.", nameof(query));
         }
+    }
+
+    /// <summary>One CTE of a WITH list: <c>name AS (query)</c>, or a recursive CTE's header and body.</summary>
+    public static string Cte(string name, SqlQuery query)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        ArgumentNullException.ThrowIfNull(query);
+        var printer = new SqlPrinter();
+        printer.WriteCte(name, query);
+        return printer.text.ToString();
+    }
+
+    private void WriteCte(string name, SqlQuery query)
+    {
+        if (query is SqlRecursive recursive)
+        {
+            text.Append(Name(name)).Append('(').AppendJoin(", ", recursive.Columns.Select(Name)).Append(')');
+            if (!recursive.Key.IsEmpty)
+            {
+                text.Append(" USING KEY (").AppendJoin(", ", recursive.Key).Append(')');
+            }
+
+            text.Append(" AS (");
+            indent++;
+            NewLine();
+            Query(recursive.Anchor);
+            NewLine();
+            text.Append("UNION");
+            NewLine();
+            Nested(recursive.Step);
+            indent--;
+            NewLine();
+            text.Append(')');
+            return;
+        }
+
+        text.Append(Name(name)).Append(" AS ");
+        Nested(query);
     }
 
     // A query in parentheses, indented.
