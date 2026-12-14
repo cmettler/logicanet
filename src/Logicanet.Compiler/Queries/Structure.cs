@@ -83,6 +83,10 @@ internal sealed class Structure
 
     public Dictionary<DVar, List<LoggedVariable>> SynonymLog { get; } = new(ReferenceEqualityComparer.Instance);
 
+    /// <summary>The arguments of a function compiled by itself (<c>FunctionSql</c>'s external vocabulary
+    /// <c>{v: v}</c>): bound from outside, so never eliminated.</summary>
+    public HashSet<DVar>? Parameters { get; set; }
+
     /// <summary>The column or unnesting of a variable (<c>inv_vars_map</c>).</summary>
     public DColumn? ColumnOf(DVar variable)
     {
@@ -102,7 +106,7 @@ internal sealed class Structure
     {
         for (Structure? s = this; s is not null; s = s.Outer)
         {
-            if (s.ColumnOf(variable) is not null)
+            if (s.ColumnOf(variable) is not null || s.Parameters?.Contains(variable) == true)
             {
                 return true;
             }

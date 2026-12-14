@@ -1,0 +1,1102 @@
+Could not import IPython in Concertina.
+====================================================================================================
+## + - *
+Test(a: 1 + 2 * 3, b: (1 + 2) * 3, c: 7 - 2 - 1, d: 2 * 3 / 4, e: -2 + 5, f: 10 - (4 - 1));
+-- SQL: SELECT
+     ((1) + (((2) * (3)))) AS a,
+     ((((1) + (2))) * (3)) AS b,
+     ((((7) - (2))) - (1)) AS c,
+     ((2) * (((3) / (4)))) AS d,
+     ((-2) + (5)) AS e,
+     ((10) - (((4) - (1)))) AS f
+-- 1.5.2: ok [[7, 9, 4, 1.5, 3, 7]] ['INTEGER', 'INTEGER', 'INTEGER', 'DOUBLE', 'INTEGER', 'INTEGER']
+-- 2.0.1: ok [[7, 9, 4, 1.5, 3, 7]] ['INTEGER', 'INTEGER', 'INTEGER', 'DOUBLE', 'INTEGER', 'INTEGER']
+====================================================================================================
+## /
+Test(a: 7 / 2, b: 6 / 3, c: 1 / 0, d: 1.0 / 3);
+-- SQL: SELECT
+     ((7) / (2)) AS a,
+     ((6) / (3)) AS b,
+     ((1) / (0)) AS c,
+     ((1.0) / (3)) AS d
+-- 1.5.2: ok [[3.5, 2.0, "Infinity", 0.3333333333333333]] ['DOUBLE', 'DOUBLE', 'DOUBLE', 'DOUBLE']
+-- 2.0.1: ok [[3.5, 2.0, Infinity, 0.3333333333333333]] ['DOUBLE', 'DOUBLE', 'DOUBLE', 'DOUBLE']
+====================================================================================================
+## %
+Test(a: 7 % 3, b: -7 % 3, c: 7.5 % 2);
+-- SQL: SELECT
+     ((7) % (3)) AS a,
+     - ((7) % (3)) AS b,
+     ((7.5) % (2)) AS c
+-- 1.5.2: ok [[1, -1, "1.5"]] ['INTEGER', 'INTEGER', 'DECIMAL(11,1)']
+-- 2.0.1: ok [[1, -1, "1.5"]] ['INTEGER', 'INTEGER', 'DECIMAL(11,1)']
+====================================================================================================
+## % by zero
+Test(a: 7 % 0);
+-- SQL: SELECT
+     ((7) % (0)) AS a
+-- 1.5.2: ok [[null]] ['INTEGER']
+-- 2.0.1: ERROR Invalid Input Error: Division by zero in expression (7 % 0). Use TRY(...) to return NULL for this expression, or SET error_on_division_by_zero=false to return NULL for all divisions by zero.
+====================================================================================================
+## ^
+Test(a: 2 ^ 10, b: 2 ^ 0.5, c: 2 ^ 3 ^ 2);
+-- SQL: SELECT
+     (POW(2, 10)) AS a,
+     (POW(2, 0.5)) AS b,
+     (POW((POW(2, 3)), 2)) AS c
+-- 1.5.2: ok [[1024.0, 1.4142135623730951, 64.0]] ['DOUBLE', 'DOUBLE', 'DOUBLE']
+-- 2.0.1: ok [[1024.0, 1.4142135623730951, 64.0]] ['DOUBLE', 'DOUBLE', 'DOUBLE']
+====================================================================================================
+## ++ strings
+Test(a: "a" ++ "b", b: "a" ++ ToString(1), c: "a" ++ null);
+-- SQL: SELECT
+     ((E'a') || (E'b')) AS a,
+     ((E'a') || (CAST(1 AS TEXT))) AS b,
+     ((E'a') || (null)) AS c
+-- 1.5.2: ok [["ab", "a1", null]] ['VARCHAR', 'VARCHAR', 'INTEGER']
+-- 2.0.1: ok [["ab", "a1", null]] ['VARCHAR', 'VARCHAR', '"NULL"']
+====================================================================================================
+## ++ lists
+Test(a: [1] ++ [2, 3]);
+-- SQL: SELECT
+     (([1]::double[]) || ([2, 3]::double[])) AS a
+-- 1.5.2: ok [[[1.0, 2.0, 3.0]]] ['DOUBLE[]']
+-- 2.0.1: ok [[[1.0, 2.0, 3.0]]] ['DOUBLE[]']
+====================================================================================================
+## comparisons
+Test(a: 1 == 1, b: 1 != 2, c: 1 < 2, d: 2 <= 2, e: "a" < "b", f: 1 == 1.0, g: null == null);
+-- SQL: SELECT
+     (1 = 1) AS a,
+     (1 != 2) AS b,
+     (1 < 2) AS c,
+     (2 <= 2) AS d,
+     (E'a' < E'b') AS e,
+     (1 = 1.0) AS f,
+     (null = null) AS g
+-- 1.5.2: ok [[true, true, true, true, true, true, null]] ['BOOLEAN', 'BOOLEAN', 'BOOLEAN', 'BOOLEAN', 'BOOLEAN', 'BOOLEAN', 'BOOLEAN']
+-- 2.0.1: ok [[true, true, true, true, true, true, null]] ['BOOLEAN', 'BOOLEAN', 'BOOLEAN', 'BOOLEAN', 'BOOLEAN', 'BOOLEAN', 'BOOLEAN']
+====================================================================================================
+## && || !
+Test(a: (1 < 2) && (2 < 3), b: (1 > 2) || (2 < 3), c: !(1 < 2), d: (1 < 2) && !(2 < 1) || false);
+-- SQL: SELECT
+     ((1 < 2) AND (2 < 3)) AS a,
+     ((1 > 2) OR (2 < 3)) AS b,
+     NOT (1 < 2) AS c,
+     (((1 < 2) AND NOT (2 < 1)) OR false) AS d
+-- 1.5.2: ok [[true, true, false, true]] ['BOOLEAN', 'BOOLEAN', 'BOOLEAN', 'BOOLEAN']
+-- 2.0.1: ok [[true, true, false, true]] ['BOOLEAN', 'BOOLEAN', 'BOOLEAN', 'BOOLEAN']
+====================================================================================================
+## unary minus
+Test(a: -x, b: -(x + 1), c: 3 - -x) :- x == 2;
+-- COMPILE ERROR ParsingException: Could not parse expression of a value.
+====================================================================================================
+## in expression
+Test(a: 1 in [1, 2], b: 3 in [1, 2], c: "a" in ["a"], d: x in [1]) :- x == 1;
+-- SQL: SELECT
+     (list_contains([1, 2]::double[], 1)) AS a,
+     (list_contains([1, 2]::double[], 3)) AS b,
+     (list_contains([E'a']::text[], E'a')) AS c,
+     (list_contains([1]::double[], 1)) AS d
+-- 1.5.2: ok [[true, false, true, true]] ['BOOLEAN', 'BOOLEAN', 'BOOLEAN', 'BOOLEAN']
+-- 2.0.1: ok [[true, false, true, true]] ['BOOLEAN', 'BOOLEAN', 'BOOLEAN', 'BOOLEAN']
+====================================================================================================
+## is null
+Test(a: x is null, b: x is not null, c: IsNull(x)) :- x == 1;
+-- SQL: SELECT
+     (1 IS null) AS a,
+     (1 IS NOT null) AS b,
+     (1 IS NULL) AS c
+-- 1.5.2: ok [[false, true, false]] ['BOOLEAN', 'BOOLEAN', 'BOOLEAN']
+-- 2.0.1: ok [[false, true, false]] ['BOOLEAN', 'BOOLEAN', 'BOOLEAN']
+====================================================================================================
+## if
+Test(a: (if 1 > 2 then "a" else if 2 > 1 then "b" else "c"), b: (if x > 0 then 1 else 0)) :- x == 5;
+-- SQL: SELECT
+     CASE WHEN (1 > 2) THEN E'a' WHEN (2 > 1) THEN E'b' ELSE E'c' END AS a,
+     CASE WHEN (5 > 0) THEN 1 ELSE 0 END AS b
+-- 1.5.2: ok [["b", 1]] ['VARCHAR', 'INTEGER']
+-- 2.0.1: ok [["b", 1]] ['VARCHAR', 'INTEGER']
+====================================================================================================
+## if of records
+Test(a: (if x > 0 then {p: 1, q: "y"} else {p: 2, q: "n"}).q) :- x == 5;
+-- SQL: SELECT
+     CASE WHEN (5 > 0) THEN E'y' ELSE E'n' END AS a
+-- 1.5.2: ok [["y"]] ['VARCHAR']
+-- 2.0.1: ok [["y"]] ['VARCHAR']
+====================================================================================================
+## record field
+Test(a: r.p, b: r.q.z) :- r == {p: 1, q: {z: "deep"}};
+-- SQL: SELECT
+     1 AS a,
+     {z: E'deep'}.z AS b
+-- 1.5.2: ok [[1, "deep"]] ['INTEGER', 'VARCHAR']
+-- 2.0.1: ok [[1, "deep"]] ['INTEGER', 'VARCHAR']
+====================================================================================================
+## record literal field
+Test(a: {p: 1, q: 2}.q);
+-- SQL: SELECT
+     2 AS a
+-- 1.5.2: ok [[2]] ['INTEGER']
+-- 2.0.1: ok [[2]] ['INTEGER']
+====================================================================================================
+## element
+Test(a: l[0], b: l[2], c: l[5], d: Element(l, 1)) :- l == [10, 20, 30];
+-- SQL: SELECT
+     array_extract([10, 20, 30]::double[],  CAST(0+1 AS BIGINT)) AS a,
+     array_extract([10, 20, 30]::double[],  CAST(2+1 AS BIGINT)) AS b,
+     array_extract([10, 20, 30]::double[],  CAST(5+1 AS BIGINT)) AS c,
+     array_extract([10, 20, 30]::double[],  CAST(1+1 AS BIGINT)) AS d
+-- 1.5.2: ok [[10.0, 30.0, null, 20.0]] ['DOUBLE', 'DOUBLE', 'DOUBLE', 'DOUBLE']
+-- 2.0.1: ok [[10.0, 30.0, null, 20.0]] ['DOUBLE', 'DOUBLE', 'DOUBLE', 'DOUBLE']
+====================================================================================================
+## -> arrow
+Test(a: 1 -> "x");
+-- SQL: SELECT
+     {arg: 1, value: E'x'} AS a
+-- 1.5.2: ok [[{"arg": 1, "value": "x"}]] ['STRUCT(arg INTEGER, "value" VARCHAR)']
+-- 2.0.1: ok [[{"arg": 1, "value": "x"}]] ['STRUCT(arg INTEGER, "value" VARCHAR)']
+====================================================================================================
+## ToString
+Test(a: ToString(1), b: ToString(1.5), c: ToString(1 / 2), d: ToString([1, 2]), e: ToString(true));
+-- SQL: SELECT
+     CAST(1 AS TEXT) AS a,
+     CAST(1.5 AS TEXT) AS b,
+     CAST(((1) / (2)) AS TEXT) AS c,
+     CAST([1, 2]::double[] AS TEXT) AS d,
+     CAST(true AS TEXT) AS e
+-- 1.5.2: ok [["1", "1.5", "0.5", "[1.0, 2.0]", "true"]] ['VARCHAR', 'VARCHAR', 'VARCHAR', 'VARCHAR', 'VARCHAR']
+-- 2.0.1: ok [["1", "1.5", "0.5", "[1.0, 2.0]", "true"]] ['VARCHAR', 'VARCHAR', 'VARCHAR', 'VARCHAR', 'VARCHAR']
+====================================================================================================
+## ToInt64
+Test(a: ToInt64("12"), b: ToInt64(1.5), c: ToInt64(2.5), d: ToInt64(7 / 2));
+-- SQL: SELECT
+     CAST(E'12' AS INT64) AS a,
+     CAST(1.5 AS INT64) AS b,
+     CAST(2.5 AS INT64) AS c,
+     CAST(((7) / (2)) AS INT64) AS d
+-- 1.5.2: ok [[12, 2, 3, 4]] ['BIGINT', 'BIGINT', 'BIGINT', 'BIGINT']
+-- 2.0.1: ok [[12, 2, 3, 4]] ['BIGINT', 'BIGINT', 'BIGINT', 'BIGINT']
+====================================================================================================
+## ToUInt64
+Test(a: ToUInt64("12"));
+-- SQL: SELECT
+     CAST(E'12' AS UINT64) AS a
+-- 1.5.2: ok [[12]] ['UBIGINT']
+-- 2.0.1: ok [["12"]] ['UBIGINT']
+====================================================================================================
+## ToFloat64
+Test(a: ToFloat64("1.5"), b: ToFloat64(1));
+-- SQL: SELECT
+     CAST(E'1.5' AS DOUBLE) AS a,
+     CAST(1 AS DOUBLE) AS b
+-- 1.5.2: ok [[1.5, 1.0]] ['DOUBLE', 'DOUBLE']
+-- 2.0.1: ok [[1.5, 1.0]] ['DOUBLE', 'DOUBLE']
+====================================================================================================
+## Cast
+Test(a: Cast("12", "BIGINT"), b: Cast(1.7, "INTEGER"), c: TryCast("x", "INTEGER"));
+-- SQL: SELECT
+     CAST(E'12' AS BIGINT) AS a,
+     CAST(1.7 AS INTEGER) AS b,
+     TRY_CAST(E'x' AS INTEGER) AS c
+-- 1.5.2: ok [[12, 2, null]] ['BIGINT', 'INTEGER', 'INTEGER']
+-- 2.0.1: ok [[12, 2, null]] ['BIGINT', 'INTEGER', 'INTEGER']
+====================================================================================================
+## Cast to record
+Test(a: Cast({p: 1, q: "x"}, {p: Num, q: Str}));
+-- SQL: SELECT
+     ({p: 1, q: E'x'}::logicarecord519552277) AS a
+-- 1.5.2: ok [[{"p": 1.0, "q": "x"}]] ['STRUCT(p DOUBLE, q VARCHAR)']
+-- 2.0.1: ok [[{"p": 1.0, "q": "x"}]] ['STRUCT(p DOUBLE, q VARCHAR)']
+====================================================================================================
+## Format
+Test(a: Format("%d-%s", 1, "x"), b: Format("%.2f", 1 / 3));
+-- SQL: SELECT
+     Printf(E'%d-%s', 1, E'x') AS a,
+     Printf(E'%.2f', ((1) / (3))) AS b
+-- 1.5.2: ok [["1-x", "0.33"]] ['VARCHAR', 'VARCHAR']
+-- 2.0.1: ok [["1-x", "0.33"]] ['VARCHAR', 'VARCHAR']
+====================================================================================================
+## Format %s number
+Test(a: Format("%s", 1.5));
+-- SQL: SELECT
+     Printf(E'%s', 1.5) AS a
+-- 1.5.2: ERROR Invalid Input Error: Invalid type specifier "s" for formatting a value of type float
+-- 2.0.1: ERROR Invalid Input Error: Invalid type specifier "s" for formatting a value of type float
+====================================================================================================
+## Least Greatest
+Test(a: Least(1, 2, 3), b: Greatest(1, 2.5), c: Least("a", "b"));
+-- SQL: SELECT
+     LEAST(1, 2, 3) AS a,
+     GREATEST(1, 2.5) AS b,
+     LEAST(E'a', E'b') AS c
+-- 1.5.2: ok [[1, "2.5", "a"]] ['INTEGER', 'DECIMAL(11,1)', 'VARCHAR']
+-- 2.0.1: ok [[1, "2.5", "a"]] ['INTEGER', 'DECIMAL(11,1)', 'VARCHAR']
+====================================================================================================
+## Log Exp Sqrt
+Test(a: Log(1), b: Exp(0), c: Sqrt(4), d: Abs(-2), e: Round(2.5), f: Floor(2.5), g: Ceil(2.1), h: Sign(-3));
+-- SQL: SELECT
+     LN(1) AS a,
+     EXP(0) AS b,
+     SQRT(4) AS c,
+     ABS(-2) AS d,
+     ROUND(2.5) AS e,
+     FLOOR(2.5) AS f,
+     CEIL(2.1) AS g,
+     SIGN(-3) AS h
+-- 1.5.2: ok [[0.0, 1.0, 2.0, 2, "3", "2", "3", -1]] ['DOUBLE', 'DOUBLE', 'DOUBLE', 'INTEGER', 'DECIMAL(2,0)', 'DECIMAL(2,0)', 'DECIMAL(2,0)', 'TINYINT']
+-- 2.0.1: ok [[0.0, 1.0, 2.0, 2, "3", "2", "3", -1]] ['DOUBLE', 'DOUBLE', 'DOUBLE', 'INTEGER', 'DECIMAL(2,0)', 'DECIMAL(2,0)', 'DECIMAL(2,0)', 'TINYINT']
+====================================================================================================
+## Log(0)
+Test(a: Log(0));
+-- SQL: SELECT
+     LN(0) AS a
+-- 1.5.2: ERROR Out of Range Error: cannot take logarithm of zero
+-- 2.0.1: ok [[-Infinity]] ['DOUBLE']
+====================================================================================================
+## trig
+Test(a: Cos(0), b: Sin(0), c: Pow(2, 3), d: Mod(7, 3), e: Div(7, 2));
+-- SQL: SELECT
+     COS(0) AS a,
+     SIN(0) AS b,
+     POW(2, 3) AS c,
+     MOD(7, 3) AS d,
+     DIV(7, 2) AS e
+-- 1.5.2: ERROR Catalog Error: Scalar Function with name div does not exist!
+-- 2.0.1: ERROR Catalog Error: Scalar Function with name div does not exist!
+====================================================================================================
+## Rand
+Test(a: Rand() < 2);
+-- SQL: SELECT
+     (RANDOM() < 2) AS a
+-- 1.5.2: ok [[true]] ['BOOLEAN']
+-- 2.0.1: ok [[true]] ['BOOLEAN']
+====================================================================================================
+## Coalesce If Nullif
+Test(a: Coalesce(null, 1), b: If(1 < 2, "y", "n"), c: Nullif(1, 1), d: Ifnull(null, 2));
+-- SQL: SELECT
+     COALESCE(null, 1) AS a,
+     IF((1 < 2), E'y', E'n') AS b,
+     NULLIF(1, 1) AS c,
+     IFNULL(null, 2) AS d
+-- 1.5.2: ok [[1, "y", null, 2]] ['INTEGER', 'VARCHAR', 'INTEGER', 'INTEGER']
+-- 2.0.1: ok [[1, "y", null, 2]] ['INTEGER', 'VARCHAR', 'INTEGER', 'INTEGER']
+====================================================================================================
+## Like
+Test(a: Like("abc", "a%"), b: Like("abc", "b%"));
+-- SQL: SELECT
+     (E'abc' LIKE E'a%') AS a,
+     (E'abc' LIKE E'b%') AS b
+-- 1.5.2: ok [[true, false]] ['BOOLEAN', 'BOOLEAN']
+-- 2.0.1: ok [[true, false]] ['BOOLEAN', 'BOOLEAN']
+====================================================================================================
+## strings
+Test(a: Length("héllo"), b: Upper("a"), c: Lower("A"), d: Substr("hello", 2, 3), e: Replace("aXa", "X", "-"), f: Trim("  a "), g: StartsWith("abc", "ab"), h: EndsWith("abc", "bc"), i: Concat("a", "b"), j: Reverse("abc"), k: Strpos("abc", "c"));
+-- SQL: SELECT
+     LENGTH(E'héllo') AS a,
+     UPPER(E'a') AS b,
+     LOWER(E'A') AS c,
+     SUBSTR(E'hello', 2, 3) AS d,
+     REPLACE(E'aXa', E'X', E'-') AS e,
+     TRIM(E'  a ') AS f,
+     STARTS_WITH(E'abc', E'ab') AS g,
+     ENDS_WITH(E'abc', E'bc') AS h,
+     ARRAY_CONCAT(E'a', E'b') AS i,
+     REVERSE(E'abc') AS j,
+     STRPOS(E'abc', E'c') AS k
+-- 1.5.2: ERROR Binder Error: No function matches the given name and argument types 'array_concat(STRING_LITERAL, STRING_LITERAL)'. You might need to add explicit type casts.
+-- 2.0.1: ERROR Binder Error: No function matches the given name and argument types 'array_concat(STRING_LITERAL, STRING_LITERAL)'. You might need to add explicit type casts.
+====================================================================================================
+## Split Join
+Test(a: Split("a,b", ","), b: Join(["a", "b"], "-"), c: Join(Split("a,b,c", ","), ""));
+-- SQL: SELECT
+     SPLIT(E'a,b', E',') AS a,
+     ARRAY_TO_STRING([E'a', E'b']::text[], E'-') AS b,
+     ARRAY_TO_STRING(SPLIT(E'a,b,c', E','), E'') AS c
+-- 1.5.2: ok [[["a", "b"], "a-b", "abc"]] ['VARCHAR[]', 'VARCHAR', 'VARCHAR']
+-- 2.0.1: ok [[["a", "b"], "a-b", "abc"]] ['VARCHAR[]', 'VARCHAR', 'VARCHAR']
+====================================================================================================
+## regexp
+Test(a: RegexpExtract("ab12", "[0-9]+"), b: RegexpReplace("ab12", "[0-9]", "#"), c: RegexpContains("ab12", "[0-9]"));
+-- SQL: SELECT
+     REGEXP_EXTRACT(E'ab12', E'[0-9]+') AS a,
+     REGEXP_REPLACE(E'ab12', E'[0-9]', E'#') AS b,
+     REGEXP_CONTAINS(E'ab12', E'[0-9]') AS c
+-- 1.5.2: ERROR Catalog Error: Scalar Function with name regexp_contains does not exist!
+-- 2.0.1: ERROR Catalog Error: Scalar Function with name regexp_contains does not exist!
+====================================================================================================
+## Chr Ord
+Test(a: Chr(65), b: Ord("A"));
+-- SQL: SELECT
+     Chr(cast(65 as integer)) AS a,
+     Ord(E'A') AS b
+-- 1.5.2: ok [["A", 65]] ['VARCHAR', 'INTEGER']
+-- 2.0.1: ok [["A", 65]] ['VARCHAR', 'INTEGER']
+====================================================================================================
+## Md5 hashes
+Test(a: Md5("a"), b: Fingerprint("a"), c: NaturalHash("a"), d: UniformHash("a") < 1, e: NormalHash("a") < 10, f: FarmFingerprint("a"));
+-- SQL: SELECT
+     MD5(E'a') AS a,
+     CAST(hash(cast(E'a' as string)) // cast(2 as ubigint) AS INT64) AS b,
+     CAST(hash(cast(E'a' as string)) // cast(2 as ubigint) AS INT64) AS c,
+     (((((CAST(hash(cast(E'a' as string)) // cast(2 as ubigint) AS INT64)) + (0.5))) / (9223372036854775808.0)) < 1) AS d,
+     (((SQRT(- ((2.0) * (LN(((((CAST(hash(cast(((CAST(E'a' AS TEXT)) || (E'|normal-radius')) as string)) // cast(2 as ubigint) AS INT64)) + (0.5))) / (9223372036854775808.0))))))) * (COS(((((2.0) * (3.141592653589793))) * (((((CAST(hash(cast(((CAST(E'a' AS TEXT)) || (E'|normal-angle')) as string)) // cast(2 as ubigint) AS INT64)) + (0.5))) / (9223372036854775808.0))))))) < 10) AS e,
+     FARM_FINGERPRINT(E'a') AS f
+-- 1.5.2: ERROR Catalog Error: Scalar Function with name farm_fingerprint does not exist!
+-- 2.0.1: ERROR Catalog Error: Scalar Function with name farm_fingerprint does not exist!
+====================================================================================================
+## ToJsonString
+Test(a: ToJsonString({p: 1}));
+-- SQL: SELECT
+     TO_JSON_STRING({p: 1}) AS a
+-- 1.5.2: ERROR Catalog Error: Scalar Function with name to_json_string does not exist!
+-- 2.0.1: ERROR Catalog Error: Scalar Function with name to_json_string does not exist!
+====================================================================================================
+## RecordAsJson
+Test(a: RecordAsJson({p: 1, q: [1, 2]}));
+-- SQL: SELECT
+     ROW_TO_JSON({p: 1, q: [1, 2]::double[]}) AS a
+-- 1.5.2: ok [["{\"p\":1,\"q\":[1.0,2.0]}"]] ['JSON']
+-- 2.0.1: ok [[{"p": 1, "q": [1.0, 2.0]}]] ['JSON']
+====================================================================================================
+## JsonExtract
+Test(a: JsonExtract('{"p": 1}', "$.p"), b: JsonExtractScalar('{"p": "x"}', "$.p"));
+-- SQL: SELECT
+     JSON_EXTRACT(E'{"p": 1}', E'$.p') AS a,
+     JSON_EXTRACT_SCALAR(E'{"p": "x"}', E'$.p') AS b
+-- 1.5.2: ERROR Catalog Error: Scalar Function with name json_extract_scalar does not exist!
+-- 2.0.1: ERROR Catalog Error: Scalar Function with name json_extract_scalar does not exist!
+====================================================================================================
+## Error
+Test(a: Error("boom"));
+-- SQL: SELECT
+     ERROR(E'boom') AS a
+-- 1.5.2: ERROR Invalid Input Error: boom
+-- 2.0.1: ERROR Invalid Input Error: boom
+====================================================================================================
+## SqlExpr
+Test(a: SqlExpr("lower({x}) || {y}", {x: "AB", y: "!"}));
+-- SQL: SELECT
+     lower(E'AB') || E'!' AS a
+-- 1.5.2: ok [["ab!"]] ['VARCHAR']
+-- 2.0.1: ok [["ab!"]] ['VARCHAR']
+====================================================================================================
+## SqlExpr struct braces
+Test(a: SqlExpr("{{p: {x}}}", {x: 1}));
+-- SQL: SELECT
+     {p: 1} AS a
+-- 1.5.2: ok [[{"p": 1}]] ['STRUCT(p INTEGER)']
+-- 2.0.1: ok [[{"p": 1}]] ['STRUCT(p INTEGER)']
+====================================================================================================
+## FlagValue
+@DefineFlag("f", "v'1"); Test(a: FlagValue("f"), b: "${f}");
+-- SQL: SELECT
+     E'v''1' AS a,
+     E'v'1' AS b
+-- 1.5.2: ERROR Parser Error: syntax error at or near "1"
+-- 2.0.1: ERROR CLI ended:
+====================================================================================================
+## PrintToConsole
+Test(a: 1) :- PrintToConsole("hi");
+-- SQL: SELECT
+     1 AS a
+   FROM
+     (SELECT 'singleton' as s) as unused_singleton
+   WHERE
+     (1 = PrintToConsole(E'hi'))
+-- 1.5.2: ERROR Catalog Error: Scalar Function with name printtoconsole does not exist!
+-- 2.0.1: ERROR Catalog Error: Scalar Function with name printtoconsole does not exist!
+====================================================================================================
+## TypeRepr via predicate literal
+P(a: 1); Test(a: P);
+-- SQL: SELECT
+     'predicate_name:P' AS a
+-- 1.5.2: ok [["predicate_name:P"]] ['VARCHAR']
+-- 2.0.1: ok [["predicate_name:P"]] ['VARCHAR']
+====================================================================================================
+## Size Range RangeOf
+Test(a: Size([1, 2]), b: Range(3), c: Size("abc"));
+-- COMPILE ERROR TypeErrorCaughtException: Type analysis:
+Test(a: Size([1, 2]), b: Range(3), c: Size("abc"))
+
+[ Error ] Expression "abc" is implied to be Str and simultaneously [Singular], which is impossible.
+====================================================================================================
+## RangeOf
+Test(a: RangeOf(["a", "b"]));
+-- SQL: SELECT
+     GENERATE_ARRAY(0, ARRAY_LENGTH([E'a', E'b']::text[]) - 1) AS a
+-- 1.5.2: ERROR Catalog Error: Scalar Function with name generate_array does not exist!
+-- 2.0.1: ERROR Catalog Error: Scalar Function with name generate_array does not exist!
+====================================================================================================
+## Sort
+Test(a: Sort([3, 1, 2]));
+-- SQL: SELECT
+     SortList([3, 1, 2]::double[]) AS a
+-- 1.5.2: ERROR Catalog Error: Scalar Function with name sortlist does not exist!
+-- 2.0.1: ERROR Catalog Error: Scalar Function with name sortlist does not exist!
+====================================================================================================
+## Unique
+Test(a: Unique([3, 1, 3]));
+-- SQL: SELECT
+     ARRAY(SELECT DISTINCT x FROM UNNEST([3, 1, 3]::double[]) as x ORDER BY x) AS a
+-- 1.5.2: ok [[[{"unnest": 1.0}, {"unnest": 3.0}]]] ['STRUCT(unnest DOUBLE)[]']
+-- 2.0.1: ok [[[1.0, 3.0]]] ['DOUBLE[]']
+====================================================================================================
+## Concat lists
+Test(a: ArrayConcat([1], [2]));
+-- SQL: SELECT
+     ARRAY_CONCAT([1]::double[], [2]::double[]) AS a
+-- 1.5.2: ok [[[1.0, 2.0]]] ['DOUBLE[]']
+-- 2.0.1: ok [[[1.0, 2.0]]] ['DOUBLE[]']
+====================================================================================================
+## ArrayLength ArrayToString
+Test(a: ArrayLength([1, 2]), b: ArrayToString(["a", "b"], ","));
+-- SQL: SELECT
+     ARRAY_LENGTH([1, 2]::double[]) AS a,
+     ARRAY_TO_STRING([E'a', E'b']::text[], E',') AS b
+-- 1.5.2: ok [[2, "a,b"]] ['BIGINT', 'VARCHAR']
+-- 2.0.1: ok [[2, "a,b"]] ['BIGINT', 'VARCHAR']
+====================================================================================================
+## Range float
+Test(a: Range(2.0));
+-- SQL: SELECT
+     Range(2.0) AS a
+-- 1.5.2: ERROR Binder Error: No function matches the given name and argument types 'range(DECIMAL(2,1))'. You might need to add explicit type casts.
+-- 2.0.1: ERROR Binder Error: No function matches the given name and argument types 'range(DECIMAL(2,1))'. You might need to add explicit type casts.
+====================================================================================================
+## Element of Range
+Test(a: Range(5)[2]);
+-- COMPILE ERROR ParsingException: Could not parse expression of a value.
+====================================================================================================
+## unnest in body
+Test(x, y) :- x in [1, 2], y in Range(x);
+-- SQL: SELECT
+     x_2.unnested_pod AS col0,
+     x_3.unnested_pod AS col1
+   FROM
+     (select unnest([1, 2]::double[]) as unnested_pod) as x_2, (select unnest(Range(x_2.unnested_pod)) as unnested_pod) as x_3
+-- 1.5.2: ERROR Binder Error: No function matches the given name and argument types 'range(DOUBLE)'. You might need to add explicit type casts.
+-- 2.0.1: ERROR Binder Error: No function matches the given name and argument types 'range(DOUBLE)'. You might need to add explicit type casts.
+====================================================================================================
+## nested unnest of records
+Test(a: r.p) :- r in [{p: 1}, {p: 2}];
+-- SQL: SELECT
+     x_0.unnested_pod.p AS a
+   FROM
+     (select unnest([{p: 1}, {p: 2}]::logicarecord414242865[]) as unnested_pod) as x_0
+-- 1.5.2: ok [[1.0], [2.0]] ['DOUBLE']
+-- 2.0.1: ok [[1.0], [2.0]] ['DOUBLE']
+====================================================================================================
+## empty list
+Test(a: l) :- l == [], l ~ [Num];
+-- SQL: SELECT
+     []::double[] AS a
+   FROM
+     (SELECT 'singleton' as s) as unused_singleton
+-- 1.5.2: ok [[[]]] ['DOUBLE[]']
+-- 2.0.1: ok [[[]]] ['DOUBLE[]']
+====================================================================================================
+## ReadFile
+Test(a: ReadFile("nope.txt").size);
+-- SQL: SELECT
+     (select struct_pack(size := any_value(size), content := any_value(content), filename := any_value(filename)) from read_text(E'nope.txt')).size AS a
+-- 1.5.2: ok [[null]] ['BIGINT']
+-- 2.0.1: ok [[null]] ['BIGINT']
+====================================================================================================
+## CurrentTimestamp
+Test(a: CurrentTimestamp() is not null);
+-- SQL: SELECT
+     (GET_CURRENT_TIMESTAMP() IS NOT null) AS a
+-- 1.5.2: ok [[true]] ['BOOLEAN']
+-- 2.0.1: ok [[true]] ['BOOLEAN']
+====================================================================================================
+## ToTime Epoch
+Test(a: ToTime("2020-01-02 03:04:05"), b: Epoch(ToTime("2020-01-02")), c: TimeDiffSeconds(ToTime("2020-01-02"), ToTime("2020-01-01")));
+-- SQL: SELECT
+     cast(E'2020-01-02 03:04:05' as timestamp) AS a,
+     ((epoch_ns(cast(E'2020-01-02' as timestamp))) / (1000000000)) AS b,
+     ((epoch_ns(cast(E'2020-01-02' as timestamp) - cast(E'2020-01-01' as timestamp))) / (1000000000)) AS c
+   FROM
+     (SELECT 'singleton' as s) as unused_singleton
+-- 1.5.2: ok [["2020-01-02 03:04:05", 1577923200.0, 86400.0]] ['TIMESTAMP', 'DOUBLE', 'DOUBLE']
+-- 2.0.1: ok [["2020-01-02 03:04:05", 1577923200.0, 86400.0]] ['TIMESTAMP', 'DOUBLE', 'DOUBLE']
+====================================================================================================
+## TimeAdd
+Test(a: TimeAdd(ToTime("2020-01-02"), 1.5));
+-- SQL: SELECT
+     cast(E'2020-01-02' as timestamp) + to_microseconds(cast(1000000 * 1.5 as int64)) AS a
+-- 1.5.2: ok [["2020-01-02 00:00:01.500000"]] ['TIMESTAMP']
+-- 2.0.1: ok [["2020-01-02 00:00:01.5"]] ['TIMESTAMP']
+====================================================================================================
+## DateAddDay
+Test(a: DateAddDay("2020-01-02", 3));
+-- SQL: SELECT
+     DATE(E'2020-01-02', 3 || ' days') AS a
+-- 1.5.2: ERROR Parser Error: Wrong number of arguments provided to DATE function
+-- 2.0.1: ERROR Parser Error: Wrong number of arguments provided to DATE function
+====================================================================================================
+## DateDiffDay
+Test(a: DateDiffDay("2020-01-05", "2020-01-02"));
+-- SQL: SELECT
+     CAST(JULIANDAY(E'2020-01-05') - JULIANDAY(E'2020-01-02') AS INT64) AS a
+-- 1.5.2: ERROR Catalog Error: Scalar Function with name julianday does not exist!
+-- 2.0.1: ERROR Catalog Error: Scalar Function with name julianday does not exist!
+====================================================================================================
+## TimestampAddDays
+Test(a: TimestampAddDays(ToTime("2020-01-02"), 3));
+-- SQL: SELECT
+     TIMESTAMP_ADD(cast(E'2020-01-02' as timestamp), INTERVAL 3 DAY) AS a
+-- 1.5.2: ERROR Catalog Error: Scalar Function with name timestamp_add does not exist!
+-- 2.0.1: ERROR Catalog Error: Scalar Function with name timestamp_add does not exist!
+====================================================================================================
+## ParseTimestamp FormatTimestamp
+Test(a: ParseTimestamp("%Y-%m-%d", "2020-01-02"), b: FormatTimestamp("%Y", ToTime("2020-01-02")));
+-- SQL: SELECT
+     PARSE_TIMESTAMP(E'%Y-%m-%d', E'2020-01-02') AS a,
+     FORMAT_TIMESTAMP(E'%Y', cast(E'2020-01-02' as timestamp)) AS b
+-- 1.5.2: ERROR Catalog Error: Scalar Function with name parse_timestamp does not exist!
+-- 2.0.1: ERROR Catalog Error: Scalar Function with name parse_timestamp does not exist!
+====================================================================================================
+## DateTrunc Date
+Test(a: DateTrunc(ToTime("2020-01-02 03:04:05"), "day"), b: Date(ToTime("2020-01-02 03:04:05")));
+-- SQL: SELECT
+     DATE_TRUNC(cast(E'2020-01-02 03:04:05' as timestamp), E'day') AS a,
+     DATE(cast(E'2020-01-02 03:04:05' as timestamp)) AS b
+-- 1.5.2: ERROR Binder Error: No function matches the given name and argument types 'date_trunc(TIMESTAMP, STRING_LITERAL)'. You might need to add explicit type casts.
+-- 2.0.1: ERROR Binder Error: No function matches the given name and argument types 'date_trunc(TIMESTAMP, STRING_LITERAL)'. You might need to add explicit type casts.
+====================================================================================================
+## agg +=
+Test(a? += x) distinct :- x in [3, 1, 2, 2];
+-- SQL: SELECT
+     SUM(x_0.unnested_pod) AS a
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+-- 1.5.2: ok [[8.0]] ['DOUBLE']
+-- 2.0.1: ok [[8.0]] ['DOUBLE']
+====================================================================================================
+## agg Sum Avg
+Test(a? Sum= x, b? Avg= x) distinct :- x in [3, 1, 2, 2];
+-- SQL: SELECT
+     SUM(x_0.unnested_pod) AS a,
+     AVG(x_0.unnested_pod) AS b
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+-- 1.5.2: ok [[8.0, 2.0]] ['DOUBLE', 'DOUBLE']
+-- 2.0.1: ok [[8.0, 2.0]] ['DOUBLE', 'DOUBLE']
+====================================================================================================
+## agg Count
+Test(a? Count= x, b? ExactCount= x) distinct :- x in [3, 1, 2, 2];
+-- SQL: SELECT
+     COUNT(DISTINCT x_0.unnested_pod) AS a,
+     COUNT(DISTINCT x_0.unnested_pod) AS b
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+-- 1.5.2: ok [[3, 3]] ['BIGINT', 'BIGINT']
+-- 2.0.1: ok [[3, 3]] ['BIGINT', 'BIGINT']
+====================================================================================================
+## agg Max Min
+Test(a? Max= x, b? Min= x) distinct :- x in [3, 1, 2, 2];
+-- SQL: SELECT
+     MAX(x_0.unnested_pod) AS a,
+     MIN(x_0.unnested_pod) AS b
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+-- 1.5.2: ok [[3.0, 1.0]] ['DOUBLE', 'DOUBLE']
+-- 2.0.1: ok [[3.0, 1.0]] ['DOUBLE', 'DOUBLE']
+====================================================================================================
+## agg List
+Test(a? List= x) distinct :- x in [3, 1, 2, 2];
+-- SQL: SELECT
+     ARRAY_AGG(x_0.unnested_pod) AS a
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+-- 1.5.2: ok [[[3.0, 1.0, 2.0, 2.0]]] ['DOUBLE[]']
+-- 2.0.1: ok [[[3.0, 1.0, 2.0, 2.0]]] ['DOUBLE[]']
+====================================================================================================
+## agg Set
+Test(a? Set= x) distinct :- x in [3, 1, 2, 2];
+-- SQL: SELECT
+     ARRAY_AGG(DISTINCT x_0.unnested_pod ORDER BY x_0.unnested_pod) AS a
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+-- 1.5.2: ok [[[1.0, 2.0, 3.0]]] ['DOUBLE[]']
+-- 2.0.1: ok [[[1.0, 2.0, 3.0]]] ['DOUBLE[]']
+====================================================================================================
+## agg 1=
+Test(a? 1= x) distinct :- x in [3, 1, 2, 2];
+-- SQL: SELECT
+     MIN(x_0.unnested_pod) AS a
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+-- 1.5.2: ok [[1.0]] ['DOUBLE']
+-- 2.0.1: ok [[1.0]] ['DOUBLE']
+====================================================================================================
+## agg AnyValue
+Test(a? AnyValue= x) distinct :- x in [3, 1, 2, 2];
+-- SQL: SELECT
+     ANY_VALUE(x_0.unnested_pod) AS a
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+-- 1.5.2: ok [[3.0]] ['DOUBLE']
+-- 2.0.1: ok [[3.0]] ['DOUBLE']
+====================================================================================================
+## agg SomeValue
+Test(a? SomeValue= x) distinct :- x in [3, 1, 2, 2];
+-- SQL: SELECT
+     ARRAY_AGG(x_0.unnested_pod IGNORE NULLS LIMIT 1)[OFFSET(0)] AS a
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+-- 1.5.2: ERROR Parser Error: syntax error at or near "LIMIT"
+-- 2.0.1: ERROR Parser Error: syntax error at or near "LIMIT"
+====================================================================================================
+## agg Median
+Test(a? Median= x) distinct :- x in [3, 1, 2, 2];
+-- SQL: SELECT
+     APPROX_QUANTILES(x_0.unnested_pod, 2)[OFFSET(1)] AS a
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+-- 1.5.2: ERROR Parser Error: syntax error at or near "OFFSET"
+-- 2.0.1: ERROR Parser Error: syntax error at or near "OFFSET"
+====================================================================================================
+## agg ArgMin ArgMax
+Test(a? ArgMin= x -> y, b? ArgMax= x -> y) distinct :- x in ["p", "q", "r"], y == Length(x) + (if x == "q" then 5 else 0);
+-- SQL: SELECT
+     argmin(x_6.unnested_pod, ((LENGTH(x_6.unnested_pod)) + (CASE WHEN (x_6.unnested_pod = E'q') THEN 5 ELSE 0 END))) AS a,
+     argmax(x_6.unnested_pod, ((LENGTH(x_6.unnested_pod)) + (CASE WHEN (x_6.unnested_pod = E'q') THEN 5 ELSE 0 END))) AS b
+   FROM
+     (select unnest([E'p', E'q', E'r']::text[]) as unnested_pod) as x_6
+-- 1.5.2: ok [["p", "q"]] ['VARCHAR', 'VARCHAR']
+-- 2.0.1: ok [["p", "q"]] ['VARCHAR', 'VARCHAR']
+====================================================================================================
+## agg ArgMin tie
+Test(a? ArgMin= x -> 1) distinct :- x in ["p", "q", "r"];
+-- SQL: SELECT
+     argmin(x_3.unnested_pod, 1) AS a
+   FROM
+     (select unnest([E'p', E'q', E'r']::text[]) as unnested_pod) as x_3
+-- 1.5.2: ok [["p"]] ['VARCHAR']
+-- 2.0.1: ok [["p"]] ['VARCHAR']
+====================================================================================================
+## agg ArgMaxK ArgMinK
+Test(a? ArgMaxK= (x -> x), b? ArgMinK= (x -> x)) distinct :- x in [3, 1, 2]; # no limit arg
+-- COMPILE ERROR RuleCompileException: While compiling predicate Test there was found no way to assign variables: l in rule for ArgMaxK, l in rule for ArgMinK.
+====================================================================================================
+## agg ArgMaxK(k)
+Test(a: ArgMaxK{x -> x :- x in [3, 1, 2, 2]}) ;
+-- COMPILE ERROR RuleCompileException: While compiling predicate Combine there was found no way to assign variables: l in rule for ArgMaxK.
+====================================================================================================
+## ArgMaxK with limit
+Top(x) = ArgMaxK(x -> x, 2);
+Test(a? Top= x) distinct :- x in [3, 1, 2];
+-- SQL: SELECT
+     (array_agg(x_2.unnested_pod order by x_2.unnested_pod desc))[1:2] AS a
+   FROM
+     (select unnest([3, 1, 2]::double[]) as unnested_pod) as x_2
+-- 1.5.2: ok [[[3.0, 2.0]]] ['DOUBLE[]']
+-- 2.0.1: ok [[[3.0, 2.0]]] ['DOUBLE[]']
+====================================================================================================
+## agg Array
+Test(a? Array= x -> ToString(x)) distinct :- x in [3, 1, 2];
+-- SQL: SELECT
+     ARRAY_AGG(CAST(x_3.unnested_pod AS TEXT) order by x_3.unnested_pod) AS a
+   FROM
+     (select unnest([3, 1, 2]::double[]) as unnested_pod) as x_3
+-- 1.5.2: ok [[["1.0", "2.0", "3.0"]]] ['VARCHAR[]']
+-- 2.0.1: ok [[["1.0", "2.0", "3.0"]]] ['VARCHAR[]']
+====================================================================================================
+## agg ++= strings
+Test(a? ++= x) distinct :- x in ["a", "b"];
+-- SQL: SELECT
+     LIST_REDUCE(LIST(x_0.unnested_pod), (a, b) -> a || b) AS a
+   FROM
+     (select unnest([E'a', E'b']::text[]) as unnested_pod) as x_0
+-- 1.5.2: ok [["ab"]] ['VARCHAR']
+-- 2.0.1: ERROR Binder Error: Deprecated lambda arrow (->) detected. Please transition to the new lambda syntax, i.e.., lambda x, i: x + i, before DuckDB's next release.
+====================================================================================================
+## agg ++= lists
+Test(a? ++= l) distinct :- l in [{v: [1]}, {v: [2, 3]}].v;
+-- COMPILE ERROR TypeErrorCaughtException: Type analysis:
+Test(a? ++= l) distinct :- l in [{v: [1]}, {v: [2, 3]}].v
+
+[ Error ] Expression [{v: [1]}, {v: [2, 3]}] is implied to be {v: [Singular]} and simultaneously [{v: [Num]}], which is impossible.
+====================================================================================================
+## agg StringAgg
+Test(a? StringAgg= x) distinct :- x in ["a", "b"];
+-- SQL: SELECT
+     GROUP_CONCAT(x_0.unnested_pod) AS a
+   FROM
+     (select unnest([E'a', E'b']::text[]) as unnested_pod) as x_0
+-- 1.5.2: ok [["a,b"]] ['VARCHAR']
+-- 2.0.1: ok [["a,b"]] ['VARCHAR']
+====================================================================================================
+## agg MergeList
+Test(a? MergeList= r.v) distinct :- r in [{v: [1]}, {v: [2, 3]}];
+-- SQL: SELECT
+     flatten(array_agg(x_2.unnested_pod.v)) AS a
+   FROM
+     (select unnest([{v: [1]::double[]}, {v: [2, 3]::double[]}]::logicarecord472626736[]) as unnested_pod) as x_2
+-- 1.5.2: ok [[[1.0, 2.0, 3.0]]] ['DOUBLE[]']
+-- 2.0.1: ok [[[1.0, 2.0, 3.0]]] ['DOUBLE[]']
+====================================================================================================
+## agg LogicalOr
+Test(a? LogicalOr= (x > 2), b? LogicalAnd= (x > 2)) distinct :- x in [3, 1, 2, 2];
+-- SQL: SELECT
+     LOGICAL_OR((x_0.unnested_pod > 2)) AS a,
+     LOGICAL_AND((x_0.unnested_pod > 2)) AS b
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+-- 1.5.2: ERROR Catalog Error: Scalar Function with name logical_or does not exist!
+-- 2.0.1: ERROR Catalog Error: Scalar Function with name logical_or does not exist!
+====================================================================================================
+## agg Countif
+Test(a? Countif= (x > 1)) distinct :- x in [3, 1, 2, 2];
+-- SQL: SELECT
+     COUNTIF((x_0.unnested_pod > 1)) AS a
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+-- 1.5.2: ok [[3]] ['HUGEINT']
+-- 2.0.1: ok [["3"]] ['HUGEINT']
+====================================================================================================
+## agg ApproxCountDistinct
+Test(a? ApproxCountDistinct= x) distinct :- x in [3, 1, 2, 2];
+-- SQL: SELECT
+     APPROX_COUNT_DISTINCT(x_0.unnested_pod) AS a
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+-- 1.5.2: ok [[3]] ['BIGINT']
+-- 2.0.1: ok [[3]] ['BIGINT']
+====================================================================================================
+## agg with key
+Test(k: x % 2, a? += x, l? List= x) distinct :- x in [3, 1, 2, 2];
+-- SQL: SELECT
+     ((x_0.unnested_pod) % (2)) AS k,
+     SUM(x_0.unnested_pod) AS a,
+     ARRAY_AGG(x_0.unnested_pod) AS l
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+   GROUP BY ((x_0.unnested_pod) % (2))
+-- 1.5.2: ok [[1.0, 4.0, [3.0, 1.0]], [0.0, 4.0, [2.0, 2.0]]] ['DOUBLE', 'DOUBLE', 'DOUBLE[]']
+-- 2.0.1: ok [[0.0, 4.0, [2.0, 2.0]], [1.0, 4.0, [3.0, 1.0]]] ['DOUBLE', 'DOUBLE', 'DOUBLE[]']
+====================================================================================================
+## agg over nothing
+Test(a? += x, b? List= x, c? Count= x) distinct :- x in [3, 1, 2, 2], x > 9;
+-- SQL: SELECT
+     SUM(x_0.unnested_pod) AS a,
+     ARRAY_AGG(x_0.unnested_pod) AS b,
+     COUNT(DISTINCT x_0.unnested_pod) AS c
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+   WHERE
+     (x_0.unnested_pod > 9)
+-- 1.5.2: ok [[null, null, 0]] ['DOUBLE', 'DOUBLE[]', 'BIGINT']
+-- 2.0.1: ok [[null, null, 0]] ['DOUBLE', 'DOUBLE[]', 'BIGINT']
+====================================================================================================
+## agg literal key
+Test(k: 1, s: "s", a? += x) distinct :- x in [3, 1, 2, 2];
+-- SQL: SELECT
+     1 AS k,
+     E's' AS s,
+     SUM(x_0.unnested_pod) AS a
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_0
+   GROUP BY 1 + 0, (E's' || '')
+-- 1.5.2: ok [[1, "s", 8.0]] ['INTEGER', 'VARCHAR', 'DOUBLE']
+-- 2.0.1: ok [[1, "s", 8.0]] ['INTEGER', 'VARCHAR', 'DOUBLE']
+====================================================================================================
+## combine Sum
+Test(a: Sum{x :- x in [3, 1, 2, 2]});
+-- SQL: SELECT
+     (SELECT
+     SUM((CASE WHEN x_3.unnested_pod = 0 THEN x_2.unnested_pod ELSE NULL END)) AS logica_value
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_2, (select unnest([0]::double[]) as unnested_pod) as x_3) AS a
+-- 1.5.2: ok [[8.0]] ['DOUBLE']
+-- 2.0.1: ok [[8.0]] ['DOUBLE']
+====================================================================================================
+## combine +=
+Test(a) :- a += (x :- x in [3, 1, 2, 2]);
+-- SQL: SELECT
+     (SELECT
+     SUM((CASE WHEN x_4.unnested_pod = 0 THEN x_3.unnested_pod ELSE NULL END)) AS logica_value
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_3, (select unnest([0]::double[]) as unnested_pod) as x_4) AS col0
+-- 1.5.2: ok [[8.0]] ['DOUBLE']
+-- 2.0.1: ok [[8.0]] ['DOUBLE']
+====================================================================================================
+## combine List
+Test(a: List{x :- x in [3, 1, 2, 2]});
+-- SQL: SELECT
+     (SELECT
+     ARRAY_AGG((CASE WHEN x_3.unnested_pod = 0 THEN x_2.unnested_pod ELSE NULL END)) AS logica_value
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_2, (select unnest([0]::double[]) as unnested_pod) as x_3) AS a
+-- 1.5.2: ok [[[3.0, 1.0, 2.0, 2.0]]] ['DOUBLE[]']
+-- 2.0.1: ok [[[3.0, 1.0, 2.0, 2.0]]] ['DOUBLE[]']
+====================================================================================================
+## combine over nothing
+Test(a: Sum{x :- x in [3, 1, 2, 2], x > 9}, b: List{x :- x in [3, 1, 2, 2], x > 9}, c: Count{x :- x in [3, 1, 2, 2], x > 9});
+-- SQL: SELECT
+     (SELECT
+     SUM((CASE WHEN x_5.unnested_pod = 0 THEN x_4.unnested_pod ELSE NULL END)) AS logica_value
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_4, (select unnest([0]::double[]) as unnested_pod) as x_5
+   WHERE
+     (x_4.unnested_pod > 9)) AS a,
+     (SELECT
+     ARRAY_AGG((CASE WHEN x_8.unnested_pod = 0 THEN x_7.unnested_pod ELSE NULL END)) AS logica_value
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_7, (select unnest([0]::double[]) as unnested_pod) as x_8
+   WHERE
+     (x_7.unnested_pod > 9)) AS b,
+     (SELECT
+     COUNT(DISTINCT (CASE WHEN x_11.unnested_pod = 0 THEN x_10.unnested_pod ELSE NULL END)) AS logica_value
+   FROM
+     (select unnest([3, 1, 2, 2]::double[]) as unnested_pod) as x_10, (select unnest([0]::double[]) as unnested_pod) as x_11
+   WHERE
+     (x_10.unnested_pod > 9)) AS c
+-- 1.5.2: ok [[null, null, 0]] ['DOUBLE', 'DOUBLE[]', 'BIGINT']
+-- 2.0.1: ok [[null, null, 0]] ['DOUBLE', 'DOUBLE[]', 'BIGINT']
+====================================================================================================
+## combine correlated
+T(1); T(2); T(3);
+Test(x, s: Sum{y :- T(y), y <= x}) :- T(x);
+-- SQL: WITH t_1_T AS (SELECT * FROM (
+     
+       SELECT
+         1 AS col0
+      UNION ALL
+     
+       SELECT
+         2 AS col0
+      UNION ALL
+     
+       SELECT
+         3 AS col0
+     
+   ) AS UNUSED_TABLE_NAME  )
+   SELECT
+     T.col0 AS col0,
+     (SELECT
+     SUM((CASE WHEN x_5.unnested_pod = 0 THEN t_0_T.col0 ELSE NULL END)) AS logica_value
+   FROM
+     t_1_T AS t_0_T, (select unnest([0]::double[]) as unnested_pod) as x_5
+   WHERE
+     (t_0_T.col0 <= T.col0)) AS s
+   FROM
+     t_1_T AS T
+-- 1.5.2: ok [[1, 1], [3, 6], [2, 3]] ['INTEGER', 'HUGEINT']
+-- 2.0.1: ok [[1, "1"], [2, "3"], [3, "6"]] ['INTEGER', 'HUGEINT']
+====================================================================================================
+## negation
+T(1); T(2); U(2);
+Test(x) :- T(x), ~U(x);
+-- SQL: WITH t_0_T AS (SELECT * FROM (
+     
+       SELECT
+         1 AS col0
+      UNION ALL
+     
+       SELECT
+         2 AS col0
+     
+   ) AS UNUSED_TABLE_NAME  )
+   SELECT
+     T.col0 AS col0
+   FROM
+     t_0_T AS T
+   WHERE
+     ((SELECT
+       MIN((CASE WHEN x_4.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+     FROM
+       (select unnest([0]::double[]) as unnested_pod) as x_4
+     WHERE
+       (T.col0 = 2)) IS NULL)
+-- 1.5.2: ok [[1]] ['INTEGER']
+-- 2.0.1: ok [[1]] ['INTEGER']
+====================================================================================================
+## negation of null row
+T(1); T(null); U(null);
+Test(x) :- T(x), ~U(x);
+-- SQL: WITH t_0_T AS (SELECT * FROM (
+     
+       SELECT
+         1 AS col0
+      UNION ALL
+     
+       SELECT
+         null AS col0
+     
+   ) AS UNUSED_TABLE_NAME  )
+   SELECT
+     T.col0 AS col0
+   FROM
+     t_0_T AS T
+   WHERE
+     ((SELECT
+       MIN((CASE WHEN x_4.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+     FROM
+       (select unnest([0]::double[]) as unnested_pod) as x_4
+     WHERE
+       (T.col0 = null)) IS NULL)
+-- 1.5.2: ok [[1], [null]] ['INTEGER']
+-- 2.0.1: ok [[1], [null]] ['INTEGER']
+====================================================================================================
+## analytic
+T(1, "a"); T(2, "a"); T(3, "b");
+Test(x, g, c? Aggr= CumulativeSum(x, [g], [x])) distinct :- T(x, g);
+-- SQL: WITH t_0_T AS (SELECT * FROM (
+     
+       SELECT
+         1 AS col0,
+         E'a' AS col1
+      UNION ALL
+     
+       SELECT
+         2 AS col0,
+         E'a' AS col1
+      UNION ALL
+     
+       SELECT
+         3 AS col0,
+         E'b' AS col1
+     
+   ) AS UNUSED_TABLE_NAME  )
+   SELECT
+     T.col0 AS col0,
+     T.col1 AS col1,
+     SUM(T.col0) OVER (PARTITION BY T.col1 ORDER BY T.col0 ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS c
+   FROM
+     t_0_T AS T
+   GROUP BY T.col0, T.col1
+-- 1.5.2: ok [[3, "b", 3], [1, "a", 1], [2, "a", 3]] ['INTEGER', 'VARCHAR', 'HUGEINT']
+-- 2.0.1: ok [[1, "a", "1"], [2, "a", "3"], [3, "b", "3"]] ['INTEGER', 'VARCHAR', 'HUGEINT']
+====================================================================================================
+## @CompileAsUdf
+@CompileAsUdf(F);
+F(x:) = x * 2 + 1;
+Test(a: F(x: 3));
+-- UDF: CREATE TEMP FUNCTION F(x ANY TYPE) AS (((((x) * (2))) + (1)));
+-- SQL: CREATE TEMP FUNCTION F(x ANY TYPE) AS (((((x) * (2))) + (1)));SELECT
+     F(3) AS a
+-- 1.5.2: ERROR Parser Error: syntax error at or near "ANY"
+-- 2.0.1: ERROR Parser Error: syntax error at or near "CREATE"
+====================================================================================================
+## user function
+F(x) = x * 2 + 1;
+Test(a: F(F(3)));
+-- SQL: SELECT
+     ((((((((3) * (2))) + (1))) * (2))) + (1)) AS a
+-- 1.5.2: ok [[15]] ['INTEGER']
+-- 2.0.1: ok [[15]] ['INTEGER']
+====================================================================================================
+## UniqueNumber
+Test(a: UniqueNumber() > 0);
+-- SQL: SELECT
+     (nextval('eternal_logical_sequence') > 0) AS a
+-- 1.5.2: ok [[true]] ['BOOLEAN']
+-- 2.0.1: ok [[true]] ['BOOLEAN']
+====================================================================================================
+SUMMARY
++ - *                            ok             ok     
+/                                ok             ok     
+%                                ok             ok     
+% by zero                        ok             ERROR  VERSIONS DIFFER: 1.5.2 ok / 2.0.1 ERROR: Invalid Input Error: Division by zero in expression (7 % 0). Use TRY(...) to return NULL for this expression,
+^                                ok             ok     
+++ strings                       ok             ok     
+++ lists                         ok             ok     
+comparisons                      ok             ok     
+&& || !                          ok             ok     
+unary minus                      compile error         Could not parse expression of a value.
+in expression                    ok             ok     
+is null                          ok             ok     
+if                               ok             ok     
+if of records                    ok             ok     
+record field                     ok             ok     
+record literal field             ok             ok     
+element                          ok             ok     
+-> arrow                         ok             ok     
+ToString                         ok             ok     
+ToInt64                          ok             ok     
+ToUInt64                         ok             ok     
+ToFloat64                        ok             ok     
+Cast                             ok             ok     
+Cast to record                   ok             ok     
+Format                           ok             ok     
+Format %s number                 ERROR          ERROR  Invalid Input Error: Invalid type specifier "s" for formatting a value of type float
+Least Greatest                   ok             ok     
+Log Exp Sqrt                     ok             ok     
+Log(0)                           ERROR          ok     VERSIONS DIFFER: 1.5.2 ERROR / 2.0.1 ok: Out of Range Error: cannot take logarithm of zero
+trig                             ERROR          ERROR  Catalog Error: Scalar Function with name div does not exist!
+Rand                             ok             ok     
+Coalesce If Nullif               ok             ok     
+Like                             ok             ok     
+strings                          ERROR          ERROR  Binder Error: No function matches the given name and argument types 'array_concat(STRING_LITERAL, STRING_LITERAL)'. You might need to add explicit typ
+Split Join                       ok             ok     
+regexp                           ERROR          ERROR  Catalog Error: Scalar Function with name regexp_contains does not exist!
+Chr Ord                          ok             ok     
+Md5 hashes                       ERROR          ERROR  Catalog Error: Scalar Function with name farm_fingerprint does not exist!
+ToJsonString                     ERROR          ERROR  Catalog Error: Scalar Function with name to_json_string does not exist!
+RecordAsJson                     ok             ok     ROWS DIFFER BETWEEN VERSIONS (differs)
+JsonExtract                      ERROR          ERROR  Catalog Error: Scalar Function with name json_extract_scalar does not exist!
+Error                            ERROR          ERROR  Invalid Input Error: boom
+SqlExpr                          ok             ok     
+SqlExpr struct braces            ok             ok     
+FlagValue                        ERROR          ERROR  Parser Error: syntax error at or near "1"
+PrintToConsole                   ERROR          ERROR  Catalog Error: Scalar Function with name printtoconsole does not exist!
+TypeRepr via predicate literal   ok             ok     
+Size Range RangeOf               compile error         [ Error ] Expression "abc" is implied to be Str and simultaneously [Singular], which is impossible.
+RangeOf                          ERROR          ERROR  Catalog Error: Scalar Function with name generate_array does not exist!
+Sort                             ERROR          ERROR  Catalog Error: Scalar Function with name sortlist does not exist!
+Unique                           ok             ok     ROWS DIFFER BETWEEN VERSIONS (compare error float() argument must be a string or a real number, not 'dict')
+Concat lists                     ok             ok     
+ArrayLength ArrayToString        ok             ok     
+Range float                      ERROR          ERROR  Binder Error: No function matches the given name and argument types 'range(DECIMAL(2,1))'. You might need to add explicit type casts.
+Element of Range                 compile error         Could not parse expression of a value.
+unnest in body                   ERROR          ERROR  Binder Error: No function matches the given name and argument types 'range(DOUBLE)'. You might need to add explicit type casts.
+nested unnest of records         ok             ok     
+empty list                       ok             ok     
+ReadFile                         ok             ok     
+CurrentTimestamp                 ok             ok     
+ToTime Epoch                     ok             ok     
+TimeAdd                          ok             ok     
+DateAddDay                       ERROR          ERROR  Parser Error: Wrong number of arguments provided to DATE function
+DateDiffDay                      ERROR          ERROR  Catalog Error: Scalar Function with name julianday does not exist!
+TimestampAddDays                 ERROR          ERROR  Catalog Error: Scalar Function with name timestamp_add does not exist!
+ParseTimestamp FormatTimestamp   ERROR          ERROR  Catalog Error: Scalar Function with name parse_timestamp does not exist!
+DateTrunc Date                   ERROR          ERROR  Binder Error: No function matches the given name and argument types 'date_trunc(TIMESTAMP, STRING_LITERAL)'. You might need to add explicit type casts
+agg +=                           ok             ok     
+agg Sum Avg                      ok             ok     
+agg Count                        ok             ok     
+agg Max Min                      ok             ok     
+agg List                         ok             ok     
+agg Set                          ok             ok     
+agg 1=                           ok             ok     
+agg AnyValue                     ok             ok     
+agg SomeValue                    ERROR          ERROR  Parser Error: syntax error at or near "LIMIT"
+agg Median                       ERROR          ERROR  Parser Error: syntax error at or near "OFFSET"
+agg ArgMin ArgMax                ok             ok     
+agg ArgMin tie                   ok             ok     
+agg ArgMaxK ArgMinK              compile error         While compiling predicate Test there was found no way to assign variables: l in rule for ArgMaxK, l in rule fo
+agg ArgMaxK(k)                   compile error         While compiling predicate Combine there was found no way to assign variables: l in rule for ArgMaxK.
+ArgMaxK with limit               ok             ok     
+agg Array                        ok             ok     
+agg ++= strings                  ok             ERROR  VERSIONS DIFFER: 1.5.2 ok / 2.0.1 ERROR: Binder Error: Deprecated lambda arrow (->) detected. Please transition to the new lambda syntax, i.e.., lambd
+agg ++= lists                    compile error         [ Error ] Expression [{v: [1]}, {v: [2, 3]}] is implied to be {v: [Singular]} and simultaneously [{v: [Num]}],
+agg StringAgg                    ok             ok     
+agg MergeList                    ok             ok     
+agg LogicalOr                    ERROR          ERROR  Catalog Error: Scalar Function with name logical_or does not exist!
+agg Countif                      ok             ok     
+agg ApproxCountDistinct          ok             ok     
+agg with key                     ok             ok     ROWS DIFFER BETWEEN VERSIONS (order)
+agg over nothing                 ok             ok     
+agg literal key                  ok             ok     
+combine Sum                      ok             ok     
+combine +=                       ok             ok     
+combine List                     ok             ok     
+combine over nothing             ok             ok     
+combine correlated               ok             ok     ROWS DIFFER BETWEEN VERSIONS (order)
+negation                         ok             ok     
+negation of null row             ok             ok     
+analytic                         ok             ok     ROWS DIFFER BETWEEN VERSIONS (order)
+@CompileAsUdf                    ERROR          ERROR  Parser Error: syntax error at or near "ANY"
+user function                    ok             ok     
+UniqueNumber                     ok             ok     

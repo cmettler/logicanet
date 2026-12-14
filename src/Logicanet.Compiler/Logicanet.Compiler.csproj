@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Rungs 2-6 of the representation ladder (docs/analysis/synthesis.md §3): the core program, the program model,
-       types, conjunctive queries and the relational algebra. One namespace per rung. -->
+  <!-- Rungs 2-7 of the representation ladder (docs/analysis/synthesis.md §3): the core program, the program model,
+       types, conjunctive queries, the relational algebra, DuckDB SQL and the execution plan. One namespace per rung. -->
   <PropertyGroup>
-    <Description>Logica compiler for Logicanet: from the syntax tree to relational algebra.</Description>
+    <Description>Logica compiler for Logicanet: from the syntax tree to DuckDB SQL and an execution plan.</Description>
   </PropertyGroup>
 
   <ItemGroup>

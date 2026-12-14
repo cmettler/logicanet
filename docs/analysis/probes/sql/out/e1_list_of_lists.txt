@@ -1,0 +1,4 @@
+COMPILE ERROR TypeErrorCaughtException: Type analysis:
+Test(ll: [[1], [2, 3]])
+
+[ Error ] Expression [2, 3] belongs to a list, but is implied to be [Num]. Logica has to follow existing DB practice (Posgres, BigQuery) and disallow lists to be elements of lists. This includes ArgMaxK and ArgMinK aggregations, as they build lists. Kindly wrap your inner list into a single field record.

@@ -1,0 +1,51 @@
+python client duckdb 1.5.2 | cli v2.0.1
+-- keyword field names in a struct literal
+   select {from: 1, to: 2} as r
+   both: ERROR Parser Error: syntax error at or near "from"
+-- keyword field access
+   select ({"from": 1}).from as a, ({"from": 1})."from" as b
+   both: [[1, 1]] ['INTEGER', 'INTEGER']
+-- keyword field names in a struct type
+   select {"from": 1, "to": 2}::STRUCT("from" DOUBLE, "to" DOUBLE) as r
+   both: [[[["from", ["f", 1.0]], ["to", ["f", 2.0]]]]] ['STRUCT("from" DOUBLE, "to" DOUBLE)']
+-- struct type with unquoted keyword
+   select {"from": 1}::STRUCT(from DOUBLE) as r
+   both: ERROR Parser Error: syntax error at or near "from"
+-- positional field names
+   select {col0: 5, logica_value: 1} as r, ({col0: 5}).col0 as f
+   both: [[[["col0", 5], ["logica_value", 1]], 5]] ['STRUCT(col0 INTEGER, logica_value INTEGER)', 'INTEGER']
+-- star of a struct
+   select {col0: 5, b: 1}.*
+   both: ERROR Parser Error: syntax error at or near "*"
+-- star of a table alias and row value
+   select t.*, t as whole from (select 1 as a, 'x' as b) as t
+   both: [[1, "x", [["a", 1], ["b", "x"]]]] ['INTEGER', 'VARCHAR', 'STRUCT(a INTEGER, b VARCHAR)']
+-- !tables for bag comparison
+   create or replace temp table b1 as select * from (values (1, 'a', [1.0]), (1, 'a', [1.0]), (null, 'b', null)) v(x, y, z); create or replace temp table b2 as select * from (values (null, 'b', null), (1, 'a', [1.0]), (1, 'a', [1.0])) v(x, y, z); create or replac
+   both: ok
+-- bag equality by except all: equal bags
+   select not exists ((select * from b1 except all select * from b2) union all (select * from b2 except all select * from b1)) as equal
+   both: [[true]] ['BOOLEAN']
+-- bag equality by except all: one duplicate less
+   select not exists ((select * from b1 except all select * from b3) union all (select * from b3 except all select * from b1)) as equal
+   both: [[false]] ['BOOLEAN']
+-- bag equality by except all: empty and empty
+   select not exists ((select * from e1 except all select * from e2) union all (select * from e2 except all select * from e1)) as equal
+   both: [[true]] ['BOOLEAN']
+-- the reference's comparison: sorted lists of rows
+   select (select array_agg(b1 order by b1) from b1) = (select array_agg(b2 order by b2) from b2) as equal_lists, (select array_agg(e1 order by e1) from e1) = (select array_agg(e2 order by e2) from e2) as empty_lists, (select array_agg(b1 order by b1) from b1) = 
+   both: [[true, null, false]] ['BOOLEAN', 'BOOLEAN', 'BOOLEAN']
+-- the reference's comparison with a NULL column
+   select (select array_agg(b1 order by b1) from b1 where x is null) = (select array_agg(b2 order by b2) from b2 where x is null) as null_rows
+   both: [[true]] ['BOOLEAN']
+-- !a macro instead of CREATE TEMP FUNCTION
+   create or replace temp macro F(x) as (((((x) * (2))) + (1)))
+   both: ok
+-- macro call
+   select F(3) as a, F(1.5) as b, F(x := 2) as c
+   both: [[7, ["d", "4"], 5]] ['INTEGER', 'DECIMAL(13,1)', 'INTEGER']
+-- modulo by zero under the old setting   <<< DIFF
+   select 7 % 0 as a
+   1.5.2: [[null]] ['INTEGER']
+   2.0.1: ERROR Invalid Input Error: Division by zero in expression (7 % 0). Use TRY(...) to return NULL for this expression, or SET error_on_division_by_zero=false to return NULL for all divisions by zero.
+DIFFS: 1

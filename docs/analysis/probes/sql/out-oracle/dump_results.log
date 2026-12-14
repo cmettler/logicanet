@@ -1,0 +1,368 @@
+Could not import IPython in Concertina.
+corpus  type_error    parse/integration_tests/analytic_test.l:Test                           Type analysis: DataSum(n, x, y) Aggr= CumulativeSum(y, [n], [n, x]) :-   Data(n, x, y)  [
+corpus  ok            parse/integration_tests/arg_min_max_test.l:Test                same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/array_test.l:Test                      same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/bq_plusplus_test.l:Test                same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/bulk_functions.l:Test                  same   model=same cli=same inline=same
+corpus  needs_clingo  parse/integration_tests/clingo_basic_test.l:Test
+corpus  needs_clingo  parse/integration_tests/clingo_models_limit_test.l:Test
+corpus  needs_clingo  parse/integration_tests/clingo_pipeline_test.l:Test
+corpus  needs_clingo  parse/integration_tests/clingo_recursive_test.l:Test
+corpus  needs_clingo  parse/integration_tests/clingo_sum_test.l:Test
+corpus  needs_clingo  parse/integration_tests/clingo_timeout_test.l:Test
+corpus  ok            parse/integration_tests/closure_test.l:Test                    same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/dialects/clickhouse/purchase_test.l:Test same   model=same cli=same inline=same
+corpus  run_error     parse/integration_tests/dialects/clickhouse/shipping_funfacts_test.l:Test         ParserException: Parser Error: syntax error at or near "from"  LINE 21: ...67007 cascade;
+corpus  ok            parse/integration_tests/dialects/presto/arg_min_max_test.l:Test same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/dialects/presto/basics_test.l:Test     same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/dialects/presto/grounding_test.l:Test  same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/dialects/presto/joins_test.l:Test      same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/dialects/presto/reachability_test.l:Test same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/dialects/trino/arg_min_max_test.l:Test same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/dialects/trino/basics_test.l:Test      same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/dialects/trino/grounding_test.l:Test   same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/dialects/trino/joins_test.l:Test       same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/dialects/trino/reachability_test.l:Test same   model=same cli=same inline=same
+corpus  run_error     parse/integration_tests/dialects/trino/trino_reachability_test.l:Test         CatalogException: Catalog Error: Schema with name logica does not exist!
+corpus  needs_clingo  parse/integration_tests/duckdb_clingo.l:Test
+corpus  needs_clingo  parse/integration_tests/duckdb_clingo_blinking_test.l:Test
+corpus  ok            parse/integration_tests/duckdb_diamond_abc_test.l:Test         same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l:Test same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/duckdb_diamond_fixpoint_test.l:Test    same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/duckdb_diamond_stop_order_test.l:Test  same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/duckdb_diamond_tc_test.l:Test          same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/duckdb_is_default.l:Test               same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/duckdb_iteration_closure_test.l:Test   same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/duckdb_json_test.l:Test                same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/duckdb_negation_test.l:Test            same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/duckdb_plusplus_agg_test.l:Test        same   model=same cli=ERROR inline=ERROR
+corpus  ok            parse/integration_tests/duckdb_smoothed_winmove_test.l:Test    same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/duckdb_stop_test.l:Test                same   model=same cli=same inline=same
+corpus  run_error     parse/integration_tests/duckdb_timeline_test.l:Test                    IOException: IO Error: Extension "timeline.duckdb_extension" not found.  Candidate extensi
+corpus  run_error     parse/integration_tests/duckdb_tkp_test.l:Test                         IOException: IO Error: Extension "tkp.duckdb_extension" not found.  Candidate extensions:
+corpus  ok            parse/integration_tests/equals_true_test.l:Test                same   model=same cli=same inline=same
+corpus  needs_clingo  parse/integration_tests/extract_clingo_test.l:Test
+corpus  run_error     parse/integration_tests/factorial_test.l:Test                          CatalogException: Catalog Error: Scalar Function with name generate_array does not exist!
+corpus  ok            parse/integration_tests/functor_arg_update_test.l:Test         same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/functor_chain_test.l:Test              same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/ground_psql_test.l:Test                same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/ground_test.l:Test                     same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/import_tests/functor_test.l:Test       same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/in_expr_test.l:Test                    same   model=same cli=same inline=same
+corpus  needs_clingo  parse/integration_tests/manual_coloring_first_test.l:Test
+corpus  needs_clingo  parse/integration_tests/manual_coloring_second_test.l:Test
+corpus  needs_clingo  parse/integration_tests/manual_salesman.l:Test
+corpus  run_error     parse/integration_tests/nested_combines_test.l:Test                    CatalogException: Catalog Error: Scalar Function with name sortlist does not exist! Did yo
+corpus  python_plan   parse/integration_tests/neural/neural_animal_fights.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_basic.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_bellman.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_const_keys.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_coordinate_use.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_counter.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_d.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_flow.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_flow_pairs.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_functional_macro.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_functor_walk.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_game_of_life.l:Test
+corpus  ok            parse/integration_tests/neural/neural_hash_functions.l:Test    same   model=same cli=same inline=same
+corpus  python_plan   parse/integration_tests/neural/neural_heat.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_mlp.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_pagerank.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_static_hoist.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_stop.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_target_linear.l:Test
+corpus  python_plan   parse/integration_tests/neural/neural_xor.l:Test
+corpus  ok            parse/integration_tests/no_from_test.l:Test                    same   model=same cli=same inline=same
+corpus  type_error    parse/integration_tests/nontrivial_restof_test.l:Test                  Type analysis: Test(a: 2 * a, ..r) :- T(a:, b:, ..r)  [ Error ] Predicate T does not have
+corpus  ok            parse/integration_tests/operation_order_test.l:Test            same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/orderby_limit_test.l:Test              same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/propositional_implication_test.l:Test  same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_arg_min_max_k_test.l:Test         same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_arg_min_test.l:Test               order  model=same cli=order inline=same
+corpus  ok            parse/integration_tests/psql_argmax2_combine_test.l:Test       same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_argmin_list_test.l:Test           same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_bool_test.l:Test                  same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_combine2_test.l:Test              same   model=order cli=same inline=same
+corpus  ok            parse/integration_tests/psql_combine_test.l:Test               same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_explicit_typing_test.l:Test       same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_flow_test.l:Test                  same   model=same cli=same inline=same
+corpus  run_error     parse/integration_tests/psql_game_test.l:Test                          ConversionException: Conversion Error: Could not cast value 1 to DECIMAL(38,38) when casti
+corpus  ok            parse/integration_tests/psql_graph_coloring_test.l:Test        same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_pair_test.l:Test                  same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_plusplus_test.l:Test              same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_purchase2_test.l:Test             lists  model=lists cli=lists inline=lists
+corpus  ok            parse/integration_tests/psql_purchase3_test.l:Test             lists  model=lists cli=lists inline=lists
+corpus  ok            parse/integration_tests/psql_purchase_test.l:Test              same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_record_combine_test.l:Test        same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_recursion_test.l:Test             same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_simple_structs_test.l:Test        same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_single_arg_min.l:Test             same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_structs_ground_test.l:Test        same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/psql_test.l:Test                       differs model=differs cli=differs inline=differs
+corpus  compile_error parse/integration_tests/psql_udf_test.l:Test                           Semigroup not defined as a UDF for aggregation BareA.
+corpus  run_error     parse/integration_tests/psql_win_move_test.l:Test                      ParserException: Parser Error: syntax error at or near "0"  LINE 24:   {0: Move.col0}.*
+corpus  ok            parse/integration_tests/psqld_empty_list_type_test.l:Test      same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/reachability_test.l:Test               same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/rec_cycle_test.l:Test                  same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/rec_small_cycle_test.l:Test            same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/simple_functors_test.l:Test            same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/single_arg_min.l:Test                  same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/socratic/closure_test.l:Test           same   model=same cli=same inline=same
+corpus  python_plan   parse/integration_tests/socratic/duckdb_diamond_abc_test.l:Test
+corpus  python_plan   parse/integration_tests/socratic/duckdb_diamond_fixpoint_tc_test.l:Test
+corpus  python_plan   parse/integration_tests/socratic/duckdb_diamond_fixpoint_test.l:Test
+corpus  python_plan   parse/integration_tests/socratic/duckdb_diamond_stop_order_test.l:Test
+corpus  compile_error parse/integration_tests/socratic/duckdb_diamond_tc_test.l:Test         Socrates only supports distinct denoted rules. Predicate Stop is not distinct denoted.
+corpus  python_plan   parse/integration_tests/socratic/duckdb_iteration_closure_test.l:Test
+corpus  python_plan   parse/integration_tests/socratic/duckdb_smoothed_winmove_test.l:Test
+corpus  python_plan   parse/integration_tests/socratic/duckdb_stop_test.l:Test
+corpus  python_plan   parse/integration_tests/socratic/psql_flow_test.l:Test
+corpus  python_plan   parse/integration_tests/socratic/psql_game_test.l:Test
+corpus  python_plan   parse/integration_tests/socratic/psql_graph_coloring_test.l:Test
+corpus  python_plan   parse/integration_tests/socratic/psql_recursion_test.l:Test
+corpus  compile_error parse/integration_tests/socratic/rec_cycle_test.l:Test                 Socrates only supports distinct denoted rules. Predicate A is not distinct denoted.
+corpus  python_plan   parse/integration_tests/socratic/rec_small_cycle_test.l:Test
+corpus  python_plan   parse/integration_tests/socratic/sqlite_deep_recursion_test.l:Test
+corpus  python_plan   parse/integration_tests/socratic/sqlite_pagerank.l:Test
+corpus  python_plan   parse/integration_tests/socratic/sqlite_reachability.l:Test
+corpus  compile_error parse/integration_tests/socratic/sqlite_rec_depth.l:Test               Found no way to assign variables: a.
+corpus  python_plan   parse/integration_tests/socratic/sqlite_rec_functor.l:Test
+corpus  python_plan   parse/integration_tests/socratic/sqlite_recursion.l:Test
+corpus  python_plan   parse/integration_tests/socratic/sqlite_winmove_test.l:Test
+corpus  compile_error parse/integration_tests/socratic/ultra_short_cycle_test.l:Test         Socrates only supports distinct denoted rules. Predicate Q is not distinct denoted.
+corpus  run_error     parse/integration_tests/sql_expr_test.l:Test                           CatalogException: Catalog Error: Scalar Function with name datetime does not exist! Did yo
+corpus  run_error     parse/integration_tests/sql_string_table_test.l:Test                   BinderException: Binder Error: Referenced column "success" was not found because the FROM
+corpus  compile_error parse/integration_tests/sqlite_array_sub_test.l:Test                   Type is needed, but not determined for [     {         book_name: "The Hobbit",         au
+corpus  ok            parse/integration_tests/sqlite_array_test.l:Test               same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/sqlite_assignment_test.l:Test          same   model=same cli=same inline=same
+corpus  type_error    parse/integration_tests/sqlite_combine_test.l:Test                     Type analysis: Test("2", x, y) :- P2(x, y)  [ Error ] Variable y is implied to be Num and
+corpus  ok            parse/integration_tests/sqlite_composite_test.l:Test           same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/sqlite_deep_recursion_test.l:Test      same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/sqlite_element_test.l:Test             same   model=same cli=same inline=same
+corpus  run_error     parse/integration_tests/sqlite_file_test.l:Test                        CatalogException: Catalog Error: Table with name WriteFile does not exist! Did you mean "p
+corpus  ok            parse/integration_tests/sqlite_flat_recursion_test.l:Test      same   model=same cli=same inline=same
+corpus  compile_error parse/integration_tests/sqlite_funcs_test.l:Test                       Type is needed, but not determined for {'literal': {'the_list': {'element': [{'literal': {
+corpus  type_error    parse/integration_tests/sqlite_functor_over_constant_test.l:Test         Type analysis: Test("T3", a, b) :- T3(a:, b:)  [ Error ] Variable a is implied to be Str a
+corpus  ok            parse/integration_tests/sqlite_functors_test.l:Test            same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/sqlite_groupby_test.l:Test             order  model=order cli=order inline=order
+corpus  ok            parse/integration_tests/sqlite_in_expr_test.l:Test             same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/sqlite_is_test.l:Test                  same   model=same cli=same inline=same
+corpus  type_error    parse/integration_tests/sqlite_math_test.l:Test                        Type analysis: Test(Split("a,b,cd,ef", ","))  [ Error ] Expression Split("a,b,cd,ef", ",")
+corpus  ok            parse/integration_tests/sqlite_nil_test.l:Test                 same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/sqlite_pagerank.l:Test                 order  model=order cli=order inline=order
+corpus  ok            parse/integration_tests/sqlite_reachability.l:Test             order  model=order cli=order inline=order
+corpus  compile_error parse/integration_tests/sqlite_rec_depth.l:Test                        Either all rules of a predicate must be distinct denoted or none. Predicate Num violates i
+corpus  ok            parse/integration_tests/sqlite_rec_functor.l:Test              same   model=same cli=same inline=same
+corpus  compile_error parse/integration_tests/sqlite_record_assembler.l:Test                 Type is needed, but not determined for ["planet" -> "Earth", "species" -> "Humans"]. Pleas
+corpus  run_error     parse/integration_tests/sqlite_records_test.l:Test                     ParserException: Parser Error: syntax error at or near "0"  LINE 20:   {0: 5, logica_value
+corpus  ok            parse/integration_tests/sqlite_recursion.l:Test                same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/sqlite_shortest_path_test.l:Test       differs model=differs cli=differs inline=differs
+corpus  ok            parse/integration_tests/sqlite_subquery_test.l:Test            same   model=same cli=order inline=same
+corpus  ok            parse/integration_tests/sqlite_test.l:Test                     order  model=same cli=order inline=order
+corpus  compile_error parse/integration_tests/sqlite_unwrapping_test.l:Test                  Type is needed, but not determined for [{a: "va1", b: "vb1"}, {a: "va2", b: "vb2"}]. Pleas
+corpus  ok            parse/integration_tests/sqlite_winmove_test.l:Test             same   model=same cli=same inline=same
+corpus  needs_clingo  parse/integration_tests/strategic_test.l:Test
+corpus  ok            parse/integration_tests/string_screening_test.l:Test           same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/sub_if_test.l:Test                     same   model=same cli=same inline=same
+corpus  run_error     parse/integration_tests/udf_test.l:Test                                ParserException: Parser Error: syntax error at or near "ANY"  LINE 1: CREATE TEMP FUNCTION
+corpus  ok            parse/integration_tests/ultra_short_cycle_test.l:Test          same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/unary_test.l:Test                      same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/unification_priority_test.l:Test       same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/unnest_order_test.l:Test               same   model=same cli=same inline=same
+corpus  ok            parse/integration_tests/with_test.l:Test                       same   model=same cli=same inline=same
+corpus  run_error     parse/type_inference/research/integration_tests/typing_aggregation_test.l:Test         CatalogException: Catalog Error: Table with name T does not exist!
+corpus  ok            parse/type_inference/research/integration_tests/typing_combine2_test.l:Test same   model=same cli=same inline=same
+corpus  ok            parse/type_inference/research/integration_tests/typing_combines_test.l:Test same   model=same cli=same inline=same
+corpus  ok            parse/type_inference/research/integration_tests/typing_kitchensync_test.l:Test order  model=order cli=order inline=order
+corpus  run_error     parse/type_inference/research/integration_tests/typing_lists_test.l:Test         CatalogException: Catalog Error: Table with name T does not exist!
+corpus  ok            parse/type_inference/research/integration_tests/typing_nested_test.l:Test same   model=same cli=same inline=same
+<unknown>:1: SyntaxWarning: invalid escape sequence '\q'
+golden  python_plan   neural/neural_coordinate_use:Test
+golden  python_plan   neural/neural_basic:Test
+golden  python_plan   neural/neural_functional_macro:Test
+golden  python_plan   neural/neural_d:Test
+golden  python_plan   neural/neural_pagerank:Test
+golden  python_plan   neural/neural_flow:Test
+golden  python_plan   neural/neural_counter:Test
+golden  python_plan   neural/neural_static_hoist:Test
+golden  python_plan   neural/neural_const_keys:Test
+golden  python_plan   neural/neural_game_of_life:Test
+golden  ok            neural/neural_hash_functions:Test                              same   model=same cli=same inline=same
+golden  python_plan   neural/neural_target_linear:Test
+golden  python_plan   neural/neural_animal_fights:Test
+golden  python_plan   neural/neural_mlp:Test
+golden  python_plan   neural/neural_xor:Test
+golden  python_plan   neural/neural_heat:Test
+golden  python_plan   neural/neural_functor_walk:Test
+golden  python_plan   neural/neural_stop:Test
+golden  python_plan   neural/neural_flow_pairs:Test
+golden  python_plan   neural/neural_bellman:Test
+golden  other_engine  dialects/presto/basics_test:Test                                       presto
+golden  other_engine  dialects/presto/arg_min_max_test:Test                                  presto
+golden  other_engine  dialects/presto/joins_test:Test                                        presto
+golden  other_engine  dialects/trino/trino_reachability_test:Test                            trino
+golden  other_engine  dialects/trino/basics_test:Test                                        trino
+golden  other_engine  dialects/trino/arg_min_max_test:Test                                   trino
+golden  other_engine  dialects/trino/joins_test:Test                                         trino
+golden  other_engine  dialects/trino/joins_test:Test                                         trino
+golden  other_engine  dialects/clickhouse/shipping_funfacts_test:Test                        clickhouse
+golden  other_engine  dialects/clickhouse/purchase_test:Test                                 clickhouse
+golden  needs_clingo  duckdb_clingo_blinking_test:Test
+golden  needs_clingo  clingo_recursive_test:Test
+golden  needs_clingo  clingo_sum_test:Test
+golden  needs_clingo  duckdb_clingo:Test
+golden  needs_clingo  clingo_basic_test:Test
+golden  needs_clingo  manual_coloring_first_test:Test
+golden  needs_clingo  manual_coloring_second_test:Test
+golden  needs_clingo  manual_salesman:Test
+golden  needs_clingo  extract_clingo_test:Test
+golden  needs_clingo  clingo_pipeline_test:Test
+golden  run_error     duckdb_timeline_test:Test                                              IOException: IO Error: Extension "timeline.duckdb_extension" not found.  Candidate extensi
+golden  run_error     duckdb_tkp_test:Test                                                   IOException: IO Error: Extension "tkp.duckdb_extension" not found.  Candidate extensions:
+golden  python_plan   duckdb_tkp_learn_test:Report
+golden  python_plan   duckdb_tkp_grid_test:Report
+golden  python_plan   duckdb_tkp_grid_edges_test:Edges
+golden  python_plan   duckdb_tkp_hop_test:Report
+golden  python_plan   duckdb_tkp_grid_jax_test:Report
+golden  run_error     duckdb_tkp_parity_test:Report                                          IOException: IO Error: Extension "tkp.duckdb_extension" not found.  Candidate extensions:
+golden  python_plan   duckdb_tkp_parity_neural_test:Report
+golden  ok            duckdb_plusplus_agg_test:Test                                  same   model=same cli=ERROR inline=ERROR
+golden  ok            duckdb_json_test:Test                                          same   model=same cli=same inline=same
+golden  ok            orderby_limit_test:Test                                        same   model=same cli=same inline=same
+golden  needs_clingo  strategic_test:Test
+golden  ok            string_screening_test:Test                                     same   model=same cli=same inline=same
+golden  ok            propositional_implication_test:Test                            same   model=same cli=same inline=same
+golden  ok            duckdb_negation_test:Test                                      same   model=same cli=same inline=same
+golden  ok            duckdb_is_default:Test                                         same   model=same cli=same inline=same
+golden  other_engine  bq_plusplus_test:Test                                                  bigquery
+golden  other_engine  sqlite_functors_test:Test                                              sqlite
+golden  other_engine  import_root_test:Test                                                  sqlite
+golden  other_engine  import_roots_test:Test                                                 sqlite
+golden  other_engine  unification_priority_test:Test                                         sqlite
+golden  other_engine  functor_arg_update_test:Test                                           sqlite
+golden  other_engine  ultra_short_cycle_test:Test                                            sqlite
+golden  other_engine  rec_small_cycle_test:Test                                              sqlite
+golden  other_engine  rec_cycle_test:Test                                                    sqlite
+golden  other_engine  psqld_empty_list_type_test:Test                                        psql
+golden  ok            duck_psqld_empty_list_type_test:Test                           same   model=same cli=same inline=same
+golden  other_engine  sqlite_deep_recursion_test:Test                                        sqlite
+golden  other_engine  sqlite_nil_test:Test                                                   bigquery
+golden  other_engine  sqlite_flat_recursion_test:Test                                        sqlite
+golden  other_engine  sqlite_winmove_test:Test                                               sqlite
+golden  other_engine  sqlite_shortest_path_test:Test                                         sqlite
+golden  other_engine  sqlite_records_test:Test                                               sqlite
+golden  other_engine  sqlite_is_test:Test                                                    sqlite
+golden  other_engine  sqlite_record_assembler:Test                                           sqlite
+golden  other_engine  sqlite_assignment_test:Test                                            sqlite
+golden  other_engine  sqlite_unwrapping_test:Test                                            sqlite
+golden  other_engine  sqlite_array_sub_test:Test                                             sqlite
+golden  other_engine  sqlite_combine_test:Test                                               sqlite
+golden  other_engine  sqlite_funcs_test:Test                                                 sqlite
+golden  other_engine  sqlite_math_test:Test                                                  sqlite
+golden  other_engine  sqlite_array_test:Test                                                 sqlite
+golden  other_engine  sqlite_groupby_test:Test                                               sqlite
+golden  other_engine  sqlite_in_expr_test:Test                                               sqlite
+golden  other_engine  sqlite_file_test:Test                                                  sqlite
+golden  other_engine  sqlite_recursion:Test                                                  sqlite
+golden  other_engine  sqlite_rec_depth:Test                                                  sqlite
+golden  other_engine  sqlite_rec_functor:Test                                                sqlite
+golden  other_engine  sqlite_pagerank:Test                                                   sqlite
+golden  other_engine  sqlite_composite_test:Test                                             sqlite
+golden  other_engine  sqlite_reachability:Test                                               sqlite
+golden  other_engine  sqlite_element_test:Test                                               sqlite
+golden  other_engine  sqlite_functor_over_constant_test:Test                                 sqlite
+golden  ok            duckdb_smoothed_winmove_test:Test                              same   model=same cli=same inline=same
+golden  ok            duckdb_iteration_closure_test:Test                             same   model=same cli=same inline=same
+golden  ok            duckdb_diamond_abc_test:Test                                   same   model=same cli=same inline=same
+golden  ok            duckdb_diamond_stop_order_test:Test                            same   model=same cli=same inline=same
+golden  ok            duckdb_diamond_fixpoint_test:Test                              same   model=same cli=same inline=same
+golden  ok            duckdb_diamond_fixpoint_tc_test:Test                           same   model=same cli=same inline=same
+golden  ok            duckdb_stop_test:Test                                          same   model=same cli=same inline=same
+golden  ok            duckdb_purchase_test:Test                                      same   model=same cli=same inline=same
+golden  ok            duckdb_pair_test:Test                                          same   model=same cli=same inline=same
+golden  ok            duckdb_combine_test:Test                                       same   model=same cli=same inline=same
+golden  ok            duckdb_recursion_test:Test                                     same   model=same cli=same inline=same
+golden  ok            duckdb_flow_test:Test                                          same   model=same cli=same inline=same
+golden  ok            duckdb_graph_coloring_test:Test                                same   model=same cli=same inline=same
+golden  other_engine  psql_udf_test:Test                                                     psql
+golden  other_engine  psql_flow_test:Test                                                    psql
+golden  other_engine  psql_graph_coloring_test:Test                                          psql
+golden  other_engine  psql_win_move_test:Test                                                psql
+golden  other_engine  psql_plusplus_test:Test                                                psql
+golden  other_engine  psql_argmax2_combine_test:Test                                         psql
+golden  other_engine  psql_game_test:Test                                                    psql
+golden  other_engine  psql_explicit_typing_test:Test                                         psql
+golden  other_engine  psql_argmin_list_test:Test                                             psql
+golden  other_engine  psql_purchase_test:Test                                                psql
+golden  other_engine  psql_purchase2_test:Test                                               psql
+golden  other_engine  psql_purchase3_test:Test                                               psql
+golden  other_engine  psql_combine_test:Test                                                 psql
+golden  other_engine  psql_combine2_test:Test                                                psql
+golden  other_engine  psql_record_combine_test:Test                                          psql
+golden  other_engine  psql_structs_ground_test:Test                                          psql
+golden  other_engine  psql_simple_structs_test:Test                                          psql
+golden  other_engine  psql_recursion_test:Test                                               psql
+golden  other_engine  psql_test:Test                                                         psql
+golden  other_engine  psql_arg_min_test:Test                                                 psql
+golden  other_engine  psql_arg_min_max_k_test:Test                                           psql
+golden  other_engine  psql_pair_test:Test                                                    psql
+golden  other_engine  sqlite_subquery_test:Test                                              sqlite
+golden  other_engine  sqlite_test:Test                                                       sqlite
+golden  other_engine  sub_if_test:Test                                                       bigquery
+golden  other_engine  in_expr_test:Test                                                      bigquery
+golden  other_engine  equals_true_test:Test                                                  bigquery
+golden  other_engine  functor_chain_test:Test                                                bigquery
+golden  other_engine  quote_escape_test:Q                                                    bigquery
+golden  other_engine  array_test:Test                                                        bigquery
+golden  other_engine  udf_test:Test                                                          bigquery
+golden  other_engine  with_test:Test                                                         bigquery
+golden  other_engine  factorial_test:Test                                                    bigquery
+golden  other_engine  sql_expr_test:Test                                                     bigquery
+golden  other_engine  unnest_order_test:Test                                                 bigquery
+golden  other_engine  nested_combines_test:Test                                              bigquery
+golden  other_engine  analytic_test:ReadableTest                                             bigquery
+golden  other_engine  simple_functors_test:Test                                              bigquery
+golden  other_engine  composite_functor_test:AnonymizedTrafficUS                             bigquery
+golden  other_engine  long_functor_test:F7                                                   bigquery
+golden  other_engine  nontrivial_restof_test:Test                                            bigquery
+golden  other_engine  cast_test:T                                                            bigquery
+golden  other_engine  disjunction_test:Answer                                                bigquery
+golden  other_engine  arg_min_max_test:Test                                                  bigquery
+golden  other_engine  operation_order_test:Test                                              bigquery
+golden  other_engine  no_from_test:Test                                                      bigquery
+golden  other_engine  if_then_test:QualifiedSummary                                          bigquery
+golden  other_engine  modification_inside_test:BetterCountry                                 bigquery
+golden  other_engine  outer_join_test:PersonPhonesAndEmails                                  bigquery
+golden  other_engine  outer_join_some_value_test:PersonPhoneAndEmail                         bigquery
+golden  other_engine  outer_join_disjunction_test:PersonPhoneAndEmail                        bigquery
+golden  other_engine  outer_join_combine_test:PersonPhoneAndEmail                            bigquery
+golden  other_engine  outer_join_verbose_test:PersonPhoneAndEmail                            bigquery
+golden  other_engine  multi_body_aggregation_test:TestOutput                                 bigquery
+golden  other_engine  bulk_functions_test:Test                                               bigquery
+golden  other_engine  define_aggregation_test:SampledPeople                                  bigquery
+golden  other_engine  unary_test:Test                                                        bigquery
+golden  other_engine  sql_string_table_test:Test                                             bigquery
+corpus  compile_error  10
+corpus  needs_clingo   13
+corpus  ok             98
+corpus  python_plan    37
+corpus  run_error      15
+corpus  type_error     5
+golden  needs_clingo   11
+golden  ok             22
+golden  other_engine   104
+golden  python_plan    25
+golden  run_error      3
+corpus ok: 98; second run: {'same': 88, 'order': 6, 'lists': 2, 'differs': 2}
+corpus ok: with loops 23, with tables 35, ordered 39, volatile 1
+corpus ok: model rows: {'same': 89, 'order': 5, 'lists': 2, 'differs': 2}; types differ: 0
+corpus ok: cli rows: {'same': 86, 'error': 1, 'order': 7, 'lists': 2, 'differs': 2}; types differ: 1
+corpus ok: inline rows: {'same': 88, 'error': 1, 'lists': 2, 'differs': 2, 'order': 5}; types differ: 1
+golden ok: 22; second run: {'same': 22}
+golden ok: with loops 10, with tables 11, ordered 13, volatile 1
+golden ok: model rows: {'same': 22}; types differ: 0
+golden ok: cli rows: {'same': 21, 'error': 1}; types differ: 0
+golden ok: inline rows: {'same': 21, 'error': 1}; types differ: 0
+golden ok: as_test 22, artistic 22
+seconds: 165

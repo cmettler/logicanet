@@ -148,6 +148,83 @@ public sealed class ConjunctiveQueries
         return any ? null : new LogicaCompileException($"All disjuncts are nil for predicate {predicate}.", rules[^1].FullText);
     }
 
+    /// <summary>
+    /// A predicate compiled as a function (<c>FunctionSql</c>): one rule, every argument named and bound to the variable
+    /// of its name, which the rule's other parts may use; after injection and elimination nothing but the value is
+    /// left. Its value's variables are the parameters.
+    /// </summary>
+    public FunctionQuery Function(string predicate)
+    {
+        ArgumentNullException.ThrowIfNull(predicate);
+        List<Clause> rules = rulesOf.GetValueOrDefault(predicate) ?? [];
+        if (rules.Count == 0)
+        {
+            return new FunctionQuery([], [], null, new LogicaCompileException($"No rules are defining {predicate}, but compilation was requested.", default));
+        }
+
+        if (rules.Count > 1)
+        {
+            return new FunctionQuery([], [], null, new LogicaCompileException(
+                $"Predicate {predicate} is defined by more than 1 rule and can not be compiled into a function.", rules[0].FullText));
+        }
+
+        Clause clause = rules[0];
+        var context = new QueryContext(clause, TypingPhase.Rule, 0, null);
+        try
+        {
+            Structure s = Extract(Extraction.Instantiate(clause, Typing(context), context), null, context);
+            var parameters = new List<string>();
+            var keys = new List<string>();
+            var variables = new HashSet<DVar>(ReferenceEqualityComparer.Instance);
+            foreach (var (field, term) in s.Select)
+            {
+                if (field == FieldKey.LogicaValue)
+                {
+                    continue;
+                }
+
+                // TurnPositionalIntoNamed: a position is named after the variable standing there.
+                if (term is not DVarRef reference || (!field.IsIndex && reference.Variable.Name != field.Name))
+                {
+                    throw new LogicaCompileException(
+                        field.IsIndex
+                            ? $"Predicate {predicate} must have all aruments named for compilation as a function."
+                            : $"Predicate {predicate} must not rename arguments for compilation as a function.",
+                        clause.FullText);
+                }
+
+                parameters.Add(reference.Variable.Name);
+                keys.Add(field.IsIndex ? "col" + field.Index.ToString(System.Globalization.CultureInfo.InvariantCulture) : field.Name);
+                variables.Add(reference.Variable);
+            }
+
+            s.Parameters = variables;
+            Inject(s);
+            s.Eliminate(assertFull: true, unfoldRecords: true);
+            s.UnificationsToConstraints();
+            RuleQuery query = Close(s, null);
+            if (query.Error is not null)
+            {
+                return new FunctionQuery([], [], null, query.Error);
+            }
+
+            if (s.Tables.Count > 0 || s.Unnestings.Count > 0 || s.Constraints.Count > 0)
+            {
+                throw new LogicaCompileException(
+                    $"Predicate {predicate} is not a simple function, but compilation as function was requested.", clause.FullText);
+            }
+
+            SelectColumn? value = query.Query!.Select.FirstOrDefault(static c => c.Field == FieldKey.LogicaValue);
+            return value is null
+                ? throw new LogicaCompileException($"Predicate {predicate} does not have a value, but compilation as function was requested.", clause.FullText)
+                : new FunctionQuery([.. parameters], [.. keys], value.Term, null);
+        }
+        catch (LogicaCompileException e)
+        {
+            return new FunctionQuery([], [], null, e);
+        }
+    }
+
     private RecursiveComponent? Unfolded(string predicate) =>
         model.RecursionOf(predicate) is { IsUnfolded: true, Socratic: false } component ? component : null;
 

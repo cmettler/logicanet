@@ -194,6 +194,11 @@ public sealed class RuleQuery
     public string? Stage { get; }
 }
 
+/// <summary>A predicate compiled as a function (<c>@CompileAsUdf</c>, <c>F(x) --&gt; e</c>): its parameters in head
+/// order (a positional argument is named after its variable), the key a call passes each one by (<c>col0</c> for a
+/// position), and its value, where a parameter is a <see cref="QueryVariable"/>; or the error.</summary>
+public sealed record FunctionQuery(ImmutableArray<string> Parameters, ImmutableArray<string> Keys, QueryTerm? Value, LogicaCompileException? Error);
+
 /// <summary>Which instance of a clause a query is for: the clause and the phase of recursion it is compiled in
 /// (rung 4's key), and for a helper the member that reads it.</summary>
 public sealed class QueryContext(Clause clause, TypingPhase phase, int level, string? reader) : IEquatable<QueryContext>

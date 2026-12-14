@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsAotCompatible>true</IsAotCompatible>
+    <RootNamespace>HostProbe</RootNamespace>
+    <NoWarn>$(NoWarn);TEAL_V2_UNSTABLE</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../shared/*.cs" />
+    <ProjectReference Include="../teal-src/src/Teal/Teal.csproj" />
+  </ItemGroup>
+</Project>

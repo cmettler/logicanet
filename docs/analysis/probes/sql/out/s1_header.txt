@@ -1,0 +1,14 @@
+-- RESULT on python 1.5.2: [('col0', 'INTEGER'), ('y', 'INTEGER'), ('zed', 'VARCHAR')]
+-- RESULT on cli v2.0.1: [('col0', 'INTEGER'), ('y', 'INTEGER'), ('zed', 'VARCHAR')]
+-- RESULT on python 1.5.2: [('atom', 'VARCHAR')]
+-- RESULT on cli v2.0.1: [('atom', 'VARCHAR')]
+-- RESULT on python 1.5.2: [('col0', 'DOUBLE'), ('logica_value', 'DOUBLE')]
+-- RESULT on cli v2.0.1: [('col0', 'DOUBLE'), ('logica_value', 'DOUBLE')]
+-- RESULT on python 1.5.2: [('k', 'DOUBLE'), ('n', 'HUGEINT')]
+-- RESULT on cli v2.0.1: [('k', 'DOUBLE'), ('n', 'HUGEINT')]
+-- RESULT on python 1.5.2: [('order', 'INTEGER'), ('select', 'INTEGER'), ('group', 'INTEGER'), ('Table', 'INTEGER')]
+-- RESULT on cli v2.0.1: [('order', 'INTEGER'), ('select', 'INTEGER'), ('group', 'INTEGER'), ('Table', 'INTEGER')]
+-- RESULT on python 1.5.2: [('MyCol', 'INTEGER'), ('a_b', 'INTEGER')]
+-- RESULT on cli v2.0.1: [('MyCol', 'INTEGER'), ('a_b', 'INTEGER')]
+-- ERROR on python 1.5.2: ParserException: Parser Error: syntax error at or near "0"
+-- ERROR on cli v2.0.1: CliError: Parser Error: syntax error at or near "0"

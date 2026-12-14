@@ -1,0 +1,68 @@
+== DuckDB.NET host, net10.0
+ERROR    golden/duckdb_plusplus_agg_test.json:Test [same] DuckDBException: Binder Error: Deprecated lambda arrow (->) detected. Please transition to the new lambda syntax, i.e.., lambda x, i: x + i, before DuckDB's next release. Use SE
+ERROR    parse/integration_tests/duckdb_plusplus_agg_test.l.json:Test [same] DuckDBException: Binder Error: Deprecated lambda arrow (->) detected. Please transition to the new lambda syntax, i.e.., lambda x, i: x + i, before DuckDB's next release. Use SE
+differs  parse/integration_tests/psql_purchase2_test.l.json:Test [lists] expected 11|[{purchase:[{item:"Soap",quantity:3,price:20}]},{purchase:[{item:"Firewood",quantity:5,price:15},{item:"Soap",quantity:1,price:20}]}] read 11|[{purchase:[{item:"Soap",quantity:3,price:20}]},{purchase:[{item:"Soap",q
+differs  parse/integration_tests/psql_purchase3_test.l.json:Test [lists] expected 13|[{purchase:[{item:"Coffee",quantity:1,price:7},{item:"Bread",quantity:2,price:5}]},{purchase:[{item:"Firewood",quantity:1,price:15},{item:"Soap",quantity:3,p read 13|[{purchase:[{item:"Coffee",quantity:1,price:7},{i
+differs  parse/integration_tests/psql_test.l.json:Test [differs] expected "ChildrenOf"|"A"|"G,F,B" read "ChildrenOf"|"A"|"B,F,G"
+order    parse/integration_tests/sqlite_groupby_test.l.json:Test [order] 
+ERROR    parse/integration_tests/sqlite_is_test.l.json:Test [same] InvalidCastException: The list contains null value
+order    parse/integration_tests/sqlite_pagerank.l.json:Test [order] 
+order    parse/integration_tests/sqlite_reachability.l.json:Test [order] 
+differs  parse/integration_tests/sqlite_shortest_path_test.l.json:Test [differs] expected "b"|"d"|["b","c"] read "b"|"d"|["b","a"]
+order    parse/integration_tests/sqlite_subquery_test.l.json:Test [same] 
+order    parse/integration_tests/sqlite_test.l.json:Test [order] 
+order    parse/type_inference/research/integration_tests/typing_kitchensync_test.l.json:Test [order] 
+host: DuckDB.NET.Data 2.0.1.0 on DuckDB v2.0.1
+     2 differs (reference's second run: differs)
+     2 differs (reference's second run: lists)
+     3 ERROR
+     1 order
+     5 order (reference's second run: order)
+   106 same
+     1 same (reference's second run: order)
+  goals 120, statements 4660, in runs 17771 ms, wall 18679 ms
+== DuckDB.NET host, net11.0
+ERROR    golden/duckdb_plusplus_agg_test.json:Test [same] DuckDBException: Binder Error: Deprecated lambda arrow (->) detected. Please transition to the new lambda syntax, i.e.., lambda x, i: x + i, before DuckDB's next release. Use SE
+ERROR    parse/integration_tests/duckdb_plusplus_agg_test.l.json:Test [same] DuckDBException: Binder Error: Deprecated lambda arrow (->) detected. Please transition to the new lambda syntax, i.e.., lambda x, i: x + i, before DuckDB's next release. Use SE
+differs  parse/integration_tests/psql_purchase2_test.l.json:Test [lists] expected 11|[{purchase:[{item:"Soap",quantity:3,price:20}]},{purchase:[{item:"Firewood",quantity:5,price:15},{item:"Soap",quantity:1,price:20}]}] read 11|[{purchase:[{item:"Soap",quantity:3,price:20}]},{purchase:[{item:"Soap",q
+differs  parse/integration_tests/psql_purchase3_test.l.json:Test [lists] expected 12|[{purchase:[{item:"Milk",quantity:1,price:10}]},{purchase:[{item:"Coffee",quantity:2,price:7},{item:"Milk",quantity:4,price:10},{item:"Bread",quantity:1,pric read 12|[{purchase:[{item:"Milk",quantity:1,price:10}]},{
+differs  parse/integration_tests/psql_test.l.json:Test [differs] expected "ChildrenOf"|"A"|"G,F,B" read "ChildrenOf"|"A"|"B,F,G"
+order    parse/integration_tests/sqlite_groupby_test.l.json:Test [order] 
+ERROR    parse/integration_tests/sqlite_is_test.l.json:Test [same] InvalidCastException: The list contains null value
+order    parse/integration_tests/sqlite_pagerank.l.json:Test [order] 
+order    parse/integration_tests/sqlite_reachability.l.json:Test [order] 
+differs  parse/integration_tests/sqlite_shortest_path_test.l.json:Test [differs] expected "b"|"d"|["b","c"] read "b"|"d"|["b","a"]
+order    parse/integration_tests/sqlite_subquery_test.l.json:Test [same] 
+order    parse/integration_tests/sqlite_test.l.json:Test [order] 
+order    parse/type_inference/research/integration_tests/typing_kitchensync_test.l.json:Test [order] 
+host: DuckDB.NET.Data 2.0.1.0 on DuckDB v2.0.1
+     2 differs (reference's second run: differs)
+     2 differs (reference's second run: lists)
+     3 ERROR
+     1 order
+     5 order (reference's second run: order)
+   106 same
+     1 same (reference's second run: order)
+  goals 120, statements 4660, in runs 17403 ms, wall 18300 ms
+== Teal host, net11.0, library D:/repos/duckdb-capi2-dotnet/.ref/libduckdb-2.0.1/duckdb.dll
+ERROR    golden/duckdb_plusplus_agg_test.json:Test [same] DuckQueryException: Binder Error: Deprecated lambda arrow (->) detected. Please transition to the new lambda syntax, i.e.., lambda x, i: x + i, before DuckDB's next release. Use SE
+ERROR    parse/integration_tests/duckdb_plusplus_agg_test.l.json:Test [same] DuckQueryException: Binder Error: Deprecated lambda arrow (->) detected. Please transition to the new lambda syntax, i.e.., lambda x, i: x + i, before DuckDB's next release. Use SE
+order    parse/integration_tests/psql_arg_min_test.l.json:Test [order] 
+differs  parse/integration_tests/psql_purchase2_test.l.json:Test [lists] expected 11|[{purchase:[{item:"Soap",quantity:3,price:20}]},{purchase:[{item:"Firewood",quantity:5,price:15},{item:"Soap",quantity:1,price:20}]}] read 11|[{purchase:[{item:"Soap",quantity:3,price:20}]},{purchase:[{item:"Soap",q
+differs  parse/integration_tests/psql_purchase3_test.l.json:Test [lists] expected 13|[{purchase:[{item:"Coffee",quantity:1,price:7},{item:"Bread",quantity:2,price:5}]},{purchase:[{item:"Firewood",quantity:1,price:15},{item:"Soap",quantity:3,p read 13|[{purchase:[{item:"Coffee",quantity:1,price:7},{i
+differs  parse/integration_tests/psql_test.l.json:Test [differs] expected "ChildrenOf"|"A"|"G,F,B" read "ChildrenOf"|"A"|"B,F,G"
+order    parse/integration_tests/sqlite_groupby_test.l.json:Test [order] 
+order    parse/integration_tests/sqlite_pagerank.l.json:Test [order] 
+order    parse/integration_tests/sqlite_reachability.l.json:Test [order] 
+differs  parse/integration_tests/sqlite_shortest_path_test.l.json:Test [differs] expected "b"|"d"|["b","c"] read "b"|"d"|["b","a"]
+order    parse/integration_tests/sqlite_subquery_test.l.json:Test [same] 
+order    parse/integration_tests/sqlite_test.l.json:Test [order] 
+order    parse/type_inference/research/integration_tests/typing_kitchensync_test.l.json:Test [order] 
+host: Teal 1.0.0.0 on DuckDB v2.0.1
+     2 differs (reference's second run: differs)
+     2 differs (reference's second run: lists)
+     2 ERROR
+     1 order
+     6 order (reference's second run: order)
+   107 same
+  goals 120, statements 4661, in runs 12543 ms, wall 13441 ms

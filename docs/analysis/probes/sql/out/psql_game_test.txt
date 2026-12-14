@@ -1,0 +1,186 @@
+-- PREAMBLE
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord723118000
+drop type if exists logicarecord723118000 cascade; create type logicarecord723118000 as struct(a double, v double);
+
+-- Logica type: logicarecord884343024
+drop type if exists logicarecord884343024 cascade; create type logicarecord884343024 as struct(arg double, value double);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+
+-- NODE BestMove_portal (intermediate) requires []
+CREATE OR REPLACE TABLE logica_home.BestMove_portal AS SELECT
+  0 AS col0,
+  0 AS target,
+  0 AS value
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+-- NODE Advantage_diamond (intermediate) requires ['BestMove_portal']
+CREATE OR REPLACE TABLE logica_home.Advantage_portal AS WITH t_2_E AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      2 AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      1 AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      3 AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      4 AS col1
+   UNION ALL
+  
+    SELECT
+      4 AS col0,
+      5 AS col1
+  
+) AS UNUSED_TABLE_NAME  ),
+t_4_V AS (SELECT
+  x_28.unnested_pod AS col0
+FROM
+  t_2_E AS t_5_E, (select unnest([t_5_E.col0, t_5_E.col1]::double[]) as unnested_pod) as x_28
+GROUP BY x_28.unnested_pod),
+t_3_Advantage_MultBodyAggAux_f1 AS (SELECT * FROM (
+  
+    SELECT
+      V.col0 AS col0,
+      - ((BestMove_portal.value) * (0.90)) AS logica_value
+    FROM
+      t_4_V AS V, logica_home.BestMove_portal AS BestMove_portal
+    WHERE
+      (BestMove_portal.col0 = V.col0)
+   UNION ALL
+  
+    SELECT
+      5 AS col0,
+      1 AS logica_value
+   UNION ALL
+  
+    SELECT
+      t_7_V.col0 AS col0,
+      0 AS logica_value
+    FROM
+      t_4_V AS t_7_V
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  Advantage_MultBodyAggAux_f1.col0 AS col0,
+  SUM(Advantage_MultBodyAggAux_f1.logica_value) AS logica_value
+FROM
+  t_3_Advantage_MultBodyAggAux_f1 AS Advantage_MultBodyAggAux_f1
+GROUP BY Advantage_MultBodyAggAux_f1.col0;
+-- NODE Advantage_portal (intermediate) requires []
+CREATE OR REPLACE TABLE logica_home.Advantage_portal AS SELECT
+  0 AS col0,
+  0 AS logica_value
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+-- NODE BestMove_diamond (intermediate) requires ['Advantage_portal']
+CREATE OR REPLACE TABLE logica_home.BestMove_portal AS WITH t_2_E AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      2 AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      1 AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      3 AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      4 AS col1
+   UNION ALL
+  
+    SELECT
+      4 AS col0,
+      5 AS col1
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  E.col0 AS col0,
+  argmin(E.col1, Advantage_portal.logica_value) AS target,
+  MIN(t_1_Advantage_portal.logica_value) AS value
+FROM
+  t_2_E AS E, logica_home.Advantage_portal AS Advantage_portal, logica_home.Advantage_portal AS t_1_Advantage_portal
+WHERE
+  (Advantage_portal.col0 = E.col1) AND
+  (t_1_Advantage_portal.col0 = E.col1)
+GROUP BY E.col0;
+-- NODE Test (final) requires ['Advantage_diamond']
+WITH t_2_E AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      2 AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      1 AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      3 AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      4 AS col1
+   UNION ALL
+  
+    SELECT
+      4 AS col0,
+      5 AS col1
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  E.col0 AS col0,
+  argmin(E.col1, Advantage_diamond.logica_value) AS target,
+  MIN(t_1_Advantage_diamond.logica_value) AS value
+FROM
+  t_2_E AS E, logica_home.Advantage_portal AS Advantage_diamond, logica_home.Advantage_portal AS t_1_Advantage_diamond
+WHERE
+  (Advantage_diamond.col0 = E.col1) AND
+  (t_1_Advantage_diamond.col0 = E.col1)
+GROUP BY E.col0 ORDER BY col0
+-- ITERATION BestMove_diamond_iter {"predicates": ["BestMove_diamond", "Advantage_diamond"], "repetitions": 20, "stop_signal": null, "stop_cadence": null, "mode": "diamond", "python_plan": false}
+-- ERROR on python 1.5.2: ConversionException: Conversion Error: Could not cast value 1 to DECIMAL(38,38) when casting from source column logica_value
+
+LINE 46:       1 AS logica_value
+               ^

@@ -1,0 +1,80 @@
+using System.Text.Json;
+using DuckDB.NET.Data;
+using Logicanet.Compiler.Sql;
+
+namespace Logicanet.Compiler.Tests;
+
+/// <summary>
+/// The tests' DuckDB (2.0.1, through DuckDB.NET): one in-memory database per instance. Besides the core's two calls it
+/// reads a query's header, column types (as DESCRIBE prints them) and rows; each value comes back as DuckDB's JSON, so
+/// that lists with NULLs, structs and wide integers need no value model of the provider.
+/// </summary>
+internal sealed class DuckDbHost : ISqlHost, IDisposable
+{
+    private readonly DuckDBConnection connection = new("DataSource=:memory:");
+
+    public DuckDbHost(string? directory = null)
+    {
+        connection.Open();
+        if (directory is not null)
+        {
+            Execute($"SET file_search_path = '{directory.Replace("'", "''", StringComparison.Ordinal)}'");
+        }
+    }
+
+    public void Execute(string sql)
+    {
+        using DuckDBCommand command = connection.CreateCommand();
+        command.CommandText = sql;
+        command.ExecuteNonQuery();
+    }
+
+    public bool Flag(string sql)
+    {
+        using DuckDBCommand command = connection.CreateCommand();
+        command.CommandText = sql;
+        return command.ExecuteScalar() is true;
+    }
+
+    /// <summary>The header, the column types and the rows of a query; every cell is DuckDB's JSON of the value.</summary>
+    public (string[] Header, string[] Types, List<JsonElement[]> Rows) Query(string sql)
+    {
+        var header = new List<string>();
+        var types = new List<string>();
+        using (DuckDBCommand describe = connection.CreateCommand())
+        {
+            describe.CommandText = "DESCRIBE " + sql;
+            using var reader = describe.ExecuteReader();
+            while (reader.Read())
+            {
+                header.Add(reader.GetString(0));
+                types.Add(reader.GetString(1));
+            }
+        }
+
+        string cells = string.Join(", ", header.Select((h, i) =>
+            $"CAST(to_json({(types[i] == "JSON" ? $"CAST(result.{Quote(h)} AS VARCHAR)" : $"result.{Quote(h)}")}) AS VARCHAR) AS c{i}"));
+        var rows = new List<JsonElement[]>();
+        using (DuckDBCommand command = connection.CreateCommand())
+        {
+            command.CommandText = $"SELECT {cells} FROM ({sql}) AS result";
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                var row = new JsonElement[header.Count];
+                for (int i = 0; i < row.Length; i++)
+                {
+                    row[i] = reader.IsDBNull(i) ? default : JsonDocument.Parse(reader.GetString(i)).RootElement.Clone();
+                }
+
+                rows.Add(row);
+            }
+        }
+
+        return ([.. header], [.. types], rows);
+    }
+
+    public void Dispose() => connection.Dispose();
+
+    private static string Quote(string name) => "\"" + name.Replace("\"", "\"\"", StringComparison.Ordinal) + "\"";
+}

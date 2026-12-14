@@ -1,0 +1,23 @@
+corpus  compile_error  10
+corpus  needs_clingo   13
+corpus  ok             98
+corpus  python_plan    37
+corpus  run_error      15
+corpus  type_error     5
+golden  needs_clingo   11
+golden  ok             22
+golden  other_engine   104
+golden  python_plan    25
+golden  run_error      3
+corpus ok: 98; second run: {'same': 88, 'order': 6, 'lists': 2, 'differs': 2}
+corpus ok: with loops 23, with tables 35, ordered 39, volatile 1
+corpus ok: model rows: {'same': 89, 'order': 5, 'lists': 2, 'differs': 2}; types differ: 0
+corpus ok: cli rows: {'same': 86, 'error': 1, 'order': 7, 'lists': 2, 'differs': 2}; types differ: 1
+corpus ok: inline rows: {'same': 88, 'error': 1, 'lists': 2, 'differs': 2, 'order': 5}; types differ: 1
+golden ok: 22; second run: {'same': 22}
+golden ok: with loops 10, with tables 11, ordered 13, volatile 1
+golden ok: model rows: {'same': 22}; types differ: 0
+golden ok: cli rows: {'same': 21, 'error': 1}; types differ: 0
+golden ok: inline rows: {'same': 21, 'error': 1}; types differ: 0
+golden ok: as_test 22, artistic 22
+seconds: 165

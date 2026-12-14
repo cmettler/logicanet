@@ -1,0 +1,4 @@
+as the reference prints it: 0    types ['INTEGER', 'INTEGER'] rows 45 first [1, 2] runs 34 same as oracle: same
+CAST(NULL AS DOUBLE)             types ['DOUBLE', 'INTEGER'] rows 45 first [1.0, 2] runs 34 same as oracle: TYPES DIFFER (same)
+CAST(NULL AS BIGINT)             types ['BIGINT', 'INTEGER'] rows 45 first [1, 2] runs 34 same as oracle: TYPES DIFFER (same)
+NULL                             types ['INTEGER', 'INTEGER'] rows 45 first [1, 2] runs 34 same as oracle: same

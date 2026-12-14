@@ -7,6 +7,8 @@
   <ItemGroup>
     <!-- Testing (xUnit v3 on Microsoft.Testing.Platform v2, see global.json) -->
     <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.0" />
+    <!-- Rung 7's test host: DuckDB 2.0.1 through ADO.NET (decision of 2026-12-14) -->
+    <PackageVersion Include="DuckDB.NET.Data.Full" Version="2.0.1-preview.1" />
     <!-- Benchmarks -->
     <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
   </ItemGroup>

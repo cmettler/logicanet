@@ -1,0 +1,61 @@
+-- PREAMBLE
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord897399178
+drop type if exists logicarecord897399178 cascade; create type logicarecord897399178 as struct(a double, b text);
+
+-- Logica type: logicarecord924306318
+drop type if exists logicarecord924306318 cascade; create type logicarecord924306318 as struct(c text, d bool[]);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord924157154
+drop type if exists logicarecord924157154 cascade; create type logicarecord924157154 as struct(a double, b logicarecord924306318);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+
+-- NODE Test (final) requires []
+SELECT
+  1 AS i,
+  2.50 AS f,
+  -3 AS neg,
+  12345678901234567890 AS big,
+  1e3 AS e,
+  1. AS dot,
+  .5 AS half,
+  E'it''s' AS s,
+  E'a\\\\b' AS bs,
+  E'a\\nb' AS bn,
+  E'x\ty' AS sq,
+  E'a\tb' AS tab,
+  E'żółw ✓' AS uni,
+  E'two\nlines' AS ml,
+  true AS t,
+  null AS n,
+  [1, 2]::double[] AS ln,
+  [E'a', E'b']::text[] AS ls,
+  [{a: 1, b: E'x'}]::logicarecord897399178[] AS lr,
+  {a: 1, b: {c: E'x', d: [true]::bool[]}} AS r,
+  'predicate_name:Test_diamond' AS p,
+  LENGTH(E'a\\nb') AS len,
+  LENGTH(E'a\nb') AS len2
+-- ITERATION Test_diamond_iter {"predicates": ["Test_diamond"], "repetitions": 32, "stop_signal": null, "stop_cadence": null, "mode": "diamond", "python_plan": false}
+-- RESULT on python 1.5.2: [('i', 'INTEGER'), ('f', 'DECIMAL(3,2)'), ('neg', 'INTEGER'), ('big', 'HUGEINT'), ('e', 'DOUBLE'), ('dot', 'DECIMAL(1,0)'), ('half', 'DECIMAL(1,1)'), ('s', 'VARCHAR'), ('bs', 'VARCHAR'), ('bn', 'VARCHAR'), ('sq', 'VARCHAR'), ('tab', 'VARCHAR'), ('uni', 'VARCHAR'), ('ml', 'VARCHAR'), ('t', 'BOOLEAN'), ('n', 'INTEGER'), ('ln', 'DOUBLE[]'), ('ls', 'VARCHAR[]'), ('lr', 'STRUCT(a DOUBLE, b VARCHAR)[]'), ('r', 'STRUCT(a INTEGER, b STRUCT(c VARCHAR, d BOOLEAN[]))'), ('p', 'VARCHAR'), ('len', 'BIGINT'), ('len2', 'BIGINT')]
+   [1, "2.50", -3, 12345678901234567890, 1000.0, "1", "0.5", "it's", "a\\\\b", "a\\nb", "x\ty", "a\tb", "żółw ✓", "two\nlines", true, null, [1.0, 2.0], ["a", "b"], [{"a": 1.0, "b": "x"}], {"a": 1, "b": {"c": "x", "d": [true]}}, "predicate_name:Test_diamond", 4, 3]
+-- runs {'Test': 1}
+-- RESULT on cli v2.0.1: [('i', 'INTEGER'), ('f', 'DECIMAL(3,2)'), ('neg', 'INTEGER'), ('big', 'HUGEINT'), ('e', 'DOUBLE'), ('dot', 'DECIMAL(1,0)'), ('half', 'DECIMAL(1,1)'), ('s', 'VARCHAR'), ('bs', 'VARCHAR'), ('bn', 'VARCHAR'), ('sq', 'VARCHAR'), ('tab', 'VARCHAR'), ('uni', 'VARCHAR'), ('ml', 'VARCHAR'), ('t', 'BOOLEAN'), ('n', '"NULL"'), ('ln', 'DOUBLE[]'), ('ls', 'VARCHAR[]'), ('lr', 'STRUCT(a DOUBLE, b VARCHAR)[]'), ('r', 'STRUCT(a INTEGER, b STRUCT(c VARCHAR, d BOOLEAN[]))'), ('p', 'VARCHAR'), ('len', 'BIGINT'), ('len2', 'BIGINT')]
+   [1, "2.50", -3, "12345678901234567890", 1000.0, "1", ".5", "it's", "a\\\\b", "a\\nb", "x\ty", "a\tb", "żółw ✓", "two\nlines", true, null, [1.0, 2.0], ["a", "b"], [{"a": 1.0, "b": "x"}], {"a": 1, "b": {"c": "x", "d": [true]}}, "predicate_name:Test_diamond", 4, 3]
+-- runs {'Test': 1}

@@ -1,0 +1,45 @@
+-- PREAMBLE
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+
+-- NODE Test (final) requires []
+WITH t_1_inner AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      2 AS col0
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  inner.col0 AS col0
+FROM
+  t_1_inner AS t_0_inner, t_1_inner AS inner
+WHERE
+  (t_0_inner.col0 > 1) AND
+  (t_0_inner.col0 = inner.col0)
+-- ERROR on python 1.5.2: ParserException: Parser Error: syntax error at or near "."
+
+LINE 12:   inner.col0 AS col0
+                ^
+-- ERROR on cli v2.0.1: CliError: Parser Error: syntax error at or near "."
+LINE 12:   inner.col0 AS col0
+                ^

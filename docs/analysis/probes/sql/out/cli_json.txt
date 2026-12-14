@@ -1,0 +1,7 @@
+[{"a":1,"d":1.5,"s":"x'y","l":[1.0,2.0],"r":{"a":1,"b":"z"},"n":null,"nan":NaN,"inf":Infinity,"t":"2020-01-02 03:04:05","h":"12345678901234567890","dec":"1.10","lr":[{"a":1,"b":[1.0,2.5]}],"b":true,"big":1e300,"f":"0.3","one":1.0,"dt":"2020-01-01"}]
+{"a":1,"l":[1.0,2.0],"r":{"a":1,"b":"z"},"multi":"a\nb"}
+
+MARK
+{"column_name":"a","column_type":"INTEGER","null":"YES","key":null,"default":null,"extra":null}
+{"column_name":"l","column_type":"DOUBLE[]","null":"YES","key":null,"default":null,"extra":null}
+{"column_name":"r","column_type":"STRUCT(a INTEGER, b VARCHAR)","null":"YES","key":null,"default":null,"extra":null}
