@@ -321,6 +321,10 @@ public sealed class SqlPrinter
             case SqlTemplate template:
                 Template(template);
                 break;
+            case SqlSameBag same:
+                text.Append("NOT EXISTS ((SELECT * FROM ").Append(same.Left).Append(" EXCEPT ALL SELECT * FROM ").Append(same.Right)
+                    .Append(") UNION ALL (SELECT * FROM ").Append(same.Right).Append(" EXCEPT ALL SELECT * FROM ").Append(same.Left).Append("))");
+                break;
             case SqlText sqlText:
                 foreach (object part in sqlText.Parts)
                 {

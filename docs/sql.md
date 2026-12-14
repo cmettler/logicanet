@@ -53,6 +53,12 @@ default, stores a relation as `@Ground` says and runs its `COPY`; `Temporary` ma
 it (`logicanet_stored_…`), dropped with the loop state, copies nothing, and reads a table the program itself stores
 under another name (`@Ground(D, "logica_home.T")` after `@Ground(T)`) from that temporary table.
 
+**One statement** (`OneStatement`, F2 of the review, report 12): a plan that needs no setup and stores nothing for
+good is also one SELECT, each loop a recursive CTE (`USING KEY` on a constant, its tables as `LIST<STRUCT>`, one
+round per iteration, the latch and overshoot of `Fixpoint.Run`), each stored relation a materialised CTE, the column
+types asked of a host (`ProbeTypes`: the statements run with nothing read, each loop's round until its types
+settle). `OneStatementTests` gives the host loop's header, types and rows on all 178 corpus goals that fit.
+
 **Setup**: only what the units need (S19 fixed): `ATTACH` for `@AttachDatabase`, the schema of `@Ground` tables in
 the dataset (`logica_home` by default; a dotted `@Dataset("memory.logica")` names a catalog and a schema, quoted part
 by part), the sequence when `UniqueNumber` is printed, `SET threads`, `LOAD` for extensions, and the macros of the

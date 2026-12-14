@@ -25,6 +25,22 @@ internal sealed class ConnectionHost(IHostConnection connection) : ISqlHost, IDi
         return batch is { Length: > 0 } && batch.Column(0) is BooleanArray flag && flag.GetValue(0) == true;
     }
 
+    /// <summary>A table's columns as DESCRIBE prints them.</summary>
+    public IReadOnlyList<ColumnType> Describe(string table)
+    {
+        var columns = new List<ColumnType>();
+        using IArrowArrayStream stream = connection.Query("DESCRIBE " + table);
+        while (stream.ReadNextRecordBatchAsync().AsTask().GetAwaiter().GetResult() is { } batch)
+        {
+            for (int i = 0; i < batch.Length; i++)
+            {
+                columns.Add(new ColumnType(Calls.Cell(batch.Column(0), i)!, Calls.Cell(batch.Column(1), i)!));
+            }
+        }
+
+        return columns;
+    }
+
     /// <summary>A count of one row, read from a query of one BIGINT.</summary>
     public long Count(string sql)
     {

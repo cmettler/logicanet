@@ -78,6 +78,21 @@ internal sealed class DuckDbHost : ISqlHost, IDisposable
         return ([.. header], [.. types], rows);
     }
 
+    /// <summary>A table's columns as DESCRIBE prints them.</summary>
+    public List<ColumnType> Describe(string table)
+    {
+        using DuckDBCommand command = connection.CreateCommand();
+        command.CommandText = "DESCRIBE " + table;
+        using var reader = command.ExecuteReader();
+        var columns = new List<ColumnType>();
+        while (reader.Read())
+        {
+            columns.Add(new ColumnType(reader.GetString(0), reader.GetString(1)));
+        }
+
+        return columns;
+    }
+
     /// <summary>The first column of a query's rows, as text (NULL as null).</summary>
     public List<string?> Lines(string sql)
     {

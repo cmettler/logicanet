@@ -12,8 +12,8 @@ namespace Logicanet.Fabricator.Tests;
 
 /// <summary>
 /// Every goal the reference runs on DuckDB (the results oracle, <c>tools/reference/dump_results.py --goals own</c>),
-/// through the adapter in both ways a plan of more than one SELECT can run (<c>run := 'execute'</c> and
-/// <c>'bind'</c>), against rung 7's plan run directly on DuckDB.NET: the same rows, as DuckDB's JSON of each row. Rung
+/// through the adapter in every way a plan of more than one SELECT can run (<c>run := 'execute'</c>, <c>'bind'</c>, and
+/// <c>'statement'</c> where the plan fits one statement), against rung 7's plan run directly on DuckDB.NET: the same rows, as DuckDB's JSON of each row. Rung
 /// 7's rows equal the reference's (the compiler's ResultsCorrespondenceTests), so these do too. Goals whose results
 /// are not reproducible (volatile, or the reference's own two runs differ) are left out.
 /// </summary>
@@ -51,7 +51,8 @@ public sealed partial class CorpusTests
                 rows = host.Lines($"SELECT CAST(to_json(t) AS VARCHAR) FROM ({SqlPrinter.Print(plan.Result!)}) AS t");
             }
 
-            foreach (string run in (ReadOnlySpan<string>)["execute", "bind"])
+            string[] runs = plan.IsSingleStatement || !OneStatement.Fits(plan) ? ["execute", "bind"] : ["execute", "bind", "statement"];
+            foreach (string run in runs)
             {
                 script.Append("SELECT '#section ").Append(expected.Count).Append("';\n");
                 script.Append($"SELECT CAST(to_json(t) AS VARCHAR) FROM logica({Duck.Literal(text)}, {Duck.Literal(goal)}, "

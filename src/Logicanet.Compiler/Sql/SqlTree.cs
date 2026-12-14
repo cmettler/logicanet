@@ -61,6 +61,10 @@ public sealed record SqlListType(SqlType Element) : SqlType;
 /// <summary><c>STRUCT(f T, …)</c>: record types are printed in place (decision of 2026-12-14, D2).</summary>
 public sealed record SqlStructType(ImmutableArray<KeyValuePair<string, SqlType>> Fields) : SqlType;
 
+/// <summary>True when two tables hold the same rows as bags (fixpoint detection): <c>NOT EXISTS ((SELECT * FROM a
+/// EXCEPT ALL SELECT * FROM b) UNION ALL (SELECT * FROM b EXCEPT ALL SELECT * FROM a))</c>; empty equals empty.</summary>
+public sealed record SqlSameBag(string Left, string Right) : SqlExpression;
+
 /// <summary>A query.</summary>
 public abstract record SqlQuery;
 

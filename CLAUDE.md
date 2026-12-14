@@ -97,7 +97,7 @@ Build and test: `dotnet build Logicanet.slnx`; `dotnet test --project test/Logic
 
 ## State (2026-12-14)
 
-Analysis done (reports 00–11, `docs/analysis/synthesis.md`; 08 to 11 written for rungs 4 to 7). The parser is ported (`src/Logicanet.Syntax`):
+Analysis done (reports 00–12, `docs/analysis/synthesis.md`; 08 to 11 written for rungs 4 to 7, 12 for F2). The parser is ported (`src/Logicanet.Syntax`):
 its JSON output equals the reference's byte for byte on all 310 `.l` files of the checkout and on the 97-file
 quirk corpus, errors included (message, location, `ShowMessage()`), on `net10.0` and `net11.0`. Splitting
 questions are answered from a per-statement structure map, checked against the traversal by a differential
@@ -124,9 +124,10 @@ fixed, functions of `@CompileAsUdf` are macros, a loop's state is temporary. The
 items (`docs/deferred.md`) is decided and its items for now are done on branch `deferred-review`: `..rest` after other
 fields, vertical recursion fixed and checked on results, expectations for the fixed defects (`Expected/`), every plan
 bound on DuckDB (four printer defects fixed), flags end to end; merged into `main`. The Fabricator adapter
-(`docs/fabricator.md`) is in place on branch `fabricator-adapter`: `logica`, `logica_file`, `logica_execute` and
-`CALL logica_run`, every corpus goal giving rung 7's rows through it in both run modes. Next (decision of 2026-12-14):
-F2 researched, then F1, U2, F9.
+(`docs/fabricator.md`) is in place, merged into `main`: `logica`, `logica_file`, `logica_execute` and
+`CALL logica_run`, every corpus goal giving rung 7's rows through it in both run modes. F2 (a plan as one SELECT, each loop a
+recursive CTE, report 12) is built on branch `one-statement-loops` and is the adapter's default where a plan fits:
+the host loop's rows on all 178 corpus goals that fit. Next (decision of 2026-12-14): F1, U2, F9.
 
 ## Open questions
 
@@ -191,6 +192,10 @@ Record each with its date.
   - Materialising is `CALL logica_run(…)`: the whole plan in the user's database, `@Ground` tables kept, `COPY` run.
   - After this base: F1 (opt-in fixpoint, native recursion), then U2 (DuckDB functions and macros looked up at bind
     time), then F9 (TKP and timeline functions).
+
+- 2026-12-14 — **One statement is the default** (F2, report 12): `logica` and `logica_file` lower a plan of several
+  statements to one SELECT, each loop a recursive CTE with its column types asked of the host at bind, where the plan
+  fits (no setup, types that settle); else they run it at execution. `run := 'execute'` and `'bind'` stay available.
 
 - 2026-12-13 — **Own host functions where SQL falls short.** Where a construct cannot be expressed in DuckDB SQL,
   Logicanet may supply its own functions through the host: Fabricator scalar, table, in-out, lateral and aggregate

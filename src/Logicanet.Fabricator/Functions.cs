@@ -10,8 +10,10 @@ namespace Logicanet.Fabricator;
 /// <c>SELECT * FROM logica('&lt;program&gt;', 'Pred', flags := {…}, import_root := '…', run := 'execute' | 'bind')</c>
 /// and <c>logica_file('path/prog.l', 'Pred', …)</c>: a goal of a Logica program as a relation, without side effects
 /// (decision of 2026-12-14). DuckDB replaces the call by the SQL generated here (<c>bind_replace</c>) and optimises it
-/// with the statement around it. A plan that is one SELECT is that SELECT; any other runs at execution
-/// (<c>logica_execute</c>, the default) or at bind (<c>run := 'bind'</c>), with <c>@Ground</c> tables temporary.
+/// with the statement around it. A plan that is one SELECT is that SELECT; any other is lowered to one SELECT whose loops
+/// are recursive CTEs (<c>run := 'statement'</c>, the default where the plan fits), or runs at execution
+/// (<c>logica_execute</c>, <c>run := 'execute'</c>, the default's fallback) or at bind (<c>run := 'bind'</c>), with
+/// <c>@Ground</c> tables temporary.
 /// </summary>
 internal sealed class LogicaFunction(bool file) : ISqlTableFunction
 {
@@ -28,7 +30,33 @@ internal sealed class LogicaFunction(bool file) : ISqlTableFunction
             return SqlPrinter.Print(plan.Result!);
         }
 
-        return call.RunAt == RunAt.Execute ? Execute(call) : Bind(plan);
+        return call.RunAt switch
+        {
+            RunAt.Bind => Bind(plan),
+            RunAt.Statement => Statement(plan) ?? throw new LogicaException(
+                $"{Name}: this plan cannot be one statement (it needs a macro, a sequence, ATTACH or LOAD first, or a loop's column types do not settle); use run := 'execute'."),
+            RunAt.Execute => Execute(call),
+            _ => Statement(plan) ?? Execute(call),
+        };
+    }
+
+    // The plan as one SELECT (F2, the default: decision of 2026-12-14): its tables' column types asked of the host, by
+    // running its statements with nothing read on a connection of its own. Null where it cannot be one: setup, or a
+    // loop's types that do not settle.
+    private string? Statement(ExecutionPlan plan)
+    {
+        if (!OneStatement.Fits(plan))
+        {
+            return null;
+        }
+
+        IReadOnlyDictionary<string, System.Collections.Immutable.ImmutableArray<ColumnType>>? types;
+        using (ConnectionHost host = ConnectionHost.Open(Name))
+        {
+            types = OneStatement.ProbeTypes(plan, host.Execute, host.Describe);
+        }
+
+        return types is null ? null : OneStatement.Lower(plan, types);
     }
 
     // The plan runs when the statement executes: a call of logica_execute with the program as text, so that a view

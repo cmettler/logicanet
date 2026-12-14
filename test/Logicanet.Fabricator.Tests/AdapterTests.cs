@@ -22,6 +22,7 @@ public sealed class AdapterTests
     [InlineData("")]
     [InlineData(", run := 'execute'")]
     [InlineData(", run := 'bind'")]
+    [InlineData(", run := 'statement'")]
     public void ALoopRunsEitherWay(string run)
     {
         var (lines, errors) = Duck.Run($"SELECT col0 FROM logica({Duck.Literal(Recursion)}, 'Test'{run}) ORDER BY 1;\n");
@@ -33,9 +34,37 @@ public sealed class AdapterTests
     [Fact]
     public void ExplainDoesNotRunTheLoop()
     {
-        var (lines, errors) = Duck.Run($"EXPLAIN SELECT * FROM logica({Duck.Literal(Recursion)}, 'Test');\n");
+        var (lines, errors) = Duck.Run($"EXPLAIN SELECT * FROM logica({Duck.Literal(Recursion)}, 'Test', run := 'execute');\n");
         Assert.Equal("", errors);
         Assert.Contains(lines, static l => l.Contains("LOGICA_EXECUTE", StringComparison.Ordinal));
+    }
+
+    // As one statement (F2, the default) the loop is a recursive CTE in the calling statement's plan: nothing of Logica
+    // runs.
+    [Theory]
+    [InlineData("")]
+    [InlineData(", run := 'statement'")]
+    public void OneStatementIsARecursiveCte(string run)
+    {
+        var (lines, errors) = Duck.Run($"EXPLAIN SELECT * FROM logica({Duck.Literal(Recursion)}, 'Test'{run});\n");
+        Assert.Equal("", errors);
+        Assert.Contains(lines, static l => l.Contains("Rec CTE", StringComparison.Ordinal));
+        Assert.DoesNotContain(lines, static l => l.Contains("LOGICA_EXECUTE", StringComparison.Ordinal));
+    }
+
+    // A plan that needs setup (here a macro) cannot be one statement: by default it runs at execution; asked for one
+    // statement, the call says why not.
+    [Fact]
+    public void WithoutOneStatementTheDefaultRunsAtExecution()
+    {
+        const string Program = "F(x) --> 2 * x; Test(F(x)) :- x in [1, 2];";
+        var (lines, errors) = Duck.Run(
+            $"SELECT col0 FROM logica({Duck.Literal(Program)}, 'Test') ORDER BY 1;\n"
+            + $"EXPLAIN SELECT * FROM logica({Duck.Literal(Program)}, 'Test');\n"
+            + $"SELECT * FROM logica({Duck.Literal(Program)}, 'Test', run := 'statement');\n");
+        Assert.Equal(["2.0", "4.0"], lines.Take(2));
+        Assert.Contains(lines, static l => l.Contains("LOGICA_EXECUTE", StringComparison.Ordinal));
+        Assert.Contains("cannot be one statement", errors, StringComparison.Ordinal);
     }
 
     // Reading leaves nothing behind: a @Ground table is temporary (the user's idea U1).

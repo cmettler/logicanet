@@ -268,14 +268,18 @@ public sealed class SqlCompiler
                 case StepKind.Compare:
                 {
                     // Every member equals its snapshot as a bag; two empty tables are equal (decision D1).
-                    var tests = loop.Members.Select(m =>
+                    var parts = new List<object>();
+                    foreach (string m in loop.Members)
                     {
-                        string before = Temporary(new SnapshotRelation(m));
-                        string state = Temporary(new StateRelation(m));
-                        return $"NOT EXISTS ((SELECT * FROM {before} EXCEPT ALL SELECT * FROM {state}) UNION ALL "
-                            + $"(SELECT * FROM {state} EXCEPT ALL SELECT * FROM {before}))";
-                    });
-                    return new StepSql(null, new SqlSelect([new SqlItem(new SqlRaw(string.Join(" AND ", tests)), "stop")], [], [], []));
+                        if (parts.Count > 0)
+                        {
+                            parts.Add(" AND ");
+                        }
+
+                        parts.Add(new SqlSameBag(Temporary(new SnapshotRelation(m)), Temporary(new StateRelation(m))));
+                    }
+
+                    return new StepSql(null, new SqlSelect([new SqlItem(new SqlText([.. parts]), "stop")], [], [], []));
                 }
 
                 default:

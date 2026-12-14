@@ -8,9 +8,12 @@ using Fabricator.Bridge;
 
 namespace Logicanet.Fabricator;
 
-/// <summary>How a plan that is more than one SELECT runs when it is read (decision of 2026-12-14).</summary>
+/// <summary>How a plan that is more than one SELECT runs when it is read (decisions of 2026-12-14).</summary>
 internal enum RunAt
 {
+    /// <summary>The default: as one statement where the plan fits one, else at execution.</summary>
+    Default,
+
     /// <summary>At execution: the generated SQL calls <c>logica_execute</c>, which runs the plan and streams its rows.
     /// Nothing runs for an <c>EXPLAIN</c>.</summary>
     Execute,
@@ -18,6 +21,10 @@ internal enum RunAt
     /// <summary>At bind: the plan runs on a host connection of its own while the call is bound, and its result is
     /// handed back with <c>publish()</c>. Runs for every bind, <c>EXPLAIN</c> included.</summary>
     Bind,
+
+    /// <summary>As one SELECT (F2): each loop a recursive CTE, the stored relations materialised CTEs; its column types
+    /// asked of the host at bind. DuckDB runs and optimises it in the calling statement.</summary>
+    Statement,
 }
 
 /// <summary>One call of a Logica function: the program, the goal, and how to run it.</summary>
@@ -67,9 +74,11 @@ internal static class Calls
         ImmutableSortedDictionary<string, string> flags = Named(args, FlagsParameter) is { } f ? Flags(f, function) : ImmutableSortedDictionary<string, string>.Empty;
         RunAt runAt = (Named(args, RunParameter) is { } r ? Text(r) : null) switch
         {
-            null or "execute" => RunAt.Execute,
+            null => RunAt.Default,
+            "execute" => RunAt.Execute,
             "bind" => RunAt.Bind,
-            var other => throw new LogicaException($"{function}: run := '{other}' is not one of 'execute', 'bind'."),
+            "statement" => RunAt.Statement,
+            var other => throw new LogicaException($"{function}: run := '{other}' is not one of 'execute', 'bind', 'statement'."),
         };
         return new LogicaCall(new ProgramSource(source, Path.GetFullPath(importRoot ?? Environment.CurrentDirectory), flags), predicate, runAt);
     }
@@ -105,13 +114,16 @@ internal static class Calls
     }
 
     /// <summary>The value of row 0 of a text column; null for NULL.</summary>
-    public static string? Text(IArrowArray array) =>
+    public static string? Text(IArrowArray array) => Cell(array, 0);
+
+    /// <summary>The value of a row of a text column; null for NULL.</summary>
+    public static string? Cell(IArrowArray array, int row) =>
         array switch
         {
-            _ when array.IsNull(0) => null,
-            StringArray s => s.GetString(0),
-            LargeStringArray s => s.GetString(0),
-            StringViewArray s => s.GetString(0),
+            _ when array.IsNull(row) => null,
+            StringArray s => s.GetString(row),
+            LargeStringArray s => s.GetString(row),
+            StringViewArray s => s.GetString(row),
             _ => throw new LogicaException($"Expected text, got {array.Data.DataType.Name}."),
         };
 

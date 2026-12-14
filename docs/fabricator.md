@@ -9,7 +9,7 @@ numbers below are that report's.
 
 | function | kind | what it does |
 |---|---|---|
-| `logica(program, predicate, flags := …, import_root := …, run := …)` | SQL-generating table function (`bind_replace`) | a goal as a relation, without side effects |
+| `logica(program, predicate, flags := …, import_root := …, run := 'execute' \| 'bind' \| 'statement')` | SQL-generating table function (`bind_replace`) | a goal as a relation, without side effects |
 | `logica_file(path, predicate, …)` | the same | the program read from a file; imports resolved relative to it |
 | `logica_execute(program, predicate, import_root, flags)` | table function | runs a plan of more than one SELECT when the statement executes and streams its rows; what `logica` generates for such a plan |
 | `CALL logica_run(program, predicate, flags := …, import_root := …)`, `logica_run_file(path, …)` | table function | runs the whole plan in the user's database: `@Ground` tables made and kept, `COPY` run; returns one row per stored relation and one for the goal, with their row counts |
@@ -35,11 +35,19 @@ temporary table of the plan's connection, nothing is copied to a file, and a rea
 - **One SELECT** (a plan without loops, stored relations or setup): the call is that SELECT. DuckDB binds it in the
   calling statement and optimises across it: `EXPLAIN` shows no trace of Logica, filters push into the program
   (§5.1).
-- **More than one statement, `run := 'execute'`** (the default): the call becomes
+- **More than one statement, by default**: as one statement where the plan fits one (below), else at execution
+  (decision of 2026-12-14).
+- **More than one statement, `run := 'execute'`**: the call becomes
   `SELECT * FROM logica_execute('<program>', 'Pred', '<import root>', '<flags>')`. At bind, `logica_execute` finds the
   result's shape by running the plan's statements with nothing read (every table created `LIMIT 0`, a loop through
   one round of steps) on a connection of its own; at execution it runs the plan there and streams the result (§5.2).
   Nothing runs for an `EXPLAIN`. The program travels as text, so a view or a prepared statement holds everything.
+- **More than one statement, `run := 'statement'`** (F2, report 12; the default where it fits): the plan as one
+  SELECT, each loop a recursive CTE; at bind the adapter asks the host for its tables' column types (the statements
+  run with nothing read on a connection of its own). DuckDB runs it in the calling statement, nothing streams through
+  C#, `EXPLAIN` runs only the type probe. A plan with setup (a macro, the sequence of `UniqueNumber`) or whose loop
+  types do not settle does not fit: by default it runs at execution, asked for explicitly it is refused with a hint
+  to `'execute'`.
 - **More than one statement, `run := 'bind'`**: the plan runs while the call is bound, on a connection of its own, and
   its result is handed to the calling statement with Fabricator's `publish()` (`fabricator_scan('<token>')`, §5.3).
   It runs for every bind, `EXPLAIN` included.
@@ -76,7 +84,8 @@ with the adapter's build output as the plugin directory (skipped where there is 
 `FABRICATOR_BUILD` names another).
 
 - **`CorpusTests`**: every goal the reference runs on DuckDB (the results oracle; volatile goals and those whose two
-  runs differ left out), through `logica` with `run := 'execute'` and with `run := 'bind'`, against rung 7's plan run
+  runs differ left out), through `logica` with `run := 'execute'`, `run := 'bind'` and, where the plan fits one
+  statement, `run := 'statement'`, against rung 7's plan run
   directly through DuckDB.NET: the same rows, as DuckDB's JSON of each row. Rung 7's rows are the reference's
   (`docs/sql.md`), so the adapter's are too. All 351 programs agree, about 3.5 minutes.
 - **`AdapterTests`**: one SELECT replaces the call (`EXPLAIN`); a loop runs at execution and at bind with the same
@@ -104,6 +113,5 @@ dotnet test --project test/Logicanet.Fabricator.Tests/Logicanet.Fabricator.Tests
   statement) and the producer is read serially (§3.3, §5.2); there is no pushdown into it.
 - `logica_run` is not part of the caller's transaction: what it writes stays even if the caller rolls back.
 - Imports are read from the file system of the DuckDB process, not through DuckDB's file system (no `s3://`).
-- Next (decision of 2026-12-14): F2, whether every loop can be one recursive CTE, researched; then F1 (the opt-in
-  fixpoint with native recursion), U2 (DuckDB functions and macros looked up at bind time), F9 (TKP and timeline
-  functions).
+- Next (decision of 2026-12-14): F1 (the opt-in fixpoint with native recursion), U2 (DuckDB functions and macros
+  looked up at bind time), F9 (TKP and timeline functions). F2 is researched and built (report 12) and is the default.
