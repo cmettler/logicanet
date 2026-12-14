@@ -122,7 +122,7 @@ are exact on both corpora. Rung 3, the program model, is complete (`docs/model.m
 and `@Iteration` included), predicates, the dependency graph with the orbits of `@Recursive`, the recursion decisions
 per component (style, depth, order, stop, ...), functor expansion (`@Make`; copies of recursive components keep their
 origin's decisions), the function table and the DuckDB library match the reference on all 351 programs. Rung 4, types
-(`docs/types.md`), is in place on branch `types`: every program typed as a DuckDB program gets the reference's outcome
+(`docs/types.md`), is in place: every program typed as a DuckDB program gets the reference's outcome
 and type error messages, signatures, the type of every expression of every rule, per phase of the reference's
 unfolding for recursive components (recursion is typed without unfolding it), and the record type definitions, apart
 from the named out-of-scope parts (socratic, neural targets, renumbered functor copies, fixpoint machinery). Eight
@@ -132,11 +132,11 @@ with the second type pass's type on every node, its errors and its predicate-lev
 out-of-scope parts; merged into `main`. Rung 6, relational algebra (`docs/algebra.md`): operators lowered from rung 5
 (and raised back), the placement of every predicate, each recursive component as a Fixpoint node whose loop rule is
 executable, and the plan of every goal match the reference's on all programs typed as DuckDB, apart from the named
-out-of-scope parts; merged into `main`. Rung 7, DuckDB SQL and the execution plan (`docs/sql.md`), is in place on
+out-of-scope parts; merged into `main`. Rung 7, DuckDB SQL and the execution plan (`docs/sql.md`), is in place,
 merged into `main`: every goal the reference runs on DuckDB (655 over both corpora) gives the reference's header,
 column types and rows when Logicanet's plan runs on DuckDB 2.0.1; the built-ins the reference breaks on DuckDB are
 fixed, functions of `@CompileAsUdf` are macros, a loop's state is temporary. The compiler pipeline is complete. The review of the deferred
-items (`docs/deferred.md`) is decided and its items for now are done on branch `deferred-review`: `..rest` after other
+items (`docs/deferred.md`) is decided and its items for now are done: `..rest` after other
 fields, vertical recursion fixed and checked on results, expectations for the fixed defects (`Expected/`), every plan
 bound on DuckDB (four printer defects fixed), flags end to end; merged into `main`. The Fabricator adapter
 (`docs/fabricator.md`) is in place, merged into `main`: `logica`, `logica_file`, `logica_execute` and
@@ -146,8 +146,8 @@ the host loop's rows on all 178 corpus goals that fit; merged into `main`. F1 (`
 as DuckDB's native recursion, `docs/recursion.md`) is built, merged into `main`. U2 (DuckDB's functions, macros,
 aggregates and table functions called from Logica, `docs/duckdb-functions.md`) is built, with the copy of the
 reference's programs into `corpus/logica/`, merged into `main`. F9 (the reference's example
-extensions timeline, tkp and mergekv as C# functions of the adapter, `docs/extensions.md`) is built on branch
-`host-functions`. With it the review's adapter items are done; what is left is the review's "later" list, each item
+extensions timeline, tkp and mergekv as C# functions of the adapter, `docs/extensions.md`) is built, merged into
+`main`. With it the review's adapter items are done; what is left is the review's "later" list, each item
 when its trigger comes.
 
 ## Open questions
