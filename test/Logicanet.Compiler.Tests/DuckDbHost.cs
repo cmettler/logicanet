@@ -78,6 +78,21 @@ internal sealed class DuckDbHost : ISqlHost, IDisposable
         return ([.. header], [.. types], rows);
     }
 
+    /// <summary>The first column of a query's rows, as text (NULL as null).</summary>
+    public List<string?> Lines(string sql)
+    {
+        using DuckDBCommand command = connection.CreateCommand();
+        command.CommandText = sql;
+        using var reader = command.ExecuteReader();
+        var lines = new List<string?>();
+        while (reader.Read())
+        {
+            lines.Add(reader.IsDBNull(0) ? null : reader.GetString(0));
+        }
+
+        return lines;
+    }
+
     public void Dispose() => connection.Dispose();
 
     private static string Quote(string name) => "\"" + name.Replace("\"", "\"\"", StringComparison.Ordinal) + "\"";

@@ -34,6 +34,16 @@ internal static class Corpus
     /// <summary>The expectations of Logicanet's own (ExpectedResultsTests): <c>test/Logicanet.Compiler.Tests/Expected</c>.</summary>
     public static string ExpectedDirectory => Path.Combine(Root.Value, "test", "Logicanet.Compiler.Tests", "Expected");
 
+    /// <summary>The repository's root directory.</summary>
+    public static string RepositoryRoot => Root.Value;
+
+    /// <summary>A program's file and the root its imports are resolved against.</summary>
+    public static (string Path, string ImportRoot) Location(string name)
+    {
+        Assert.True(name != Missing, Instructions);
+        return Programs.Value[name];
+    }
+
     public static ParsedFile Parse(string name)
     {
         Assert.True(name != Missing, Instructions);

@@ -80,6 +80,27 @@ public sealed class SqlTests
         Assert.Equal(["logica_home.G"], tables);
     }
 
+    // Materialization.Temporary (the adapter's logica(), decision of 2026-12-14): a stored relation is a temporary
+    // table, dropped with the loop state, and nothing is copied to a file; the rows are the same.
+    [Fact]
+    public void TemporaryMaterializationLeavesNothing()
+    {
+        string file = Path.Combine(Path.GetTempPath(), $"logicanet-{Guid.NewGuid():N}.csv");
+        string program = $"@Ground(G, copy_to_file: \"{file.Replace('\\', '/')}\");\nG(x) :- x in [1, 2];\nTest(x) :- G(x);";
+        using var host = new DuckDbHost();
+        ExecutionPlan plan = Compile(program, "Test", materialization: Materialization.Temporary);
+        Assert.DoesNotContain(plan.Units.OfType<TableUnit>().SelectMany(static u => u.Statements), static s => s is SqlCopyTo or SqlCreateTableAs { Temporary: false });
+        PlanRunner.Run(plan, host);
+        Assert.Equal(2, host.Query(SqlPrinter.Print(plan.Result!)).Rows.Count);
+        foreach (SqlStatement drop in plan.Cleanup)
+        {
+            host.Execute(SqlPrinter.Print(drop));
+        }
+
+        Assert.Empty(host.Lines("SELECT table_name FROM duckdb_tables()"));
+        Assert.False(File.Exists(file));
+    }
+
     // The plan of a goal without stored tables or loops is one SELECT (what a table function returns).
     [Fact]
     public void APlanWithoutTablesIsOneStatement()
@@ -200,11 +221,11 @@ public sealed class SqlTests
         Assert.Equal("logica_home.\"order\"", SqlPrinter.TableName("`logica_home.order`"));
     }
 
-    private static ExecutionPlan Compile(string program, string goal, IReadOnlyDictionary<string, string>? flags = null)
+    private static ExecutionPlan Compile(string program, string goal, IReadOnlyDictionary<string, string>? flags = null, Materialization materialization = Materialization.Persistent)
     {
         ProgramModel model = ProgramModel.Build(CoreLowering.Lower(LogicaParser.ParseFile("@Engine(\"duckdb\");\n" + program).Rules), flags);
         ProgramTypes types = ProgramTypes.Infer(model);
-        return new SqlCompiler(model, types, new ProgramAlgebra(model, types)).Compile(goal);
+        return new SqlCompiler(model, types, new ProgramAlgebra(model, types), materialization).Compile(goal);
     }
 
     private static (string[] Header, List<string> Rows) Run(string program, string goal)

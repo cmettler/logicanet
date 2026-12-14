@@ -1,0 +1,155 @@
+namespace Logicanet.Fabricator.Tests;
+
+/// <summary>The adapter's functions on small programs, in DuckDB 2.0.1 with Fabricator (decision of 2026-12-14).</summary>
+public sealed class AdapterTests
+{
+    private const string Recursion = "@Recursive(N, 5); N(0); N(x + 1) :- N(x), x < 3; Test(x) :- N(x);";
+
+    // A plan that is one SELECT replaces the call: DuckDB optimises it with the statement around it.
+    [Fact]
+    public void OneSelectIsTheCall()
+    {
+        var (lines, errors) = Duck.Run(
+            "SELECT col0 FROM logica('T(1); T(2); Test(x + 1) :- T(x);', 'Test') ORDER BY 1;\n"
+            + "EXPLAIN SELECT * FROM logica('T(1); T(2); Test(x + 1) :- T(x);', 'Test');\n");
+        Assert.Equal("", errors);
+        Assert.Equal(["2", "3"], lines.Take(2));
+        Assert.DoesNotContain(lines, static l => l.Contains("logica", StringComparison.Ordinal));
+    }
+
+    // A loop runs at execution by default, at bind on request; the rows are the same.
+    [Theory]
+    [InlineData("")]
+    [InlineData(", run := 'execute'")]
+    [InlineData(", run := 'bind'")]
+    public void ALoopRunsEitherWay(string run)
+    {
+        var (lines, errors) = Duck.Run($"SELECT col0 FROM logica({Duck.Literal(Recursion)}, 'Test'{run}) ORDER BY 1;\n");
+        Assert.Equal("", errors);
+        Assert.Equal(["0", "1", "2", "3"], lines);
+    }
+
+    // At execution nothing runs for an EXPLAIN: the plan shows the call of logica_execute.
+    [Fact]
+    public void ExplainDoesNotRunTheLoop()
+    {
+        var (lines, errors) = Duck.Run($"EXPLAIN SELECT * FROM logica({Duck.Literal(Recursion)}, 'Test');\n");
+        Assert.Equal("", errors);
+        Assert.Contains(lines, static l => l.Contains("LOGICA_EXECUTE", StringComparison.Ordinal));
+    }
+
+    // Reading leaves nothing behind: a @Ground table is temporary (the user's idea U1).
+    [Fact]
+    public void ReadingLeavesNothing()
+    {
+        var (lines, errors) = Duck.Run(
+            "SELECT count(*) FROM logica('@Ground(G); G(x) :- x in [1, 2]; Test(x) :- G(x);', 'Test');\n"
+            + "SELECT count(*) FROM duckdb_tables();\n"
+            + "SELECT count(*) FROM duckdb_schemas() WHERE schema_name = 'logica_home';\n");
+        Assert.Equal("", errors);
+        Assert.Equal(["2", "0", "0"], lines);
+    }
+
+    // CALL logica_run materialises: the @Ground table stays and is reported, the loop state goes.
+    [Fact]
+    public void RunKeepsTheStoredTables()
+    {
+        const string Program = "@Ground(G); G(x) :- x in [1, 2, 3]; @Recursive(N, 5); N(0); N(x + 1) :- N(x), x < 3; Test(x, y) :- G(x), N(y);";
+        var (lines, errors) = Duck.Run(
+            $"CALL logica_run({Duck.Literal(Program)}, 'Test');\n"
+            + "SELECT count(*) FROM logica_home.G;\n"
+            + "SELECT string_agg(table_name, ',' ORDER BY table_name) FROM duckdb_tables();\n");
+        Assert.Equal("", errors);
+        Assert.Equal(["G|logica_home.G|3", "Test|NULL|12", "3", "G"], lines);
+    }
+
+    // Flags, as a STRUCT or a MAP; a flag the program does not declare is an error.
+    [Fact]
+    public void FlagsArrive()
+    {
+        const string Program = "@DefineFlag(\"n\", \"1\"); Test(FlagValue(\"n\"));";
+        var (lines, errors) = Duck.Run(
+            $"SELECT * FROM logica({Duck.Literal(Program)}, 'Test');\n"
+            + $"SELECT * FROM logica({Duck.Literal(Program)}, 'Test', flags := {{n: 'seven'}});\n"
+            + $"SELECT * FROM logica({Duck.Literal(Program)}, 'Test', flags := MAP {{'n': 'eight'}});\n"
+            + $"SELECT * FROM logica({Duck.Literal(Program)}, 'Test', flags := {{m: 'x'}});\n");
+        Assert.Equal(["1", "seven", "eight"], lines.Take(3));
+        Assert.Contains("Undefined flags used: ['m']", errors, StringComparison.Ordinal);
+    }
+
+    // A file, its imports read relative to it.
+    [Fact]
+    public void AFileImportsBesideIt()
+    {
+        string directory = Directory.CreateTempSubdirectory("logicanet-").FullName;
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(directory, "lib"));
+            File.WriteAllText(Path.Combine(directory, "lib", "base.l"), "Base(1);\nBase(2);\n");
+            File.WriteAllText(Path.Combine(directory, "main.l"), "import lib.base.Base;\nTest(x * 10) :- Base(x);\n");
+            var (lines, errors) = Duck.Run(
+                $"SELECT col0 FROM logica_file({Duck.Literal(Path.Combine(directory, "main.l"))}, 'Test') ORDER BY 1;\n");
+            Assert.Equal("", errors);
+            Assert.Equal(["10", "20"], lines);
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    // A view over a call keeps working: every use binds the call again.
+    [Fact]
+    public void AViewOverACall()
+    {
+        var (lines, errors) = Duck.Run(
+            $"CREATE VIEW v AS SELECT * FROM logica({Duck.Literal(Recursion)}, 'Test');\n"
+            + "SELECT count(*) FROM v;\n"
+            + "SELECT count(*) FROM v AS a, v AS b;\n");
+        Assert.Equal("", errors);
+        Assert.Equal(["4", "16"], lines);
+    }
+
+    // The archive installs as a folder plugin (decision of 2026-12-13): fabricator_install_plugin() into an empty
+    // root, then the functions are there from the next start.
+    [Fact]
+    public void TheArchiveInstalls()
+    {
+        string root = Directory.CreateTempSubdirectory("logicanet-plugins-").FullName;
+        try
+        {
+            var (installed, installErrors) = Duck.Run(
+                "SET fabricator_allow_plugin_install = true;\n"
+                + $"SELECT name, version, files, activated, coalesce(detail, '') FROM fabricator_install_plugin({Duck.Literal(Path.GetFullPath(Duck.PluginArchive))}, root := {Duck.Literal(root)});\n",
+                pluginDirectory: root);
+            Assert.Equal("", installErrors);
+            if (installed is [var row] && row.Contains("0x800700E1", StringComparison.Ordinal))
+            {
+                // Windows refused to load an assembly the install wrote: the machine's antivirus policy on new,
+                // unsigned files (seen on 2026-12-14). Not this plugin's doing, and not to be worked around.
+                Assert.Skip("The antivirus refused to load the installed assemblies (0x800700E1).");
+            }
+
+            Assert.Equal(["logica|0.1.0|3|true|"], installed);
+            var (lines, errors) = Duck.Run("SELECT * FROM logica('Test(41 + 1);', 'Test');\n", pluginDirectory: root);
+            Assert.Equal("", errors);
+            Assert.Equal(["42"], lines);
+        }
+        finally
+        {
+            Duck.TryDelete(root);
+        }
+    }
+
+    // Errors name what is wrong, without the reference's terminal colours.
+    [Theory]
+    [InlineData("Test(x) :- Missing(x", "Could not parse proposition.")]
+    [InlineData("@Engine(\"bigquery\"); Test(1);", "written for @Engine(\"bigquery\")")]
+    [InlineData("Test(x) :- T(x);", "Table with name T does not exist")]
+    public void ErrorsSayWhy(string program, string message)
+    {
+        var (_, errors) = Duck.Run($"SELECT * FROM logica({Duck.Literal(program)}, 'Test');\n");
+        Assert.Contains(message, errors, StringComparison.Ordinal);
+        Assert.DoesNotContain("\u001b[", errors, StringComparison.Ordinal);
+    }
+}

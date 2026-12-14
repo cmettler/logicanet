@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Fabricator adapter in a real DuckDB 2.0.1 with Fabricator (its command line, a process per script): the
+       adapter's rows against rung 7's rows run directly through DuckDB.NET. The adapter is built first; its net10.0
+       output is the plugin directory, since the host's payload runs .NET 10. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3.mtp-v2" />
+    <PackageReference Include="DuckDB.NET.Data.Full" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Logicanet.Compiler\Logicanet.Compiler.csproj" />
+    <ProjectReference Include="..\..\src\Logicanet.Fabricator\Logicanet.Fabricator.csproj" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=net10.0" />
+    <Compile Include="..\Logicanet.Compiler.Tests\Corpus.cs" Link="Corpus.cs" />
+    <Compile Include="..\Logicanet.Compiler.Tests\DuckDbHost.cs" Link="DuckDbHost.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

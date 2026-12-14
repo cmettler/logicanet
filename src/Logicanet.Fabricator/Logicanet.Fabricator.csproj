@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Fabricator adapter (decision of 2026-12-13; surface decided 2026-12-14): a folder plugin of Fabricator
+       (D:\repos\fabricator-extension, DuckDB 2.0.1) that makes Logica programs callable from DuckDB SQL. It references
+       the host's contract assembly and Arrow without copying them (report 05 §1.2, §6) and ships the compiler beside
+       itself. The host's payload runs .NET 10 (self-contained) or .NET 11. -->
+  <PropertyGroup>
+    <Description>Logica in DuckDB through Fabricator: logica(), logica_file(), logica_execute(), CALL logica_run().</Description>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <!-- Where the host's managed payload is; its Fabricator.Abstractions is the contract this plugin is built against. -->
+    <FabricatorPayloadDir Condition="'$(FabricatorPayloadDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\fabricator-extension\build\release-v2\extension\fabricator\fabricator\</FabricatorPayloadDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Logicanet.Compiler\Logicanet.Compiler.csproj" />
+    <Reference Include="Fabricator.Abstractions">
+      <HintPath>$(FabricatorPayloadDir)Fabricator.Abstractions.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <PackageReference Include="Apache.Arrow" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Logicanet.Fabricator.Tests" />
+  </ItemGroup>
+
+  <!-- The plugin as an archive fabricator_install_plugin() installs (Fabricator's docs/plugin-system.md: a manifest at
+       the root, the assemblies under any/ since they are pure IL; the layout is fixed). Staged under obj/, so that a
+       plugin directory pointed at the output does not see a second copy. One archive per framework: a host loads the
+       one of its runtime. -->
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <FabricatorContractVersion Condition="'$(FabricatorContractVersion)' == ''">0.2.20</FabricatorContractVersion>
+  </PropertyGroup>
+  <Target Name="PackPluginArchive" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
+    <PropertyGroup>
+      <PluginStageDir>$(IntermediateOutputPath)pluginpkg\</PluginStageDir>
+      <PluginArchivePath>$(OutputPath)..\$(AssemblyName).$(TargetFramework).plugin.zip</PluginArchivePath>
+    </PropertyGroup>
+    <ItemGroup>
+      <PluginPayload Include="$(OutputPath)$(AssemblyName).dll" />
+      <PluginPayload Include="@(ReferenceCopyLocalPaths)" Condition="'%(Extension)' == '.dll'" />
+    </ItemGroup>
+    <RemoveDir Directories="$(PluginStageDir)" />
+    <MakeDir Directories="$(PluginStageDir)any" />
+    <Copy SourceFiles="@(PluginPayload)" DestinationFolder="$(PluginStageDir)any" />
+    <WriteLinesToFile File="$(PluginStageDir)fabricator-plugin.json" Overwrite="true"
+                      Lines="{ &quot;formatVersion&quot;: 1, &quot;name&quot;: &quot;logica&quot;, &quot;version&quot;: &quot;$(Version)&quot;, &quot;entryAssembly&quot;: &quot;$(AssemblyName).dll&quot;, &quot;abstractionsVersion&quot;: &quot;$(FabricatorContractVersion)&quot; }" />
+    <ZipDirectory SourceDirectory="$(PluginStageDir)" DestinationFile="$(PluginArchivePath)" Overwrite="true" />
+  </Target>
+
+</Project>

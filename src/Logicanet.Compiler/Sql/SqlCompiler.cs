@@ -27,6 +27,18 @@ using Logicanet.Syntax;
 
 namespace Logicanet.Compiler.Sql;
 
+/// <summary>What a plan leaves in the database (decision of 2026-12-14 on the Fabricator adapter, the user's idea U1).</summary>
+public enum Materialization
+{
+    /// <summary>A stored relation (<c>@Ground</c>) is a table of the database, kept, and copied to its file: what
+    /// <c>CALL logica_run(…)</c> does.</summary>
+    Persistent,
+
+    /// <summary>A stored relation is a temporary table of the plan's connection, dropped with the loop state, and
+    /// nothing is copied to a file: what reading with <c>logica(…)</c> does.</summary>
+    Temporary,
+}
+
 /// <summary>
 /// Rung 7: the plan of a goal (rung 6) as DuckDB SQL and an <see cref="ExecutionPlan"/> (report 11 §6.4). Printing
 /// follows the reference where it changes results (number literals as written, list literals cast to their element
@@ -38,9 +50,11 @@ public sealed class SqlCompiler
     private readonly ProgramModel model;
     private readonly ProgramTypes types;
     private readonly ProgramAlgebra algebra;
+    private readonly Materialization materialization;
+    private HashSet<string>? storedTables;
 
-    /// <summary>The compiler of a program.</summary>
-    public SqlCompiler(ProgramModel model, ProgramTypes types, ProgramAlgebra algebra)
+    /// <summary>The compiler of a program; <paramref name="materialization"/> says what its plans leave behind.</summary>
+    public SqlCompiler(ProgramModel model, ProgramTypes types, ProgramAlgebra algebra, Materialization materialization = Materialization.Persistent)
     {
         ArgumentNullException.ThrowIfNull(model);
         ArgumentNullException.ThrowIfNull(types);
@@ -48,6 +62,7 @@ public sealed class SqlCompiler
         this.model = model;
         this.types = types;
         this.algebra = algebra;
+        this.materialization = materialization;
     }
 
     /// <summary>The execution plan of a goal, or its first error.</summary>
@@ -190,15 +205,22 @@ public sealed class SqlCompiler
             }
 
             units.Add(new TableUnit(statement.Key, Stored(node, table, statement.Ctes)));
-            var read = new SqlSelect([new SqlItem(new SqlColumn("stored", null), null)], [new SqlTableSource(SqlPrinter.TableName(table.Name), "stored")], [], []);
+            var read = new SqlSelect([new SqlItem(new SqlColumn("stored", null), null)], [new SqlTableSource(StoredName(table), "stored")], [], []);
             return node.Body is OrderLimit { Order.Length: > 0 } ordered ? new SqlOrdered(read, OrderText(ordered.Order), null) : read;
         }
 
-        // CREATE [OR REPLACE] TABLE name AS ...; COPY name TO 'file'.
+        // CREATE [OR REPLACE] TABLE name AS ...; COPY name TO 'file'. Temporary: a temporary table, no copy.
         private ImmutableArray<SqlStatement> Stored(RelationNode node, StoredTable table, ImmutableArray<RelationNode> ctes)
         {
-            string name = SqlPrinter.TableName(table.Name);
+            string name = StoredName(table);
             var statements = ImmutableArray.CreateBuilder<SqlStatement>();
+            if (compiler.materialization == Materialization.Temporary)
+            {
+                temporaries.Add(name);
+                statements.Add(new SqlCreateTableAs(name, WithCtes(ctes, Body(node)), true, true));
+                return statements.ToImmutable();
+            }
+
             statements.Add(new SqlCreateTableAs(name, WithCtes(ctes, Body(node)), table.Overwrite, false));
             if (table.CopyTo is { } file)
             {
@@ -206,6 +228,28 @@ public sealed class SqlCompiler
             }
 
             return statements.ToImmutable();
+        }
+
+        // The name of a stored relation's table: as @Ground names it, or a temporary table named after it.
+        public string StoredName(StoredTable table) =>
+            compiler.materialization == Materialization.Temporary
+                ? SqlPrinter.Name("logicanet_stored_" + table.Name.Trim('`').Replace('.', '_'))
+                : SqlPrinter.TableName(table.Name);
+
+        // A table of the database the plan reads; when it is the table of one of the program's own stored relations
+        // (@Ground(D, "logica_home.T") reads what @Ground(T) wrote) and those are temporary, that temporary table.
+        public string? StoredTableRead(string name)
+        {
+            if (compiler.materialization != Materialization.Temporary)
+            {
+                return null;
+            }
+
+            var stored = compiler.storedTables ??= [.. compiler.model.Annotations.All("@Ground")
+                .Select(a => Algebra.Node(new PredicateRelation(a.Subject)))
+                .Where(static n => n is { Placement: Placement.Stored, Table: not null })
+                .Select(static n => n!.Table!.Name.Trim('`'))];
+            return stored.Contains(name.Trim('`'), StringComparer.OrdinalIgnoreCase) ? StoredName(new StoredTable(name, true, null)) : null;
         }
 
         // The SQL of a step of a loop's round: the statement that replaces its table, and the query of the stop.
@@ -622,8 +666,10 @@ public sealed class SqlCompiler
                 {
                     Placement.Shared => new SqlTableSource(SqlPrinter.Name(CteName(relation)), alias),
                     Placement.Expanded => new SqlDerived(new QueryBuilder(builder).Query(node.Body!), alias),
-                    Placement.Stored => new SqlTableSource(SqlPrinter.TableName(node.Table!.Name), alias),
-                    Placement.External => External(node.Table!.Name, alias),
+                    Placement.Stored => new SqlTableSource(builder.StoredName(node.Table!), alias),
+                    Placement.External => builder.StoredTableRead(node.Table!.Name) is { } stored
+                        ? new SqlTableSource(stored, alias)
+                        : External(node.Table!.Name, alias),
                     _ => new SqlTableSource(builder.TableOf(relation), alias),
                 };
             }

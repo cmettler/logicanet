@@ -48,6 +48,11 @@ flat recursion `logicanet_level_<m>_<i>` (level g − 2 writes level g − 4's t
 query `SELECT count(*) > 0 FROM <its table>`; fixpoint detection copies each member to `logicanet_before_<m>` and stops
 when every member equals its copy as a bag (`EXCEPT ALL` both ways), empty equal to empty (D1 of rung 6). No stop file.
 
+**Materialisation** (`Materialization`, for the Fabricator adapter, decision of 2026-12-14): `Persistent`, the
+default, stores a relation as `@Ground` says and runs its `COPY`; `Temporary` makes it a temporary table named after
+it (`logicanet_stored_…`), dropped with the loop state, copies nothing, and reads a table the program itself stores
+under another name (`@Ground(D, "logica_home.T")` after `@Ground(T)`) from that temporary table.
+
 **Setup**: only what the units need (S19 fixed): `ATTACH` for `@AttachDatabase`, the schema of `@Ground` tables in
 the dataset (`logica_home` by default; a dotted `@Dataset("memory.logica")` names a catalog and a schema, quoted part
 by part), the sequence when `UniqueNumber` is printed, `SET threads`, `LOAD` for extensions, and the macros of the

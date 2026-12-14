@@ -61,6 +61,7 @@ removed. Points still open are marked **Open** there and listed below; the user'
 | `docs/queries.md` | rung 5, conjunctive queries: extraction, injection, elimination, subqueries, recursion per phase, the second type pass, choices, correspondence |
 | `docs/algebra.md` | rung 6, relational algebra: operators, placement, the Fixpoint node and its loop rule, plans, choices, fixed defects, correspondence |
 | `docs/sql.md` | rung 7, DuckDB SQL and the execution plan: the tree, printer and function table, statements and loops, setup, macros, the host interface, choices, fixed defects, correspondence on results |
+| `docs/fabricator.md` | the Fabricator adapter: `logica`, `logica_file`, `logica_execute`, `CALL logica_run`; how a call runs (one SELECT, at execution, at bind), building and deploying, how it is checked, limits |
 | `docs/deferred.md` | the review of the deferred items of all rungs: features not built, the user's ideas, divergences, test gaps, cost; the decision per item |
 
 ## Layout
@@ -73,10 +74,16 @@ removed. Points still open are marked **Open** there and listed below; the user'
 - `src/Logicanet.Syntax` — rung 1: parser, syntax tree, AST JSON writer.
 - `src/Logicanet.Compiler` — rungs 2-7, one namespace per rung: `Core` (rung 2), `Model` (rung 3), `Types` (rung 4),
   `Queries` (rung 5), `Algebra` (rung 6) and `Sql` (rung 7).
+- `src/Logicanet.Fabricator` — the Fabricator adapter (`docs/fabricator.md`): references `Fabricator.Abstractions.dll`
+  from the host's payload (`FabricatorPayloadDir`, default `../fabricator-extension/build/release-v2/…`) and
+  Apache.Arrow 23.0.0, neither copied; packs `bin/<configuration>/Logicanet.Fabricator.<framework>.plugin.zip`.
 - `test/Logicanet.Syntax.Tests` — xUnit v3; `Quirks/` holds the quirk corpus.
 - `test/Logicanet.Compiler.Tests` — reads the same corpora through the manifests in `artifacts/reference/`; runs
   rung 7's SQL on DuckDB 2.0.1 through DuckDB.NET (`DuckDbHost`, capped at 2 GB, no spilling). `Expected/` holds the
   committed expectations the oracle cannot give (probes of vertical and horizontal recursion, fixed defects).
+- `test/Logicanet.Fabricator.Tests` — the adapter in DuckDB 2.0.1 with Fabricator, run as its command line
+  (`FABRICATOR_BUILD`, default `../fabricator-extension/build/release-v2`; skipped without it): every corpus goal both
+  ways against rung 7, and the functions on small programs.
 - `test/Logicanet.Syntax.Benchmarks` — BenchmarkDotNet over the Logica corpus (`LOGICA_ROOT`).
 - `tools/reference/` — Python drivers that produce the reference's outputs into `artifacts/reference/`
   (gitignored, generated: run them before the tests): `dump_parse.py` (`docs/parser.md`), then `dump_model.py`
@@ -84,8 +91,9 @@ removed. Points still open are marked **Open** there and listed below; the user'
   (`docs/queries.md`; it imports both), `dump_ra.py` (`docs/algebra.md`; it imports both) and `dump_results.py` with
   `resultlib.py` (`docs/sql.md`: results on DuckDB 1.5.2, `--goals own` into `artifacts/reference/results-own/`).
 
-Build and test: `dotnet build Logicanet.slnx`; `dotnet test --project test/Logicanet.Syntax.Tests/Logicanet.Syntax.Tests.csproj`
-and `dotnet test --project test/Logicanet.Compiler.Tests/Logicanet.Compiler.Tests.csproj` (both runtimes).
+Build and test: `dotnet build Logicanet.slnx`; `dotnet test --project test/Logicanet.Syntax.Tests/Logicanet.Syntax.Tests.csproj`,
+`dotnet test --project test/Logicanet.Compiler.Tests/Logicanet.Compiler.Tests.csproj` and
+`dotnet test --project test/Logicanet.Fabricator.Tests/Logicanet.Fabricator.Tests.csproj` (both runtimes).
 
 ## State (2026-12-14)
 
@@ -115,8 +123,10 @@ column types and rows when Logicanet's plan runs on DuckDB 2.0.1; the built-ins 
 fixed, functions of `@CompileAsUdf` are macros, a loop's state is temporary. The compiler pipeline is complete. The review of the deferred
 items (`docs/deferred.md`) is decided and its items for now are done on branch `deferred-review`: `..rest` after other
 fields, vertical recursion fixed and checked on results, expectations for the fixed defects (`Expected/`), every plan
-bound on DuckDB (four printer defects fixed), flags end to end. Next: the Fabricator adapter, with the review's adapter
-items.
+bound on DuckDB (four printer defects fixed), flags end to end; merged into `main`. The Fabricator adapter
+(`docs/fabricator.md`) is in place on branch `fabricator-adapter`: `logica`, `logica_file`, `logica_execute` and
+`CALL logica_run`, every corpus goal giving rung 7's rows through it in both run modes. Next (decision of 2026-12-14):
+F2 researched, then F1, U2, F9.
 
 ## Open questions
 
@@ -170,6 +180,17 @@ Record each with its date.
   adapter: the opt-in fixpoint and its native lowering (F1), a loop as one statement (F2), TKP and timeline host
   functions (F9), a materialisation mode per call (U1), DuckDB functions and macros looked up at bind time (U2).
   Later, each when its trigger comes: F5–F7, F11–F13, U3, V1, T3, C1–C3. Accepted as they are: F8, F10, V2–V4.
+
+- 2026-12-14 — **The Fabricator adapter's surface** (report 05; answers of 2026-12-14):
+  - Reading is side-effect free: `SELECT * FROM logica('<program>', 'Pred', flags := …)` and
+    `logica_file('path/prog.l', 'Pred')` (imports resolved relative to the file), SQL-generating (`bind_replace`)
+    table functions; a plan that is one SELECT is that SELECT. There `@Ground` tables are temporary.
+  - Plans that are more than one SELECT are run both ways, built side by side: at bind time on a host connection of
+    their own, the result handed back through Fabricator's `publish()`; and at execution time by a Logicanet table
+    function called from the generated SQL. Whether every loop can be one recursive CTE (F2) is researched afterwards.
+  - Materialising is `CALL logica_run(…)`: the whole plan in the user's database, `@Ground` tables kept, `COPY` run.
+  - After this base: F1 (opt-in fixpoint, native recursion), then U2 (DuckDB functions and macros looked up at bind
+    time), then F9 (TKP and timeline functions).
 
 - 2026-12-13 — **Own host functions where SQL falls short.** Where a construct cannot be expressed in DuckDB SQL,
   Logicanet may supply its own functions through the host: Fabricator scalar, table, in-out, lateral and aggregate
