@@ -1,0 +1,27 @@
+== RULE P3(#0: $y) :- T(#0: $x, #1: $s), $y == F(#0: $u)  [error]  (fresh allocator)
+   error: RuleCompileException: Found no way to assign variables: u, y.
+  -- extract
+     tables:      T=T, F=F
+     vars_map:    T.#0->x_2, T.#1->x_3, F.#0->x_4, F.logica_value->x_5
+     unify:       $y == $x_1
+     unify:       $x_2 == $x
+     unify:       $x_3 == $s
+     unify:       $y == $x_0
+     unify:       $x_4 == $u
+     unify:       $x_5 == $x_0
+     select:      #0 = $y
+     allocator:   next x_6, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_2, T.#1->x_3
+     unify:       $y == $x_1
+     unify:       $x_2 == $x
+     unify:       $x_3 == $s
+     unify:       $y == $x_0
+     unify:       $x_4 == $u
+     unify:       $x_5 == $x_0
+     unify:       $x_4 == $x_6
+     unify:       $x_5 == +(left: $x_6, right: 1)
+     select:      #0 = $y
+     allocator:   next x_7, next t_0
+ERROR RuleCompileException: Found no way to assign variables: u, y.

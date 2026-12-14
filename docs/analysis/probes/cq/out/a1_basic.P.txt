@@ -1,0 +1,67 @@
+== RULE P(a: $x, b: +(left: $y, right: 1), c: F(#0: $x)) :- T(#0: $x, #1: $s), Q(#0: $y, #1: $s), $y == +(left: $x, right: 1), $z == $y, <(left: $z, right: 10)  [sql]  (fresh allocator)
+  -- extract
+     tables:      T=T, Q=Q, F=F
+     vars_map:    T.#0->x_3, T.#1->x_4, Q.#0->x_5, Q.#1->x_6, F.#0->x_7, F.logica_value->x_8
+     unify:       $x == $x_1
+     unify:       $x_0 == $x_2
+     unify:       $x_3 == $x
+     unify:       $x_4 == $s
+     unify:       $x_5 == $y
+     unify:       $x_6 == $s
+     unify:       $y == +(left: $x, right: 1)
+     unify:       $z == $y
+     unify:       $x_7 == $x
+     unify:       $x_8 == $x_0
+     constraint:  <(left: $z, right: 10)
+     select:      a = $x
+     select:      b = +(left: $y, right: 1)
+     select:      c = $x_0
+     allocator:   next x_9, next t_0
+  -- inject
+     tables:      T=T, t_0_T=T
+     vars_map:    T.#0->x_3, T.#1->x_4, t_0_T.#0->x_11, t_0_T.#1->x_12
+     unify:       $x == $x_1
+     unify:       $x_0 == $x_2
+     unify:       $x_3 == $x
+     unify:       $x_4 == $s
+     unify:       $x_5 == $y
+     unify:       $x_6 == $s
+     unify:       $y == +(left: $x, right: 1)
+     unify:       $z == $y
+     unify:       $x_7 == $x
+     unify:       $x_8 == $x_0
+     unify:       $x_5 == $x_11
+     unify:       $x_6 == $x_12
+     unify:       $x_7 == $x_13
+     unify:       $x_8 == *(left: $x_13, right: 2)
+     constraint:  <(left: $z, right: 10)
+     constraint:  >(left: $x_11, right: 0)
+     select:      a = $x
+     select:      b = +(left: $y, right: 1)
+     select:      c = $x_0
+     allocator:   next x_14, next t_1
+  -- eliminate
+     tables:      T=T, t_0_T=T
+     vars_map:    T.#0->x_3, T.#1->x_4, t_0_T.#0->x_11, t_0_T.#1->x_12
+     unify:       +(left: $x_3, right: 1) == $x_11
+     unify:       $x_4 == $x_12
+     constraint:  <(left: +(left: $x_3, right: 1), right: 10)
+     constraint:  >(left: $x_11, right: 0)
+     constraint:  ==(left: +(left: $x_3, right: 1), right: $x_11)
+     constraint:  ==(left: $x_4, right: $x_12)
+     select:      a = $x_3
+     select:      b = +(left: +(left: $x_3, right: 1), right: 1)
+     select:      c = *(left: $x_3, right: 2)
+     allocator:   next x_14, next t_1
+  -- sql
+     | SELECT
+     |   T.col0 AS a,
+     |   ((((T.col0) + (1))) + (1)) AS b,
+     |   ((T.col0) * (2)) AS c
+     | FROM
+     |   t_1_T AS T, t_1_T AS t_0_T
+     | WHERE
+     |   (((T.col0) + (1)) < 10) AND
+     |   (t_0_T.col0 > 0) AND
+     |   (((T.col0) + (1)) = t_0_T.col0) AND
+     |   (T.col1 = t_0_T.col1)

@@ -1,0 +1,30 @@
+== RULE Circ(#0: $x) :- $x in [$y], $y in [+(left: $x, right: 1)]  [error]  (fresh allocator)
+   error: RuleCompileException: There seem to be a circular dependency of In calls. This error might also come from injected sub-rules.
+  -- extract
+     tables:      
+     vars_map:    None.x_1->x_1, None.x_2->x_2
+     unify:       $x == $x_0
+     unify:       $x == ValueOfUnnested(#0: $x_1)
+     unify:       $y == ValueOfUnnested(#0: $x_2)
+     unnest:      $x_1 in [$y]
+     unnest:      $x_2 in [+(left: $x, right: 1)]
+     select:      #0 = $x
+     allocator:   next x_3, next t_0
+  -- inject
+     tables:      
+     vars_map:    None.x_1->x_1, None.x_2->x_2
+     unify:       $x == $x_0
+     unify:       $x == ValueOfUnnested(#0: $x_1)
+     unify:       $y == ValueOfUnnested(#0: $x_2)
+     unnest:      $x_1 in [$y]
+     unnest:      $x_2 in [+(left: $x, right: 1)]
+     select:      #0 = $x
+     allocator:   next x_3, next t_0
+  -- eliminate
+     tables:      
+     vars_map:    None.x_1->x_1, None.x_2->x_2
+     unnest:      $x_1 in [ValueOfUnnested(#0: $x_2)]
+     unnest:      $x_2 in [+(left: ValueOfUnnested(#0: $x_1), right: 1)]
+     select:      #0 = ValueOfUnnested(#0: $x_1)
+     allocator:   next x_3, next t_0
+ERROR RuleCompileException: There seem to be a circular dependency of In calls. This error might also come from injected sub-rules.

@@ -1,0 +1,30 @@
+== RULE P3(#0: $x) :- R(#0: {a: $x, b: "a"})  [sql]  (fresh allocator)
+  -- extract
+     tables:      R=R
+     vars_map:    R.#0->x_1
+     unify:       $x == $x_0
+     unify:       $x_1 == {a: $x, b: "a"}
+     select:      #0 = $x
+     allocator:   next x_2, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_3, T.#1->x_4
+     unify:       $x == $x_0
+     unify:       $x_1 == {a: $x, b: "a"}
+     unify:       $x_1 == {a: $x_3, b: $x_4}
+     select:      #0 = $x
+     allocator:   next x_5, next t_0
+  -- eliminate
+     tables:      T=T
+     vars_map:    T.#0->x_3, T.#1->x_4
+     unify:       {a: $x_3, b: $x_4} == {a: {a: $x_3, b: $x_4}.a, b: "a"}
+     constraint:  ==(left: {a: $x_3, b: $x_4}, right: {a: {a: $x_3, b: $x_4}.a, b: "a"})
+     select:      #0 = {a: $x_3, b: $x_4}.a
+     allocator:   next x_5, next t_0
+  -- sql
+     | SELECT
+     |   T.col0 AS col0
+     | FROM
+     |   t_0_T AS T
+     | WHERE
+     |   ({a: T.col0, b: T.col1} = {a: T.col0, b: E'a'})

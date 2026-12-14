@@ -1,0 +1,11 @@
+@Engine("duckdb");
+T(1, "a"); T(2, "b"); T(3, "b");
+S(2); S(3);
+Neg(x) :- T(x, s), ~S(x);
+Agg(x, n) :- T(x, s), n == Sum{y :- T(y, s), y <= x};
+Nested(x, l) :- T(x, s), l == List{c :- T(y, t), y >= x, c == Count{z :- T(z, t), z > y}};
+OnlyIn(n) :- n == Sum{y :- T(y, s)};
+Local(x) :- T(x, s), 0 == Sum{y :- T(y, t), s == t, w == y + x, w > 3};
+Inj(x) :- T(x, s), Has(x);
+Has(x) :- 1 < Sum{y :- T(y, t), y != x};
+Two(x, a, b) :- T(x, s), a == Sum{y :- T(y, s)}, b == Max{y :- T(y, t), t != s};

@@ -1,0 +1,155 @@
+programs: 351; 8 compile_error, 5 crash, 7 type_error, 327 typed, 4 untyped
+library: {'standard': 326, 'None': 20, 'own': 5}
+recursive (unfolded): 86
+rules compiled (library left out where standard): 5324; 2 error:combine, 579 error:eliminate, 3 error:types, 17 nil, 4723 ok
+predicates: 3511
+dump size: 28.1 MiB in 353 files
+slowest: docs/robots/sling.l 4.9 s; docs/robots/sling2.l 4.8 s; docs/robots/stations3.l 4.0 s; docs/robots/stations6.l 4.0 s; docs/robots/stations5.l 3.8 s
+total seconds (compile only): 177
+
+structures: {'structures': 6150, 'tables': 4819, 'unnest': 2886, 'where': 3875, 'distinct': 2318, 'group keys': 1184}
+combines:   {'combines': 1449, 'correlated references (up >= 1)': 1388, 'references two or more levels up': 47, 'inside ~ (not compiled)': 20, 'nil': 2}
+programs with at least one rule error: 117
+
+rule errors by (stage, type, message): count, programs, example
+  combine   compile_error          2 rules    2 programs | Disjunction is disallowed inside of aggregation and negation, please refactor. | e.g. rw_dnf_inside_combine.l Q
+  eliminate compile_error         92 rules   54 programs | Found no way to assign variables: x. | e.g. docs/robots/hamlet-v1.l I
+  eliminate compile_error         72 rules   39 programs | Found no way to assign variables: radar. | e.g. docs/robots/beacon_follow.l Beacon
+  eliminate compile_error         28 rules    7 programs | Found no way to assign variables: a. | e.g. examples/extensions/timeline.l PulseSum
+  eliminate compile_error         27 rules   23 programs | Found no way to assign variables: a, b. | e.g. examples/extensions/timeline.l TimelineUnion
+  eliminate compile_error         22 rules   11 programs | Found no way to assign variables: args, predicate, probability. | e.g. examples/extensions/tkp.l TkpMakeFact
+  eliminate compile_error         19 rules    5 programs | Found no way to assign variables: beacon. | e.g. docs/robots/stations4.l Finish
+  eliminate compile_error         18 rules   18 programs | Found no way to assign variables: k, v. | e.g. docs/robots/charger.l WeightedAverage
+  eliminate compile_error         18 rules    8 programs | Found no way to assign variables: label. | e.g. docs/robots/stations.l Preference
+  eliminate compile_error         11 rules   11 programs | Found no way to assign variables: a, b, the_logica_value. | e.g. examples/extensions/tkp.l TkpProbConjunction
+  eliminate compile_error         11 rules   11 programs | Found no way to assign variables: k, proofs, the_logica_value. | e.g. examples/extensions/tkp.l TkpTop
+  eliminate compile_error         11 rules   11 programs | Found no way to assign variables: the_logica_value, v. | e.g. examples/extensions/tkp.l TkpProbability
+  eliminate compile_error         11 rules   11 programs | Found no way to assign variables: args, v. | e.g. examples/extensions/tkp.l TkpArgsString
+  eliminate compile_error         11 rules   11 programs | Found no way to assign variables: k, x. | e.g. examples/extensions/tkp.l TKP
+  eliminate compile_error         11 rules    6 programs | Found no way to assign variables: p. | e.g. integration_tests/socratic/custom_shortest_path.l Shortest
+  eliminate compile_error         10 rules    5 programs | Found no way to assign variables: left, right. | e.g. integration_tests/socratic/sqlite_rec_depth.l ->
+  eliminate compile_error         10 rules    5 programs | Found no way to assign variables: arr. | e.g. integration_tests/socratic/sqlite_rec_depth.l ArgMin
+  eliminate compile_error         10 rules    5 programs | Found no way to assign variables: a, l. | e.g. integration_tests/socratic/sqlite_rec_depth.l ArgMaxK
+  eliminate compile_error         10 rules    5 programs | Found no way to assign variables: a, p. | e.g. integration_tests/socratic/sqlite_rec_depth.l RunClingoTemplate
+  eliminate compile_error         10 rules    5 programs | Found no way to assign variables: args, predicate. | e.g. integration_tests/socratic/sqlite_rec_depth.l RenderClingoFact
+  eliminate compile_error          8 rules    8 programs | Found no way to assign variables: v, w. | e.g. docs/robots/searcher.l WeightedAverage
+  eliminate compile_error          8 rules    8 programs | Found no way to assign variables: angle, speed. | e.g. docs/robots/searcher.l AngleDesire
+  eliminate compile_error          7 rules    3 programs | Found no way to assign variables: beacon, t. | e.g. docs/robots/stations4.l LikesBeacon
+  eliminate compile_error          6 rules    6 programs | Found no way to assign variables: r. | e.g. docs/robots/charger.l IsChargingStation
+  eliminate compile_error          6 rules    6 programs | Found no way to assign variables: s. | e.g. examples/scripts/AdventOfCode2022/day4/solution.l ParseInterval
+  eliminate compile_error          6 rules    3 programs | Found no way to assign variables: name. | e.g. examples/scripts/outer_join.l GetPhone
+  eliminate compile_error          5 rules    5 programs | Found no way to assign variables: z. | e.g. examples/mnist/mnist.l LeakyRelu
+  eliminate compile_error          5 rules    3 programs | Found no way to assign variables: seed. | e.g. examples/scripts/closure_use.l Random_RandomEdge
+  eliminate compile_error          5 rules    5 programs | Found no way to assign variables: arrow, left, right. | e.g. integration_tests/socratic/sqlite_rec_depth.l Arrow
+  eliminate compile_error          5 rules    5 programs | Found no way to assign variables: message. | e.g. integration_tests/socratic/sqlite_rec_depth.l PrintToConsole
+  eliminate compile_error          5 rules    5 programs | Found no way to assign variables: filename. | e.g. integration_tests/socratic/sqlite_rec_depth.l ReadFile
+  eliminate compile_error          5 rules    5 programs | Found no way to assign variables: a, epoch. | e.g. integration_tests/socratic/sqlite_rec_depth.l Epoch
+  eliminate compile_error          5 rules    5 programs | Found no way to assign variables: e. | e.g. integration_tests/socratic/sqlite_rec_depth.l MergeList
+  eliminate compile_error          5 rules    5 programs | Found no way to assign variables: i, options, slot. | e.g. integration_tests/socratic/sqlite_rec_depth.l ProverChoice
+  eliminate compile_error          5 rules    5 programs | Found no way to assign variables: m, p, result. | e.g. integration_tests/socratic/sqlite_rec_depth.l Clingo
+  eliminate compile_error          5 rules    5 programs | Found no way to assign variables: m, p. | e.g. integration_tests/socratic/sqlite_rec_depth.l CompileClingo
+  eliminate compile_error          5 rules    5 programs | Found no way to assign variables: args. | e.g. integration_tests/socratic/sqlite_rec_depth.l RenderClingoArgs
+  eliminate compile_error          5 rules    5 programs | Found no way to assign variables: models. | e.g. integration_tests/socratic/sqlite_rec_depth.l ExtractClingoCall
+  eliminate compile_error          5 rules    5 programs | Found no way to assign variables: s, x. | e.g. integration_tests/socratic/sqlite_rec_depth.l JoinOrEmpty
+  eliminate compile_error          5 rules    5 programs | Found no way to assign variables: model, sep. | e.g. integration_tests/socratic/sqlite_rec_depth.l RenderClingoModel
+  eliminate compile_error          4 rules    4 programs | Found no way to assign variables: x, y. | e.g. docs/robots/sling3.l CastOr
+  eliminate compile_error          4 rules    1 programs | Found no way to assign variables: expr1, expr2. | e.g. examples/scripts/ticket.l Add
+  eliminate compile_error          3 rules    2 programs | Found no way to assign variables: sensor. | e.g. docs/robots/charger.l ShouldHelpDeadBot
+  eliminate compile_error          3 rules    3 programs | Found no way to assign variables: d, s. | e.g. docs/robots/herd6.l ParseWithDefault
+  eliminate compile_error          3 rules    3 programs | Found no way to assign variables: item, salt. | e.g. examples/scripts/closure_use.l Random_PositiveFingerprint
+  eliminate compile_error          2 rules    1 programs | Found no way to assign variables: e, i, j. | e.g. examples/mnist_topology/mnist_topology.l TrainBlocked
+  eliminate compile_error          2 rules    2 programs | Found no way to assign variables: person. | e.g. examples/scripts/map_lookup2.l FoodToCalories
+  eliminate compile_error          2 rules    2 programs | Found no way to assign variables: arrow. | e.g. integration_tests/dialects/presto/arg_min_max_test.l A
+  eliminate compile_error          2 rules    2 programs | Found no way to assign variables: i, j. | e.g. integration_tests/duckdb_tkp_grid_jax_test.l NodeName
+  eliminate compile_error          2 rules    2 programs | Found no way to assign variables: cities. | e.g. integration_tests/import_tests/modification_inside.l MakeCitiesBetter
+  eliminate compile_error          2 rules    2 programs | Found no way to assign variables: population. | e.g. integration_tests/import_tests/modification_inside.l MakePopulationBetter
+  eliminate compile_error          2 rules    2 programs | Found no way to assign variables: over, under, value. | e.g. integration_tests/neural/neural_flow.l Clip
+  eliminate compile_error          2 rules    2 programs | Found no way to assign variables: n, s. | e.g. integration_tests/psql_flow_test.l RandInt
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: speed, target_angle. | e.g. docs/robots/charger.l SteerTo
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: i_am_home, x. | e.g. docs/robots/home_sick.l HomeSick
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: condition, x. | e.g. docs/robots/no_bumping.l Unless
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: radar, robot_name. | e.g. docs/robots/romeo_and_juliet.l Love
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: clock, sensor. | e.g. docs/robots/searcher3.l BigEvent
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: beacon, label. | e.g. docs/robots/stations3.l LikesBeacon
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: a, s. | e.g. examples/extensions/timeline.l PulseMult
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: a, threshold. | e.g. examples/extensions/timeline.l Threshold
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: destination, radar. | e.g. examples/peg2026-robots/level12-charger.l FreedomMotion
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: i1, i2. | e.g. examples/scripts/AdventOfCode2022/day4/solution.l Overlap
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: i1, i2, o. | e.g. examples/scripts/AdventOfCode2022/day4/solution.l OneContainsTheOther
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: l. | e.g. integration_tests/duckdb_clingo_blinking_test.l SortList
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: n. | e.g. integration_tests/if_then.l Qualify
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: better_country, country. | e.g. integration_tests/import_tests/modification_inside.l MakeCountryBetter
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: better_city, city. | e.g. integration_tests/import_tests/modification_inside.l MakeCityBetter
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: happier_person, person. | e.g. integration_tests/import_tests/modification_inside.l MakePersonHappier
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: model. | e.g. integration_tests/manual_coloring_second_test.l RenderColoring
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: country. | e.g. integration_tests/modification_inside.l MakeCountryBetter
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: city. | e.g. integration_tests/modification_inside.l MakeCityBetter
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: datetime. | e.g. integration_tests/sql_expr_test.l ExtractHour
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: open_path. | e.g. integration_tests/sqlite_shortest_path_test.l `*`
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: c1, c2. | e.g. integration_tests/strategic_test.l Subset
+  eliminate compile_error          1 rules    1 programs | Found no way to assign variables: a, b, c. | e.g. op_and_or_proposition.l Q
+  types     type_error             1 rules    1 programs | Type analysis: Anonymize(..r) :- Table(cookie:, ..r) [ Error ] Predicate Traffic does not have argument (SELEC | e.g. integration_tests/composite_functor_test.l AnonymizedTraffic
+  types     type_error             1 rules    1 programs | Type analysis: Anonymize(..r) :- Table(cookie:, ..r) [ Error ] Predicate TrafficUS does not have argument (SEL | e.g. integration_tests/composite_functor_test.l AnonymizedTrafficUS
+  types     type_error             1 rules    1 programs | Type analysis: Test(a: 2 * a, ..r) :- T(a:, b:, ..r) [ Error ] Predicate T does not have argument (SELECT AS S | e.g. integration_tests/nontrivial_restof_test.l Test
+
+phases of recursive members (rules compared as multisets, machinery names mapped to members):
+  diamond    step vs final          same shape, types differ                          2
+  diamond    step vs final          same with types                                 151
+  diamond    step vs final          shape differs: number of rules                    4
+  diamond    step vs final          shape differs: number of tables (injection)       1
+  diamond    step vs final          shape differs: other                              2
+  diamond    template vs step       same shape, types differ                         51
+  diamond    template vs step       same with types                                 105
+  diamond    template vs step       shape differs: number of rules                    4
+  iterative_horizontal level 0 vs level 1     same with types                                   3
+  iterative_horizontal level 0 vs level 1     shape differs: nil or error                       7
+  iterative_horizontal level 0 vs level 1     shape differs: other                              3
+  iterative_horizontal level i vs final       same with types                                  14
+  iterative_horizontal level i vs level i+1   same with types                                  51
+  iterative_horizontal level i vs level i+1   shape differs: nil or error                       3
+  iterative_horizontal level i vs level i+1   shape differs: number of rules                    2
+  iterative_horizontal level i vs level i+1   shape differs: other                              5
+  iterative_horizontal template vs level i+1  same shape, types differ                          3
+  iterative_horizontal template vs level i+1  same with types                                  11
+  programs                                                                           66
+  programs with socratic recursion (left out)                                                                         20
+  ('diamond', 'step vs final', 'shape differs: number of rules')
+      examples/mnist_topology/mnist_topology.l TrainRegion
+      integration_tests/neural/neural_functor_walk.l Walk
+      integration_tests/sqlite_deep_recursion_test.l N
+      integration_tests/sqlite_rec_functor.l Closure
+  ('diamond', 'step vs final', 'shape differs: number of tables (injection)')
+      integration_tests/rec_cycle_test.l F
+  ('diamond', 'step vs final', 'shape differs: other')
+      integration_tests/rec_cycle_test.l B
+      integration_tests/rec_cycle_test.l C
+  ('diamond', 'template vs step', 'shape differs: number of rules')
+      examples/mnist_topology/mnist_topology.l TrainRegion
+      integration_tests/neural/neural_functor_walk.l Walk
+      integration_tests/sqlite_deep_recursion_test.l N
+      integration_tests/sqlite_rec_functor.l Closure
+  ('iterative_horizontal', 'level 0 vs level 1', 'shape differs: nil or error')
+      integration_tests/duckdb_iteration_closure_test.l B
+      integration_tests/duckdb_smoothed_winmove_test.l N_MultBodyAggAux
+      integration_tests/duckdb_smoothed_winmove_test.l SmoothedWin
+      integration_tests/duckdb_stop_test.l N
+      integration_tests/duckdb_stop_test.l S
+      integration_tests/psql_graph_coloring_test.l ComponentOf_MultBodyAggAux
+      integration_tests/psql_graph_coloring_test.l Color_MultBodyAggAux
+  ('iterative_horizontal', 'level 0 vs level 1', 'shape differs: other')
+      integration_tests/duckdb_smoothed_winmove_test.l Win
+      integration_tests/psql_graph_coloring_test.l ComponentOf
+      integration_tests/psql_graph_coloring_test.l Color
+  ('iterative_horizontal', 'level i vs level i+1', 'shape differs: nil or error')
+      integration_tests/duckdb_iteration_closure_test.l A
+      integration_tests/duckdb_iteration_closure_test.l C
+      integration_tests/duckdb_smoothed_winmove_test.l SmoothedWin_MultBodyAggAux
+  ('iterative_horizontal', 'level i vs level i+1', 'shape differs: number of rules')
+      integration_tests/psql_graph_coloring_test.l ComponentOf
+      integration_tests/psql_graph_coloring_test.l Color
+  ('iterative_horizontal', 'level i vs level i+1', 'shape differs: other')
+      integration_tests/psql_graph_coloring_test.l ComponentOf
+      integration_tests/psql_graph_coloring_test.l ComponentOf
+      integration_tests/psql_graph_coloring_test.l ComponentOf
+      integration_tests/psql_graph_coloring_test.l Color
+      integration_tests/psql_graph_coloring_test.l Color

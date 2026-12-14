@@ -1,0 +1,8 @@
+parse 0.04 s; LogicaProgram 0.65 s (unfold, functors, library, whole-program types); compile Test: 0.12 s; sql 20754 bytes
+program rules: 170; rules compiled: 55 distinct, 113 compilations (max 14 for one rule)
+  ElliminateInternalVariables                        127 calls    0.017 s
+  ExtractRuleStructure (incl. callees)               127 calls    0.024 s
+  RunInjections (incl. extract of callees)           127 calls    0.001 s
+  SingleRuleSql (combine)                             14 calls    0.000 s
+  SingleRuleSql (rule)                               113 calls    0.000 s
+  TypeInferenceForStructure                          127 calls    0.041 s

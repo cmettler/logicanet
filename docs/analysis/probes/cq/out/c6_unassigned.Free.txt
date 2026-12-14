@@ -1,0 +1,25 @@
+== RULE Free(#0: $x, #1: $y) :- T(#0: $x, #1: $s), $y == +(left: $q, right: 1)  [error]  (fresh allocator)
+   error: RuleCompileException: Found no way to assign variables: q, y.
+  -- extract
+     tables:      T=T
+     vars_map:    T.#0->x_2, T.#1->x_3
+     unify:       $x == $x_0
+     unify:       $y == $x_1
+     unify:       $x_2 == $x
+     unify:       $x_3 == $s
+     unify:       $y == +(left: $q, right: 1)
+     select:      #0 = $x
+     select:      #1 = $y
+     allocator:   next x_4, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_2, T.#1->x_3
+     unify:       $x == $x_0
+     unify:       $y == $x_1
+     unify:       $x_2 == $x
+     unify:       $x_3 == $s
+     unify:       $y == +(left: $q, right: 1)
+     select:      #0 = $x
+     select:      #1 = $y
+     allocator:   next x_4, next t_0
+ERROR RuleCompileException: Found no way to assign variables: q, y.

@@ -1,0 +1,75 @@
+== RULE P(#0: $x, #1: $y) :- T(#0: $x, #1: $s), $y == +(left: 1, right: 1), +(left: 1, right: 1) == 2, 3 == 3, $x in [1, 2], $s in Container(#0: "a", #1: "b"), !(#0: IsNull(#0: $x)), is not(left: $x, right: null), Like(#0: $s, #1: "a%"), Constraint(#0: >(left: $x, right: 0)), !=(left: $x, right: 7), ||(left: &&(left: >(left: $x, right: 0), right: <(left: $x, right: 9)), right: ==(left: $x, right: 
+   error: RuleCompileException: Built-in function Container takes (1, 1) arguments, but 2 arguments were given.
+  -- extract
+     tables:      T=T
+     vars_map:    T.#0->x_2, T.#1->x_3, None.x_4->x_4
+     unify:       $x == $x_0
+     unify:       $y == $x_1
+     unify:       $x_2 == $x
+     unify:       $x_3 == $s
+     unify:       $y == +(left: 1, right: 1)
+     unify:       $x == ValueOfUnnested(#0: $x_4)
+     unify:       {a: $w} == {a: 5}
+     constraint:  ==(left: +(left: 1, right: 1), right: 2)
+     constraint:  ==(left: 3, right: 3)
+     constraint:  In(left: $s, right: Container(#0: "a", #1: "b"))
+     constraint:  !(#0: IsNull(#0: $x))
+     constraint:  is not(left: $x, right: null)
+     constraint:  Like(#0: $s, #1: "a%")
+     constraint:  Constraint(#0: >(left: $x, right: 0))
+     constraint:  !=(left: $x, right: 7)
+     constraint:  ||(left: &&(left: >(left: $x, right: 0), right: <(left: $x, right: 9)), right: ==(left: $x, right: 4))
+     constraint:  ~(left: $s, right: pred:Str)
+     constraint:  >(left: $w, right: 1)
+     unnest:      $x_4 in [1, 2]
+     select:      #0 = $x
+     select:      #1 = $y
+     allocator:   next x_5, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_2, T.#1->x_3, None.x_4->x_4
+     unify:       $x == $x_0
+     unify:       $y == $x_1
+     unify:       $x_2 == $x
+     unify:       $x_3 == $s
+     unify:       $y == +(left: 1, right: 1)
+     unify:       $x == ValueOfUnnested(#0: $x_4)
+     unify:       {a: $w} == {a: 5}
+     constraint:  ==(left: +(left: 1, right: 1), right: 2)
+     constraint:  ==(left: 3, right: 3)
+     constraint:  In(left: $s, right: Container(#0: "a", #1: "b"))
+     constraint:  !(#0: IsNull(#0: $x))
+     constraint:  is not(left: $x, right: null)
+     constraint:  Like(#0: $s, #1: "a%")
+     constraint:  Constraint(#0: >(left: $x, right: 0))
+     constraint:  !=(left: $x, right: 7)
+     constraint:  ||(left: &&(left: >(left: $x, right: 0), right: <(left: $x, right: 9)), right: ==(left: $x, right: 4))
+     constraint:  ~(left: $s, right: pred:Str)
+     constraint:  >(left: $w, right: 1)
+     unnest:      $x_4 in [1, 2]
+     select:      #0 = $x
+     select:      #1 = $y
+     allocator:   next x_5, next t_0
+  -- eliminate
+     tables:      T=T
+     vars_map:    T.#0->x_2, T.#1->x_3, None.x_4->x_4
+     unify:       $x_2 == ValueOfUnnested(#0: $x_4)
+     unify:       {a: {a: 5}.a} == {a: 5}
+     constraint:  ==(left: +(left: 1, right: 1), right: 2)
+     constraint:  ==(left: 3, right: 3)
+     constraint:  In(left: $x_3, right: Container(#0: "a", #1: "b"))
+     constraint:  !(#0: IsNull(#0: $x_2))
+     constraint:  is not(left: $x_2, right: null)
+     constraint:  Like(#0: $x_3, #1: "a%")
+     constraint:  Constraint(#0: >(left: $x_2, right: 0))
+     constraint:  !=(left: $x_2, right: 7)
+     constraint:  ||(left: &&(left: >(left: $x_2, right: 0), right: <(left: $x_2, right: 9)), right: ==(left: $x_2, right: 4))
+     constraint:  ~(left: $x_3, right: pred:Str)
+     constraint:  >(left: {a: 5}.a, right: 1)
+     constraint:  ==(left: $x_2, right: ValueOfUnnested(#0: $x_4))
+     constraint:  ==(left: {a: {a: 5}.a}, right: {a: 5})
+     unnest:      $x_4 in [1, 2]
+     select:      #0 = $x_2
+     select:      #1 = +(left: 1, right: 1)
+     allocator:   next x_5, next t_0
+ERROR RuleCompileException: Built-in function Container takes (1, 1) arguments, but 2 arguments were given.

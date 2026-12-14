@@ -1,0 +1,55 @@
+== RULE P(#0: $x) :- T(#0: $x), T(#0: $y), T(#0: $z), $x == $y, $y == $z, `my.ext/tbl`(a: $x), `my.ext/tbl`(a: $y), `9lives`(#0: $x)  [sql]  (fresh allocator)
+  -- extract
+     tables:      T=T, t_0_T=T, t_1_T=T, my_ext_tbl=`my.ext/tbl`, t_2_my_ext_tbl=`my.ext/tbl`, t_3_9lives=`9lives`
+     vars_map:    T.#0->x_1, t_0_T.#0->x_2, t_1_T.#0->x_3, my_ext_tbl.a->x_4, t_2_my_ext_tbl.a->x_5, t_3_9lives.#0->x_6
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $y
+     unify:       $x_3 == $z
+     unify:       $x == $y
+     unify:       $y == $z
+     unify:       $x_4 == $x
+     unify:       $x_5 == $y
+     unify:       $x_6 == $x
+     select:      #0 = $x
+     allocator:   next x_7, next t_4
+  -- inject
+     tables:      T=T, t_0_T=T, t_1_T=T, my_ext_tbl=`my.ext/tbl`, t_2_my_ext_tbl=`my.ext/tbl`, t_3_9lives=`9lives`
+     vars_map:    T.#0->x_1, t_0_T.#0->x_2, t_1_T.#0->x_3, my_ext_tbl.a->x_4, t_2_my_ext_tbl.a->x_5, t_3_9lives.#0->x_6
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $y
+     unify:       $x_3 == $z
+     unify:       $x == $y
+     unify:       $y == $z
+     unify:       $x_4 == $x
+     unify:       $x_5 == $y
+     unify:       $x_6 == $x
+     select:      #0 = $x
+     allocator:   next x_7, next t_4
+  -- eliminate
+     tables:      T=T, t_0_T=T, t_1_T=T, my_ext_tbl=`my.ext/tbl`, t_2_my_ext_tbl=`my.ext/tbl`, t_3_9lives=`9lives`
+     vars_map:    T.#0->x_1, t_0_T.#0->x_2, t_1_T.#0->x_3, my_ext_tbl.a->x_4, t_2_my_ext_tbl.a->x_5, t_3_9lives.#0->x_6
+     unify:       $x_1 == $x_2
+     unify:       $x_2 == $x_3
+     unify:       $x_4 == $x_1
+     unify:       $x_5 == $x_2
+     unify:       $x_6 == $x_1
+     constraint:  ==(left: $x_1, right: $x_2)
+     constraint:  ==(left: $x_2, right: $x_3)
+     constraint:  ==(left: $x_4, right: $x_1)
+     constraint:  ==(left: $x_5, right: $x_2)
+     constraint:  ==(left: $x_6, right: $x_1)
+     select:      #0 = $x_1
+     allocator:   next x_7, next t_4
+  -- sql
+     | SELECT
+     |   T.col0 AS col0
+     | FROM
+     |   t_4_T AS T, t_4_T AS t_0_T, t_4_T AS t_1_T, `my.ext/tbl` AS my_ext_tbl, `my.ext/tbl` AS t_2_my_ext_tbl, `9lives` AS t_3_9lives
+     | WHERE
+     |   (T.col0 = t_0_T.col0) AND
+     |   (t_0_T.col0 = t_1_T.col0) AND
+     |   (my_ext_tbl.a = T.col0) AND
+     |   (t_2_my_ext_tbl.a = t_0_T.col0) AND
+     |   (t_3_9lives.col0 = T.col0)

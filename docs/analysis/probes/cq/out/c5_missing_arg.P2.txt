@@ -1,0 +1,12 @@
+== RULE P2(#0: $z) :- One(#0: $x, * except(col0): $r), $z == $r.b  [error]  (fresh allocator)
+   error: RuleCompileException: Predicate One does not have an argument (SELECT AS STRUCT One.* EXCEPT (col0)), but this rule tries to access it. 
+  -- extract
+     tables:      One=One
+     vars_map:    One.#0->x_1, One.(SELECT AS STRUCT One.* EXCEPT (col0))->x_2
+     unify:       $z == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $r
+     unify:       $z == $r.b
+     select:      #0 = $z
+     allocator:   next x_3, next t_0
+ERROR RuleCompileException: Predicate One does not have an argument (SELECT AS STRUCT One.* EXCEPT (col0)), but this rule tries to access it. 

@@ -1,0 +1,13 @@
+== RULE P8() :- T(#0: $x, #1: $s), >(left: H(#0: 1), right: 0)  [error]  (fresh allocator)
+   error: RuleCompileException: Found no way to assign variables: y. This error might also come from injected sub-rules.
+  -- extract
+     tables:      T=T, H=H
+     vars_map:    T.#0->x_1, T.#1->x_2, H.#0->x_3, H.logica_value->x_4
+     unify:       $x_1 == $x
+     unify:       $x_2 == $s
+     unify:       $x_3 == 1
+     unify:       $x_4 == $x_0
+     constraint:  >(left: $x_0, right: 0)
+     select:      atom = "yes"
+     allocator:   next x_5, next t_0
+ERROR RuleCompileException: Found no way to assign variables: y. This error might also come from injected sub-rules.

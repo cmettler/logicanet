@@ -1,0 +1,93 @@
+== RULE P(#0: $x) :- One(#0: $x), Two(#0: $x), Dist(#0: $x), Ordr(#0: $x), Lim(#0: $x), Gr(#0: $x), Ni(#0: $x), Wi(#0: $x), Nw(#0: $x), Nw2(#0: $x), Ext(#0: $x)  [sql]  (fresh allocator)
+  -- extract
+     tables:      One=One, Two=Two, Dist=Dist, Ordr=Ordr, Lim=Lim, Gr=Gr, Ni=Ni, Wi=Wi, Nw=Nw, Nw2=Nw2, Ext=Ext
+     vars_map:    One.#0->x_1, Two.#0->x_2, Dist.#0->x_3, Ordr.#0->x_4, Lim.#0->x_5, Gr.#0->x_6, Ni.#0->x_7, Wi.#0->x_8, Nw.#0->x_9, Nw2.#0->x_10, Ext.#0->x_11
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $x
+     unify:       $x_3 == $x
+     unify:       $x_4 == $x
+     unify:       $x_5 == $x
+     unify:       $x_6 == $x
+     unify:       $x_7 == $x
+     unify:       $x_8 == $x
+     unify:       $x_9 == $x
+     unify:       $x_10 == $x
+     unify:       $x_11 == $x
+     select:      #0 = $x
+     allocator:   next x_12, next t_0
+  -- inject
+     tables:      T=T, Two=Two, Dist=Dist, Ordr=Ordr, Lim=Lim, Gr=Gr, Ni=Ni, Wi=Wi, t_0_T=T, Nw2=Nw2, Ext=Ext
+     vars_map:    Two.#0->x_2, Dist.#0->x_3, Ordr.#0->x_4, Lim.#0->x_5, Gr.#0->x_6, Ni.#0->x_7, Wi.#0->x_8, Nw2.#0->x_10, Ext.#0->x_11, T.#0->x_13, T.#1->x_14, t_0_T.#0->x_16, t_0_T.#1->x_17
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $x
+     unify:       $x_3 == $x
+     unify:       $x_4 == $x
+     unify:       $x_5 == $x
+     unify:       $x_6 == $x
+     unify:       $x_7 == $x
+     unify:       $x_8 == $x
+     unify:       $x_9 == $x
+     unify:       $x_10 == $x
+     unify:       $x_11 == $x
+     unify:       $x_1 == $x_13
+     unify:       $x_9 == $x_16
+     select:      #0 = $x
+     allocator:   next x_18, next t_1
+  -- eliminate
+     tables:      T=T, Two=Two, Dist=Dist, Ordr=Ordr, Lim=Lim, Gr=Gr, Ni=Ni, Wi=Wi, t_0_T=T, Nw2=Nw2, Ext=Ext
+     vars_map:    Two.#0->x_2, Dist.#0->x_3, Ordr.#0->x_4, Lim.#0->x_5, Gr.#0->x_6, Ni.#0->x_7, Wi.#0->x_8, Nw2.#0->x_10, Ext.#0->x_11, T.#0->x_13, T.#1->x_14, t_0_T.#0->x_16, t_0_T.#1->x_17
+     unify:       $x_13 == $x_2
+     unify:       $x_3 == $x_2
+     unify:       $x_4 == $x_2
+     unify:       $x_5 == $x_2
+     unify:       $x_6 == $x_2
+     unify:       $x_7 == $x_2
+     unify:       $x_8 == $x_2
+     unify:       $x_10 == $x_2
+     unify:       $x_11 == $x_2
+     unify:       $x_2 == $x_16
+     constraint:  ==(left: $x_13, right: $x_2)
+     constraint:  ==(left: $x_3, right: $x_2)
+     constraint:  ==(left: $x_4, right: $x_2)
+     constraint:  ==(left: $x_5, right: $x_2)
+     constraint:  ==(left: $x_6, right: $x_2)
+     constraint:  ==(left: $x_7, right: $x_2)
+     constraint:  ==(left: $x_8, right: $x_2)
+     constraint:  ==(left: $x_10, right: $x_2)
+     constraint:  ==(left: $x_11, right: $x_2)
+     constraint:  ==(left: $x_2, right: $x_16)
+     select:      #0 = $x_2
+     allocator:   next x_18, next t_1
+  -- sql
+     | SELECT
+     |   Two.col0 AS col0
+     | FROM
+     |   t_1_T AS T, t_2_Two AS Two, t_5_Dist AS Dist, t_7_Ordr AS Ordr, t_9_Lim AS Lim, logica_home.Gr AS Gr, t_12_Ni AS Ni, t_14_Wi AS Wi, t_1_T AS t_0_T, (SELECT * FROM (
+     |     
+     |       SELECT
+     |         t_16_T.col0 AS col0
+     |       FROM
+     |         t_1_T AS t_16_T
+     |      UNION ALL
+     |     
+     |       SELECT
+     |         t_17_T.col0 AS col0
+     |       FROM
+     |         t_1_T AS t_17_T
+     |       WHERE
+     |         (t_17_T.col0 > 1)
+     |     
+     |   ) AS UNUSED_TABLE_NAME  ) AS Nw2, Ext
+     | WHERE
+     |   (T.col0 = Two.col0) AND
+     |   (Dist.col0 = Two.col0) AND
+     |   (Ordr.col0 = Two.col0) AND
+     |   (Lim.col0 = Two.col0) AND
+     |   (Gr.col0 = Two.col0) AND
+     |   (Ni.col0 = Two.col0) AND
+     |   (Wi.col0 = Two.col0) AND
+     |   (Nw2.col0 = Two.col0) AND
+     |   (Ext.col0 = Two.col0) AND
+     |   (Two.col0 = t_0_T.col0)

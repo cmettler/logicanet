@@ -1,0 +1,103 @@
+RULE N_ROne(logica_value: 0) :- IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- N_RZero()})
+RULE N_ROne(logica_value: +(left: N_RZero(), right: 1)) :- 
+RULE S_ROne(#0: "yes") :- >(left: N_RZero(), right: 10)
+RULE Test(#0: !(#0: IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- >(left: N(), right: 10)})), #1: !(#0: IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- <(left: N(), right: 20)})), #2: combine{Combine(logica_value: AGG[Array(#0: ->(left: $n, right: $n))]) distinct :- =(left: $n, right: N())})
+RULE @Make(#0: pred:N_ifr0, #1: pred:N_ROne, #2: {N_RZero: pred:nil, S_RZero: pred:nil})
+RULE @Ground(#0: pred:N_ifr0)
+RULE @Make(#0: pred:N_ifr1, #1: pred:N_ROne, #2: {N_RZero: pred:N_ifr0, S_RZero: pred:S_ifr0})
+RULE @Ground(#0: pred:N_ifr1)
+RULE @Make(#0: pred:N_ifr2, #1: pred:N_ROne, #2: {N_RZero: pred:N_ifr1, S_RZero: pred:S_ifr1})
+RULE @Ground(#0: pred:N_ifr2)
+RULE @Make(#0: pred:N_ifr3, #1: pred:N_ROne, #2: {N_RZero: pred:N_ifr2, S_RZero: pred:S_ifr2})
+RULE @Ground(#0: pred:N_ifr3, #1: pred:N_ifr1)
+RULE @Make(#0: pred:N_ifr4, #1: pred:N_ROne, #2: {N_RZero: pred:N_ifr3, S_RZero: pred:S_ifr3})
+RULE @Ground(#0: pred:N_ifr4)
+RULE @Make(#0: pred:N, #1: pred:N_ifr4, #2: {})
+RULE @Make(#0: pred:S_ifr0, #1: pred:S_ROne, #2: {N_RZero: pred:nil})
+RULE @Ground(#0: pred:S_ifr0, copy_to_file: "/tmp/logical_stop_17971992951355197_S.json")
+RULE @Make(#0: pred:S_ifr1, #1: pred:S_ROne, #2: {N_RZero: pred:N_ifr0})
+RULE @Ground(#0: pred:S_ifr1, copy_to_file: "/tmp/logical_stop_17971992951355197_S.json")
+RULE @Make(#0: pred:S_ifr2, #1: pred:S_ROne, #2: {N_RZero: pred:N_ifr1})
+RULE @Ground(#0: pred:S_ifr2, copy_to_file: "/tmp/logical_stop_17971992951355197_S.json")
+RULE @Make(#0: pred:S_ifr3, #1: pred:S_ROne, #2: {N_RZero: pred:N_ifr2})
+RULE @Ground(#0: pred:S_ifr3, #1: pred:S_ifr1, copy_to_file: "/tmp/logical_stop_17971992951355197_S.json")
+RULE @Make(#0: pred:S_ifr4, #1: pred:S_ROne, #2: {N_RZero: pred:N_ifr3})
+RULE @Ground(#0: pred:S_ifr4, copy_to_file: "/tmp/logical_stop_17971992951355197_S.json")
+RULE @Make(#0: pred:S, #1: pred:S_ifr4, #2: {})
+RULE @Iteration(#0: pred:N, predicates: [pred:N_ifr2, pred:S_ifr2, pred:N_ifr3, pred:S_ifr3], repetitions: 499999999, stop_signal: "/tmp/logical_stop_17971992951355197_S.json")
+RULE N_ifr0(logica_value: +(left: nil(), right: 1)) :- 
+RULE N_ifr0(logica_value: 0) :- IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- nil()})
+RULE NullifiedS_ifr0(#0: "yes") :- >(left: nil(), right: 10)
+RULE S_ifr1(#0: "yes") :- >(left: N_ifr0(), right: 10)
+RULE N_ifr1(logica_value: +(left: N_ifr0(), right: 1)) :- 
+RULE N_ifr1(logica_value: 0) :- IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- N_ifr0()})
+RULE N_ifr2(logica_value: +(left: N_ifr1(), right: 1)) :- 
+RULE N_ifr2(logica_value: 0) :- IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- N_ifr1()})
+RULE S_ifr2(#0: "yes") :- >(left: N_ifr1(), right: 10)
+RULE S_ifr3(#0: "yes") :- >(left: N_ifr2(), right: 10)
+RULE N_ifr3(logica_value: +(left: N_ifr2(), right: 1)) :- 
+RULE N_ifr3(logica_value: 0) :- IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- N_ifr2()})
+RULE N_ifr4(logica_value: +(left: N_ifr3(), right: 1)) :- 
+RULE N_ifr4(logica_value: 0) :- IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- N_ifr3()})
+RULE S_ifr4(#0: "yes") :- >(left: N_ifr3(), right: 10)
+RULE N(logica_value: +(left: N_ifr3(), right: 1)) :- 
+RULE N(logica_value: 0) :- IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- N_ifr3()})
+RULE @Ground(#0: pred:N)
+RULE S(#0: "yes") :- >(left: N_ifr3(), right: 10)
+RULE @Ground(#0: pred:S, copy_to_file: "/tmp/logical_stop_17971992951355197_S.json")
+RULE Num(#0: $a, logica_value: $a)
+RULE Str(#0: $a, logica_value: $a)
+RULE NaturalHash(#0: $x, logica_value: ToInt64(#0: SqlExpr(#0: "hash(cast({x} as string)) // cast(2 as ubigint)", #1: {x: $x})))
+RULE NormalHash(#0: $x, logica_value: *(left: Sqrt(#0: -(#0: *(left: 2.0, right: Log(#0: UniformHash(#0: ++(left: ToString(#0: $x), right: "|normal-radius")))))), right: Cos(#0: *(left: *(left: 2.0, right: 3.141592653589793), right: UniformHash(#0: ++(left: ToString(#0: $x), right: "|normal-angle"))))))
+
+== RULE Test(#0: !(#0: IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- >(left: N(), right: 10)})), #1: !(#0: IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- <(left: N(), right: 20)})), #2: combine{Combine(logica_value: AGG[Array(#0: ->(left: $n, right: $n))]) distinct :- =(left: $n, right: N())})  [sql]  (fresh allocator)
+  -- eliminate
+     tables:      
+     vars_map:    
+     select:      #0 = !(#0: IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- >(left: N(), right: 10)}))
+     select:      #1 = !(#0: IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- <(left: N(), right: 20)}))
+     select:      #2 = combine{Combine(logica_value: AGG[Array(#0: ->(left: $n # disambiguated with x_0, right: $n # disambiguated with x_0))]) distinct :- =(left: $n # disambiguated with x_0, right: N())}
+     allocator:   next x_1, next t_0
+      == COMBINE of Combine(logica_value: AGG[Min(#0: 1)]) distinct :- >(left: N(), right: 10)  [sql]
+        -- eliminate
+           tables:      N=N
+           vars_map:    None.x_3->x_3, N.logica_value->x_4
+           constraint:  >(left: $x_4, right: 10)
+           unnest:      $x_3 in [0]
+           select:      logica_value = Min(#0: MagicalEntangle(#0: 1, #1: ValueOfUnnested(#0: $x_3)))
+           distinct:    group by []
+           external:    
+           allocator:   next x_5, next t_0
+      == COMBINE of Combine(logica_value: AGG[Min(#0: 1)]) distinct :- <(left: N(), right: 20)  [sql]
+        -- eliminate
+           tables:      t_5_N=N
+           vars_map:    None.x_27->x_27, t_5_N.logica_value->x_28
+           constraint:  <(left: $x_28, right: 20)
+           unnest:      $x_27 in [0]
+           select:      logica_value = Min(#0: MagicalEntangle(#0: 1, #1: ValueOfUnnested(#0: $x_27)))
+           distinct:    group by []
+           external:    
+           allocator:   next x_29, next t_6
+      == COMBINE of Combine(logica_value: AGG[Array(#0: ->(left: $n # disambiguated with x_0, right: $n # disambiguated with x_0))]) distinct :- =(left: $n # disambiguated with x_0, right: N())  [sql]
+        -- eliminate
+           tables:      t_7_N=N
+           vars_map:    None.x_36->x_36, t_7_N.logica_value->x_37
+           unnest:      $x_36 in [0]
+           select:      logica_value = SqlExpr(#0: "ARRAY_AGG({value} order by {arg})", #1: {arg: MagicalEntangle(#0: {arg: $x_37, value: $x_37}, #1: ValueOfUnnested(#0: $x_36)).arg, value: MagicalEntangle(#0: {arg: $x_37, value: $x_37}, #1: ValueOfUnnested(#0: $x_36)).value})
+           distinct:    group by []
+           external:    
+           allocator:   next x_49, next t_9
+== RULE S_ifr3(#0: "yes") :- >(left: N_ifr2(), right: 10)  [sql]  (fresh allocator)
+  -- eliminate
+     tables:      N_ifr2=N_ifr2
+     vars_map:    N_ifr2.logica_value->x_1
+     constraint:  >(left: $x_1, right: 10)
+     select:      #0 = "yes"
+     allocator:   next x_2, next t_0
+== RULE S_ifr2(#0: "yes") :- >(left: N_ifr1(), right: 10)  [sql]  (fresh allocator)
+  -- eliminate
+     tables:      N_ifr1=N_ifr1
+     vars_map:    N_ifr1.logica_value->x_1
+     constraint:  >(left: $x_1, right: 10)
+     select:      #0 = "yes"
+     allocator:   next x_2, next t_0

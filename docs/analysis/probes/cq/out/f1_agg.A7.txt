@@ -1,0 +1,79 @@
+== RULE A7(#0: $s, l: AGG[List(#0: $x)], a: AGG[ArgMax(#0: ->(left: $x, right: $v))], r: AGG[Array(#0: ->(left: $v, right: $x))]) distinct :- T(#0: $x, #1: $s, #2: $v)  [sql]  (fresh allocator)
+  -- extract
+     tables:      T=T, t_0=->, ArgMax=ArgMax, t_1=->, Array=Array
+     vars_map:    T.#0->x_7, T.#1->x_8, T.#2->x_9, t_0.left->x_10, t_0.right->x_11, t_0.logica_value->x_12, ArgMax.#0->x_13, ArgMax.logica_value->x_14, t_1.left->x_15, t_1.right->x_16, t_1.logica_value->x_17, Array.#0->x_18, Array.logica_value->x_19
+     unify:       $s == $x_4
+     unify:       $x_1 == $x_5
+     unify:       $x_3 == $x_6
+     unify:       $x_7 == $x
+     unify:       $x_8 == $s
+     unify:       $x_9 == $v
+     unify:       $x_10 == $x
+     unify:       $x_11 == $v
+     unify:       $x_12 == $x_0
+     unify:       $x_13 == $x_0
+     unify:       $x_14 == $x_1
+     unify:       $x_15 == $v
+     unify:       $x_16 == $x
+     unify:       $x_17 == $x_2
+     unify:       $x_18 == $x_2
+     unify:       $x_19 == $x_3
+     select:      #0 = $s
+     select:      l = List(#0: $x)
+     select:      a = $x_1
+     select:      r = $x_3
+     distinct:    group by [#0]
+     allocator:   next x_20, next t_2
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_7, T.#1->x_8, T.#2->x_9
+     unify:       $s == $x_4
+     unify:       $x_1 == $x_5
+     unify:       $x_3 == $x_6
+     unify:       $x_7 == $x
+     unify:       $x_8 == $s
+     unify:       $x_9 == $v
+     unify:       $x_10 == $x
+     unify:       $x_11 == $v
+     unify:       $x_12 == $x_0
+     unify:       $x_13 == $x_0
+     unify:       $x_14 == $x_1
+     unify:       $x_15 == $v
+     unify:       $x_16 == $x
+     unify:       $x_17 == $x_2
+     unify:       $x_18 == $x_2
+     unify:       $x_19 == $x_3
+     unify:       $x_10 == $x_20
+     unify:       $x_11 == $x_21
+     unify:       $x_12 == {arg: $x_20, value: $x_21}
+     unify:       $x_13 == $x_22
+     unify:       $x_14 == SqlExpr(#0: "argmax({a}, {v})", #1: {a: $x_22.arg, v: $x_22.value})
+     unify:       $x_15 == $x_23
+     unify:       $x_16 == $x_24
+     unify:       $x_17 == {arg: $x_23, value: $x_24}
+     unify:       $x_18 == $x_25
+     unify:       $x_19 == SqlExpr(#0: "ARRAY_AGG({value} order by {arg})", #1: {arg: $x_25.arg, value: $x_25.value})
+     select:      #0 = $s
+     select:      l = List(#0: $x)
+     select:      a = $x_1
+     select:      r = $x_3
+     distinct:    group by [#0]
+     allocator:   next x_26, next t_2
+  -- eliminate
+     tables:      T=T
+     vars_map:    T.#0->x_7, T.#1->x_8, T.#2->x_9
+     select:      #0 = $x_8
+     select:      l = List(#0: $x_7)
+     select:      a = SqlExpr(#0: "argmax({a}, {v})", #1: {a: {arg: $x_7, value: $x_9}.arg, v: {arg: $x_7, value: $x_9}.value})
+     select:      r = SqlExpr(#0: "ARRAY_AGG({value} order by {arg})", #1: {arg: {arg: $x_9, value: $x_7}.arg, value: {arg: $x_9, value: $x_7}.value})
+     distinct:    group by [#0]
+     allocator:   next x_26, next t_2
+  -- sql
+     | SELECT
+     |   T.col1 AS col0,
+     |   ARRAY_AGG(T.col0) AS l,
+     |   argmax(T.col0, T.col2) AS a,
+     |   ARRAY_AGG(T.col0 order by T.col2) AS r
+     | FROM
+     |   t_2_T AS T
+     | GROUP BY T.col1

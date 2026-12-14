@@ -1,0 +1,37 @@
+== RULE P2(#0: $x, #1: $y) :- R(#0: $r), {a: $x, b: {c: $y, d: $z}} == $r  [sql]  (fresh allocator)
+  -- extract
+     tables:      R=R
+     vars_map:    R.#0->x_2
+     unify:       $x == $x_0
+     unify:       $y == $x_1
+     unify:       $x_2 == $r
+     unify:       {a: $x, b: {c: $y, d: $z}} == $r
+     select:      #0 = $x
+     select:      #1 = $y
+     allocator:   next x_3, next t_0
+  -- inject
+     tables:      R=R
+     vars_map:    R.#0->x_2
+     unify:       $x == $x_0
+     unify:       $y == $x_1
+     unify:       $x_2 == $r
+     unify:       {a: $x, b: {c: $y, d: $z}} == $r
+     select:      #0 = $x
+     select:      #1 = $y
+     allocator:   next x_3, next t_0
+  -- eliminate
+     tables:      R=R
+     vars_map:    R.#0->x_2
+     unify:       {a: $x_2.a, b: {c: $x_2.b.c, d: $x_2.b.d}} == $x_2
+     constraint:  ==(left: {a: $x_2.a, b: {c: $x_2.b.c, d: $x_2.b.d}}, right: $x_2)
+     select:      #0 = $x_2.a
+     select:      #1 = $x_2.b.c
+     allocator:   next x_3, next t_0
+  -- sql
+     | SELECT
+     |   R.col0.a AS col0,
+     |   R.col0.b.c AS col1
+     | FROM
+     |   t_0_R AS R
+     | WHERE
+     |   ({a: R.col0.a, b: {c: R.col0.b.c, d: R.col0.b.d}} = R.col0)

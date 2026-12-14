@@ -1,0 +1,98 @@
+== RULE P(#0: F(#0: $a), b: G(#0: F(#0: $a))) :- T(#0: $a), G(#0: $a) == F(#0: G(#0: $a)), $c == if(>(left: F(#0: $a), right: 1) -> G(#0: $a); else F(#0: 1)), >(left: $c, right: 0)  [sql]  (fresh allocator)
+  -- extract
+     tables:      T=T, G=G, t_0_G=G, F=F, t_1_F=F, t_2_G=G, t_3_F=F, t_4_F=F, t_5_F=F, t_6_G=G
+     vars_map:    T.#0->x_11, G.#0->x_12, G.logica_value->x_13, t_0_G.#0->x_14, t_0_G.logica_value->x_15, F.#0->x_16, F.logica_value->x_17, t_1_F.#0->x_18, t_1_F.logica_value->x_19, t_2_G.#0->x_20, t_2_G.logica_value->x_21, t_3_F.#0->x_22, t_3_F.logica_value->x_23, t_4_F.#0->x_24, t_4_F.logica_value->x_25, t_5_F.#0->x_26, t_5_F.logica_value->x_27, t_6_G.#0->x_28, t_6_G.logica_value->x_29
+     unify:       $x_6 == $x_9
+     unify:       $x_8 == $x_10
+     unify:       $x_11 == $a
+     unify:       $x_0 == $x_2
+     unify:       $c == if(>(left: $x_3, right: 1) -> $x_4; else $x_5)
+     unify:       $x_12 == $a
+     unify:       $x_13 == $x_0
+     unify:       $x_14 == $a
+     unify:       $x_15 == $x_1
+     unify:       $x_16 == $x_1
+     unify:       $x_17 == $x_2
+     unify:       $x_18 == $a
+     unify:       $x_19 == $x_3
+     unify:       $x_20 == $a
+     unify:       $x_21 == $x_4
+     unify:       $x_22 == 1
+     unify:       $x_23 == $x_5
+     unify:       $x_24 == $a
+     unify:       $x_25 == $x_6
+     unify:       $x_26 == $a
+     unify:       $x_27 == $x_7
+     unify:       $x_28 == $x_7
+     unify:       $x_29 == $x_8
+     constraint:  >(left: $c, right: 0)
+     select:      #0 = $x_6
+     select:      b = $x_8
+     allocator:   next x_30, next t_7
+  -- inject
+     tables:      
+     vars_map:    
+     unify:       $x_6 == $x_9
+     unify:       $x_8 == $x_10
+     unify:       $x_11 == $a
+     unify:       $x_0 == $x_2
+     unify:       $c == if(>(left: $x_3, right: 1) -> $x_4; else $x_5)
+     unify:       $x_12 == $a
+     unify:       $x_13 == $x_0
+     unify:       $x_14 == $a
+     unify:       $x_15 == $x_1
+     unify:       $x_16 == $x_1
+     unify:       $x_17 == $x_2
+     unify:       $x_18 == $a
+     unify:       $x_19 == $x_3
+     unify:       $x_20 == $a
+     unify:       $x_21 == $x_4
+     unify:       $x_22 == 1
+     unify:       $x_23 == $x_5
+     unify:       $x_24 == $a
+     unify:       $x_25 == $x_6
+     unify:       $x_26 == $a
+     unify:       $x_27 == $x_7
+     unify:       $x_28 == $x_7
+     unify:       $x_29 == $x_8
+     unify:       $x_11 == 1
+     unify:       $x_12 == $x_30
+     unify:       $x_13 == *(left: $x_30, right: 2)
+     unify:       $x_14 == $x_31
+     unify:       $x_15 == *(left: $x_31, right: 2)
+     unify:       $x_16 == $x_32
+     unify:       $x_17 == +(left: $x_32, right: 1)
+     unify:       $x_18 == $x_33
+     unify:       $x_19 == +(left: $x_33, right: 1)
+     unify:       $x_20 == $x_34
+     unify:       $x_21 == *(left: $x_34, right: 2)
+     unify:       $x_22 == $x_35
+     unify:       $x_23 == +(left: $x_35, right: 1)
+     unify:       $x_24 == $x_36
+     unify:       $x_25 == +(left: $x_36, right: 1)
+     unify:       $x_26 == $x_37
+     unify:       $x_27 == +(left: $x_37, right: 1)
+     unify:       $x_28 == $x_38
+     unify:       $x_29 == *(left: $x_38, right: 2)
+     constraint:  >(left: $c, right: 0)
+     select:      #0 = $x_6
+     select:      b = $x_8
+     allocator:   next x_39, next t_7
+  -- eliminate
+     tables:      
+     vars_map:    
+     unify:       +(left: *(left: 1, right: 2), right: 1) == *(left: 1, right: 2)
+     constraint:  >(left: if(>(left: +(left: 1, right: 1), right: 1) -> *(left: 1, right: 2); else +(left: 1, right: 1)), right: 0)
+     constraint:  ==(left: +(left: *(left: 1, right: 2), right: 1), right: *(left: 1, right: 2))
+     select:      #0 = +(left: 1, right: 1)
+     select:      b = *(left: +(left: 1, right: 1), right: 2)
+     allocator:   next x_39, next t_7
+  -- sql
+     | SELECT
+     |   ((1) + (1)) AS col0,
+     |   ((((1) + (1))) * (2)) AS b
+     | FROM
+     |   (SELECT 'singleton' as s) as unused_singleton
+     | WHERE
+     |   (CASE WHEN (((1) + (1)) > 1) THEN ((1) * (2)) ELSE ((1) + (1)) END > 0) AND
+     |   (((((1) * (2))) + (1)) = ((1) * (2)))

@@ -1,0 +1,32 @@
+== RULE UseRest(#0: $b) :- S(a: $a, * except(a): $r), $b == $r.b  [error]  (fresh allocator)
+   error: TypeErrorCaughtException: Type analysis:
+UseRest(b) :- S(a:, ..r), b == r.b
+
+[ Error ] Predicate S does not have argument (SELECT AS STRUCT S.* EXCEPT (a)), but it was addressed.
+  -- extract
+     tables:      S=S
+     vars_map:    S.a->x_1, S.(SELECT AS STRUCT S.* EXCEPT (a))->x_2
+     unify:       $b == $x_0
+     unify:       $x_1 == $a
+     unify:       $x_2 == $r
+     unify:       $b == $r.b
+     select:      #0 = $b
+     allocator:   next x_3, next t_0
+  -- inject
+     tables:      S=S
+     vars_map:    S.a->x_1, S.(SELECT AS STRUCT S.* EXCEPT (a))->x_2
+     unify:       $b == $x_0
+     unify:       $x_1 == $a
+     unify:       $x_2 == $r
+     unify:       $b == $r.b
+     select:      #0 = $b
+     allocator:   next x_3, next t_0
+  -- eliminate
+     tables:      S=S
+     vars_map:    S.a->x_1, S.(SELECT AS STRUCT S.* EXCEPT (a))->x_2
+     select:      #0 = $x_2.b
+     allocator:   next x_3, next t_0
+ERROR TypeErrorCaughtException: Type analysis:
+UseRest(b) :- S(a:, ..r), b == r.b
+
+[ Error ] Predicate S does not have argument (SELECT AS STRUCT S.* EXCEPT (a)), but it was addressed.

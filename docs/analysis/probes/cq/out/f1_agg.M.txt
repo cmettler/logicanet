@@ -1,0 +1,35 @@
+== RULE M(#0: $0, logica_value: AGG[Agg+(#0: $logica_value)]) distinct :- M_MultBodyAggAux(#0: $0, logica_value: $logica_value)  [sql]  (fresh allocator)
+  -- extract
+     tables:      M_MultBodyAggAux=M_MultBodyAggAux
+     vars_map:    M_MultBodyAggAux.#0->x_1, M_MultBodyAggAux.logica_value->x_2
+     unify:       $0 == $x_0
+     unify:       $x_1 == $0
+     unify:       $x_2 == $logica_value
+     select:      #0 = $0
+     select:      logica_value = Agg+(#0: $logica_value)
+     distinct:    group by [#0]
+     allocator:   next x_3, next t_0
+  -- inject
+     tables:      M_MultBodyAggAux=M_MultBodyAggAux
+     vars_map:    M_MultBodyAggAux.#0->x_1, M_MultBodyAggAux.logica_value->x_2
+     unify:       $0 == $x_0
+     unify:       $x_1 == $0
+     unify:       $x_2 == $logica_value
+     select:      #0 = $0
+     select:      logica_value = Agg+(#0: $logica_value)
+     distinct:    group by [#0]
+     allocator:   next x_3, next t_0
+  -- eliminate
+     tables:      M_MultBodyAggAux=M_MultBodyAggAux
+     vars_map:    M_MultBodyAggAux.#0->x_1, M_MultBodyAggAux.logica_value->x_2
+     select:      #0 = $x_1
+     select:      logica_value = Agg+(#0: $x_2)
+     distinct:    group by [#0]
+     allocator:   next x_3, next t_0
+  -- sql
+     | SELECT
+     |   M_MultBodyAggAux.col0 AS col0,
+     |   SUM(M_MultBodyAggAux.logica_value) AS logica_value
+     | FROM
+     |   t_0_M_MultBodyAggAux AS M_MultBodyAggAux
+     | GROUP BY M_MultBodyAggAux.col0

@@ -1,0 +1,12 @@
+== RULE Use(#0: $b) :- Rest(a: $a, b: $b), Empty(), Star(#0: $x)  [error]  (fresh allocator)
+   error: RuleCompileException: Predicate S does not have an argument (SELECT AS STRUCT S.* EXCEPT (a)), but this rule tries to access it. 
+  -- extract
+     tables:      Rest=Rest, Empty=Empty, Star=Star
+     vars_map:    Rest.a->x_1, Rest.b->x_2, Star.#0->x_3
+     unify:       $b == $x_0
+     unify:       $x_1 == $a
+     unify:       $x_2 == $b
+     unify:       $x_3 == $x
+     select:      #0 = $b
+     allocator:   next x_4, next t_0
+ERROR RuleCompileException: Predicate S does not have an argument (SELECT AS STRUCT S.* EXCEPT (a)), but this rule tries to access it. 

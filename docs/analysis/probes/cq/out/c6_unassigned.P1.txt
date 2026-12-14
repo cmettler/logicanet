@@ -1,0 +1,11 @@
+== RULE P1(#0: $y) :- Free(#0: $x, #1: $y)  [error]  (fresh allocator)
+   error: RuleCompileException: Found no way to assign variables: q. This error might also come from injected sub-rules.
+  -- extract
+     tables:      Free=Free
+     vars_map:    Free.#0->x_1, Free.#1->x_2
+     unify:       $y == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $y
+     select:      #0 = $y
+     allocator:   next x_3, next t_0
+ERROR RuleCompileException: Found no way to assign variables: q. This error might also come from injected sub-rules.

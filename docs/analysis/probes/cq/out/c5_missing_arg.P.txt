@@ -1,0 +1,10 @@
+== RULE P(#0: $z) :- One(zz: $z)  [error]  (fresh allocator)
+   error: RuleCompileException: Predicate One does not have an argument zz, but this rule tries to access it. 
+  -- extract
+     tables:      One=One
+     vars_map:    One.zz->x_1
+     unify:       $z == $x_0
+     unify:       $x_1 == $z
+     select:      #0 = $z
+     allocator:   next x_2, next t_0
+ERROR RuleCompileException: Predicate One does not have an argument zz, but this rule tries to access it. 

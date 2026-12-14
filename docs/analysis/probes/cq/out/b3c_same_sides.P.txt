@@ -1,0 +1,36 @@
+== RULE P(#0: $x) :- T(#0: $x, #1: $s), 3 == 3, $x == $x, $s == $s  [sql]  (fresh allocator)
+  -- extract
+     tables:      T=T
+     vars_map:    T.#0->x_1, T.#1->x_2
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $s
+     unify:       $x == $x
+     unify:       $s == $s
+     constraint:  ==(left: 3, right: 3)
+     select:      #0 = $x
+     allocator:   next x_3, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_1, T.#1->x_2
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $s
+     unify:       $x == $x
+     unify:       $s == $s
+     constraint:  ==(left: 3, right: 3)
+     select:      #0 = $x
+     allocator:   next x_3, next t_0
+  -- eliminate
+     tables:      T=T
+     vars_map:    T.#0->x_1, T.#1->x_2
+     constraint:  ==(left: 3, right: 3)
+     select:      #0 = $x_1
+     allocator:   next x_3, next t_0
+  -- sql
+     | SELECT
+     |   T.col0 AS col0
+     | FROM
+     |   t_0_T AS T
+     | WHERE
+     |   (3 = 3)

@@ -1,0 +1,25 @@
+== RULE Star(*: $r) :- T(*: $r)  [sql]  (fresh allocator)
+  -- extract
+     tables:      T=T
+     vars_map:    T.*->x_1
+     unify:       $r == $x_0
+     unify:       $x_1 == $r
+     select:      * = $r
+     allocator:   next x_2, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.*->x_1
+     unify:       $r == $x_0
+     unify:       $x_1 == $r
+     select:      * = $r
+     allocator:   next x_2, next t_0
+  -- eliminate
+     tables:      T=T
+     vars_map:    T.*->x_1
+     select:      * = $x_1
+     allocator:   next x_2, next t_0
+  -- sql
+     | SELECT
+     |   T.*
+     | FROM
+     |   t_0_T AS T

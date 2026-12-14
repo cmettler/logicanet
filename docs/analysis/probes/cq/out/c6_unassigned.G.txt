@@ -1,0 +1,21 @@
+== RULE G(#0: $x, #1: $y, logica_value: +(left: $x, right: $y))  [error]  (fresh allocator)
+   error: RuleCompileException: Found no way to assign variables: x, y.
+  -- extract
+     tables:      
+     vars_map:    
+     unify:       $x == $x_0
+     unify:       $y == $x_1
+     select:      #0 = $x
+     select:      #1 = $y
+     select:      logica_value = +(left: $x, right: $y)
+     allocator:   next x_2, next t_0
+  -- inject
+     tables:      
+     vars_map:    
+     unify:       $x == $x_0
+     unify:       $y == $x_1
+     select:      #0 = $x
+     select:      #1 = $y
+     select:      logica_value = +(left: $x, right: $y)
+     allocator:   next x_2, next t_0
+ERROR RuleCompileException: Found no way to assign variables: x, y.

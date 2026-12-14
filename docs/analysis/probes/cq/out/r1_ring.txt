@@ -1,0 +1,271 @@
+RULE A_ROne(#0: $x) :- B_RZero(#0: $x)
+RULE B_ROne(#0: $x) :- C_RZero(#0: $x)
+RULE C_ROne(#0: $x) :- A_RZero(#0: $x), <(left: $x, right: 5)
+RULE C_ROne(#0: 1)
+RULE Test(#0: $x) :- B(#0: $x)
+RULE @Ground(#0: pred:A_portal)
+RULE @Ground(#0: pred:A_diamond, #1: pred:A_portal)
+RULE @Ground(#0: pred:C_portal)
+RULE @Ground(#0: pred:C_diamond, #1: pred:C_portal)
+RULE @Ground(#0: pred:B_portal)
+RULE @Ground(#0: pred:B_diamond, #1: pred:B_portal)
+RULE A_portal(#0: TypeRepr(#0: "A", #1: "0")) :- =(left: 1, right: 0)
+RULE C_portal(#0: TypeRepr(#0: "C", #1: "0")) :- =(left: 1, right: 0)
+RULE B_portal(#0: TypeRepr(#0: "B", #1: "0")) :- =(left: 1, right: 0)
+RULE @Make(#0: pred:A_diamond, #1: pred:A_ROne, #2: {B_RZero: pred:B_portal})
+RULE @Make(#0: pred:C_diamond, #1: pred:C_ROne, #2: {A_RZero: pred:A_portal})
+RULE @Make(#0: pred:B_diamond, #1: pred:B_ROne, #2: {C_RZero: pred:C_portal})
+RULE @Make(#0: pred:A, #1: pred:A_ROne, #2: {B_RZero: pred:B_diamond})
+RULE @Make(#0: pred:C, #1: pred:C_ROne, #2: {A_RZero: pred:A})
+RULE @Make(#0: pred:B, #1: pred:B_ROne, #2: {C_RZero: pred:C})
+RULE @Iteration(#0: pred:A_diamond_iter, predicates: [pred:A_diamond, pred:C_diamond, pred:B_diamond], repetitions: 32, mode: "diamond")
+RULE A_diamond(#0: $x) :- B_portal(#0: $x)
+RULE B_diamond(#0: $x) :- C_portal(#0: $x)
+RULE C_diamond(#0: 1)
+RULE C_diamond(#0: $x) :- A_portal(#0: $x), <(left: $x, right: 5)
+RULE A(#0: $x) :- B_diamond(#0: $x)
+RULE C(#0: 1)
+RULE C(#0: $x) :- A(#0: $x), <(left: $x, right: 5)
+RULE B(#0: $x) :- C(#0: $x)
+RULE Arrow(#0: $left, #1: $right, logica_value: $arrow) :- $left == $arrow.arg, $right == $arrow.value
+RULE ArgMin(#0: $arr, logica_value: SqlExpr(#0: "argmin({a}, {v})", #1: {a: $arr.arg, v: $arr.value}))
+RULE ArgMax(#0: $arr, logica_value: SqlExpr(#0: "argmax({a}, {v})", #1: {a: $arr.arg, v: $arr.value}))
+RULE ArgMaxK(#0: $a, #1: $l, logica_value: SqlExpr(#0: "(array_agg({arg_1} order by {value_1} desc))[1:{lim}]", #1: {arg_1: $a.arg, value_1: $a.value, lim: $l}))
+RULE ArgMinK(#0: $a, #1: $l, logica_value: SqlExpr(#0: "(array_agg({arg_1} order by {value_1}))[1:{lim}]", #1: {arg_1: $a.arg, value_1: $a.value, lim: $l}))
+RULE Array(#0: $a, logica_value: SqlExpr(#0: "ARRAY_AGG({value} order by {arg})", #1: {arg: $a.arg, value: $a.value}))
+RULE Chr(#0: $x, logica_value: SqlExpr(#0: "Chr(cast({x} as integer))", #1: {x: $x}))
+RULE Clingo(#0: $p, #1: $m, logica_value: $result) :- ~(left: $m, right: [{predicate: pred:Str, args: [pred:Str]}]), =(left: $result, right: SqlExpr(#0: "Clingo({p}, {m})", #1: {p: $p, m: $m})), ~(left: $result, right: [{model_id: pred:Num, model: [{predicate: pred:Str, args: [pred:Str]}]}])
+RULE CompileClingo(#0: $p, #1: $m, logica_value: SqlExpr(#0: "CompileClingo({p}, {m})", #1: {p: $p, m: $m})) :- ~(left: $m, right: [{predicate: pred:Str, args: [pred:Str]}])
+RULE ClingoFact(#0: $predicate, #1: $args, logica_value: {predicate: $predicate, args: combine{Combine(logica_value: AGG[List(#0: QuoteIt(#0: $a))]) distinct :- $a in $args}})
+
+== RULE Test(#0: $x) :- B(#0: $x)  [sql]  (fresh allocator)
+  -- extract
+     tables:      B=B
+     vars_map:    B.#0->x_1
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     select:      #0 = $x
+     allocator:   next x_2, next t_0
+  -- eliminate
+     tables:      C=C
+     vars_map:    C.#0->x_3
+     select:      #0 = $x_3
+     allocator:   next x_4, next t_0
+      == RULE C(#0: 1)  [sql]
+        -- extract
+           tables:      
+           vars_map:    
+           select:      #0 = 1
+           allocator:   next x_4, next t_1
+        -- eliminate
+           tables:      
+           vars_map:    
+           select:      #0 = 1
+           allocator:   next x_4, next t_1
+      == RULE C(#0: $x) :- A(#0: $x), <(left: $x, right: 5)  [sql]
+        -- extract
+           tables:      A=A
+           vars_map:    A.#0->x_5
+           unify:       $x == $x_4
+           unify:       $x_5 == $x
+           constraint:  <(left: $x, right: 5)
+           select:      #0 = $x
+           allocator:   next x_6, next t_1
+        -- eliminate
+           tables:      B_diamond=B_diamond
+           vars_map:    B_diamond.#0->x_7
+           constraint:  <(left: $x_7, right: 5)
+           select:      #0 = $x_7
+           allocator:   next x_8, next t_1
+            == RULE B_diamond(#0: $x) :- C_portal(#0: $x)  [sql]
+              -- extract
+                 tables:      C_portal=C_portal
+                 vars_map:    C_portal.#0->x_9
+                 unify:       $x == $x_8
+                 unify:       $x_9 == $x
+                 select:      #0 = $x
+                 allocator:   next x_10, next t_1
+              -- eliminate
+                 tables:      C_portal=C_portal
+                 vars_map:    C_portal.#0->x_9
+                 select:      #0 = $x_9
+                 allocator:   next x_10, next t_1
+                  == RULE C_portal(#0: TypeRepr(#0: "C", #1: "0")) :- =(left: 1, right: 0)  [sql]
+                    -- extract
+                       tables:      t_1==
+                       vars_map:    t_1.left->x_10, t_1.right->x_11
+                       unify:       $x_10 == 1
+                       unify:       $x_11 == 0
+                       select:      #0 = TypeRepr(#0: "C", #1: "0")
+                       allocator:   next x_12, next t_2
+                    -- eliminate
+                       tables:      
+                       vars_map:    
+                       unify:       1 == 0
+                       constraint:  ==(left: 1, right: 0)
+                       select:      #0 = TypeRepr(#0: "C", #1: "0")
+                       allocator:   next x_15, next t_2
+== RULE C_diamond(#0: 1)  [sql]  (fresh allocator)
+  -- extract
+     tables:      
+     vars_map:    
+     select:      #0 = 1
+     allocator:   next x_0, next t_0
+  -- eliminate
+     tables:      
+     vars_map:    
+     select:      #0 = 1
+     allocator:   next x_0, next t_0
+== RULE C_diamond(#0: $x) :- A_portal(#0: $x), <(left: $x, right: 5)  [sql]  (fresh allocator)
+  -- extract
+     tables:      A_portal=A_portal
+     vars_map:    A_portal.#0->x_1
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     constraint:  <(left: $x, right: 5)
+     select:      #0 = $x
+     allocator:   next x_2, next t_0
+  -- eliminate
+     tables:      A_portal=A_portal
+     vars_map:    A_portal.#0->x_1
+     constraint:  <(left: $x_1, right: 5)
+     select:      #0 = $x_1
+     allocator:   next x_2, next t_0
+      == RULE A_portal(#0: TypeRepr(#0: "A", #1: "0")) :- =(left: 1, right: 0)  [sql]
+        -- extract
+           tables:      t_0==
+           vars_map:    t_0.left->x_2, t_0.right->x_3
+           unify:       $x_2 == 1
+           unify:       $x_3 == 0
+           select:      #0 = TypeRepr(#0: "A", #1: "0")
+           allocator:   next x_4, next t_1
+        -- eliminate
+           tables:      
+           vars_map:    
+           unify:       1 == 0
+           constraint:  ==(left: 1, right: 0)
+           select:      #0 = TypeRepr(#0: "A", #1: "0")
+           allocator:   next x_7, next t_1
+== RULE A_diamond(#0: $x) :- B_portal(#0: $x)  [sql]  (fresh allocator)
+  -- extract
+     tables:      B_portal=B_portal
+     vars_map:    B_portal.#0->x_1
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     select:      #0 = $x
+     allocator:   next x_2, next t_0
+  -- eliminate
+     tables:      B_portal=B_portal
+     vars_map:    B_portal.#0->x_1
+     select:      #0 = $x_1
+     allocator:   next x_2, next t_0
+      == RULE B_portal(#0: TypeRepr(#0: "B", #1: "0")) :- =(left: 1, right: 0)  [sql]
+        -- extract
+           tables:      t_0==
+           vars_map:    t_0.left->x_2, t_0.right->x_3
+           unify:       $x_2 == 1
+           unify:       $x_3 == 0
+           select:      #0 = TypeRepr(#0: "B", #1: "0")
+           allocator:   next x_4, next t_1
+        -- eliminate
+           tables:      
+           vars_map:    
+           unify:       1 == 0
+           constraint:  ==(left: 1, right: 0)
+           select:      #0 = TypeRepr(#0: "B", #1: "0")
+           allocator:   next x_7, next t_1
+---- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT
+  0 AS col0
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+
+-- Interacting with table logica_home.C_portal
+
+CREATE OR REPLACE TABLE logica_home.B_portal AS SELECT
+  C_portal.col0 AS col0
+FROM
+  logica_home.C_portal AS C_portal;
+
+-- Interacting with table logica_home.B_portal
+
+CREATE OR REPLACE TABLE logica_home.A_portal AS SELECT
+  NULL AS col0
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+
+-- Interacting with table logica_home.A_portal
+
+CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      A_portal.col0 AS col0
+    FROM
+      logica_home.A_portal AS A_portal
+    WHERE
+      (A_portal.col0 < 5)
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.C_portal
+
+CREATE OR REPLACE TABLE logica_home.B_portal AS SELECT
+  0 AS col0
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+
+-- Interacting with table logica_home.B_portal
+
+CREATE OR REPLACE TABLE logica_home.A_portal AS SELECT
+  B_portal.col0 AS col0
+FROM
+  logica_home.B_portal AS B_portal;
+
+-- Interacting with table logica_home.A_portal
+
+WITH t_0_C AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      B_diamond.col0 AS col0
+    FROM
+      logica_home.B_portal AS B_diamond
+    WHERE
+      (B_diamond.col0 < 5)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  C.col0 AS col0
+FROM
+  t_0_C AS C;

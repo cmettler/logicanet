@@ -1,0 +1,141 @@
+RULE @Ground(#0: pred:G)
+RULE TC_MultBodyAggAux(x: $a, y: $b) :- G(#0: $a, #1: $b)
+RULE TC_MultBodyAggAux(x: $a, y: $c) :- TC_RZero(x: $a, y: $b), G(#0: $b, #1: $c)
+RULE PrevTC_ROne(logica_value: AGG[Array(#0: ->(left: $r, right: $r))]) distinct :- TC_RZero(*: $r), ~(left: $r, right: {x: pred:Num, y: pred:Num})
+RULE Stop_ROne() :- combine{Combine(logica_value: AGG[Array(#0: ->(left: $r, right: $r))]) distinct :- TC_RZero(*: $r)} == PrevTC_RZero()
+RULE Test(logica_value: AGG[Max(#0: 1)]) distinct :- TC(x: $x, y: $y)
+RULE TC_ROne(x: $x, y: $y) distinct :- TC_MultBodyAggAux(x: $x, y: $y)
+RULE @Ground(#0: pred:TC_portal)
+RULE @Ground(#0: pred:TC_diamond, #1: pred:TC_portal)
+RULE @Ground(#0: pred:Stop_portal)
+RULE @Ground(#0: pred:Stop_diamond, #1: pred:Stop_portal, copy_to_file: "/tmp/logical_stop_1797198843365693_Stop.json")
+RULE @Ground(#0: pred:PrevTC_portal)
+RULE @Ground(#0: pred:PrevTC_diamond, #1: pred:PrevTC_portal)
+RULE TC_portal(x: TypeRepr(#0: "TC", #1: "x"), y: TypeRepr(#0: "TC", #1: "y")) :- =(left: 1, right: 0)
+RULE Stop_portal() :- =(left: 1, right: 0)
+RULE PrevTC_portal(logica_value: TypeRepr(#0: "PrevTC", #1: "logica_value")) :- =(left: 1, right: 0)
+RULE @Make(#0: pred:TC_diamond, #1: pred:TC_ROne, #2: {Stop_RZero: pred:Stop_portal, TC_RZero: pred:TC_portal})
+RULE @Make(#0: pred:Stop_diamond, #1: pred:Stop_ROne, #2: {PrevTC_RZero: pred:PrevTC_portal, TC_RZero: pred:TC_portal})
+RULE @Make(#0: pred:PrevTC_diamond, #1: pred:PrevTC_ROne, #2: {TC_RZero: pred:TC_portal})
+RULE @Make(#0: pred:TC, #1: pred:TC_ROne, #2: {Stop_RZero: pred:Stop_diamond, TC_RZero: pred:TC_diamond})
+RULE @Make(#0: pred:Stop, #1: pred:Stop_ROne, #2: {PrevTC_RZero: pred:PrevTC_diamond, TC_RZero: pred:TC})
+RULE @Make(#0: pred:PrevTC, #1: pred:PrevTC_ROne, #2: {TC_RZero: pred:TC})
+RULE @Iteration(#0: pred:TC_diamond_iter, predicates: [pred:TC_diamond, pred:Stop_diamond, pred:PrevTC_diamond], repetitions: 1000, mode: "diamond", stop_signal: "/tmp/logical_stop_1797198843365693_Stop.json")
+RULE PrevTC_diamond(logica_value: AGG[Array(#0: ->(left: $r, right: $r))]) distinct :- TC_portal(*: $r), ~(left: $r, right: {x: pred:Num, y: pred:Num})
+RULE Stop_diamond() :- combine{Combine(logica_value: AGG[Array(#0: ->(left: $r, right: $r))]) distinct :- TC_portal(*: $r)} == PrevTC_portal()
+RULE TC_MultBodyAggAux_f3(x: $a, y: $b) :- G(#0: $a, #1: $b)
+RULE TC_MultBodyAggAux_f3(x: $a, y: $c) :- TC_portal(x: $a, y: $b), G(#0: $b, #1: $c)
+RULE TC_diamond(x: $x, y: $y) distinct :- TC_MultBodyAggAux_f3(x: $x, y: $y)
+RULE TC_MultBodyAggAux_f4(x: $a, y: $b) :- G(#0: $a, #1: $b)
+RULE TC_MultBodyAggAux_f4(x: $a, y: $c) :- TC_diamond(x: $a, y: $b), G(#0: $b, #1: $c)
+RULE TC(x: $x, y: $y) distinct :- TC_MultBodyAggAux_f4(x: $x, y: $y)
+RULE PrevTC(logica_value: AGG[Array(#0: ->(left: $r, right: $r))]) distinct :- TC(*: $r), ~(left: $r, right: {x: pred:Num, y: pred:Num})
+RULE Stop() :- combine{Combine(logica_value: AGG[Array(#0: ->(left: $r, right: $r))]) distinct :- TC(*: $r)} == PrevTC_diamond()
+
+== RULE Test(logica_value: AGG[Max(#0: 1)]) distinct :- TC(x: $x, y: $y)  [sql]  (fresh allocator)
+  -- eliminate
+     tables:      TC=TC
+     vars_map:    TC.x->x_0, TC.y->x_1
+     select:      logica_value = Max(#0: 1)
+     distinct:    group by []
+     allocator:   next x_2, next t_0
+      == RULE TC(x: $x, y: $y) distinct :- TC_MultBodyAggAux_f4(x: $x, y: $y)  [sql]
+        -- eliminate
+           tables:      TC_MultBodyAggAux_f4=TC_MultBodyAggAux_f4
+           vars_map:    TC_MultBodyAggAux_f4.x->x_4, TC_MultBodyAggAux_f4.y->x_5
+           select:      x = $x_4
+           select:      y = $x_5
+           distinct:    group by [x, y]
+           allocator:   next x_6, next t_1
+            == RULE TC_MultBodyAggAux_f4(x: $a, y: $b) :- G(#0: $a, #1: $b)  [sql]
+              -- eliminate
+                 tables:      G=G
+                 vars_map:    G.#0->x_8, G.#1->x_9
+                 select:      x = $x_8
+                 select:      y = $x_9
+                 allocator:   next x_10, next t_2
+                  == RULE G(#0: $a, #1: $b) :- $i in Range(#0: 1000), $a == %(left: NaturalHash(#0: ++(left: "a", right: s(#0: $i))), right: 100), $b == %(left: NaturalHash(#0: ++(left: "b", right: s(#0: $i))), right: 100), ~(left: $a, right: pred:Num), ~(left: $b, right: pred:Num)  [sql]
+                    -- eliminate
+                       tables:      
+                       vars_map:    None.x_16->x_16
+                       constraint:  ~(left: %(left: ToInt64(#0: SqlExpr(#0: "hash(cast({x} as string)) // cast(2 as ubigint)", #1: {x: ++(left: "a", right: ToString(#0: ValueOfUnnested(#0: $x_16)))})), right: 100), right: pred:Num)
+                       constraint:  ~(left: %(left: ToInt64(#0: SqlExpr(#0: "hash(cast({x} as string)) // cast(2 as ubigint)", #1: {x: ++(left: "b", right: ToString(#0: ValueOfUnnested(#0: $x_16)))})), right: 100), right: pred:Num)
+                       unnest:      $x_16 in Range(#0: 1000)
+                       select:      #0 = %(left: ToInt64(#0: SqlExpr(#0: "hash(cast({x} as string)) // cast(2 as ubigint)", #1: {x: ++(left: "a", right: ToString(#0: ValueOfUnnested(#0: $x_16)))})), right: 100)
+                       select:      #1 = %(left: ToInt64(#0: SqlExpr(#0: "hash(cast({x} as string)) // cast(2 as ubigint)", #1: {x: ++(left: "b", right: ToString(#0: ValueOfUnnested(#0: $x_16)))})), right: 100)
+                       allocator:   next x_29, next t_4
+            == RULE TC_MultBodyAggAux_f4(x: $a, y: $c) :- TC_diamond(x: $a, y: $b), G(#0: $b, #1: $c)  [sql]
+              -- eliminate
+                 tables:      TC_diamond=TC_diamond, t_4_G=G
+                 vars_map:    TC_diamond.x->x_31, TC_diamond.y->x_32, t_4_G.#0->x_33, t_4_G.#1->x_34
+                 unify:       $x_33 == $x_32
+                 constraint:  ==(left: $x_33, right: $x_32)
+                 select:      x = $x_31
+                 select:      y = $x_34
+                 allocator:   next x_35, next t_5
+                  == RULE TC_diamond(x: $x, y: $y) distinct :- TC_MultBodyAggAux_f3(x: $x, y: $y)  [sql]
+                    -- eliminate
+                       tables:      TC_MultBodyAggAux_f3=TC_MultBodyAggAux_f3
+                       vars_map:    TC_MultBodyAggAux_f3.x->x_37, TC_MultBodyAggAux_f3.y->x_38
+                       select:      x = $x_37
+                       select:      y = $x_38
+                       distinct:    group by [x, y]
+                       allocator:   next x_39, next t_5
+                        == RULE TC_MultBodyAggAux_f3(x: $a, y: $b) :- G(#0: $a, #1: $b)  [sql]
+                          -- eliminate
+                             tables:      t_6_G=G
+                             vars_map:    t_6_G.#0->x_41, t_6_G.#1->x_42
+                             select:      x = $x_41
+                             select:      y = $x_42
+                             allocator:   next x_43, next t_7
+                        == RULE TC_MultBodyAggAux_f3(x: $a, y: $c) :- TC_portal(x: $a, y: $b), G(#0: $b, #1: $c)  [sql]
+                          -- eliminate
+                             tables:      TC_portal=TC_portal, t_7_G=G
+                             vars_map:    TC_portal.x->x_45, TC_portal.y->x_46, t_7_G.#0->x_47, t_7_G.#1->x_48
+                             unify:       $x_47 == $x_46
+                             constraint:  ==(left: $x_47, right: $x_46)
+                             select:      x = $x_45
+                             select:      y = $x_48
+                             allocator:   next x_49, next t_8
+                              == RULE TC_portal(x: TypeRepr(#0: "TC", #1: "x"), y: TypeRepr(#0: "TC", #1: "y")) :- =(left: 1, right: 0)  [sql]
+                                -- eliminate
+                                   tables:      
+                                   vars_map:    
+                                   unify:       1 == 0
+                                   constraint:  ==(left: 1, right: 0)
+                                   select:      x = TypeRepr(#0: "TC", #1: "x")
+                                   select:      y = TypeRepr(#0: "TC", #1: "y")
+                                   allocator:   next x_54, next t_9
+== RULE Stop_diamond() :- combine{Combine(logica_value: AGG[Array(#0: ->(left: $r, right: $r))]) distinct :- TC_portal(*: $r)} == PrevTC_portal()  [sql]  (fresh allocator)
+  -- eliminate
+     tables:      PrevTC_portal=PrevTC_portal
+     vars_map:    PrevTC_portal.logica_value->x_2
+     unify:       $x_2 == combine{Combine(logica_value: AGG[Array(#0: ->(left: $r # disambiguated with x_0, right: $r # disambiguated with x_0))]) distinct :- TC_portal(*: $r # disambiguated with x_0)}
+     constraint:  ==(left: $x_2, right: combine{Combine(logica_value: AGG[Array(#0: ->(left: $r # disambiguated with x_0, right: $r # disambiguated with x_0))]) distinct :- TC_portal(*: $r # disambiguated with x_0)})
+     select:      atom = "yes"
+     allocator:   next x_3, next t_0
+      == RULE PrevTC_portal(logica_value: TypeRepr(#0: "PrevTC", #1: "logica_value")) :- =(left: 1, right: 0)  [sql]
+        -- eliminate
+           tables:      
+           vars_map:    
+           unify:       1 == 0
+           constraint:  ==(left: 1, right: 0)
+           select:      logica_value = TypeRepr(#0: "PrevTC", #1: "logica_value")
+           allocator:   next x_8, next t_1
+      == COMBINE of Combine(logica_value: AGG[Array(#0: ->(left: $r # disambiguated with x_0, right: $r # disambiguated with x_0))]) distinct :- TC_portal(*: $r # disambiguated with x_0)  [sql]
+        -- eliminate
+           tables:      TC_portal=TC_portal
+           vars_map:    TC_portal.*->x_12, None.x_13->x_13
+           unnest:      $x_13 in [0]
+           select:      logica_value = SqlExpr(#0: "ARRAY_AGG({value} order by {arg})", #1: {arg: MagicalEntangle(#0: {arg: $x_12, value: $x_12}, #1: ValueOfUnnested(#0: $x_13)).arg, value: MagicalEntangle(#0: {arg: $x_12, value: $x_12}, #1: ValueOfUnnested(#0: $x_13)).value})
+           distinct:    group by []
+           external:    x_2=>PrevTC_portal.logica_value
+           allocator:   next x_22, next t_2
+== RULE PrevTC_diamond(logica_value: AGG[Array(#0: ->(left: $r, right: $r))]) distinct :- TC_portal(*: $r), ~(left: $r, right: {x: pred:Num, y: pred:Num})  [sql]  (fresh allocator)
+  -- eliminate
+     tables:      TC_portal=TC_portal
+     vars_map:    TC_portal.*->x_3
+     constraint:  ~(left: $x_3, right: {x: pred:Num, y: pred:Num})
+     select:      logica_value = SqlExpr(#0: "ARRAY_AGG({value} order by {arg})", #1: {arg: {arg: $x_3, value: $x_3}.arg, value: {arg: $x_3, value: $x_3}.value})
+     distinct:    group by []
+     allocator:   next x_12, next t_1

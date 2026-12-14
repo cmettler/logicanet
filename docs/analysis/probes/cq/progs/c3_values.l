@@ -1,0 +1,15 @@
+@Engine("duckdb");
+T(1, "a"); T(2, "b");
+N(a: 1, b: "x"); N(a: 2, b: "y");
+F(x) = x * 2;
+H(x, x) = x + 1;
+K(a: x + 1, b: y) :- T(x, s), y == x * x;
+R(r) :- T(a, b), r == {a:, b:};
+St(..r) :- N(..r), r.a > 0;
+P1(y) :- T(x, s), y == F(x) + H(x, x);
+P2(a, b) :- K(a:, b:);
+P3(x) :- R({a: x, b: "a"});
+P4(c) :- St(a: c);
+P5(r) :- St(..r);
+P6(w) :- St(..r), w == r.b;
+P7(w) :- K(..r), w == r.b;

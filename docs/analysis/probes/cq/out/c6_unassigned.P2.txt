@@ -1,0 +1,21 @@
+== RULE P2(#0: $y) :- T(#0: $x, #1: $s), $y == +(left: $w, right: $v)  [error]  (fresh allocator)
+   error: RuleCompileException: Found no way to assign variables: v, w, y.
+  -- extract
+     tables:      T=T
+     vars_map:    T.#0->x_1, T.#1->x_2
+     unify:       $y == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $s
+     unify:       $y == +(left: $w, right: $v)
+     select:      #0 = $y
+     allocator:   next x_3, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_1, T.#1->x_2
+     unify:       $y == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $s
+     unify:       $y == +(left: $w, right: $v)
+     select:      #0 = $y
+     allocator:   next x_3, next t_0
+ERROR RuleCompileException: Found no way to assign variables: v, w, y.

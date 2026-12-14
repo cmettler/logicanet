@@ -32,7 +32,12 @@ internal static class RuleInference
     /// <param name="lookup">The signature a mentioned name has, or null.</param>
     /// <param name="headSignature">What the clause's own predicate has so far, or null (the reference looks the head up
     /// in the same table).</param>
-    public static Cell[] Infer(RuleShape shape, Func<string, Signature?> lookup, Signature? headSignature)
+    public static Cell[] Infer(RuleShape shape, Func<string, Signature?> lookup, Signature? headSignature) =>
+        Infer(shape, (name, _) => lookup(name), headSignature);
+
+    /// <summary>Infers the cells of <paramref name="shape"/>'s nodes; <paramref name="lookup"/> also gets the scope of the
+    /// call or atom (<see cref="ShapeNode.Scope"/>, <see cref="ShapeEvent.Scope"/>).</summary>
+    public static Cell[] Infer(RuleShape shape, Func<string, object?, Signature?> lookup, Signature? headSignature)
     {
         var cells = new Cell[shape.CellCount];
         for (int i = 0; i < cells.Length; i++)
@@ -79,13 +84,13 @@ internal static class RuleInference
                 foreach (int node in e.Nodes!)
                 {
                     ShapeNode call = shape.Nodes[node];
-                    if (call.Kind == NodeKind.Call && lookup(call.Name) is { } signature)
+                    if (call.Kind == NodeKind.Call && lookup(call.Name, call.Scope) is { } signature)
                     {
                         Instill(shape, cells, call.Name, call.Arguments, signature, node);
                     }
                 }
             }
-            else if (e.Kind == ShapeEventKind.Atom && lookup(e.Name!) is { } signature)
+            else if (e.Kind == ShapeEventKind.Atom && lookup(e.Name!, e.Scope) is { } signature)
             {
                 Instill(shape, cells, e.Name!, e.Arguments!, signature, -1);
             }

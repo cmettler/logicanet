@@ -1,0 +1,30 @@
+== RULE P(#0: $x) :- T(#0: $x), S(#0: $x), T(#0: $x)  [sql]  (fresh allocator)
+  -- extract
+     tables:      T=T, S=S, t_0_T=T
+     vars_map:    T.#0->x_1, S.#0->x_2, t_0_T.#0->x_3
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $x
+     unify:       $x_3 == $x
+     select:      #0 = $x
+     allocator:   next x_4, next t_1
+  -- inject
+     tables:      
+     vars_map:    
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $x
+     unify:       $x_3 == $x
+     unify:       $x_1 == 1
+     unify:       $x_2 == 1
+     unify:       $x_3 == 1
+     select:      #0 = $x
+     allocator:   next x_4, next t_1
+  -- eliminate
+     tables:      
+     vars_map:    
+     select:      #0 = 1
+     allocator:   next x_4, next t_1
+  -- sql
+     | SELECT
+     |   1 AS col0

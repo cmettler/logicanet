@@ -1,0 +1,4 @@
+<unknown>:1: SyntaxWarning: invalid escape sequence '\q'
+351 programs: 8 compile_error, 5 crash, 7 type_error, 327 typed, 4 untyped; 86 with unfolded recursion; 205 s
+rules: 2 error:combine, 579 error:eliminate, 3 error:types, 17 nil, 4723 ok
+5324 rules compared, 0 changed

@@ -1,0 +1,45 @@
+== RULE P1(#0: $y) :- T(#0: $x, #1: $s), $y == +(left: F(#0: $x), right: H(#0: $x, #1: $x))  [sql]  (fresh allocator)
+  -- extract
+     tables:      T=T, F=F, H=H
+     vars_map:    T.#0->x_3, T.#1->x_4, F.#0->x_5, F.logica_value->x_6, H.#0->x_7, H.#1->x_8, H.logica_value->x_9
+     unify:       $y == $x_2
+     unify:       $x_3 == $x
+     unify:       $x_4 == $s
+     unify:       $y == +(left: $x_0, right: $x_1)
+     unify:       $x_5 == $x
+     unify:       $x_6 == $x_0
+     unify:       $x_7 == $x
+     unify:       $x_8 == $x
+     unify:       $x_9 == $x_1
+     select:      #0 = $y
+     allocator:   next x_10, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_3, T.#1->x_4
+     unify:       $y == $x_2
+     unify:       $x_3 == $x
+     unify:       $x_4 == $s
+     unify:       $y == +(left: $x_0, right: $x_1)
+     unify:       $x_5 == $x
+     unify:       $x_6 == $x_0
+     unify:       $x_7 == $x
+     unify:       $x_8 == $x
+     unify:       $x_9 == $x_1
+     unify:       $x_5 == $x_10
+     unify:       $x_6 == *(left: $x_10, right: 2)
+     unify:       $x_11 == $x_12
+     unify:       $x_7 == $x_11
+     unify:       $x_8 == $x_11
+     unify:       $x_9 == +(left: $x_11, right: 1)
+     select:      #0 = $y
+     allocator:   next x_13, next t_0
+  -- eliminate
+     tables:      T=T
+     vars_map:    T.#0->x_3, T.#1->x_4
+     select:      #0 = +(left: *(left: $x_3, right: 2), right: +(left: $x_3, right: 1))
+     allocator:   next x_13, next t_0
+  -- sql
+     | SELECT
+     |   ((((T.col0) * (2))) + (((T.col0) + (1)))) AS col0
+     | FROM
+     |   t_0_T AS T

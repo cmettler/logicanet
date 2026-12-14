@@ -1,0 +1,13 @@
+@Engine("duckdb");
+T(1, "a"); T(2, "b");
+One(x) :- T(x, s);
+Two(x) :- T(x, s); Two(x) :- T(y, s), x == y + 1;
+Dist(x) distinct :- T(x, s);
+@OrderBy(Ordr, "col0"); Ordr(x) :- T(x, s);
+@Limit(Lim, 1); Lim(x) :- T(x, s);
+@Ground(Gr); Gr(x) :- T(x, s);
+@NoInject(Ni); Ni(x) :- T(x, s);
+@With(Wi); Wi(x) :- T(x, s);
+@NoWith(Nw); Nw(x) :- T(x, s);
+@NoWith(Nw2); Nw2(x) :- T(x, s); Nw2(x) :- T(x, s), x > 1;
+P(x) :- One(x), Two(x), Dist(x), Ordr(x), Lim(x), Gr(x), Ni(x), Wi(x), Nw(x), Nw2(x), Ext(x);

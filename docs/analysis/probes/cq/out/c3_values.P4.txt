@@ -1,0 +1,30 @@
+== RULE P4(#0: $c) :- St(a: $c)  [sql]  (fresh allocator)
+  -- extract
+     tables:      St=St
+     vars_map:    St.a->x_1
+     unify:       $c == $x_0
+     unify:       $x_1 == $c
+     select:      #0 = $c
+     allocator:   next x_2, next t_0
+  -- inject
+     tables:      N=N
+     vars_map:    N.*->x_3
+     unify:       $c == $x_0
+     unify:       $x_1 == $c
+     unify:       $x_1 == $x_3.a
+     constraint:  >(left: $x_3.a, right: 0)
+     select:      #0 = $c
+     allocator:   next x_4, next t_0
+  -- eliminate
+     tables:      N=N
+     vars_map:    N.*->x_3
+     constraint:  >(left: $x_3.a, right: 0)
+     select:      #0 = $x_3.a
+     allocator:   next x_4, next t_0
+  -- sql
+     | SELECT
+     |   N.a AS col0
+     | FROM
+     |   t_0_N AS N
+     | WHERE
+     |   (N.a > 0)

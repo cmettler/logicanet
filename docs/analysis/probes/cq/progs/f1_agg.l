@@ -1,0 +1,11 @@
+@Engine("duckdb");
+T(1, "a", 10); T(2, "b", 20); T(3, "b", 30);
+A1(s, total? += v, k: 7, n? Count= x, z: s ++ "!") distinct :- T(x, s, v);
+A2(s) = Sum{v :- T(x, s, v)} :- T(y, s, w);
+A3(s) Max= v :- T(x, s, v);
+A4() += v :- T(x, s, v);
+A5(s, x) distinct :- T(x, s, v);
+A6(5, 1 + 1, b: s, a: x, mx? Max= v) distinct :- T(x, s, v);
+A7(s, l? List= x, a? ArgMax= x -> v, r? Array= v -> x) distinct :- T(x, s, v);
+M(s) += v :- T(x, s, v);
+M(s) += 1 :- T(x, s, v), v > 10;

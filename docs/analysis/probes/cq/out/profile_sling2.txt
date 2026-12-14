@@ -1,0 +1,5 @@
+parse 0.57 s, LogicaProgram 0.47 s, compile Robot 3.44 s, sql 52332 bytes
+  eliminate                                       786 calls    2.25 s
+  inject (incl. callee extract + eliminate)       195 calls    0.41 s
+  types (TypeInferenceForStructure)               195 calls    0.66 s
+  SingleRuleSql (rules and combines, nested)      195 calls    6.14 s

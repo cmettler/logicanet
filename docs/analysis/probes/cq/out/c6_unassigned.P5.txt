@@ -1,0 +1,52 @@
+== RULE P5(#0: $y) :- T(#0: $x, #1: $s), $y == combine{Combine(logica_value: AGG[Sum(#0: $a)]) distinct :- T(#0: $a, #1: $b), $a == +(left: $zz, right: 1)}  [error]  (fresh allocator)
+   error: RuleCompileException: Found no way to assign variables: zz.
+  -- extract
+     tables:      T=T
+     vars_map:    T.#0->x_4, T.#1->x_5
+     unify:       $y == $x_3
+     unify:       $x_4 == $x
+     unify:       $x_5 == $s
+     unify:       $y == combine{Combine(logica_value: AGG[Sum(#0: $a # disambiguated with x_1)]) distinct :- T(#0: $a # disambiguated with x_1, #1: $b # disambiguated with x_2), $a # disambiguated with x_1 == +(left: $zz # disambiguated with x_0, right: 1)}
+     select:      #0 = $y
+     allocator:   next x_6, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_4, T.#1->x_5
+     unify:       $y == $x_3
+     unify:       $x_4 == $x
+     unify:       $x_5 == $s
+     unify:       $y == combine{Combine(logica_value: AGG[Sum(#0: $a # disambiguated with x_1)]) distinct :- T(#0: $a # disambiguated with x_1, #1: $b # disambiguated with x_2), $a # disambiguated with x_1 == +(left: $zz # disambiguated with x_0, right: 1)}
+     select:      #0 = $y
+     allocator:   next x_6, next t_0
+  -- eliminate
+     tables:      T=T
+     vars_map:    T.#0->x_4, T.#1->x_5
+     select:      #0 = combine{Combine(logica_value: AGG[Sum(#0: $a # disambiguated with x_1)]) distinct :- T(#0: $a # disambiguated with x_1, #1: $b # disambiguated with x_2), $a # disambiguated with x_1 == +(left: $zz # disambiguated with x_0, right: 1)}
+     allocator:   next x_6, next t_0
+      == COMBINE of Combine(logica_value: AGG[Sum(#0: $a # disambiguated with x_1)]) distinct :- T(#0: $a # disambiguated with x_1, #1: $b # disambiguated with x_2), $a # disambiguated with x_1 == +(left: $zz # disambiguated with x_0, right: 1)  [error]
+         error: RuleCompileException: Found no way to assign variables: zz.
+        -- extract
+           tables:      t_0_T=T
+           vars_map:    t_0_T.#0->x_7, t_0_T.#1->x_8, None.x_9->x_9
+           unify:       $x_7 == $a # disambiguated with x_1
+           unify:       $x_8 == $b # disambiguated with x_2
+           unify:       $a # disambiguated with x_1 == +(left: $zz # disambiguated with x_0, right: 1)
+           unify:       $x_6 == ValueOfUnnested(#0: $x_9)
+           unnest:      $x_9 in [0]
+           select:      logica_value = Sum(#0: MagicalEntangle(#0: $a # disambiguated with x_1, #1: $x_6))
+           distinct:    group by []
+           external:    x_4=>T.col0, x_5=>T.col1
+           allocator:   next x_10, next t_1
+        -- inject
+           tables:      t_0_T=T
+           vars_map:    t_0_T.#0->x_7, t_0_T.#1->x_8, None.x_9->x_9
+           unify:       $x_7 == $a # disambiguated with x_1
+           unify:       $x_8 == $b # disambiguated with x_2
+           unify:       $a # disambiguated with x_1 == +(left: $zz # disambiguated with x_0, right: 1)
+           unify:       $x_6 == ValueOfUnnested(#0: $x_9)
+           unnest:      $x_9 in [0]
+           select:      logica_value = Sum(#0: MagicalEntangle(#0: $a # disambiguated with x_1, #1: $x_6))
+           distinct:    group by []
+           external:    x_4=>T.col0, x_5=>T.col1
+           allocator:   next x_10, next t_1
+ERROR RuleCompileException: Found no way to assign variables: zz.

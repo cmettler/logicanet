@@ -1,0 +1,39 @@
+== RULE Dep(#0: $a, #1: $b) :- $b in [$a, +(left: $a, right: 1)], $a in [1, 2]  [sql]  (fresh allocator)
+  -- extract
+     tables:      
+     vars_map:    None.x_2->x_2, None.x_3->x_3
+     unify:       $a == $x_0
+     unify:       $b == $x_1
+     unify:       $b == ValueOfUnnested(#0: $x_2)
+     unify:       $a == ValueOfUnnested(#0: $x_3)
+     unnest:      $x_2 in [$a, +(left: $a, right: 1)]
+     unnest:      $x_3 in [1, 2]
+     select:      #0 = $a
+     select:      #1 = $b
+     allocator:   next x_4, next t_0
+  -- inject
+     tables:      
+     vars_map:    None.x_2->x_2, None.x_3->x_3
+     unify:       $a == $x_0
+     unify:       $b == $x_1
+     unify:       $b == ValueOfUnnested(#0: $x_2)
+     unify:       $a == ValueOfUnnested(#0: $x_3)
+     unnest:      $x_2 in [$a, +(left: $a, right: 1)]
+     unnest:      $x_3 in [1, 2]
+     select:      #0 = $a
+     select:      #1 = $b
+     allocator:   next x_4, next t_0
+  -- eliminate
+     tables:      
+     vars_map:    None.x_2->x_2, None.x_3->x_3
+     unnest:      $x_2 in [ValueOfUnnested(#0: $x_3), +(left: ValueOfUnnested(#0: $x_3), right: 1)]
+     unnest:      $x_3 in [1, 2]
+     select:      #0 = ValueOfUnnested(#0: $x_3)
+     select:      #1 = ValueOfUnnested(#0: $x_2)
+     allocator:   next x_4, next t_0
+  -- sql
+     | SELECT
+     |   x_3.unnested_pod AS col0,
+     |   x_2.unnested_pod AS col1
+     | FROM
+     |   (select unnest([1, 2]::double[]) as unnested_pod) as x_3, (select unnest([x_3.unnested_pod, ((x_3.unnested_pod) + (1))]::double[]) as unnested_pod) as x_2

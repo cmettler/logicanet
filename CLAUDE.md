@@ -58,6 +58,7 @@ removed. Points still open are marked **Open** there and listed below; the user'
 | `docs/core.md` | rung 2, the core program: vocabulary, negation recovery, conservation test, what is left to rung 3 |
 | `docs/model.md` | rung 3, the program model: annotations, predicates, dependency graph, function table, correspondence |
 | `docs/types.md` | rung 4, types: cells and unification, the walk of a clause, recursion typed per phase without unfolding, fixed defects, correspondence |
+| `docs/queries.md` | rung 5, conjunctive queries: extraction, injection, elimination, subqueries, recursion per phase, the second type pass, choices, correspondence |
 
 ## Layout
 
@@ -67,21 +68,22 @@ removed. Points still open are marked **Open** there and listed below; the user'
 `src/Directory.Build.props`: `net10.0;net11.0`, `IsAotCompatible`, `TreatWarningsAsErrors`.
 
 - `src/Logicanet.Syntax` — rung 1: parser, syntax tree, AST JSON writer.
-- `src/Logicanet.Compiler` — rungs 2-6, one namespace per rung; so far `Core` (rung 2), `Model` (rung 3) and `Types`
-  (rung 4).
+- `src/Logicanet.Compiler` — rungs 2-6, one namespace per rung; so far `Core` (rung 2), `Model` (rung 3), `Types`
+  (rung 4) and `Queries` (rung 5).
 - `test/Logicanet.Syntax.Tests` — xUnit v3; `Quirks/` holds the quirk corpus.
 - `test/Logicanet.Compiler.Tests` — reads the same corpora through the manifests in `artifacts/reference/`.
 - `test/Logicanet.Syntax.Benchmarks` — BenchmarkDotNet over the Logica corpus (`LOGICA_ROOT`).
 - `tools/reference/` — Python drivers that produce the reference's outputs into `artifacts/reference/`
   (gitignored, generated: run them before the tests): `dump_parse.py` (`docs/parser.md`), then `dump_model.py`
-  (`docs/model.md`) and `dump_types.py` (`docs/types.md`; it imports `dump_model.py`).
+  (`docs/model.md`), `dump_types.py` (`docs/types.md`; it imports `dump_model.py`) and `dump_cq.py`
+  (`docs/queries.md`; it imports both).
 
 Build and test: `dotnet build Logicanet.slnx`; `dotnet test --project test/Logicanet.Syntax.Tests/Logicanet.Syntax.Tests.csproj`
 and `dotnet test --project test/Logicanet.Compiler.Tests/Logicanet.Compiler.Tests.csproj` (both runtimes).
 
 ## State (2026-12-13)
 
-Analysis done (reports 00–08, `docs/analysis/synthesis.md`; 08, type inference, written for rung 4). The parser is ported (`src/Logicanet.Syntax`):
+Analysis done (reports 00–09, `docs/analysis/synthesis.md`; 08 and 09 written for rungs 4 and 5). The parser is ported (`src/Logicanet.Syntax`):
 its JSON output equals the reference's byte for byte on all 310 `.l` files of the checkout and on the 97-file
 quirk corpus, errors included (message, location, `ShowMessage()`), on `net10.0` and `net11.0`. Splitting
 questions are answered from a per-statement structure map, checked against the traversal by a differential
@@ -95,7 +97,11 @@ origin's decisions), the function table and the DuckDB library match the referen
 and type error messages, signatures, the type of every expression of every rule, per phase of the reference's
 unfolding for recursive components (recursion is typed without unfolding it), and the record type definitions, apart
 from the named out-of-scope parts (socratic, neural targets, renumbered functor copies, fixpoint machinery). Eight
-defects of the reference are fixed. Not yet: the per-rule pass after injection, which belongs to rung 5. Next: rung 5.
+defects of the reference are fixed; merged into `main`. Rung 5, conjunctive queries (`docs/queries.md`), is in place on
+branch `conjunctive-queries`: every rule of every program, in every phase of recursion, compiles to the reference's
+structure after injection and elimination, with the second type pass's type on every node, its errors and its
+predicate-level outcome, apart from the named out-of-scope parts. Next: rung 6, relational algebra with the Fixpoint
+node.
 
 ## Open questions
 
@@ -124,6 +130,21 @@ Record each with its date.
   it was changed (Apache-2.0 §4(b)), e.g. "Ported to C# for Logicanet; changed from the original."
 - 2026-12-13 — **The Fabricator adapter lives here**: a `Logicanet.Fabricator` project referencing
   `Fabricator.Abstractions`, deployed as a folder plugin with a `fabricator-plugin.json` manifest (report 05 §6).
+
+- 2026-12-13 — **Deferred items wait until the pipeline is complete.** What a rung does not implement yet or leaves
+  out on purpose (each rung's document lists it under deliberate differences, known gaps and the test's known
+  divergences) is reviewed together once all rungs are through, not rung by rung.
+
+- 2026-12-13 — **Own host functions where SQL falls short.** Where a construct cannot be expressed in DuckDB SQL,
+  Logicanet may supply its own functions through the host: Fabricator scalar, table, in-out, lateral and aggregate
+  functions, SQL-generating (`bind_replace`) table functions, or Fluid templates (report 05). Candidates already
+  named: a `logica_fixpoint` table function running a recursion loop at execute time (synthesis §5), an in-process
+  engine in the spirit of Socrates (report 04 §3), TKP and timeline functions in C#.
+
+- 2026-12-14 — **Faithful means results, not SQL text.** Correspondence with the reference is checked on structure
+  at rung 5 (the canonical conjunctive query of each rule and phase) and on results at rung 7. The reference's SQL
+  text (table aliases, CTE names, the FROM order of independent unnestings, all set by its allocator) is not
+  reproduced (`docs/queries.md`, Choices).
 
 - 2026-12-13 — **DbspNet may be extended for Logica.** Where Logica needs more recursion support than DbspNet
   has (report 07: today one linear, set-semantic relation per recursive CTE; no mutual recursion, no

@@ -1,0 +1,49 @@
+== RULE A1(#0: $s, total: AGG[Agg+(#0: $v)], k: 7, n: AGG[Count(#0: $x)], z: ++(left: $s, right: "!")) distinct :- T(#0: $x, #1: $s, #2: $v)  [sql]  (fresh allocator)
+  -- extract
+     tables:      T=T
+     vars_map:    T.#0->x_1, T.#1->x_2, T.#2->x_3
+     unify:       $s == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $s
+     unify:       $x_3 == $v
+     select:      #0 = $s
+     select:      total = Agg+(#0: $v)
+     select:      k = 7
+     select:      n = Count(#0: $x)
+     select:      z = ++(left: $s, right: "!")
+     distinct:    group by [#0, k, z]
+     allocator:   next x_4, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_1, T.#1->x_2, T.#2->x_3
+     unify:       $s == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $s
+     unify:       $x_3 == $v
+     select:      #0 = $s
+     select:      total = Agg+(#0: $v)
+     select:      k = 7
+     select:      n = Count(#0: $x)
+     select:      z = ++(left: $s, right: "!")
+     distinct:    group by [#0, k, z]
+     allocator:   next x_4, next t_0
+  -- eliminate
+     tables:      T=T
+     vars_map:    T.#0->x_1, T.#1->x_2, T.#2->x_3
+     select:      #0 = $x_2
+     select:      total = Agg+(#0: $x_3)
+     select:      k = 7
+     select:      n = Count(#0: $x_1)
+     select:      z = ++(left: $x_2, right: "!")
+     distinct:    group by [#0, k, z]
+     allocator:   next x_4, next t_0
+  -- sql
+     | SELECT
+     |   T.col1 AS col0,
+     |   SUM(T.col2) AS total,
+     |   7 AS k,
+     |   COUNT(DISTINCT T.col0) AS n,
+     |   ((T.col1) || (E'!')) AS z
+     | FROM
+     |   t_0_T AS T
+     | GROUP BY T.col1, 7 + 0, ((T.col1) || (E'!'))

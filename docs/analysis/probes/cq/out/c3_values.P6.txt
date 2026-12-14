@@ -1,0 +1,32 @@
+== RULE P6(#0: $w) :- St(*: $r), $w == $r.b  [sql]  (fresh allocator)
+  -- extract
+     tables:      St=St
+     vars_map:    St.*->x_1
+     unify:       $w == $x_0
+     unify:       $x_1 == $r
+     unify:       $w == $r.b
+     select:      #0 = $w
+     allocator:   next x_2, next t_0
+  -- inject
+     tables:      N=N
+     vars_map:    N.*->x_3
+     unify:       $w == $x_0
+     unify:       $x_1 == $r
+     unify:       $w == $r.b
+     unify:       $x_1 == $x_3
+     constraint:  >(left: $x_3.a, right: 0)
+     select:      #0 = $w
+     allocator:   next x_4, next t_0
+  -- eliminate
+     tables:      N=N
+     vars_map:    N.*->x_3
+     constraint:  >(left: $x_3.a, right: 0)
+     select:      #0 = $x_3.b
+     allocator:   next x_4, next t_0
+  -- sql
+     | SELECT
+     |   N.b AS col0
+     | FROM
+     |   t_0_N AS N
+     | WHERE
+     |   (N.a > 0)

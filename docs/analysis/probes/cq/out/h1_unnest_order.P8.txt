@@ -1,0 +1,75 @@
+== RULE P8(#0: $a, #1: $b, #2: $a, #3: $a, #4: $a, #5: $a, #6: $a, #7: $a) :- $a in [1, 2], $b in [3, 4]  [sql]  (fresh allocator)
+  -- extract
+     tables:      
+     vars_map:    None.x_8->x_8, None.x_9->x_9
+     unify:       $a == $x_0
+     unify:       $b == $x_1
+     unify:       $a == $x_2
+     unify:       $a == $x_3
+     unify:       $a == $x_4
+     unify:       $a == $x_5
+     unify:       $a == $x_6
+     unify:       $a == $x_7
+     unify:       $a == ValueOfUnnested(#0: $x_8)
+     unify:       $b == ValueOfUnnested(#0: $x_9)
+     unnest:      $x_8 in [1, 2]
+     unnest:      $x_9 in [3, 4]
+     select:      #0 = $a
+     select:      #1 = $b
+     select:      #2 = $a
+     select:      #3 = $a
+     select:      #4 = $a
+     select:      #5 = $a
+     select:      #6 = $a
+     select:      #7 = $a
+     allocator:   next x_10, next t_0
+  -- inject
+     tables:      
+     vars_map:    None.x_8->x_8, None.x_9->x_9
+     unify:       $a == $x_0
+     unify:       $b == $x_1
+     unify:       $a == $x_2
+     unify:       $a == $x_3
+     unify:       $a == $x_4
+     unify:       $a == $x_5
+     unify:       $a == $x_6
+     unify:       $a == $x_7
+     unify:       $a == ValueOfUnnested(#0: $x_8)
+     unify:       $b == ValueOfUnnested(#0: $x_9)
+     unnest:      $x_8 in [1, 2]
+     unnest:      $x_9 in [3, 4]
+     select:      #0 = $a
+     select:      #1 = $b
+     select:      #2 = $a
+     select:      #3 = $a
+     select:      #4 = $a
+     select:      #5 = $a
+     select:      #6 = $a
+     select:      #7 = $a
+     allocator:   next x_10, next t_0
+  -- eliminate
+     tables:      
+     vars_map:    None.x_8->x_8, None.x_9->x_9
+     unnest:      $x_8 in [1, 2]
+     unnest:      $x_9 in [3, 4]
+     select:      #0 = ValueOfUnnested(#0: $x_8)
+     select:      #1 = ValueOfUnnested(#0: $x_9)
+     select:      #2 = ValueOfUnnested(#0: $x_8)
+     select:      #3 = ValueOfUnnested(#0: $x_8)
+     select:      #4 = ValueOfUnnested(#0: $x_8)
+     select:      #5 = ValueOfUnnested(#0: $x_8)
+     select:      #6 = ValueOfUnnested(#0: $x_8)
+     select:      #7 = ValueOfUnnested(#0: $x_8)
+     allocator:   next x_10, next t_0
+  -- sql
+     | SELECT
+     |   x_8.unnested_pod AS col0,
+     |   x_9.unnested_pod AS col1,
+     |   x_8.unnested_pod AS col2,
+     |   x_8.unnested_pod AS col3,
+     |   x_8.unnested_pod AS col4,
+     |   x_8.unnested_pod AS col5,
+     |   x_8.unnested_pod AS col6,
+     |   x_8.unnested_pod AS col7
+     | FROM
+     |   (select unnest([1, 2]::double[]) as unnested_pod) as x_8, (select unnest([3, 4]::double[]) as unnested_pod) as x_9

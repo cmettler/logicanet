@@ -1,0 +1,25 @@
+== RULE Unass() :- T(#0: $x, #1: $s), >(left: G(#0: 1), right: 0)  [error]  (fresh allocator)
+   error: RuleCompileException: While compiling predicate Unass there was found no way to assign variables: w in rule for G, z in rule for G, y in rule for G.
+  -- extract
+     tables:      T=T, G=G
+     vars_map:    T.#0->x_1, T.#1->x_2, G.#0->x_3, G.logica_value->x_4
+     unify:       $x_1 == $x
+     unify:       $x_2 == $s
+     unify:       $x_3 == 1
+     unify:       $x_4 == $x_0
+     constraint:  >(left: $x_0, right: 0)
+     select:      atom = "yes"
+     allocator:   next x_5, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_1, T.#1->x_2
+     unify:       $x_1 == $x
+     unify:       $x_2 == $s
+     unify:       $x_3 == 1
+     unify:       $x_4 == $x_0
+     unify:       $x_3 == $x_5
+     unify:       $x_4 == +(left: +(left: +(left: $x_5, right: $x_6), right: $x_7), right: $x_8)
+     constraint:  >(left: $x_0, right: 0)
+     select:      atom = "yes"
+     allocator:   next x_9, next t_0
+ERROR RuleCompileException: While compiling predicate Unass there was found no way to assign variables: w in rule for G, z in rule for G, y in rule for G.

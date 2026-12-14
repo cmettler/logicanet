@@ -1,0 +1,75 @@
+== RULE Neg(#0: $x) :- T(#0: $x, #1: $s), IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- S(#0: $x)})  [sql]  (fresh allocator)
+  -- extract
+     tables:      T=T
+     vars_map:    T.#0->x_1, T.#1->x_2
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $s
+     constraint:  IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- S(#0: $x)})
+     select:      #0 = $x
+     allocator:   next x_3, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_1, T.#1->x_2
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_2 == $s
+     constraint:  IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- S(#0: $x)})
+     select:      #0 = $x
+     allocator:   next x_3, next t_0
+  -- eliminate
+     tables:      T=T
+     vars_map:    T.#0->x_1, T.#1->x_2
+     constraint:  IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- S(#0: $x_1)})
+     select:      #0 = $x_1
+     allocator:   next x_3, next t_0
+  -- sql
+     | SELECT
+     |   T.col0 AS col0
+     | FROM
+     |   t_0_T AS T
+     | WHERE
+     |   ((SELECT
+     |     MIN((CASE WHEN x_5.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+     |   FROM
+     |     t_1_S AS S, (select unnest([0]::double[]) as unnested_pod) as x_5
+     |   WHERE
+     |     (S.col0 = T.col0)) IS NULL)
+      == COMBINE of Combine(logica_value: AGG[Min(#0: 1)]) distinct :- S(#0: $x_1)  [sql]
+        -- extract
+           tables:      S=S
+           vars_map:    S.#0->x_4, None.x_5->x_5
+           unify:       $x_4 == $x_1
+           unify:       $x_3 == ValueOfUnnested(#0: $x_5)
+           unnest:      $x_5 in [0]
+           select:      logica_value = Min(#0: MagicalEntangle(#0: 1, #1: $x_3))
+           distinct:    group by []
+           external:    x_1=>T.col0, x_2=>T.col1
+           allocator:   next x_6, next t_1
+        -- inject
+           tables:      S=S
+           vars_map:    S.#0->x_4, None.x_5->x_5
+           unify:       $x_4 == $x_1
+           unify:       $x_3 == ValueOfUnnested(#0: $x_5)
+           unnest:      $x_5 in [0]
+           select:      logica_value = Min(#0: MagicalEntangle(#0: 1, #1: $x_3))
+           distinct:    group by []
+           external:    x_1=>T.col0, x_2=>T.col1
+           allocator:   next x_6, next t_1
+        -- eliminate
+           tables:      S=S
+           vars_map:    S.#0->x_4, None.x_5->x_5
+           unify:       $x_4 == $x_1
+           constraint:  ==(left: $x_4, right: $x_1)
+           unnest:      $x_5 in [0]
+           select:      logica_value = Min(#0: MagicalEntangle(#0: 1, #1: ValueOfUnnested(#0: $x_5)))
+           distinct:    group by []
+           external:    x_1=>T.col0, x_2=>T.col1
+           allocator:   next x_6, next t_1
+        -- sql
+           | SELECT
+           |   MIN((CASE WHEN x_5.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+           | FROM
+           |   t_1_S AS S, (select unnest([0]::double[]) as unnested_pod) as x_5
+           | WHERE
+           |   (S.col0 = T.col0)

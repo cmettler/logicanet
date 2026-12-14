@@ -1,0 +1,62 @@
+== RULE OnlyIn(#0: $n) :- $n == combine{Combine(logica_value: AGG[Sum(#0: $y)]) distinct :- T(#0: $y, #1: $s)}  [sql]  (fresh allocator)
+  -- extract
+     tables:      
+     vars_map:    
+     unify:       $n == $x_2
+     unify:       $n == combine{Combine(logica_value: AGG[Sum(#0: $y # disambiguated with x_1)]) distinct :- T(#0: $y # disambiguated with x_1, #1: $s # disambiguated with x_0)}
+     select:      #0 = $n
+     allocator:   next x_3, next t_0
+  -- inject
+     tables:      
+     vars_map:    
+     unify:       $n == $x_2
+     unify:       $n == combine{Combine(logica_value: AGG[Sum(#0: $y # disambiguated with x_1)]) distinct :- T(#0: $y # disambiguated with x_1, #1: $s # disambiguated with x_0)}
+     select:      #0 = $n
+     allocator:   next x_3, next t_0
+  -- eliminate
+     tables:      
+     vars_map:    
+     select:      #0 = combine{Combine(logica_value: AGG[Sum(#0: $y # disambiguated with x_1)]) distinct :- T(#0: $y # disambiguated with x_1, #1: $s # disambiguated with x_0)}
+     allocator:   next x_3, next t_0
+  -- sql
+     | SELECT
+     |   (SELECT
+     |   SUM((CASE WHEN x_6.unnested_pod = 0 THEN T.col0 ELSE NULL END)) AS logica_value
+     | FROM
+     |   t_0_T AS T, (select unnest([0]::double[]) as unnested_pod) as x_6) AS col0
+      == COMBINE of Combine(logica_value: AGG[Sum(#0: $y # disambiguated with x_1)]) distinct :- T(#0: $y # disambiguated with x_1, #1: $s # disambiguated with x_0)  [sql]
+        -- extract
+           tables:      T=T
+           vars_map:    T.#0->x_4, T.#1->x_5, None.x_6->x_6
+           unify:       $x_4 == $y # disambiguated with x_1
+           unify:       $x_5 == $s # disambiguated with x_0
+           unify:       $x_3 == ValueOfUnnested(#0: $x_6)
+           unnest:      $x_6 in [0]
+           select:      logica_value = Sum(#0: MagicalEntangle(#0: $y # disambiguated with x_1, #1: $x_3))
+           distinct:    group by []
+           external:    
+           allocator:   next x_7, next t_0
+        -- inject
+           tables:      T=T
+           vars_map:    T.#0->x_4, T.#1->x_5, None.x_6->x_6
+           unify:       $x_4 == $y # disambiguated with x_1
+           unify:       $x_5 == $s # disambiguated with x_0
+           unify:       $x_3 == ValueOfUnnested(#0: $x_6)
+           unnest:      $x_6 in [0]
+           select:      logica_value = Sum(#0: MagicalEntangle(#0: $y # disambiguated with x_1, #1: $x_3))
+           distinct:    group by []
+           external:    
+           allocator:   next x_7, next t_0
+        -- eliminate
+           tables:      T=T
+           vars_map:    T.#0->x_4, T.#1->x_5, None.x_6->x_6
+           unnest:      $x_6 in [0]
+           select:      logica_value = Sum(#0: MagicalEntangle(#0: $x_4, #1: ValueOfUnnested(#0: $x_6)))
+           distinct:    group by []
+           external:    
+           allocator:   next x_7, next t_0
+        -- sql
+           | SELECT
+           |   SUM((CASE WHEN x_6.unnested_pod = 0 THEN T.col0 ELSE NULL END)) AS logica_value
+           | FROM
+           |   t_0_T AS T, (select unnest([0]::double[]) as unnested_pod) as x_6

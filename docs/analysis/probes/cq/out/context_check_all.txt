@@ -1,0 +1,2 @@
+<unknown>:1: SyntaxWarning: invalid escape sequence '\q'
+{'no Test': 162, 'program does not build': 20, 'programs': 169, 'structures compiled from the goal': 3119, 'distinct': 2270, 'not among the isolated ones': 0, 'goal fails to compile': 6}

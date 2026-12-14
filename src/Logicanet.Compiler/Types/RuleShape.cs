@@ -84,6 +84,9 @@ internal sealed class ShapeNode
     /// <summary>The cell of the node in a typing: variables share one per name and scope.</summary>
     public int Cell { get; set; }
 
+    /// <summary>For a call in a shape built by rung 5: what its name is looked up in.</summary>
+    public object? Scope { get; init; }
+
     /// <summary>True for the reference's literal expressions (number, string, bool, null, list, predicate).</summary>
     public bool IsLiteral => Kind is NodeKind.Number or NodeKind.String or NodeKind.Bool or NodeKind.Null
         or NodeKind.List or NodeKind.PredicateLiteral;
@@ -108,7 +111,11 @@ internal enum ShapeEventKind
 }
 
 /// <summary>A dictionary the reference's <c>Walk</c> visits and some <c>Act...</c> function acts on.</summary>
-internal readonly record struct ShapeEvent(ShapeEventKind Kind, int A, int B, string? Name, ShapeArgument[]? Arguments, int[]? Nodes);
+internal readonly record struct ShapeEvent(ShapeEventKind Kind, int A, int B, string? Name, ShapeArgument[]? Arguments, int[]? Nodes)
+{
+    /// <summary>For an atom in a shape built by rung 5: what its predicate is looked up in.</summary>
+    public object? Scope { get; init; }
+}
 
 /// <summary>
 /// A clause laid out as the reference's type inference walks it: its expression nodes, and the dictionaries of its
@@ -167,8 +174,55 @@ internal sealed class RuleShape
 
     public static RuleShape Of(Clause clause) => new RuleShape(clause);
 
+    /// <summary>A shape laid out elsewhere (rung 5's structures), its cells already assigned.</summary>
+    internal static RuleShape FromParts(Clause clause, List<ShapeNode> nodes, List<ShapeEvent> events, int cellCount) =>
+        new RuleShape(clause, nodes, events, cellCount);
+
+    private RuleShape(Clause clause, List<ShapeNode> nodes, List<ShapeEvent> events, int cellCount)
+    {
+        Clause = clause;
+        this.nodes = nodes;
+        this.events = events;
+        level = new Level();
+        Root = level;
+        HeadArguments = [];
+        CellCount = cellCount;
+    }
+
     /// <summary>The node of a term, or of a head aggregate's call; -1 if none.</summary>
     public int NodeOf(object source) => nodeOfSource.TryGetValue(source, out int node) ? node : -1;
+
+    /// <summary>The node that stands for <paramref name="source"/> in <paramref name="role"/>; -1 if none.</summary>
+    public int NodeOf(object source, NodeRole role)
+    {
+        nodesByRole ??= BuildRoleIndex();
+        return nodesByRole.TryGetValue(new RoleKey(source, role), out int node) ? node : -1;
+    }
+
+    private Dictionary<RoleKey, int>? nodesByRole;
+
+    private Dictionary<RoleKey, int> BuildRoleIndex()
+    {
+        var index = new Dictionary<RoleKey, int>();
+        for (int i = 0; i < nodes.Count; i++)
+        {
+            index.TryAdd(new RoleKey(nodes[i].Source, nodes[i].Role), i);
+        }
+
+        return index;
+    }
+
+    private readonly struct RoleKey(object source, NodeRole role) : IEquatable<RoleKey>
+    {
+        private readonly object source = source;
+        private readonly NodeRole role = role;
+
+        public bool Equals(RoleKey other) => ReferenceEquals(source, other.source) && role == other.role;
+
+        public override bool Equals(object? obj) => obj is RoleKey other && Equals(other);
+
+        public override int GetHashCode() => HashCode.Combine(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(source), role);
+    }
 
     private ShapeArgument[] Arguments(Arguments arguments)
     {
@@ -494,6 +548,65 @@ internal sealed class RuleShape
 
         CellCount = next;
     }
+
+    /// <summary>
+    /// The reference's <c>type_id</c> of each node: variables numbered first, in the order <c>WalkInitializingVariables</c>
+    /// meets them (with its scopes, the leak between sibling combines included, defect D1 of report 08), then every
+    /// other expression in the order it is yielded. Rung 5 compares nodes by their type dictionaries, as the reference
+    /// does, and two copies of a rule have the same numbers.
+    /// </summary>
+    public int[] TypeIds()
+    {
+        if (typeIds is not null)
+        {
+            return typeIds;
+        }
+
+        var ids = new int[nodes.Count];
+        int next = 0;
+        var current = new Dictionary<FieldKey, int>();
+        void Jog(Level scope)
+        {
+            foreach (int variable in scope.Variables)
+            {
+                FieldKey name = nodes[variable].VariableName;
+                if (!current.TryGetValue(name, out int id))
+                {
+                    id = next++;
+                    current[name] = id;
+                }
+
+                ids[variable] = id;
+            }
+
+            var backup = new Dictionary<FieldKey, int>(current);
+            foreach (Level combine in scope.Combines)
+            {
+                Jog(combine);
+                current = backup;
+            }
+        }
+
+        Jog(Root);
+        foreach (ShapeEvent e in events)
+        {
+            if (e.Kind == ShapeEventKind.Yield)
+            {
+                foreach (int node in e.Nodes!)
+                {
+                    if (nodes[node].Kind != NodeKind.Variable)
+                    {
+                        ids[node] = next++;
+                    }
+                }
+            }
+        }
+
+        typeIds = ids;
+        return ids;
+    }
+
+    private int[]? typeIds;
 
     private sealed class Level
     {

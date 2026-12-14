@@ -1,0 +1,1 @@
+ERROR RuleCompileException: Predicate Ob is ordered by columns nope which it lacks.

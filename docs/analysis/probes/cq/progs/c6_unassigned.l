@@ -1,0 +1,10 @@
+@Engine("duckdb");
+T(1, "a"); T(2, "b");
+Free(x, y) :- T(x, s), y == q + 1;
+P1(y) :- Free(x, y);
+P2(y) :- T(x, s), y == w + v;
+F(x) = x + 1;
+P3(y) :- T(x, s), y == F(u);
+G(x, y) = x + y;
+P4(y) :- T(x, s), y == G(x);
+P5(y) :- T(x, s), y == Sum{a :- T(a, b), a == zz + 1};

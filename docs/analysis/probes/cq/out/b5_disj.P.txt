@@ -1,0 +1,28 @@
+== RULE P(#0: $x) :- T(#0: $x), IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- OR(S(#0: $x) | T(#0: +(left: $x, right: 1)))})  [error]  (fresh allocator)
+   error: RuleCompileException: Disjunction is disallowed inside of aggregation and negation, please refactor.
+  -- extract
+     tables:      T=T
+     vars_map:    T.#0->x_1
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     constraint:  IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- OR(S(#0: $x) | T(#0: +(left: $x, right: 1)))})
+     select:      #0 = $x
+     allocator:   next x_2, next t_0
+  -- inject
+     tables:      
+     vars_map:    
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_1 == 1
+     constraint:  IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- OR(S(#0: $x) | T(#0: +(left: $x, right: 1)))})
+     select:      #0 = $x
+     allocator:   next x_2, next t_0
+  -- eliminate
+     tables:      
+     vars_map:    
+     constraint:  IsNull(#0: combine{Combine(logica_value: AGG[Min(#0: 1)]) distinct :- OR(S(#0: 1) | T(#0: +(left: 1, right: 1)))})
+     select:      #0 = 1
+     allocator:   next x_2, next t_0
+      == COMBINE of Combine(logica_value: AGG[Min(#0: 1)]) distinct :- OR(S(#0: 1) | T(#0: +(left: 1, right: 1)))  [error]
+         error: RuleCompileException: Disjunction is disallowed inside of aggregation and negation, please refactor.
+ERROR RuleCompileException: Disjunction is disallowed inside of aggregation and negation, please refactor.

@@ -1,0 +1,23 @@
+== RULE Cyc(#0: $x) :- T(#0: $a, #1: $s), $x == +(left: $y, right: $a), $y == -(left: $x, right: $a)  [error]  (fresh allocator)
+   error: RuleCompileException: Found no way to assign variables: x.
+  -- extract
+     tables:      T=T
+     vars_map:    T.#0->x_1, T.#1->x_2
+     unify:       $x == $x_0
+     unify:       $x_1 == $a
+     unify:       $x_2 == $s
+     unify:       $x == +(left: $y, right: $a)
+     unify:       $y == -(left: $x, right: $a)
+     select:      #0 = $x
+     allocator:   next x_3, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_1, T.#1->x_2
+     unify:       $x == $x_0
+     unify:       $x_1 == $a
+     unify:       $x_2 == $s
+     unify:       $x == +(left: $y, right: $a)
+     unify:       $y == -(left: $x, right: $a)
+     select:      #0 = $x
+     allocator:   next x_3, next t_0
+ERROR RuleCompileException: Found no way to assign variables: x.

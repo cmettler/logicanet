@@ -1,0 +1,139 @@
+== RULE Nested(#0: $x, #1: $l) :- T(#0: $x, #1: $s), $l == combine{Combine(logica_value: AGG[List(#0: $c)]) distinct :- T(#0: $y, #1: $t), >=(left: $y, right: $x), $c == combine{Combine(logica_value: AGG[Count(#0: $z)]) distinct :- T(#0: $z, #1: $t), >(left: $z, right: $y)}}  [sql]  (fresh allocator)
+  -- extract
+     tables:      T=T
+     vars_map:    T.#0->x_6, T.#1->x_7
+     unify:       $x == $x_4
+     unify:       $l == $x_5
+     unify:       $x_6 == $x
+     unify:       $x_7 == $s
+     unify:       $l == combine{Combine(logica_value: AGG[List(#0: $c # disambiguated with x_1)]) distinct :- T(#0: $y # disambiguated with x_0, #1: $t # disambiguated with x_2), >=(left: $y # disambiguated with x_0, right: $x), $c # disambiguated with x_1 == combine{Combine(logica_value: AGG[Count(#0: $z # disambiguated with x_3)]) distinct :- T(#0: $z # disambiguated with x_3, #1: $t # disambigu
+     select:      #0 = $x
+     select:      #1 = $l
+     allocator:   next x_8, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_6, T.#1->x_7
+     unify:       $x == $x_4
+     unify:       $l == $x_5
+     unify:       $x_6 == $x
+     unify:       $x_7 == $s
+     unify:       $l == combine{Combine(logica_value: AGG[List(#0: $c # disambiguated with x_1)]) distinct :- T(#0: $y # disambiguated with x_0, #1: $t # disambiguated with x_2), >=(left: $y # disambiguated with x_0, right: $x), $c # disambiguated with x_1 == combine{Combine(logica_value: AGG[Count(#0: $z # disambiguated with x_3)]) distinct :- T(#0: $z # disambiguated with x_3, #1: $t # disambigu
+     select:      #0 = $x
+     select:      #1 = $l
+     allocator:   next x_8, next t_0
+  -- eliminate
+     tables:      T=T
+     vars_map:    T.#0->x_6, T.#1->x_7
+     select:      #0 = $x_6
+     select:      #1 = combine{Combine(logica_value: AGG[List(#0: $c # disambiguated with x_1)]) distinct :- T(#0: $y # disambiguated with x_0, #1: $t # disambiguated with x_2), >=(left: $y # disambiguated with x_0, right: $x_6), $c # disambiguated with x_1 == combine{Combine(logica_value: AGG[Count(#0: $z # disambiguated with x_3)]) distinct :- T(#0: $z # disambiguated with x_3, #1: $t # disambig
+     allocator:   next x_8, next t_0
+  -- sql
+     | SELECT
+     |   T.col0 AS col0,
+     |   (SELECT
+     |   ARRAY_AGG((CASE WHEN x_11.unnested_pod = 0 THEN (SELECT
+     |   COUNT(DISTINCT (CASE WHEN x_15.unnested_pod = 0 THEN t_1_T.col0 ELSE NULL END)) AS logica_value
+     | FROM
+     |   t_2_T AS t_1_T, (select unnest([0]::double[]) as unnested_pod) as x_15
+     | WHERE
+     |   (t_1_T.col0 > t_0_T.col0) AND
+     |   (t_1_T.col1 = t_0_T.col1)) ELSE NULL END)) AS logica_value
+     | FROM
+     |   t_2_T AS t_0_T, (select unnest([0]::double[]) as unnested_pod) as x_11
+     | WHERE
+     |   (t_0_T.col0 >= T.col0)) AS col1
+     | FROM
+     |   t_2_T AS T
+      == COMBINE of Combine(logica_value: AGG[List(#0: $c # disambiguated with x_1)]) distinct :- T(#0: $y # disambiguated with x_0, #1: $t # disambiguated with x_2), >=(left: $y # disambiguated with x_0, right: $x_6), $c # disambiguated with x_1 == combine{Combine(logica_value: AGG[Count(#0: $z # disambiguated with x_3)]) distinct :- T(#0: $z # disambiguated with x_3, #1: $t # disambiguated with 
+        -- extract
+           tables:      t_0_T=T
+           vars_map:    t_0_T.#0->x_9, t_0_T.#1->x_10, None.x_11->x_11
+           unify:       $x_9 == $y # disambiguated with x_0
+           unify:       $x_10 == $t # disambiguated with x_2
+           unify:       $c # disambiguated with x_1 == combine{Combine(logica_value: AGG[Count(#0: $z # disambiguated with x_3)]) distinct :- T(#0: $z # disambiguated with x_3, #1: $t # disambiguated with x_2), >(left: $z # disambiguated with x_3, right: $y # disambiguated with x_0)}
+           unify:       $x_8 == ValueOfUnnested(#0: $x_11)
+           constraint:  >=(left: $y # disambiguated with x_0, right: $x_6)
+           unnest:      $x_11 in [0]
+           select:      logica_value = List(#0: MagicalEntangle(#0: $c # disambiguated with x_1, #1: $x_8))
+           distinct:    group by []
+           external:    x_6=>T.col0, x_7=>T.col1
+           allocator:   next x_12, next t_1
+        -- inject
+           tables:      t_0_T=T
+           vars_map:    t_0_T.#0->x_9, t_0_T.#1->x_10, None.x_11->x_11
+           unify:       $x_9 == $y # disambiguated with x_0
+           unify:       $x_10 == $t # disambiguated with x_2
+           unify:       $c # disambiguated with x_1 == combine{Combine(logica_value: AGG[Count(#0: $z # disambiguated with x_3)]) distinct :- T(#0: $z # disambiguated with x_3, #1: $t # disambiguated with x_2), >(left: $z # disambiguated with x_3, right: $y # disambiguated with x_0)}
+           unify:       $x_8 == ValueOfUnnested(#0: $x_11)
+           constraint:  >=(left: $y # disambiguated with x_0, right: $x_6)
+           unnest:      $x_11 in [0]
+           select:      logica_value = List(#0: MagicalEntangle(#0: $c # disambiguated with x_1, #1: $x_8))
+           distinct:    group by []
+           external:    x_6=>T.col0, x_7=>T.col1
+           allocator:   next x_12, next t_1
+        -- eliminate
+           tables:      t_0_T=T
+           vars_map:    t_0_T.#0->x_9, t_0_T.#1->x_10, None.x_11->x_11
+           constraint:  >=(left: $x_9, right: $x_6)
+           unnest:      $x_11 in [0]
+           select:      logica_value = List(#0: MagicalEntangle(#0: combine{Combine(logica_value: AGG[Count(#0: $z # disambiguated with x_3)]) distinct :- T(#0: $z # disambiguated with x_3, #1: $x_10), >(left: $z # disambiguated with x_3, right: $x_9)}, #1: ValueOfUnnested(#0: $x_11)))
+           distinct:    group by []
+           external:    x_6=>T.col0, x_7=>T.col1
+           allocator:   next x_12, next t_1
+        -- sql
+           | SELECT
+           |   ARRAY_AGG((CASE WHEN x_11.unnested_pod = 0 THEN (SELECT
+           |   COUNT(DISTINCT (CASE WHEN x_15.unnested_pod = 0 THEN t_1_T.col0 ELSE NULL END)) AS logica_value
+           | FROM
+           |   t_2_T AS t_1_T, (select unnest([0]::double[]) as unnested_pod) as x_15
+           | WHERE
+           |   (t_1_T.col0 > t_0_T.col0) AND
+           |   (t_1_T.col1 = t_0_T.col1)) ELSE NULL END)) AS logica_value
+           | FROM
+           |   t_2_T AS t_0_T, (select unnest([0]::double[]) as unnested_pod) as x_11
+           | WHERE
+           |   (t_0_T.col0 >= T.col0)
+            == COMBINE of Combine(logica_value: AGG[Count(#0: $z # disambiguated with x_3)]) distinct :- T(#0: $z # disambiguated with x_3, #1: $x_10), >(left: $z # disambiguated with x_3, right: $x_9)  [sql]
+              -- extract
+                 tables:      t_1_T=T
+                 vars_map:    t_1_T.#0->x_13, t_1_T.#1->x_14, None.x_15->x_15
+                 unify:       $x_13 == $z # disambiguated with x_3
+                 unify:       $x_14 == $x_10
+                 unify:       $x_12 == ValueOfUnnested(#0: $x_15)
+                 constraint:  >(left: $z # disambiguated with x_3, right: $x_9)
+                 unnest:      $x_15 in [0]
+                 select:      logica_value = Count(#0: MagicalEntangle(#0: $z # disambiguated with x_3, #1: $x_12))
+                 distinct:    group by []
+                 external:    x_9=>t_0_T.col0, x_10=>t_0_T.col1, x_11=>x_11, x_6=>T.col0, x_7=>T.col1
+                 allocator:   next x_16, next t_2
+              -- inject
+                 tables:      t_1_T=T
+                 vars_map:    t_1_T.#0->x_13, t_1_T.#1->x_14, None.x_15->x_15
+                 unify:       $x_13 == $z # disambiguated with x_3
+                 unify:       $x_14 == $x_10
+                 unify:       $x_12 == ValueOfUnnested(#0: $x_15)
+                 constraint:  >(left: $z # disambiguated with x_3, right: $x_9)
+                 unnest:      $x_15 in [0]
+                 select:      logica_value = Count(#0: MagicalEntangle(#0: $z # disambiguated with x_3, #1: $x_12))
+                 distinct:    group by []
+                 external:    x_9=>t_0_T.col0, x_10=>t_0_T.col1, x_11=>x_11, x_6=>T.col0, x_7=>T.col1
+                 allocator:   next x_16, next t_2
+              -- eliminate
+                 tables:      t_1_T=T
+                 vars_map:    t_1_T.#0->x_13, t_1_T.#1->x_14, None.x_15->x_15
+                 unify:       $x_14 == $x_10
+                 constraint:  >(left: $x_13, right: $x_9)
+                 constraint:  ==(left: $x_14, right: $x_10)
+                 unnest:      $x_15 in [0]
+                 select:      logica_value = Count(#0: MagicalEntangle(#0: $x_13, #1: ValueOfUnnested(#0: $x_15)))
+                 distinct:    group by []
+                 external:    x_9=>t_0_T.col0, x_10=>t_0_T.col1, x_11=>x_11, x_6=>T.col0, x_7=>T.col1
+                 allocator:   next x_16, next t_2
+              -- sql
+                 | SELECT
+                 |   COUNT(DISTINCT (CASE WHEN x_15.unnested_pod = 0 THEN t_1_T.col0 ELSE NULL END)) AS logica_value
+                 | FROM
+                 |   t_2_T AS t_1_T, (select unnest([0]::double[]) as unnested_pod) as x_15
+                 | WHERE
+                 |   (t_1_T.col0 > t_0_T.col0) AND
+                 |   (t_1_T.col1 = t_0_T.col1)

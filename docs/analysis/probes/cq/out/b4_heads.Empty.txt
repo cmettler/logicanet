@@ -1,0 +1,23 @@
+== RULE Empty() :- T(#0: $x)  [sql]  (fresh allocator)
+  -- extract
+     tables:      T=T
+     vars_map:    T.#0->x_0
+     unify:       $x_0 == $x
+     select:      atom = "yes"
+     allocator:   next x_1, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_0
+     unify:       $x_0 == $x
+     select:      atom = "yes"
+     allocator:   next x_1, next t_0
+  -- eliminate
+     tables:      T=T
+     vars_map:    T.#0->x_0
+     select:      atom = "yes"
+     allocator:   next x_1, next t_0
+  -- sql
+     | SELECT
+     |   E'yes' AS atom
+     | FROM
+     |   t_0_T AS T

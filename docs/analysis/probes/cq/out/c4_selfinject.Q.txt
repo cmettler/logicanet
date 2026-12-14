@@ -1,0 +1,10 @@
+== RULE Q(#0: $x) :- P(#0: $x)  [error]  (fresh allocator)
+   error: RuleCompileException: Recursion in this rule is too deep. It is running over Python defualt recursion limit. If this is intentional use sys.setrecursionlimit(10000) command in your notebook, or script.
+  -- extract
+     tables:      P=P
+     vars_map:    P.#0->x_1
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     select:      #0 = $x
+     allocator:   next x_2, next t_0
+ERROR RuleCompileException: Recursion in this rule is too deep. It is running over Python defualt recursion limit. If this is intentional use sys.setrecursionlimit(10000) command in your notebook, or script.

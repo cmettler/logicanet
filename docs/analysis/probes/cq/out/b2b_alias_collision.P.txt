@@ -1,0 +1,42 @@
+== RULE P(#0: $x, #1: $y) :- t_0_T(#0: $x), T(#0: $x), T(#0: $y)  [sql]  (fresh allocator)
+  -- extract
+     tables:      t_0_T=T, T=T
+     vars_map:    t_0_T.#0->x_4, T.#0->x_3
+     inv_vars_map:x_2->t_0_T.#0, x_3->T.#0, x_4->t_0_T.#0
+     unify:       $x == $x_0
+     unify:       $y == $x_1
+     unify:       $x_2 == $x
+     unify:       $x_3 == $x
+     unify:       $x_4 == $y
+     select:      #0 = $x
+     select:      #1 = $y
+     allocator:   next x_5, next t_1
+  -- inject
+     tables:      t_0_T=T, T=T
+     vars_map:    t_0_T.#0->x_4, T.#0->x_3
+     inv_vars_map:x_2->t_0_T.#0, x_3->T.#0, x_4->t_0_T.#0
+     unify:       $x == $x_0
+     unify:       $y == $x_1
+     unify:       $x_2 == $x
+     unify:       $x_3 == $x
+     unify:       $x_4 == $y
+     select:      #0 = $x
+     select:      #1 = $y
+     allocator:   next x_5, next t_1
+  -- eliminate
+     tables:      t_0_T=T, T=T
+     vars_map:    t_0_T.#0->x_4, T.#0->x_3
+     inv_vars_map:x_2->t_0_T.#0, x_3->T.#0, x_4->t_0_T.#0
+     unify:       $x_3 == $x_2
+     constraint:  ==(left: $x_3, right: $x_2)
+     select:      #0 = $x_2
+     select:      #1 = $x_4
+     allocator:   next x_5, next t_1
+  -- sql
+     | SELECT
+     |   t_0_T.col0 AS col0,
+     |   t_0_T.col0 AS col1
+     | FROM
+     |   t_1_T AS t_0_T, t_1_T AS T
+     | WHERE
+     |   (T.col0 = t_0_T.col0)

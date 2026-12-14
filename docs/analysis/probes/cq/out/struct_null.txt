@@ -1,0 +1,4 @@
+duckdb 1.5.2
+{a: NULL} = {a: NULL}, NULL = NULL: [(True, None)]
+record with a NULL field kept: [(1,)]
+NULL record kept: [(0,)]

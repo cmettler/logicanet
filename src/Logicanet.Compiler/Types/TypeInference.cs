@@ -34,6 +34,7 @@ internal sealed class TypeInference
     private readonly Dictionary<string, List<Clause>> rulesOf = new(StringComparer.Ordinal);
     private readonly Dictionary<Clause, RuleShape> shapes = new(ReferenceEqualityComparer.Instance);
     private readonly Dictionary<string, Instance> published = new(StringComparer.Ordinal);
+    private readonly Dictionary<InstanceKey, Instance> instances = [];
     private readonly List<Pending> pending = [];
 
     public TypeInference(ProgramModel model)
@@ -103,7 +104,7 @@ internal sealed class TypeInference
                 types[i] = resolver.Resolve(p.Cells[i]);
             }
 
-            typings.Add(new RuleTyping(p.Shape, types, p.Phase, p.Level, p.Reader));
+            typings.Add(new RuleTyping(p.Shape, types, p.Phase, p.Level, p.Reader, p.Nil));
         }
 
         var signatures = ImmutableDictionary.CreateBuilder<string, PredicateSignature>(StringComparer.Ordinal);
@@ -117,7 +118,25 @@ internal sealed class TypeInference
 
         ImmutableArray<RuleTyping> all = typings.MoveToImmutable();
         CheckForErrors(all);
-        return new ProgramTypes(true, signatures.ToImmutable(), all, Definitions(all));
+        var cells = new Dictionary<InstanceKey, Signature>();
+        foreach (var (key, instance) in instances)
+        {
+            if (instance.Signature is { } signature)
+            {
+                cells[key] = signature;
+            }
+        }
+
+        var publishedCells = new Dictionary<string, Signature>(StringComparer.Ordinal);
+        foreach (var (name, instance) in published)
+        {
+            if (instance.Signature is { } signature)
+            {
+                publishedCells[name] = signature;
+            }
+        }
+
+        return new ProgramTypes(true, signatures.ToImmutable(), all, Definitions(all)) { InstanceCells = cells, PublishedCells = publishedCells };
     }
 
     // The reference: on by default for psql, duckdb and clickhouse; the first @Engine's type_checking: decides.
@@ -260,7 +279,8 @@ internal sealed class TypeInference
         Signature? head = instance.Signature ?? (instance.Published ? Builtins.Table.GetValueOrDefault(instance.Predicate) : null);
         Cell[] cells = RuleInference.Infer(shape, name => Lookup(name, environment), head);
         UpdateTypes(instance, shape, cells);
-        pending.Add(new Pending(shape, cells, phase, level, reader));
+        pending.Add(new Pending(shape, cells, phase, level, reader, instance.Nil));
+        instances[new InstanceKey(instance.Predicate, phase, level, reader)] = instance;
     }
 
     private static void UpdateTypes(Instance instance, RuleShape shape, Cell[] cells)
@@ -445,7 +465,7 @@ internal sealed class TypeInference
 
     // TypeErrorChecker on one rule: of its conflicts (in walk order), the first variable with a location, else the
     // first expression that is not a literal, else the last literal (ContextualizedError.ReplaceIfMoreUseful).
-    private static void Check(RuleTyping typing)
+    internal static void Check(RuleTyping typing)
     {
         RuleShape shape = typing.Shape;
         BadType? error = null;
@@ -558,7 +578,7 @@ internal sealed class TypeInference
         public bool Nil { get; set; }
     }
 
-    private sealed record Pending(RuleShape Shape, Cell[] Cells, TypingPhase Phase, int Level, string? Reader);
+    private sealed record Pending(RuleShape Shape, Cell[] Cells, TypingPhase Phase, int Level, string? Reader, bool Nil);
 
     // The instances the reference's unfolding makes of a component's rules, and what each one reads.
     private sealed class Schedule

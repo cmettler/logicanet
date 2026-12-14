@@ -1,0 +1,51 @@
+== RULE A6(#0: 5, #1: +(left: 1, right: 1), b: $s, a: $x, mx: AGG[Max(#0: $v)]) distinct :- T(#0: $x, #1: $s, #2: $v)  [sql]  (fresh allocator)
+  -- extract
+     tables:      T=T
+     vars_map:    T.#0->x_2, T.#1->x_3, T.#2->x_4
+     unify:       $s == $x_0
+     unify:       $x == $x_1
+     unify:       $x_2 == $x
+     unify:       $x_3 == $s
+     unify:       $x_4 == $v
+     select:      #0 = 5
+     select:      #1 = +(left: 1, right: 1)
+     select:      b = $s
+     select:      a = $x
+     select:      mx = Max(#0: $v)
+     distinct:    group by [#0, #1, a, b]
+     allocator:   next x_5, next t_0
+  -- inject
+     tables:      T=T
+     vars_map:    T.#0->x_2, T.#1->x_3, T.#2->x_4
+     unify:       $s == $x_0
+     unify:       $x == $x_1
+     unify:       $x_2 == $x
+     unify:       $x_3 == $s
+     unify:       $x_4 == $v
+     select:      #0 = 5
+     select:      #1 = +(left: 1, right: 1)
+     select:      b = $s
+     select:      a = $x
+     select:      mx = Max(#0: $v)
+     distinct:    group by [#0, #1, a, b]
+     allocator:   next x_5, next t_0
+  -- eliminate
+     tables:      T=T
+     vars_map:    T.#0->x_2, T.#1->x_3, T.#2->x_4
+     select:      #0 = 5
+     select:      #1 = +(left: 1, right: 1)
+     select:      b = $x_3
+     select:      a = $x_2
+     select:      mx = Max(#0: $x_4)
+     distinct:    group by [#0, #1, a, b]
+     allocator:   next x_5, next t_0
+  -- sql
+     | SELECT
+     |   5 AS col0,
+     |   ((1) + (1)) AS col1,
+     |   T.col1 AS b,
+     |   T.col0 AS a,
+     |   MAX(T.col2) AS mx
+     | FROM
+     |   t_0_T AS T
+     | GROUP BY 5 + 0, ((1) + (1)), T.col1, T.col0

@@ -1,0 +1,1 @@
+ERROR RuleCompileException: Predicate P is ordered by columns DESC which it lacks.

@@ -89,6 +89,10 @@ public sealed class PredicateSignature(string name, ImmutableArray<KeyValuePair<
     public override string ToString() => Render();
 }
 
+/// <summary>An instance a predicate's clauses were typed in: the predicate, the phase, the level, and for a helper the
+/// member that reads it.</summary>
+internal readonly record struct InstanceKey(string Predicate, TypingPhase Phase, int Level, string? Reader);
+
 /// <summary>Which typing of a clause: how often the reference's unfolding of recursion typed a copy of it.</summary>
 public enum TypingPhase
 {
@@ -115,13 +119,14 @@ public sealed class RuleTyping
 {
     private readonly LogicaType[] types;
 
-    internal RuleTyping(RuleShape shape, LogicaType[] types, TypingPhase phase, int level, string? reader)
+    internal RuleTyping(RuleShape shape, LogicaType[] types, TypingPhase phase, int level, string? reader, bool instanceIsNil)
     {
         Shape = shape;
         this.types = types;
         Phase = phase;
         Level = level;
         Reader = reader;
+        InstanceIsNil = instanceIsNil;
     }
 
     /// <summary>The clause.</summary>
@@ -135,6 +140,10 @@ public sealed class RuleTyping
 
     /// <summary>For a helper of a multi-body aggregation typed with the member that reads it: that member.</summary>
     public string? Reader { get; }
+
+    /// <summary>True when the instance this clause was typed in (a level of flat or vertical recursion, a helper in
+    /// it) is proven empty, as the reference's <c>RemoveRulesProvenToBeNil</c> proves it: its readers read nil.</summary>
+    public bool InstanceIsNil { get; }
 
     internal RuleShape Shape { get; }
 
@@ -218,6 +227,13 @@ public sealed class ProgramTypes
 
     /// <summary>The statements of <see cref="Definitions"/> joined by line breaks (<c>typing_preamble</c>).</summary>
     public string Preamble { get; }
+
+    /// <summary>The signature cells of every instance a clause was typed in (rung 5's second pass reads the signatures as
+    /// they are when inference is over, like the reference's <c>predicate_signatures</c>).</summary>
+    internal IReadOnlyDictionary<InstanceKey, Signature> InstanceCells { get; init; } = new Dictionary<InstanceKey, Signature>();
+
+    /// <summary>The signature cells of each predicate: what every rule outside its component reads.</summary>
+    internal IReadOnlyDictionary<string, Signature> PublishedCells { get; init; } = new Dictionary<string, Signature>(StringComparer.Ordinal);
 
     /// <summary>The typings of a clause, in the order they were made.</summary>
     public ImmutableArray<RuleTyping> TypingsOf(Clause clause) =>

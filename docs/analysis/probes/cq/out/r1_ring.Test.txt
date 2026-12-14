@@ -1,0 +1,100 @@
+== RULE Test(#0: $x) :- B(#0: $x)  [sql]  (fresh allocator)
+  -- extract
+     tables:      B=B
+     vars_map:    B.#0->x_1
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     select:      #0 = $x
+     allocator:   next x_2, next t_0
+  -- inject
+     tables:      C=C
+     vars_map:    C.#0->x_3
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     unify:       $x_1 == $x_3
+     select:      #0 = $x
+     allocator:   next x_4, next t_0
+  -- eliminate
+     tables:      C=C
+     vars_map:    C.#0->x_3
+     select:      #0 = $x_3
+     allocator:   next x_4, next t_0
+  -- sql
+     | SELECT
+     |   C.col0 AS col0
+     | FROM
+     |   t_0_C AS C
+== RULE A_diamond(#0: $x) :- B_portal(#0: $x)  [sql]  (fresh allocator)
+  -- extract
+     tables:      B_portal=B_portal
+     vars_map:    B_portal.#0->x_1
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     select:      #0 = $x
+     allocator:   next x_2, next t_0
+  -- inject
+     tables:      B_portal=B_portal
+     vars_map:    B_portal.#0->x_1
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     select:      #0 = $x
+     allocator:   next x_2, next t_0
+  -- eliminate
+     tables:      B_portal=B_portal
+     vars_map:    B_portal.#0->x_1
+     select:      #0 = $x_1
+     allocator:   next x_2, next t_0
+  -- sql
+     | SELECT
+     |   B_portal.col0 AS col0
+     | FROM
+     |   logica_home.B_portal AS B_portal
+== RULE C_diamond(#0: 1)  [sql]  (fresh allocator)
+  -- extract
+     tables:      
+     vars_map:    
+     select:      #0 = 1
+     allocator:   next x_0, next t_0
+  -- inject
+     tables:      
+     vars_map:    
+     select:      #0 = 1
+     allocator:   next x_0, next t_0
+  -- eliminate
+     tables:      
+     vars_map:    
+     select:      #0 = 1
+     allocator:   next x_0, next t_0
+  -- sql
+     | SELECT
+     |   1 AS col0
+== RULE C_diamond(#0: $x) :- A_portal(#0: $x), <(left: $x, right: 5)  [sql]  (fresh allocator)
+  -- extract
+     tables:      A_portal=A_portal
+     vars_map:    A_portal.#0->x_1
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     constraint:  <(left: $x, right: 5)
+     select:      #0 = $x
+     allocator:   next x_2, next t_0
+  -- inject
+     tables:      A_portal=A_portal
+     vars_map:    A_portal.#0->x_1
+     unify:       $x == $x_0
+     unify:       $x_1 == $x
+     constraint:  <(left: $x, right: 5)
+     select:      #0 = $x
+     allocator:   next x_2, next t_0
+  -- eliminate
+     tables:      A_portal=A_portal
+     vars_map:    A_portal.#0->x_1
+     constraint:  <(left: $x_1, right: 5)
+     select:      #0 = $x_1
+     allocator:   next x_2, next t_0
+  -- sql
+     | SELECT
+     |   A_portal.col0 AS col0
+     | FROM
+     |   logica_home.A_portal AS A_portal
+     | WHERE
+     |   (A_portal.col0 < 5)
