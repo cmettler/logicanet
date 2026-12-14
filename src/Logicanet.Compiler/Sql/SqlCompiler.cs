@@ -65,6 +65,10 @@ public sealed class SqlCompiler
         this.materialization = materialization;
     }
 
+    /// <summary>The extensions whose functions the host has already (F9): a program's <c>@Extension</c> of one of
+    /// these loads nothing. The Fabricator adapter offers the reference's example extensions this way.</summary>
+    public IReadOnlySet<string> HostExtensions { get; init; } = new HashSet<string>(StringComparer.Ordinal);
+
     /// <summary>The execution plan of a goal, or its first error.</summary>
     public ExecutionPlan Compile(string goal)
     {
@@ -356,7 +360,7 @@ public sealed class SqlCompiler
                 setup.Add(new SqlCommand($"SET threads TO {threads.Value.ToString(CultureInfo.InvariantCulture)}"));
             }
 
-            foreach (string extension in annotations.Extensions)
+            foreach (string extension in annotations.Extensions.Where(e => !Compiler.HostExtensions.Contains(e)))
             {
                 string file = extension.EndsWith(".duckdb_extension", StringComparison.Ordinal) ? extension : extension + ".duckdb_extension";
                 setup.Add(new SqlCommand($"LOAD '{file.Replace("'", "''", StringComparison.Ordinal)}'"));

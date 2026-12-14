@@ -65,8 +65,8 @@ internal sealed class CompiledProgram
 
             ProgramTypes types = ProgramTypes.Infer(model);
             var algebra = new ProgramAlgebra(model, types);
-            temporary = new SqlCompiler(model, types, algebra, Materialization.Temporary);
-            persistent = new SqlCompiler(model, types, algebra, Materialization.Persistent);
+            temporary = new SqlCompiler(model, types, algebra, Materialization.Temporary) { HostExtensions = HostFunctions.Extensions };
+            persistent = new SqlCompiler(model, types, algebra, Materialization.Persistent) { HostExtensions = HostFunctions.Extensions };
 
             // Every rule now, so that every question of DuckDB's functions is asked of the catalog this bind read: a
             // later bind that compiles a goal finds them answered (the rules are kept; their errors wait for a goal).

@@ -292,6 +292,10 @@ public sealed class LogicaProvider : IProvider
     public IEnumerable<ITableFunction> GlobalTableFunctions =>
         [new LogicaExecuteFunction(), new LogicaRunFunction(file: false), new LogicaRunFunction(file: true)];
 
+    public IEnumerable<IScalarFunction> GlobalScalarFunctions => HostFunctions.Scalars;
+
+    public IEnumerable<IAggregateFunction> GlobalAggregateFunctions => HostFunctions.Aggregates;
+
     public string BuildConnectionString(string secretType, IReadOnlyDictionary<string, string> fields, string baseConnString) =>
         throw new NotSupportedException("The logica provider hosts no catalog.");
 

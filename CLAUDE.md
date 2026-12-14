@@ -66,6 +66,7 @@ removed. Points still open are marked **Open** there and listed below; the user'
 | `docs/sql.md` | rung 7, DuckDB SQL and the execution plan: the tree, printer and function table, statements and loops, setup, macros, the host interface, choices, fixed defects, correspondence on results |
 | `docs/fabricator.md` | the Fabricator adapter: `logica`, `logica_file`, `logica_execute`, `CALL logica_run`; how a call runs (one SELECT, at execution, at bind), building and deploying, how it is checked, limits |
 | `docs/recursion.md` | for users: the modes of `@Recursive`, each with a tested example, and which run natively in DuckDB |
+| `docs/extensions.md` | for users: the reference's example extensions (timeline, tkp, mergekv) as the adapter's functions, how a program uses them, how they are checked |
 | `docs/duckdb-functions.md` | for users: calling DuckDB's functions, macros, aggregates and table functions from Logica, which name wins, arguments, limits; tested examples |
 | `docs/deferred.md` | the review of the deferred items of all rungs: features not built, the user's ideas, divergences, test gaps, cost; the decision per item |
 
@@ -80,6 +81,8 @@ removed. Points still open are marked **Open** there and listed below; the user'
 - `src/Logicanet.Compiler` — rungs 2-7, one namespace per rung: `Core` (rung 2), `Model` (rung 3), `Types` (rung 4),
   `Queries` (rung 5), `Algebra` (rung 6) and `Sql` (rung 7). `Model/DuckDbFunctions.tsv` is DuckDB 2.0.1's function
   list (U2), embedded; `DuckDbCatalogTests` keeps it equal to DuckDB.NET's (`LOGICANET_WRITE_CATALOG=1` rewrites it).
+- `src/Logicanet.Functions` — the reference's example extensions (timeline, tkp, mergekv) ported to C# (F9), plain .NET,
+  no dependency; the adapter registers them as DuckDB functions.
 - `src/Logicanet.Fabricator` — the Fabricator adapter (`docs/fabricator.md`): references `Fabricator.Abstractions.dll`
   from the host's payload (`FabricatorPayloadDir`, default `../fabricator-extension/build/release-v2/…`) and
   Apache.Arrow 23.0.0, neither copied; packs `bin/<configuration>/Logicanet.Fabricator.<framework>.plugin.zip`.
@@ -92,15 +95,19 @@ removed. Points still open are marked **Open** there and listed below; the user'
 - `test/Logicanet.Fabricator.Tests` — the adapter in DuckDB 2.0.1 with Fabricator, run as its command line
   (`FABRICATOR_BUILD`, default `../fabricator-extension/build/release-v2`; skipped without it): every corpus goal both
   ways against rung 7, and the functions on small programs.
+- `test/Logicanet.Functions.Tests` — `Logicanet.Functions` against the reference's Python on random inputs (the oracle
+  of `tools/reference/dump_functions.py` in `artifacts/reference/functions/`).
 - `test/Logicanet.Syntax.Benchmarks` — BenchmarkDotNet over the Logica corpus (`LOGICA_ROOT`).
 - `tools/reference/` — Python drivers that produce the reference's outputs into `artifacts/reference/`
   (gitignored, generated: run them before the tests): `dump_parse.py` (`docs/parser.md`), then `dump_model.py`
   (`docs/model.md`), `dump_types.py` (`docs/types.md`; it imports `dump_model.py`), `dump_cq.py`
   (`docs/queries.md`; it imports both), `dump_ra.py` (`docs/algebra.md`; it imports both) and `dump_results.py` with
-  `resultlib.py` (`docs/sql.md`: results on DuckDB 1.5.2, `--goals own` into `artifacts/reference/results-own/`).
+  `resultlib.py` (`docs/sql.md`: results on DuckDB 1.5.2, `--goals own` into `artifacts/reference/results-own/`), and
+  `dump_functions.py` (`docs/extensions.md`: the example extensions' Python on random inputs).
 
 Build and test: `dotnet build Logicanet.slnx`; `dotnet test --project test/Logicanet.Syntax.Tests/Logicanet.Syntax.Tests.csproj`,
-`dotnet test --project test/Logicanet.Compiler.Tests/Logicanet.Compiler.Tests.csproj` and
+`dotnet test --project test/Logicanet.Compiler.Tests/Logicanet.Compiler.Tests.csproj`,
+`dotnet test --project test/Logicanet.Functions.Tests/Logicanet.Functions.Tests.csproj` and
 `dotnet test --project test/Logicanet.Fabricator.Tests/Logicanet.Fabricator.Tests.csproj` (both runtimes).
 
 ## State (2026-12-14)
@@ -137,8 +144,11 @@ bound on DuckDB (four printer defects fixed), flags end to end; merged into `mai
 recursive CTE, report 12) is built and is the adapter's default where a plan fits:
 the host loop's rows on all 178 corpus goals that fit; merged into `main`. F1 (`mode: "fixpoint"`, the least fixpoint
 as DuckDB's native recursion, `docs/recursion.md`) is built, merged into `main`. U2 (DuckDB's functions, macros,
-aggregates and table functions called from Logica, `docs/duckdb-functions.md`) is built on branch `duckdb-objects`,
-with the copy of the reference's programs into `corpus/logica/`. Next (decision of 2026-12-14): F9.
+aggregates and table functions called from Logica, `docs/duckdb-functions.md`) is built, with the copy of the
+reference's programs into `corpus/logica/`, merged into `main`. F9 (the reference's example
+extensions timeline, tkp and mergekv as C# functions of the adapter, `docs/extensions.md`) is built on branch
+`host-functions`. With it the review's adapter items are done; what is left is the review's "later" list, each item
+when its trigger comes.
 
 ## Open questions
 

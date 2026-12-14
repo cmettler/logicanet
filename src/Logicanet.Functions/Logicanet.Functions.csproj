@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The functions of the reference's example DuckDB extensions (examples/extensions: timeline, tkp, mergekv), ported
+       to C# so that a host can offer them (F9, decision of 2026-12-14): plain .NET over plain values, no host, no
+       dependency. The Fabricator adapter registers them as DuckDB functions. -->
+  <PropertyGroup>
+    <Description>Timeline, top-k-proof and key-value functions for Logica programs in DuckDB, ported from the reference's extensions.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Logicanet.Functions.Tests" />
+  </ItemGroup>
+
+</Project>

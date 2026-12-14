@@ -89,7 +89,11 @@ same rows on every qualifying corpus component. **U2 done** (`docs/duckdb-functi
 scalar functions, aggregates and macros in expressions, its table functions and table macros as predicates, by the
 exact name or in CamelCase, after Logica's own functions and the program's predicates; the adapter reads the calling
 database's `duckdb_functions()` at bind, a compile without a host uses DuckDB 2.0.1's list shipped with the compiler.
-The notation U3 was not needed: the parser takes lowercase calls already. Next: F9.
+The notation U3 was not needed: the parser takes lowercase calls already. **F9 done** (`docs/extensions.md`): the
+reference's example extensions timeline, tkp and mergekv ported to C# (`src/Logicanet.Functions`, equal to the
+reference's Python on 4,381 random cases) and registered by the adapter as DuckDB functions; `@Extension` of one of them
+loads nothing there; the reference's three goldens that need them (`duckdb_timeline_test`, `duckdb_tkp_test`,
+`duckdb_tkp_parity_test`) give their rows in every run mode. The adapter items of the review are done.
 
 The test database is now capped at 2 GB with spilling off: a first run of T1 met a runaway query that filled memory and
 137 GB of disk (cleaned up); with the cap such a query fails instead.

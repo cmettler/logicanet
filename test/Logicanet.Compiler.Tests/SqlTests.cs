@@ -221,6 +221,21 @@ public sealed class SqlTests
         Assert.Equal("logica_home.\"order\"", SqlPrinter.TableName("`logica_home.order`"));
     }
 
+    // F9: an extension the host offers is not loaded; any other is, as in the reference.
+    [Fact]
+    public void AnExtensionOfTheHostIsNotLoaded()
+    {
+        const string Program = "@Extension(\"tkp\");\n@Extension(\"other\");\nTest(1);";
+        ProgramModel model = ProgramModel.Build(CoreLowering.Lower(LogicaParser.ParseFile("@Engine(\"duckdb\");\n" + Program).Rules));
+        ProgramTypes types = ProgramTypes.Infer(model);
+        string Setup(IReadOnlySet<string> host) =>
+            string.Join("\n", new SqlCompiler(model, types, new ProgramAlgebra(model, types)) { HostExtensions = host }.Compile("Test").Setup.Select(SqlPrinter.Print));
+        Assert.Contains("LOAD 'tkp.duckdb_extension'", Setup(new HashSet<string>()), StringComparison.Ordinal);
+        string offered = Setup(new HashSet<string> { "tkp" });
+        Assert.DoesNotContain("tkp", offered, StringComparison.Ordinal);
+        Assert.Contains("LOAD 'other.duckdb_extension'", offered, StringComparison.Ordinal);
+    }
+
     private static ExecutionPlan Compile(string program, string goal, IReadOnlyDictionary<string, string>? flags = null, Materialization materialization = Materialization.Persistent)
     {
         ProgramModel model = ProgramModel.Build(CoreLowering.Lower(LogicaParser.ParseFile("@Engine(\"duckdb\");\n" + program).Rules), flags);

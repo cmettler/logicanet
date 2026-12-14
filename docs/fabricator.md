@@ -13,6 +13,7 @@ numbers below are that report's.
 | `logica_file(path, predicate, …)` | the same | the program read from a file; imports resolved relative to it |
 | `logica_execute(program, predicate, import_root, flags)` | table function | runs a plan of more than one SELECT when the statement executes and streams its rows; what `logica` generates for such a plan |
 | `CALL logica_run(program, predicate, flags := …, import_root := …)`, `logica_run_file(path, …)` | table function | runs the whole plan in the user's database: `@Ground` tables made and kept, `COPY` run; returns one row per stored relation and one for the goal, with their row counts |
+| `TimelineUnion`, `TkpTop`, … (12) | scalar and aggregate functions | the functions of the reference's example extensions timeline, tkp and mergekv, ported to C# (F9, `docs/extensions.md`); `@Extension` of one of them loads nothing |
 
 `flags` is a STRUCT (`{n: '5'}`) or a MAP (`MAP {'n': '5'}`); every flag must be declared by `@DefineFlag`.
 `import_root` defaults to the file's directory for `logica_file`, to DuckDB's current directory otherwise. A program
@@ -107,6 +108,10 @@ with the adapter's build output as the plugin directory (skipped where there is 
   its expectation of the install's detail was corrected (Fabricator notes that global functions appear at the next
   start).
 
+- **`ExtensionTests`** (F9): the reference's three integration tests that need its example extensions,
+  `duckdb_timeline_test.l`, `duckdb_tkp_test.l` and `duckdb_tkp_parity_test.l`, give their golden files' rows in every
+  run mode; the functions are there by the reference's names, NULL in gives NULL out.
+
 The corpus run found one gap, fixed: a program reading its own stored table under another name in temporary mode.
 
 ```
@@ -128,4 +133,4 @@ dotnet test --project test/Logicanet.Fabricator.Tests/Logicanet.Fabricator.Tests
   `duckdb_functions()` does not see it, so a program cannot call it.
 - A program that reads a table of the database, or calls a macro, reads `duckdb_functions()` at every bind (about
   20 ms), since a macro created under that name would change its meaning.
-- Next (decision of 2026-12-14): F9 (TKP and timeline functions). F1, F2 and U2 are built.
+- F1, F2, U2 and F9 (`docs/extensions.md`) are built; the adapter items of the review are done.

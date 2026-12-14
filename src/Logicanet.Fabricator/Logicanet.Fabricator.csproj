@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Logicanet.Compiler\Logicanet.Compiler.csproj" />
+    <ProjectReference Include="..\Logicanet.Functions\Logicanet.Functions.csproj" />
     <Reference Include="Fabricator.Abstractions">
       <HintPath>$(FabricatorPayloadDir)Fabricator.Abstractions.dll</HintPath>
       <Private>false</Private>

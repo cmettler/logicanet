@@ -219,9 +219,10 @@ public sealed class AdapterTests
                 Assert.Skip("The antivirus refused to load the installed assemblies (0x800700E1).");
             }
 
-            // The detail is Fabricator's note that the plugin's global functions appear at the next start.
+            // Four assemblies (the adapter, the compiler, the parser, the extensions' functions); the detail is
+            // Fabricator's note that the plugin's global functions appear at the next start.
             Assert.Single(installed);
-            Assert.StartsWith("logica|0.1.0|3|true|", installed[0], StringComparison.Ordinal);
+            Assert.StartsWith("logica|0.1.0|4|true|", installed[0], StringComparison.Ordinal);
             var (lines, errors) = Duck.Run("SELECT * FROM logica('Test(41 + 1);', 'Test');\n", pluginDirectory: root);
             Assert.Equal("", errors);
             Assert.Equal(["42"], lines);
