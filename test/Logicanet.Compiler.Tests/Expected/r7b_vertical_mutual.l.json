@@ -1,0 +1,129 @@
+{
+ "why": "F4: vertical recursion with a second member (report 10 probe r7b); the reference on DuckDB 1.5.2.",
+ "corpus": "expected",
+ "program": "r7b_vertical_mutual.l",
+ "goals": [
+  {
+   "goal": "Even",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "col0"
+   ],
+   "types": [
+    "INTEGER"
+   ],
+   "rows": [
+    [
+     8
+    ],
+    [
+     6
+    ],
+    [
+     4
+    ],
+    [
+     2
+    ],
+    [
+     0
+    ]
+   ],
+   "second": "same"
+  },
+  {
+   "goal": "Odd",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "col0"
+   ],
+   "types": [
+    "INTEGER"
+   ],
+   "rows": [
+    [
+     9
+    ],
+    [
+     7
+    ],
+    [
+     5
+    ],
+    [
+     3
+    ],
+    [
+     1
+    ],
+    [
+     -1
+    ]
+   ],
+   "second": "same"
+  },
+  {
+   "goal": "Test",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "e",
+    "o"
+   ],
+   "types": [
+    "INTEGER[]",
+    "INTEGER[]"
+   ],
+   "rows": [
+    [
+     [
+      2,
+      4,
+      8,
+      6,
+      0
+     ],
+     [
+      -1,
+      1,
+      5,
+      3,
+      9,
+      7
+     ]
+    ]
+   ],
+   "second": "lists",
+   "rows2": [
+    [
+     [
+      4,
+      2,
+      0,
+      8,
+      6
+     ],
+     [
+      -1,
+      5,
+      1,
+      3,
+      9,
+      7
+     ]
+    ]
+   ]
+  }
+ ]
+}

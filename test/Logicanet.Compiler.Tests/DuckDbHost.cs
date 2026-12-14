@@ -16,6 +16,10 @@ internal sealed class DuckDbHost : ISqlHost, IDisposable
     public DuckDbHost(string? directory = null)
     {
         connection.Open();
+
+        // A query that runs away fails here instead of filling memory and the disk (no spilling to .tmp).
+        Execute("SET memory_limit = '2GB'");
+        Execute("SET temp_directory = ''");
         if (directory is not null)
         {
             Execute($"SET file_search_path = '{directory.Replace("'", "''", StringComparison.Ordinal)}'");

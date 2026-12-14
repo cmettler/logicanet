@@ -1,0 +1,40 @@
+{
+ "why": "V5: C3 fixed by F3 (..r after other fields is the row without them; the reference prints BigQuery's SELECT AS STRUCT ... EXCEPT). The rows of the golden nontrivial_restof_test.txt.",
+ "corpus": "parse",
+ "program": "integration_tests/nontrivial_restof_test.l",
+ "goals": [
+  {
+   "goal": "Test",
+   "ordered": true,
+   "volatile": false,
+   "second": "same",
+   "header": [
+    "a",
+    "c",
+    "d"
+   ],
+   "types": [
+    "INTEGER",
+    "INTEGER",
+    "VARCHAR"
+   ],
+   "rows": [
+    [
+     2,
+     3,
+     "a"
+    ],
+    [
+     8,
+     6,
+     "b"
+    ],
+    [
+     14,
+     9,
+     "c"
+    ]
+   ]
+  }
+ ]
+}

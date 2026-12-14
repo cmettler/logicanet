@@ -88,6 +88,102 @@ public sealed class SqlTests
         Assert.False(Compile("@Ground(T);\nT(1);\nT(2);\nTest(x + 1) :- T(x);", "Test").IsSingleStatement);
     }
 
+    // T4 of the review (docs/deferred.md): flags end to end. A user flag overrides @DefineFlag's default and reaches
+    // FlagValue, string literals, the table of a @Ground and the name of an external table; a value is data, it
+    // cannot change the statement's structure (rung 6 D7).
+    [Fact]
+    public void FlagsReachTheStatements()
+    {
+        const string Program = "@DefineFlag(\"n\", \"1\");\n@DefineFlag(\"suffix\", \"a\");\n"
+            + "@Ground(G, \"logica_home.g_${suffix}\");\nG(x) :- x in [1, 2];\n"
+            + "Test(f: FlagValue(\"n\"), s: \"<${n}>\", x:) :- G(x);\nOutside(a:) :- `t_${suffix}`(a:);";
+        Assert.Equal(["\"1\" | \"<1>\" | 1.0", "\"1\" | \"<1>\" | 2.0"], Run(Program, "Test").Rows.Order(StringComparer.Ordinal));
+
+        var flags = new Dictionary<string, string>(StringComparer.Ordinal) { ["n"] = "it's'; DROP TABLE x; --", ["suffix"] = "b" };
+        using var host = new DuckDbHost();
+        ExecutionPlan plan = Compile(Program, "Test", flags);
+        Assert.True(plan.Error is null, plan.Error?.Message);
+        PlanRunner.Run(plan, host);
+        var rows = host.Query(SqlPrinter.Print(plan.Result!)).Rows.Select(static r => string.Join(" | ", r.Select(static c => c.GetRawText())));
+        Assert.Equal(["\"it's'; DROP TABLE x; --\" | \"<it's'; DROP TABLE x; -->\" | 1.0", "\"it's'; DROP TABLE x; --\" | \"<it's'; DROP TABLE x; -->\" | 2.0"], rows.Order(StringComparer.Ordinal));
+        Assert.Equal(["logica_home.g_b"], host.Query("SELECT schema_name || '.' || table_name AS t FROM duckdb_tables()").Rows.Select(static r => r[0].GetString()));
+
+        host.Execute("CREATE TABLE t_b AS SELECT 7 AS a");
+        ExecutionPlan outside = Compile(Program, "Outside", flags);
+        PlanRunner.Run(outside, host);
+        Assert.Equal("7", host.Query(SqlPrinter.Print(outside.Result!)).Rows.Single()[0].GetRawText());
+    }
+
+    [Fact]
+    public void AnUndeclaredUserFlagIsAnError()
+    {
+        var flags = new Dictionary<string, string>(StringComparer.Ordinal) { ["m"] = "1" };
+        Assert.Throws<LogicaCompileException>(() => Compile("Test(1);", "Test", flags));
+    }
+
+    // F3 of the review (docs/deferred.md): ..r after other fields is the row without them (defect C3 of report 09,
+    // fixed; the reference prints BigQuery's SELECT AS STRUCT ... EXCEPT). Read from a table, from an injected rule,
+    // positionally, and as a value.
+    [Theory]
+    [InlineData("T(a: 1, b: 2, c: 3, d: \"a\");\nT(a: 4, b: 5, c: 6, d: \"b\");\nTest(a: 2 * a, ..r) :- T(a:, b:, ..r);",
+        "a,c,d", "2 | 3 | \"a\"", "8 | 6 | \"b\"")]
+    [InlineData("T(a:, b:, c:) :- a = 1, b = 2, c = \"x\";\nTest(..r) :- T(a:, ..r);", "b,c", "2 | \"x\"")]
+    [InlineData("T(1, 2, \"x\");\nT(4, 5, \"y\");\nTest(..r) :- T(x, ..r), x > 1;", "col1,col2", "5 | \"y\"")]
+    [InlineData("T(a: 1, b: 2, c: 3);\nTest(r:) :- T(a:, ..r);", "r", "{\"b\":2,\"c\":3}")]
+    public void RestAfterOtherFieldsLeavesThemOut(string program, string header, params string[] rows)
+    {
+        var (actualHeader, actualRows) = Run(program, "Test");
+        Assert.Equal(header, string.Join(',', actualHeader));
+        Assert.Equal(rows, actualRows.Order(StringComparer.Ordinal));
+    }
+
+    // Found by binding every plan (T1 of the review, docs/deferred.md).
+    // A function whose value aggregates is a macro with a subquery.
+    [Fact]
+    public void AMacroMayAggregate()
+    {
+        const string Program = "G(x, y) --> List{{a: x * y, b: i} :- i in Range(y + 1)};\nTest(Size(G(2, 3)));";
+        Assert.Equal(["4"], Run(Program, "Test").Rows);
+    }
+
+    // An alias is never the name of a column it could be taken for: DuckDB compares names without case, and in a
+    // correlated subquery took Sensor.sensor.radar for the field sensor of the column sensor.
+    [Fact]
+    public void AnAliasIsNotAColumnsName()
+    {
+        const string Program = "Sensor(name: \"r\", sensor: {radar: [{label: \"b\", d: 2}, {label: \"c\", d: 1}], level: 0});\n"
+            + "Sensor(name: \"q\", sensor: {radar: [{label: \"e\", d: 5}], level: 1});\n"
+            + "Closest(sensor) = ArgMin{l -> d :- {label: l, d:} in sensor.radar, Sensor(sensor: other), other.level == 0};\n"
+            + "Test(name:, closest: Closest(sensor)) :- Sensor(name:, sensor:);";
+        Assert.Equal(["\"q\" | \"e\"", "\"r\" | \"c\""], Run(Program, "Test").Rows.Order(StringComparer.Ordinal));
+    }
+
+    // `("file")` names what DuckDB reads, `((SELECT …))` a subquery: the reference's UnquoteParenthesised strips the
+    // backticks and the parentheses.
+    [Fact]
+    public void ATableWrittenAsSqlIsUnwrapped()
+    {
+        Assert.Equal(["7"], Run("Test(a) :- `((SELECT 7 AS a))`(a:);", "Test").Rows);
+        string file = Path.Combine(Path.GetTempPath(), $"logicanet-{Guid.NewGuid():N}.csv");
+        File.WriteAllText(file, "a\n8\n");
+        try
+        {
+            Assert.Equal(["8"], Run($"Test(a) :- `(\"{file.Replace('\\', '/')}\")`(a:);", "Test").Rows);
+        }
+        finally
+        {
+            File.Delete(file);
+        }
+    }
+
+    // A dataset with a catalog (`memory.logica`) gets its schema.
+    [Fact]
+    public void ADottedDatasetGetsItsSchema()
+    {
+        const string Program = "@Dataset(\"memory.logica\");\n@Ground(G);\nG(x) :- x in [1, 2];\nTest(x) :- G(x);";
+        Assert.Equal(2, Run(Program, "Test").Rows.Count);
+    }
+
     [Theory]
     [InlineData("from", "\"from\"")]
     [InlineData("Edge", "Edge")]
@@ -104,9 +200,9 @@ public sealed class SqlTests
         Assert.Equal("logica_home.\"order\"", SqlPrinter.TableName("`logica_home.order`"));
     }
 
-    private static ExecutionPlan Compile(string program, string goal)
+    private static ExecutionPlan Compile(string program, string goal, IReadOnlyDictionary<string, string>? flags = null)
     {
-        ProgramModel model = ProgramModel.Build(CoreLowering.Lower(LogicaParser.ParseFile("@Engine(\"duckdb\");\n" + program).Rules));
+        ProgramModel model = ProgramModel.Build(CoreLowering.Lower(LogicaParser.ParseFile("@Engine(\"duckdb\");\n" + program).Rules), flags);
         ProgramTypes types = ProgramTypes.Infer(model);
         return new SqlCompiler(model, types, new ProgramAlgebra(model, types)).Compile(goal);
     }

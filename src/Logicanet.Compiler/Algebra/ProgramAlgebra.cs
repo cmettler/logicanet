@@ -568,11 +568,23 @@ public sealed class ProgramAlgebra
 
             default:
             {
-                // Unrolled: the levels below the final, each a CTE of the statement that reads the recursion.
+                // Unrolled: the levels below the final, each a CTE of the statement that reads the recursion. Vertical:
+                // the other members (helpers included) inside each level, before the representative, and once more
+                // under its final.
+                bool vertical = component.Style == RecursionStyle.Vertical;
+                ImmutableArray<string> others = [.. component.Members.Where(m => m != component.Representative)];
                 var prelude = ImmutableArray.CreateBuilder<LoopStep>();
-                for (int level = 0; level < component.Depth; level++)
+                for (int level = 0; level <= component.Depth; level++)
                 {
-                    foreach (string m in members.Where(m => !LevelIsNil(m, level)))
+                    IEnumerable<string> levelled = !vertical ? members
+                        : level == component.Depth ? others
+                        : others.Append(component.Representative);
+                    if (!vertical && level == component.Depth)
+                    {
+                        break;
+                    }
+
+                    foreach (string m in levelled.Where(m => !LevelIsNil(m, level)))
                     {
                         prelude.Add(new LoopStep(StepKind.Level, m, level, new LevelRelation(m, level), new LevelRelation(m, level), false));
                     }

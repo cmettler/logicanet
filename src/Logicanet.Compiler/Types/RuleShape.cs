@@ -53,8 +53,10 @@ internal enum NodeRole
     NegationOne,
 }
 
-/// <summary>An argument of a call, an atom, a head or a record: key and expression node.</summary>
-internal readonly record struct ShapeArgument(FieldKey Key, int Node);
+/// <summary>An argument of a call, an atom, a head or a record: key and expression node. <paramref name="Except"/>:
+/// for <c>..r</c> after other fields of an atom, those fields (<c>colN</c> for positional ones), which the row
+/// <c>r</c> leaves out.</summary>
+internal readonly record struct ShapeArgument(FieldKey Key, int Node, ImmutableArray<string> Except = default);
 
 /// <summary>One expression node of a clause, where the reference keeps a <c>type</c>.</summary>
 internal sealed class ShapeNode
@@ -233,7 +235,7 @@ internal sealed class RuleShape
             int node = argument.Value is not null
                 ? Allocate(argument.Value)
                 : AllocateCall(argument.Aggregate!.Function, argument.Aggregate.Argument, argument.Aggregate.Text, argument.Aggregate);
-            result[i] = new ShapeArgument(argument.Key, node);
+            result[i] = new ShapeArgument(argument.Key, node, argument.Except);
 
             // {field, value: {expression: e}} or {field, value: {aggregation: {expression: call}}}: the dictionary
             // holding the expression yields it.

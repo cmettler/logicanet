@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -93,11 +94,13 @@ public sealed class QueriesCorrespondenceTests
 
         var failures = new StringBuilder();
         var phases = new Dictionary<(string Who, string Phase), List<string>>();
+        ImmutableHashSet<string> restAfterFields = FixedDefects.RestAfterFields(model);
         foreach (JsonElement predicate in expected.GetProperty("predicates").EnumerateArray())
         {
             string p = predicate.GetProperty("name").GetString()!;
-            if (p.StartsWith("Nullified", StringComparison.Ordinal) || learned.Contains(p))
+            if (p.StartsWith("Nullified", StringComparison.Ordinal) || learned.Contains(p) || restAfterFields.Contains(p))
             {
+                // C3 fixed (FixedDefects): the reference reads ..r after other fields with BigQuery's SELECT AS STRUCT.
                 continue;
             }
 
@@ -216,12 +219,6 @@ public sealed class QueriesCorrespondenceTests
             return;
         }
 
-        if (error is not null && error.Message.Contains(RestError, StringComparison.Ordinal))
-        {
-            // ..rest after other fields (defect C3 of report 09): the reference prints BigQuery SQL or fails later.
-            return;
-        }
-
         if (theirs != error?.Message)
         {
             failures.Append(predicate).Append(" compiles:\n  reference: ").AppendLine(theirs ?? "ok").Append("  Logicanet: ").AppendLine(error?.Message ?? "ok");
@@ -254,10 +251,7 @@ public sealed class QueriesCorrespondenceTests
 
     private static void Compare(StringBuilder failures, string what, List<string> theirs, List<string> ours)
     {
-        // ..rest after other fields: the reference reads it with BigQuery's SELECT AS STRUCT ... EXCEPT, which DuckDB does
-        // not have (defect C3 of report 09); Logicanet rejects it.
-        if (theirs.Count == ours.Count && theirs.Zip(ours).All(static p =>
-            p.First == p.Second || (p.First.Contains("SELECT AS STRUCT", StringComparison.Ordinal) && p.Second.Contains(RestError, StringComparison.Ordinal))))
+        if (theirs.SequenceEqual(ours, StringComparer.Ordinal))
         {
             return;
         }
@@ -320,8 +314,6 @@ public sealed class QueriesCorrespondenceTests
                 break;
         }
     }
-
-    private const string RestError = "is read with ..rest after other fields";
 
     private static string Canonical(Clause clause, RuleQuery query, ProgramModel model)
     {

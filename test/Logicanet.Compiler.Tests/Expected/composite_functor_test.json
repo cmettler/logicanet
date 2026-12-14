@@ -1,0 +1,79 @@
+{
+ "why": "V5: C3 fixed by F3, as nontrivial_restof_test. AnonymizedTrafficUS: the rows of the golden composite_functor_test.txt; AnonymizedTraffic (no golden): every Traffic fact without its cookie.",
+ "corpus": "parse",
+ "program": "integration_tests/composite_functor_test.l",
+ "goals": [
+  {
+   "goal": "AnonymizedTrafficUS",
+   "ordered": false,
+   "volatile": false,
+   "second": "same",
+   "header": [
+    "campaign",
+    "country"
+   ],
+   "types": [
+    "INTEGER",
+    "VARCHAR"
+   ],
+   "rows": [
+    [
+     1,
+     "US"
+    ],
+    [
+     2,
+     "US"
+    ],
+    [
+     3,
+     "US"
+    ],
+    [
+     6,
+     "US"
+    ]
+   ]
+  },
+  {
+   "goal": "AnonymizedTraffic",
+   "ordered": false,
+   "volatile": false,
+   "second": "same",
+   "header": [
+    "campaign",
+    "country"
+   ],
+   "types": [
+    "INTEGER",
+    "VARCHAR"
+   ],
+   "rows": [
+    [
+     1,
+     "US"
+    ],
+    [
+     2,
+     "US"
+    ],
+    [
+     3,
+     "US"
+    ],
+    [
+     4,
+     "CA"
+    ],
+    [
+     5,
+     "CA"
+    ],
+    [
+     6,
+     "US"
+    ]
+   ]
+  }
+ ]
+}

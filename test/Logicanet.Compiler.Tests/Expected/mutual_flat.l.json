@@ -1,0 +1,62 @@
+{
+ "why": "F4: vertical mutual recursion (compiler probe); the reference on DuckDB 1.5.2.",
+ "corpus": "expected",
+ "program": "mutual_flat.l",
+ "goals": [
+  {
+   "goal": "Even",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "col0"
+   ],
+   "types": [
+    "INTEGER"
+   ],
+   "rows": [
+    [
+     6
+    ],
+    [
+     4
+    ],
+    [
+     2
+    ],
+    [
+     0
+    ]
+   ],
+   "second": "same"
+  },
+  {
+   "goal": "Odd",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "col0"
+   ],
+   "types": [
+    "INTEGER"
+   ],
+   "rows": [
+    [
+     5
+    ],
+    [
+     3
+    ],
+    [
+     1
+    ]
+   ],
+   "second": "same"
+  }
+ ]
+}

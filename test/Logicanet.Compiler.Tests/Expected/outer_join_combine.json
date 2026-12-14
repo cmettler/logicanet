@@ -1,0 +1,40 @@
+{
+ "why": "V5: R13 fixed, as outer_join. The rows of the golden outer_join_verbose_test.txt, in its order.",
+ "corpus": "parse",
+ "program": "integration_tests/outer_join_combine.l",
+ "goals": [
+  {
+   "goal": "PersonPhoneAndEmail",
+   "ordered": true,
+   "volatile": false,
+   "second": "same",
+   "header": [
+    "person",
+    "phone",
+    "email"
+   ],
+   "types": [
+    "VARCHAR",
+    "VARCHAR",
+    "VARCHAR"
+   ],
+   "rows": [
+    [
+     "Peter",
+     "4251112222",
+     null
+    ],
+    [
+     "John",
+     "4251113333",
+     "john@salem.org"
+    ],
+    [
+     "James",
+     null,
+     "james@salem.org"
+    ]
+   ]
+  }
+ ]
+}

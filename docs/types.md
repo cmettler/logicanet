@@ -114,6 +114,11 @@ reference crashes on or accepts wrongly.
   compiles a `UNION ALL` of selects with different numbers of columns). Rules are compared with each other, not with a
   built-in's signature, so a predicate named `Num` without a value is not caught by it.
 - `BadType.__str__` would assert on a positional field in "does not have field"; it prints the number here.
+- **C3** (report 09, fixed by F3 of the review, `docs/deferred.md`): in `T(a:, ..r)` the row `r` leaves out the fields
+  written before it (`colN` for a positional one); the reference types it as the whole row. Its signatures, rule types
+  and record definitions differ on the three corpus programs that read so (`nontrivial_restof_test.l`,
+  `composite_functor_test.l`, the quirk `rec_rest_of.l`), which the correspondence test leaves out for those
+  predicates and what depends on them (`FixedDefects`).
 
 Not here yet, because they belong to rung 5: the per-rule pass after injection (`TypeInferenceForStructure`, §10)
 with its defect D6, and D9 (`Cast` to a record that is not fully typed).

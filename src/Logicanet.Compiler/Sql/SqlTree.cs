@@ -16,7 +16,13 @@ public sealed record SqlRaw(string Text) : SqlExpression;
 public sealed record SqlString(string Value) : SqlExpression;
 
 /// <summary><c>alias.column</c>; without a column the row of the alias as a record.</summary>
-public sealed record SqlColumn(string Alias, string? Column) : SqlExpression;
+public sealed record SqlColumn(string Alias, string? Column) : SqlExpression
+{
+    /// <summary>For the row (<see cref="Column"/> null): columns it leaves out, printed <c>EXCLUDE</c>; as a value the
+    /// row is then <c>struct_pack(*COLUMNS(t.* EXCLUDE (…)))</c>, since DuckDB has no function that removes a field
+    /// from a struct.</summary>
+    public ImmutableArray<string> Except { get; init; } = [];
+}
 
 /// <summary>A function or operator by template: <c>{0}</c>, <c>{1}</c> are the arguments, <c>{*}</c> all of them
 /// joined by commas.</summary>

@@ -326,6 +326,8 @@ def main():
   ap.add_argument('--logica', default=rl.REPO)
   ap.add_argument('--corpora', default='artifacts/reference',
                   help='where dump_parse.py wrote its manifests (read only)')
+  ap.add_argument('--corpus-names', default='parse,quirks',
+                  help='the corpora under --corpora to run (e.g. expected: test/Logicanet.Compiler.Tests/Expected)')
   ap.add_argument('--out', default='artifacts/reference/results')
   ap.add_argument('--only', help='regex on corpus/path or golden name')
   ap.add_argument('--goals', default='Test', help='Test, a comma list of names, or own: every predicate of the text')
@@ -375,7 +377,7 @@ def main():
     tally[(kind, record['outcome'])] += 1
 
   if 'corpus' in kinds:
-    for corpus in ['parse', 'quirks']:
+    for corpus in args.corpus_names.split(','):
       with open(os.path.join(args.corpora, corpus, 'manifest.json'), encoding='utf-8') as f:
         manifest = json.load(f)
       sources = manifest.get('sources', manifest['reference'])

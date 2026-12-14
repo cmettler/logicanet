@@ -14,6 +14,8 @@
 //
 // Ported to C# for Logicanet from type_inference/research/infer.py (TypeInferenceForRule); changed from the original.
 
+using System.Collections.Immutable;
+using System.Globalization;
 using Logicanet.Syntax;
 
 namespace Logicanet.Compiler.Types;
@@ -224,7 +226,10 @@ internal static class RuleInference
             }
             else if (field == Rest)
             {
-                var all = new RecordOf([.. signature.Fields.Select(f => new KeyValuePair<FieldKey, object>(f.Key, f.Value))], closed: true);
+                // The row without the fields written before ..r (the reference leaves none out: defect C3, fixed).
+                var all = new RecordOf(
+                    [.. signature.Fields.Where(f => !Excepted(argument.Except, f.Key)).Select(f => new KeyValuePair<FieldKey, object>(f.Key, f.Value))],
+                    closed: true);
                 Unification.Unify(cell, copier.CopyToCell(all));
             }
             else if (signature[Rest] is { } rest)
@@ -242,6 +247,11 @@ internal static class RuleInference
             }
         }
     }
+
+    /// <summary>True when <paramref name="key"/> is one of the fields written before <c>..r</c>; a positional field
+    /// is written <c>colN</c> there.</summary>
+    internal static bool Excepted(ImmutableArray<string> except, FieldKey key) =>
+        !except.IsDefaultOrEmpty && except.Contains(key.IsIndex ? "col" + key.Index.ToString(CultureInfo.InvariantCulture) : key.Name, StringComparer.Ordinal);
 
     private static void NoArgument(RuleShape shape, Cell cell, int node, string predicate, FieldKey field)
     {

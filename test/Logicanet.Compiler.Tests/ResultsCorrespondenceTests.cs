@@ -46,7 +46,7 @@ public sealed partial class ResultsCorrespondenceTests
         Assert.True(failures.Length == 0, failures.ToString());
     }
 
-    private static void Compare(StringBuilder failures, SqlCompiler compiler, JsonElement goal)
+    internal static void Compare(StringBuilder failures, SqlCompiler compiler, JsonElement goal)
     {
         string name = goal.GetProperty("goal").GetString()!;
         ExecutionPlan plan = compiler.Compile(name);
@@ -262,7 +262,7 @@ public sealed partial class ResultsCorrespondenceTests
         return "d:" + parsed.ToString("0.############################", CultureInfo.InvariantCulture);
     }
 
-    private static JsonElement? Reference(string name)
+    internal static JsonElement? Reference(string name)
     {
         Assert.True(name != Corpus.Missing, Corpus.Instructions);
         int slash = name.IndexOf('/', StringComparison.Ordinal);

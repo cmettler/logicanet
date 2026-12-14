@@ -62,7 +62,8 @@ public sealed class TypesTests
     public void RestArgumentsAndColumnNames()
     {
         ProgramTypes rest = Types("Q(1, \"s\", c: true) = 5;\nA(r) :- Q(x, ..r);\nP(..r) :- Q(..r);\nB(x, y) :- P(x, c: y);");
-        Assert.Equal("type A({0: Num, 1: Str, c: Bool, logica_value: Num});", rest.Signatures["A"].Render());
+        // C3 fixed: r leaves out the field written before it (the reference types it as the whole row).
+        Assert.Equal("type A({1: Str, c: Bool, logica_value: Num});", rest.Signatures["A"].Render());
         Assert.Equal("type P(*: {0: Num, 1: Str, c: Bool, logica_value: Num});", rest.Signatures["P"].Render());
         Assert.Equal("type B(Num, Bool);", rest.Signatures["B"].Render());
         Assert.Equal("type Q(Num, Str);", Types("P(col0: 1, col1: \"s\");\nQ(x, y) :- P(x, y);").Signatures["Q"].Render());

@@ -1,0 +1,70 @@
+{
+ "why": "F4: horizontal recursion of three members (compiler probe); the reference on DuckDB 1.5.2.",
+ "corpus": "expected",
+ "program": "horiz.l",
+ "goals": [
+  {
+   "goal": "C",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "col0"
+   ],
+   "types": [
+    "INTEGER"
+   ],
+   "rows": [
+    [
+     1
+    ]
+   ],
+   "second": "same"
+  },
+  {
+   "goal": "A",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "col0"
+   ],
+   "types": [
+    "INTEGER"
+   ],
+   "rows": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "second": "same"
+  },
+  {
+   "goal": "B",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "col0"
+   ],
+   "types": [
+    "INTEGER"
+   ],
+   "rows": [
+    [
+     1
+    ]
+   ],
+   "second": "same"
+  }
+ ]
+}

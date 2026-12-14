@@ -1,4 +1,5 @@
 using System.Collections.Frozen;
+using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
 
@@ -84,6 +85,14 @@ public sealed class SqlPrinter
         name.Length > 0 && (char.IsAsciiLetter(name[0]) || name[0] == '_') && name.All(static c => char.IsAsciiLetterOrDigit(c) || c == '_');
 
     private void NewLine() => text.Append('\n').Append(' ', indent * 2);
+
+    private void Exclude(ImmutableArray<string> columns)
+    {
+        if (!columns.IsEmpty)
+        {
+            text.Append(" EXCLUDE (").AppendJoin(", ", columns.Select(Name)).Append(')');
+        }
+    }
 
     private void Statement(SqlStatement statement)
     {
@@ -207,6 +216,7 @@ public sealed class SqlPrinter
             if (item.Name is null && item.Value is SqlColumn { Column: null } star)
             {
                 text.Append(Name(star.Alias)).Append(".*");
+                Exclude(star.Except);
             }
             else
             {
@@ -294,6 +304,11 @@ public sealed class SqlPrinter
                 break;
             case SqlString s:
                 text.Append(StringLiteral(s.Value));
+                break;
+            case SqlColumn { Column: null, Except.IsEmpty: false } row:
+                text.Append("struct_pack(*COLUMNS(").Append(Name(row.Alias)).Append(".*");
+                Exclude(row.Except);
+                text.Append("))");
                 break;
             case SqlColumn column:
                 text.Append(Name(column.Alias));

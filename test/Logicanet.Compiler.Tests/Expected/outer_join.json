@@ -1,0 +1,48 @@
+{
+ "why": "V5: R13 fixed (a direction in capitals, \"DESC\", is a direction; the reference takes it for a column and refuses the goal). The rows of the golden outer_join_test.txt, in its order.",
+ "corpus": "parse",
+ "program": "integration_tests/outer_join.l",
+ "goals": [
+  {
+   "goal": "PersonPhonesAndEmails",
+   "ordered": true,
+   "volatile": false,
+   "second": "same",
+   "header": [
+    "person",
+    "phones",
+    "emails"
+   ],
+   "types": [
+    "VARCHAR",
+    "VARCHAR[]",
+    "VARCHAR[]"
+   ],
+   "rows": [
+    [
+     "Peter",
+     [
+      "4251112222"
+     ],
+     []
+    ],
+    [
+     "John",
+     [
+      "4251113333"
+     ],
+     [
+      "john@salem.org"
+     ]
+    ],
+    [
+     "James",
+     [],
+     [
+      "james@salem.org"
+     ]
+    ]
+   ]
+  }
+ ]
+}

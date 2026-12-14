@@ -98,7 +98,7 @@ internal sealed class StructureTyping
                 if (ReferenceEquals(column.Table, dTable))
                 {
                     int node = Allocate(DVarRef.Plain(column.Variable), context);
-                    arguments.Add(new ShapeArgument(column.Field, node));
+                    arguments.Add(new ShapeArgument(column.Field, node, column.Except));
                     Yield(node);
                     Visit(node, context);
                 }

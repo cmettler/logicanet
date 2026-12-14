@@ -1,0 +1,24 @@
+{
+ "why": "V5: S12 and S20 fixed (a positional field is colN; ..r of a record literal expands its fields; the reference prints {0: Move.col0}.*). The rows of the golden psql_win_move_test.txt.",
+ "corpus": "parse",
+ "program": "integration_tests/psql_win_move_test.l",
+ "goals": [
+  {
+   "goal": "Test",
+   "ordered": false,
+   "volatile": false,
+   "second": "same",
+   "header": [
+    "col0"
+   ],
+   "types": [
+    "VARCHAR"
+   ],
+   "rows": [
+    [
+     "c"
+    ]
+   ]
+  }
+ ]
+}

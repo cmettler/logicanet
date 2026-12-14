@@ -508,17 +508,11 @@ internal static class Extraction
                     for (int i = 0; i < atom.Arguments.Length; i++)
                     {
                         var (field, value) = atom.Arguments[i];
-                        if (!atom.Excepts[i].IsDefaultOrEmpty)
-                        {
-                            // The reference reads ..r after other fields with BigQuery's SELECT AS STRUCT ... EXCEPT, which
-                            // DuckDB does not have (defect C3 of report 09).
-                            throw new LogicaCompileException(
-                                $"Predicate {atom.Predicate} is read with ..rest after other fields, which Logicanet does not compile for DuckDB.",
-                                s.FullText);
-                        }
 
+                        // ..r after other fields is the row without them; the reference names the column with BigQuery's
+                        // SELECT AS STRUCT ... EXCEPT, which DuckDB does not have (defect C3 of report 09, fixed).
                         var variable = new DVar("x", false);
-                        s.Columns.Add(new DColumn(table, field, variable));
+                        s.Columns.Add(new DColumn(table, field, variable) { Except = atom.Excepts[i].IsDefault ? [] : atom.Excepts[i] });
                         DHeritage heritage = value switch
                         {
                             DNode n => new DHeritage(true, n.Heritage.Text, n.Heritage.Span),

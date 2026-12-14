@@ -1,0 +1,71 @@
+{
+ "why": "F4: a user @Ground on a member of a vertical recursion (report 10 probe r9); the reference on DuckDB 1.5.2.",
+ "corpus": "expected",
+ "program": "r9_ground_vertical.l",
+ "goals": [
+  {
+   "goal": "N",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "col0"
+   ],
+   "types": [
+    "INTEGER"
+   ],
+   "rows": [
+    [
+     8
+    ],
+    [
+     7
+    ],
+    [
+     6
+    ],
+    [
+     5
+    ],
+    [
+     4
+    ],
+    [
+     3
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     0
+    ]
+   ],
+   "second": "same"
+  },
+  {
+   "goal": "Test",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "m"
+   ],
+   "types": [
+    "INTEGER"
+   ],
+   "rows": [
+    [
+     8
+    ]
+   ],
+   "second": "same"
+  }
+ ]
+}

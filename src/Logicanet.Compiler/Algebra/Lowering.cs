@@ -114,6 +114,14 @@ public static class Lowering
     private static Read ReadOf(QueryTable table) => new Read(table.Relation, table.Columns);
 
     // A term with its subqueries lowered.
+    /// <summary>A term outside a rule, such as a function's value: its aggregations and negations as subqueries, its
+    /// string literals rewritten by <paramref name="strings"/>.</summary>
+    public static QueryTerm LowerTerm(QueryTerm term, Func<string, string>? strings = null)
+    {
+        ArgumentNullException.ThrowIfNull(term);
+        return Term(term, strings);
+    }
+
     private static QueryTerm Term(QueryTerm term, Func<string, string>? strings) =>
         term switch
         {

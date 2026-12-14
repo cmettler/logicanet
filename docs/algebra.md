@@ -179,9 +179,12 @@ reaches once per statement that reaches it, as the reference does.
 
 - `@CompileAsUdf` (`F(x) --> e`): only the plan of such a goal and the "more than 1 rule" error; the reference's other
   `FunctionSql` checks and the definition itself are rung 7's. On DuckDB the reference prints BigQuery's
-  `CREATE TEMP FUNCTION`; what Logicanet prints (a macro) is a deferred decision.
-- Vertical and horizontal recursion do not occur in the corpora typed as DuckDB; their levels follow report 10 §5.3
-  by reading only, and a vertical component's other members are not levelled (rung 5's known gap).
+  `CREATE TEMP FUNCTION`; Logicanet prints a macro (rung 7, D8).
+- Vertical and horizontal recursion do not occur in the corpora typed as DuckDB; their levels follow report 10 §5.3.
+  In the vertical style the prelude lists, per level, the other members (helpers included) and then the
+  representative, and the other members once more at level `depth`, which the representative's final reads (F4 of the
+  review; ten probe programs check both styles on results, `docs/sql.md`).
 - The opt-in fixpoint semantics (`LeastFixpoint`), user-written `@Iteration`, window functions, `table_aliases`, the
-  setup statements (preamble) and the record type definitions are not built; the setup is rung 7's.
+  setup statements (preamble) and the record type definitions are not built; the setup is rung 7's. Their place is
+  decided by the review of the deferred items (`docs/deferred.md`).
 - Messages that name the reference's machinery (`N_ifr3`) name the member here.

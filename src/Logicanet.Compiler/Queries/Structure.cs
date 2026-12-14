@@ -37,7 +37,11 @@ internal sealed class DTable(string predicate, RelationRef relation)
 }
 
 /// <summary>An entry of <c>vars_map</c>: a column of a table (or an unnesting's variable, table null).</summary>
-internal sealed record DColumn(DTable? Table, FieldKey Field, DVar Variable);
+internal sealed record DColumn(DTable? Table, FieldKey Field, DVar Variable)
+{
+    /// <summary>For <c>..r</c> after other fields: those fields, which the row leaves out (defect C3, fixed).</summary>
+    public ImmutableArray<string> Except { get; init; } = [];
+}
 
 /// <summary>A pending equality <c>{left, right}</c>; substitution changes its sides in place.</summary>
 internal sealed class DUnification(DTerm left, DTerm right)

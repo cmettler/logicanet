@@ -262,7 +262,10 @@ public sealed class ConjunctiveQueries
         if (own is not null && own.Members.Contains(predicate))
         {
             string reader = context.Reader ?? context.Clause.Predicate;
-            bool helper = !own.Order.Contains(predicate);
+
+            // A vertical recursion's helpers are members like the others (the reference's C_recursive_head; rung 4 types
+            // them so).
+            bool helper = !own.Order.Contains(predicate) && own.Style != RecursionStyle.Vertical;
             if (helper)
             {
                 return InstanceIsNil(predicate, context.Phase, context.Level, reader)
@@ -278,8 +281,17 @@ public sealed class ConjunctiveQueries
                     return own.Order.IndexOf(predicate) < own.Order.IndexOf(reader)
                         ? Final(predicate)
                         : new DTable(predicate, new StateRelation(predicate));
+                case TypingPhase.Level when own.Style == RecursionStyle.Vertical && predicate != own.Representative:
+                    // Vertical: only the representative is levelled; the other members are computed inside each level
+                    // from the representative's level below (the reference's C_recursive_head copies, report 02 §3.2).
+                    return SameLevel(predicate, context.Level);
                 case TypingPhase.Level:
                     return Below(predicate, context.Level);
+                case TypingPhase.Final when own.Style == RecursionStyle.Vertical && reader != own.Representative:
+                    // C := C_recursive_head(P_recursive: P): another member's final reads the finals.
+                    return Final(predicate);
+                case TypingPhase.Final when own.Style == RecursionStyle.Vertical && predicate != own.Representative:
+                    return SameLevel(predicate, Levels(own) - 1);
                 case TypingPhase.Final:
                     return Below(predicate, Levels(own) - 1);
                 default:
@@ -305,6 +317,12 @@ public sealed class ConjunctiveQueries
         level == 0 || InstanceIsNil(member, TypingPhase.Level, level - 1, null)
             ? new DTable(member, NilRelation.Instance)
             : new DTable(member, new LevelRelation(member, level - 1));
+
+    // A member other than the representative of a vertical recursion at level i, nil where it is proven empty.
+    private DTable SameLevel(string member, int level) =>
+        InstanceIsNil(member, TypingPhase.Level, level, null)
+            ? new DTable(member, NilRelation.Instance)
+            : new DTable(member, new LevelRelation(member, level));
 
     private static int Levels(RecursiveComponent component) =>
         component.Style == RecursionStyle.Iterative ? (int)component.Ignition!.Value : (int)component.Depth + 1;
@@ -490,7 +508,24 @@ public sealed class ConjunctiveQueries
                     }
 
                     DTerm variable = DVarRef.Plain(column.Variable);
-                    if (SelectOf(callee, column.Field) is { } value)
+                    if (!column.Except.IsEmpty)
+                    {
+                        // ..r after other fields: the callee's head without them. A head with its own ..rest has no
+                        // field list to leave them out of.
+                        if (SelectOf(callee, FieldKey.Rest) is not null)
+                        {
+                            throw new LogicaCompileException(
+                                $"Predicate {table.Predicate} is read with ..rest after other fields and has ..rest in its head, so it cannot be injected; annotate it with @NoInject.",
+                                s.FullText);
+                        }
+
+                        var fields = callee.Select
+                            .Where(f => !RuleInference.Excepted(column.Except, f.Key))
+                            .OrderBy(static f => f.Key, FieldKeyOrder.Instance)
+                            .ToImmutableArray();
+                        s.Unifications.Add(new DUnification(variable, new DNode { Kind = DKind.Record, Arguments = fields }));
+                    }
+                    else if (SelectOf(callee, column.Field) is { } value)
                     {
                         s.Unifications.Add(new DUnification(variable, value));
                     }
@@ -654,7 +689,7 @@ public sealed class ConjunctiveQueries
                     return new QueryUnnest(up, index);
                 }
 
-                return new QueryColumn(up, scope.Tables.IndexOf(column.Table), column.Field);
+                return new QueryColumn(up, scope.Tables.IndexOf(column.Table), column.Field) { Except = column.Except };
             }
         }
 

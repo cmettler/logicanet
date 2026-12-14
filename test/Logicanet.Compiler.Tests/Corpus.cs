@@ -31,6 +31,9 @@ internal static class Corpus
     /// <summary>Where the reference's outputs are: <c>artifacts/reference</c>.</summary>
     public static string ReferenceDirectory => Path.Combine(Root.Value, "artifacts", "reference");
 
+    /// <summary>The expectations of Logicanet's own (ExpectedResultsTests): <c>test/Logicanet.Compiler.Tests/Expected</c>.</summary>
+    public static string ExpectedDirectory => Path.Combine(Root.Value, "test", "Logicanet.Compiler.Tests", "Expected");
+
     public static ParsedFile Parse(string name)
     {
         Assert.True(name != Missing, Instructions);

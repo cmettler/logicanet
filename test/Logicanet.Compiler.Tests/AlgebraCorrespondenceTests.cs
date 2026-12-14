@@ -172,6 +172,12 @@ public sealed partial class AlgebraCorrespondenceTests
             return;
         }
 
+        if (FixedDefects.RestAfterFields(model).Contains(name))
+        {
+            // C3 fixed (FixedDefects): the reference reads ..r after other fields with BigQuery's SELECT AS STRUCT.
+            return;
+        }
+
         Plan plan = algebra.Plan(name);
         string outcome = goal.GetProperty("outcome").GetString()!;
         if (outcome != "ok")
@@ -189,12 +195,6 @@ public sealed partial class AlgebraCorrespondenceTests
                 && actual.StartsWith("compile_error: Type is needed, but not determined for ", StringComparison.Ordinal))
             {
                 // The reference prints the expression's Python dictionary where it has no source text.
-                return;
-            }
-
-            if (actual.Contains("is read with ..rest after other fields", StringComparison.Ordinal))
-            {
-                // C3 (rung 5): Logicanet rejects what the reference compiles to BigQuery's syntax.
                 return;
             }
 

@@ -288,11 +288,14 @@ public sealed class SqlCompiler
                     new[] { s.Statement is null ? string.Empty : SqlPrinter.Print(s.Statement), s.Stop is null ? string.Empty : SqlPrinter.Print(s.Stop) })),
                 _ => [],
             }).Append(result is null ? string.Empty : SqlPrinter.Print(result)).ToList();
+            // The dataset's schema, its parts quoted one by one as in a table's name (`memory.logica`: a catalog and a
+            // schema; the reference creates logica_home only, found binding every plan, T1 of the review).
+            string schema = SqlPrinter.TableName(dataset);
             bool stores = units.OfType<TableUnit>().SelectMany(static u => u.Statements).OfType<SqlCreateTableAs>()
-                .Any(c => !c.Temporary && c.Table.StartsWith(SqlPrinter.Name(dataset) + ".", StringComparison.OrdinalIgnoreCase));
+                .Any(c => !c.Temporary && c.Table.StartsWith(schema + ".", StringComparison.OrdinalIgnoreCase));
             if (stores && !attached)
             {
-                setup.Add(new SqlCommand($"CREATE SCHEMA IF NOT EXISTS {SqlPrinter.Name(dataset)}"));
+                setup.Add(new SqlCommand($"CREATE SCHEMA IF NOT EXISTS {schema}"));
             }
 
             if (printed.Any(static s => s.Contains("eternal_logical_sequence", StringComparison.Ordinal)))
@@ -335,7 +338,9 @@ public sealed class SqlCompiler
                 throw error;
             }
 
-            SqlExpression body = new QueryBuilder(this, function.Parameters.ToHashSet(StringComparer.Ordinal)).Scalar(function.Value!);
+            // The value as rung 6 lowers a rule's terms: an aggregation in it is a subquery (G(x, y) --> List{…}).
+            SqlExpression body = new QueryBuilder(this, function.Parameters.ToHashSet(StringComparer.Ordinal))
+                .Scalar(Lowering.LowerTerm(function.Value!, Algebra.Substitute));
             macros.Add(new SqlCommand(
                 $"CREATE OR REPLACE TEMP MACRO {SqlPrinter.Name(name)}({string.Join(", ", function.Parameters.Select(SqlPrinter.Name))}) AS ({SqlPrinter.Print(body)})"));
             defining.Remove(name);
@@ -391,7 +396,9 @@ public sealed class SqlCompiler
             string.Join(", ", order.Select(static k => k.Direction is null ? k.Column : k.Column + " " + k.Direction));
 
         // The queries of one relation: aliases unique across its subqueries, so that a correlated column always names
-        // the table it means.
+        // the table it means, and different from the names of the columns they read (DuckDB compares names without
+        // case and takes `Sensor.sensor` in a correlated subquery for the column sensor of a table in scope when an
+        // alias is called Sensor: found binding every plan, T1 of the review).
         private sealed class QueryBuilder(Builder builder, IReadOnlySet<string>? parameters = null)
         {
             private readonly HashSet<string> aliases = new(StringComparer.OrdinalIgnoreCase);
@@ -402,11 +409,86 @@ public sealed class SqlCompiler
             // A term outside any query: a macro's body.
             public SqlExpression Scalar(QueryTerm term) => Expression(term);
 
-            public SqlQuery Query(Operator op) =>
+            public SqlQuery Query(Operator op)
+            {
+                if (scopes.Count == 0)
+                {
+                    ReserveColumns(op);
+                }
+
+                return Relation(op);
+            }
+
+            private void ReserveColumns(Operator op)
+            {
+                switch (op)
+                {
+                    case Read read:
+                        aliases.UnionWith(read.Columns.Where(static c => c != FieldKey.Rest).Select(ColumnName));
+                        break;
+                    case Join join:
+                        join.Inputs.ToList().ForEach(ReserveColumns);
+                        break;
+                    case Unnest unnest:
+                        ReserveColumns(unnest.Input);
+                        ReserveColumns(unnest.List);
+                        break;
+                    case Filter filter:
+                        ReserveColumns(filter.Input);
+                        filter.Conjuncts.ToList().ForEach(ReserveColumns);
+                        break;
+                    case Project project:
+                        ReserveColumns(project.Input);
+                        project.Columns.ToList().ForEach(c => ReserveColumns(c.Term));
+                        break;
+                    case GroupBy group:
+                        ReserveColumns(group.Input);
+                        group.Columns.ToList().ForEach(c => ReserveColumns(c.Term));
+                        break;
+                    case UnionAll union:
+                        union.Inputs.ToList().ForEach(ReserveColumns);
+                        break;
+                    case OrderLimit ordered:
+                        ReserveColumns(ordered.Input);
+                        break;
+                }
+            }
+
+            private void ReserveColumns(QueryTerm term)
+            {
+                switch (term)
+                {
+                    case SubqueryValue subquery:
+                        ReserveColumns(subquery.Body);
+                        break;
+                    case QueryCall call:
+                        call.Arguments.ToList().ForEach(a => ReserveColumns(a.Value));
+                        break;
+                    case QueryRecord record:
+                        record.Fields.ToList().ForEach(f => ReserveColumns(f.Value));
+                        break;
+                    case QueryList list:
+                        list.Elements.ToList().ForEach(ReserveColumns);
+                        break;
+                    case QueryField field:
+                        ReserveColumns(field.Record);
+                        break;
+                    case QueryIf conditional:
+                        conditional.Branches.ToList().ForEach(b =>
+                        {
+                            ReserveColumns(b.Key);
+                            ReserveColumns(b.Value);
+                        });
+                        ReserveColumns(conditional.Otherwise);
+                        break;
+                }
+            }
+
+            private SqlQuery Relation(Operator op) =>
                 op switch
                 {
-                    UnionAll union => new SqlUnionAll([.. union.Inputs.Select(Query)]),
-                    OrderLimit ordered => new SqlOrdered(Query(ordered.Input), ordered.Order.IsEmpty ? null : OrderText(ordered.Order), ordered.Limit),
+                    UnionAll union => new SqlUnionAll([.. union.Inputs.Select(Relation)]),
+                    OrderLimit ordered => new SqlOrdered(Relation(ordered.Input), ordered.Order.IsEmpty ? null : OrderText(ordered.Order), ordered.Limit),
                     Project or GroupBy => Rule(op),
                     EmptyRelation empty => new SqlSelect(
                         empty.Columns.IsEmpty
@@ -499,7 +581,7 @@ public sealed class SqlCompiler
             private IEnumerable<SqlItem> Star(QueryTerm term) =>
                 term switch
                 {
-                    QueryColumn { Field: var f } c when f == FieldKey.Rest => [new SqlItem(new SqlColumn(Table(c), null), null)],
+                    QueryColumn { Field: var f } c when f == FieldKey.Rest => [new SqlItem(new SqlColumn(Table(c), null) { Except = c.Except }, null)],
                     QueryRecord record => record.Fields.Select(f => new SqlItem(Expression(f.Value), ColumnName(f.Key))),
                     _ => [new SqlItem(new SqlColumn(AliasOfStar(term), null), null)],
                 };
@@ -546,10 +628,11 @@ public sealed class SqlCompiler
                 };
             }
 
-            // A table of the database: `(SELECT …)` is SQL (UnquoteParenthesised); a name is quoted as needed.
+            // A table of the database: `(…)` is SQL, without the backticks and the parentheses (UnquoteParenthesised):
+            // `((SELECT …))` a subquery, `("file.csv")` a file DuckDB reads; a name is quoted as needed.
             private static SqlSource External(string name, string alias) =>
                 name.Length > 4 && name.StartsWith("`(", StringComparison.Ordinal) && name.EndsWith(")`", StringComparison.Ordinal)
-                    ? new SqlTableSource(name[1..^1], alias)
+                    ? new SqlTableSource(name[2..^2], alias)
                     : new SqlTableSource(SqlPrinter.TableName(name), alias);
 
             private string Table(QueryColumn column) => scopes[^(1 + column.Up)].Tables[column.Table];
@@ -560,7 +643,7 @@ public sealed class SqlCompiler
                 {
                     case QueryColumn column:
                         return column.Field == FieldKey.Rest
-                            ? new SqlColumn(Table(column), null)
+                            ? new SqlColumn(Table(column), null) { Except = column.Except }
                             : new SqlColumn(Table(column), ColumnName(column.Field));
                     case QueryUnnest unnest:
                         return new SqlColumn(scopes[^(1 + unnest.Up)].Unnests[unnest.Index], "unnested_pod");

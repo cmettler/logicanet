@@ -80,7 +80,12 @@ public abstract record QueryTerm
 
 /// <summary>Column <paramref name="Field"/> of table number <paramref name="Table"/> of the query <paramref name="Up"/>
 /// levels out (0: this query; a subquery's correlation is 1 or more).</summary>
-public sealed record QueryColumn(int Up, int Table, FieldKey Field) : QueryTerm;
+public sealed record QueryColumn(int Up, int Table, FieldKey Field) : QueryTerm
+{
+    /// <summary>For the row <c>*</c> read as <c>..r</c> after other fields: those fields as written (<c>colN</c> for
+    /// positional ones), which the row leaves out.</summary>
+    public ImmutableArray<string> Except { get; init; } = [];
+}
 
 /// <summary>The element of unnesting number <paramref name="Index"/> of the query <paramref name="Up"/> levels
 /// out.</summary>

@@ -1,0 +1,59 @@
+{
+ "why": "F4: @OrderBy and @Limit on a member of a vertical recursion (report 10 probe r12d); the reference on DuckDB 1.5.2.",
+ "corpus": "expected",
+ "program": "r12d_vertical_limit.l",
+ "goals": [
+  {
+   "goal": "N",
+   "order_by": [
+    "col0 desc"
+   ],
+   "limit": 3,
+   "ordered": true,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "col0"
+   ],
+   "types": [
+    "INTEGER"
+   ],
+   "rows": [
+    [
+     7
+    ],
+    [
+     6
+    ],
+    [
+     0
+    ]
+   ],
+   "second": "same"
+  },
+  {
+   "goal": "Test",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "l"
+   ],
+   "types": [
+    "INTEGER[]"
+   ],
+   "rows": [
+    [
+     [
+      7,
+      6,
+      0
+     ]
+    ]
+   ],
+   "second": "same"
+  }
+ ]
+}

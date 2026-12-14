@@ -23,7 +23,10 @@ below are that report's.
 united, then `ORDER BY` and `LIMIT`. Differences that are text only: `GROUP BY` by position, no
 `unused_singleton` for a rule without tables, `UNION ALL BY NAME` (rung 6 unites by name: R11), aliases named after the
 predicate (`Edge`, `Edge_2`, `u` for an unnesting), unique across a relation's subqueries so that a correlated column
-always names the table it means. What changes results is printed as the reference prints it:
+always names the table it means, and never the name of a column the relation reads (DuckDB compares names without
+case, and in a correlated subquery took `Sensor.sensor.radar` for a field of the column `sensor`). The row of a table
+read as `..r` after other fields is `t.* EXCLUDE (…)` in a select list and `struct_pack(*COLUMNS(t.* EXCLUDE (…)))` as
+a value (C3, built by F3 of the review). What changes results is printed as the reference prints it:
 
 - **Number literals as written** (§1.1): DuckDB types `1` as INTEGER, `2.50` as DECIMAL, `1e3` as DOUBLE.
 - **List literals cast** to their element type (`[1, 2]::double[]`), records in place (`::STRUCT(a double)[]`).
@@ -34,7 +37,9 @@ always names the table it means. What changes results is printed as the referenc
 
 **Placement** (rung 6) decides the source: a shared relation is a CTE of the statement (`WITH`, dependencies first), an
 expanded one a derived table at every reference, a stored one its table, an external one its name (a back-quoted name
-is quoted part by part: R18), the state of a loop its temporary table.
+is quoted part by part: R18; a name written as SQL, `` `(…)` ``, loses the backticks and the parentheses as in the
+reference's `UnquoteParenthesised`: `` `((SELECT …))` `` is a subquery, `` `("file.csv")` `` a file DuckDB reads), the
+state of a loop its temporary table.
 
 **Statements.** A stored relation is `CREATE [OR REPLACE] TABLE <name> AS …`, then `COPY` with `copy_to_file`; a goal
 with `@Ground` is stored and read from its table, its order repeated (D3 of rung 6). A step of a loop is
@@ -44,13 +49,15 @@ query `SELECT count(*) > 0 FROM <its table>`; fixpoint detection copies each mem
 when every member equals its copy as a bag (`EXCEPT ALL` both ways), empty equal to empty (D1 of rung 6). No stop file.
 
 **Setup**: only what the units need (S19 fixed): `ATTACH` for `@AttachDatabase`, the schema of `@Ground` tables in
-`logica_home`, the sequence when `UniqueNumber` is printed, `SET threads`, `LOAD` for extensions, and the macros of the
+the dataset (`logica_home` by default; a dotted `@Dataset("memory.logica")` names a catalog and a schema, quoted part
+by part), the sequence when `UniqueNumber` is printed, `SET threads`, `LOAD` for extensions, and the macros of the
 functions the plan calls. No `CREATE TYPE` (D2).
 
 **Calls**, in the reference's order of cases: analytic functions, `SqlExpr` (Python's `str.format` with named holes),
 `TypeRepr`, `Cast`/`TryCast` (to a record: its type in place), `FlagValue`, the built-ins with their arity check, the
 functions of `@CompileAsUdf` as macros (D8: `F(x) --> e` is `CREATE OR REPLACE TEMP MACRO F(x) AS (e)`; rung 5's
-`ConjunctiveQueries.Function` compiles the body with its arguments as parameters, as `FunctionSql`), the infix
+`ConjunctiveQueries.Function` compiles the body with its arguments as parameters, as `FunctionSql`, and rung 6 lowers
+it as a rule's terms, so that an aggregation in it is a subquery), the infix
 operators. A name of the catalogue DuckDB lacks is "Function F is not supported by DuckDB dialect." (D7);
 `PrintToConsole` is an error until a host offers it (D9).
 
@@ -105,6 +112,27 @@ digits, DECIMAL by value). Printing `1.0` for `1` (82 programs fail), dropping t
 decoration of aggregation subqueries (2) makes the test fail. `SqlTests` runs the fixed built-ins, the decisions, the
 printer's quoting and the plan's shape on small programs.
 
+Two tests from the review of the deferred items (`docs/deferred.md`) cover what that oracle cannot:
+
+- **`ExpectedResultsTests`** (F4, V5) reads `test/Logicanet.Compiler.Tests/Expected/`: one JSON file per program in the
+  oracle's format with a `why`, compared as above. Ten are the vertical and horizontal recursion probes of reports 02
+  and 10, their `.l` files beside them, recorded from the reference by
+  `dump_results.py --corpus-names expected` (after `dump_parse.py --sources test/Logicanet.Compiler.Tests/Expected`);
+  the order inside one `List=` is marked as unspecified. Fourteen are corpus programs the reference cannot run on
+  DuckDB because of a defect Logicanet fixes (S1, S12, S13, S20, R13, C3, D2, D8), 24 goals, written from the
+  reference's golden files where there is one and checked against them: equal, except DuckDB's text of a DOUBLE
+  (`22.0`, where ClickHouse's golden has `22`) and a positional field named `col0` (S12, where SQLite's has `"0"`).
+- **`PlansBindTests`** (T1) binds every plan Logicanet compiles for the oracle's goals, whatever their outcome in the
+  reference: the external tables are created empty with the columns the plan reads and the types its queries give them,
+  every statement runs once (a loop's steps and stop queries of one round; `COPY` only explained), and the result is
+  read. Left out: goals the reference runs as Python plans or with Clingo (out of scope), plans that `LOAD` or `ATTACH`,
+  and two Advent of Code scripts whose own `SqlExpr("char(…)")` is SQLite's. A failure equal to the reference's own run
+  error is the program's. It found four defects, fixed: the parentheses of `` `(…)` `` tables, aliases named like a
+  column, the schema of a dotted dataset, and a macro whose value aggregates. All plans of all 351 programs bind.
+
+The test database is capped at 2 GB with spilling to disk off, so that a runaway query fails instead of filling memory
+and disk.
+
 ```
 python -X utf8 -B tools/reference/dump_results.py --goals own --out artifacts/reference/results-own
 dotnet test --project test/Logicanet.Compiler.Tests/Logicanet.Compiler.Tests.csproj
@@ -118,11 +146,12 @@ loops (rewriting a table per step and round, report 03 §7.2); compiling is mill
 
 ## Known gaps
 
-- The printer is checked on the goals that run. Plans whose goals read tables that do not exist in a test database (the
-  reference's 525 run errors are mostly that) are compiled but not bound; an `EXPLAIN` of every statement over typed
-  empty tables would cover them.
 - Window functions print the reference's templates; no corpus program runs them on DuckDB.
 - Not built: the Concertina JSON export, a loop as one statement and the native lowerings of the opt-in fixpoint,
-  `table_aliases`, `..rest` after other fields (C3 of rung 5), `@DifferentiallyPrivate`, an `ArtisticTable` port, Teal
-  as a host, the user's ideas on what a run leaves in DuckDB and on reading DuckDB's own objects (`CLAUDE.md`).
-- Vertical and horizontal recursion print their levels as CTEs; no corpus program uses them.
+  `table_aliases`, `@DifferentiallyPrivate`, an `ArtisticTable` port, Teal as a host, the user's ideas on what a run
+  leaves in DuckDB and on reading DuckDB's own objects. Each has its place in the review of the deferred items
+  (`docs/deferred.md`).
+- Vertical and horizontal recursion print their levels as CTEs; no corpus program typed as DuckDB uses them, the ten
+  probes of `Expected/` do.
+- Goals that only Logicanet runs and that have no golden (a helper `…_MultBodyAggAux` queried as a goal, which the
+  reference cannot run; the base predicates of socratic programs) are bound, not checked on rows.

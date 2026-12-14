@@ -1,0 +1,150 @@
+{
+ "why": "F4: vertical transitive closure (compiler probe); the reference on DuckDB 1.5.2.",
+ "corpus": "expected",
+ "program": "tc_vert.l",
+ "goals": [
+  {
+   "goal": "Edge",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "col0",
+    "col1"
+   ],
+   "types": [
+    "INTEGER",
+    "INTEGER"
+   ],
+   "rows": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "second": "same"
+  },
+  {
+   "goal": "TC_MultBodyAggAux",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "col0",
+    "col1"
+   ],
+   "types": [
+    "INTEGER",
+    "INTEGER"
+   ],
+   "rows": [
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "second": "same"
+  },
+  {
+   "goal": "TC",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "col0",
+    "col1"
+   ],
+   "types": [
+    "INTEGER",
+    "INTEGER"
+   ],
+   "rows": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "second": "order",
+   "rows2": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     1,
+     4
+    ]
+   ]
+  }
+ ]
+}

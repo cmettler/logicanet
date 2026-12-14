@@ -1,0 +1,114 @@
+{
+ "why": "F4: horizontal recursion (report 10 probe r8); the reference on DuckDB 1.5.2.",
+ "corpus": "expected",
+ "program": "r8_horizontal.l",
+ "goals": [
+  {
+   "goal": "A",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "logica_value"
+   ],
+   "types": [
+    "INTEGER"
+   ],
+   "rows": [
+    [
+     6
+    ],
+    [
+     4
+    ],
+    [
+     2
+    ],
+    [
+     0
+    ]
+   ],
+   "second": "same"
+  },
+  {
+   "goal": "B",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "logica_value"
+   ],
+   "types": [
+    "INTEGER"
+   ],
+   "rows": [],
+   "second": "same"
+  },
+  {
+   "goal": "C",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "logica_value"
+   ],
+   "types": [
+    "INTEGER"
+   ],
+   "rows": [
+    [
+     6
+    ],
+    [
+     4
+    ],
+    [
+     2
+    ]
+   ],
+   "second": "same"
+  },
+  {
+   "goal": "Test",
+   "order_by": [],
+   "limit": null,
+   "ordered": false,
+   "volatile": false,
+   "outcome": "ok",
+   "header": [
+    "a",
+    "b",
+    "c"
+   ],
+   "types": [
+    "INTEGER[]",
+    "INTEGER[]",
+    "INTEGER[]"
+   ],
+   "rows": [
+    [
+     [
+      6,
+      4,
+      2,
+      0
+     ],
+     null,
+     [
+      6,
+      4,
+      2
+     ]
+    ]
+   ],
+   "second": "lists",
+   "note": "List= has no order (ARRAY_AGG without ORDER BY): the lists are compared sorted, as the oracle does where its two runs differ."
+  }
+ ]
+}

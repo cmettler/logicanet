@@ -1,0 +1,113 @@
+{
+ "why": "V5: S12 fixed (a positional field is colN; the reference prints {0: 5, ...}, which DuckDB cannot parse). The rows of the golden sqlite_records_test.txt (SQLite), the positional field of f named col0 where SQLite's JSON says \"0\".",
+ "corpus": "parse",
+ "program": "integration_tests/sqlite_records_test.l",
+ "goals": [
+  {
+   "goal": "Test",
+   "ordered": true,
+   "volatile": false,
+   "second": "same",
+   "header": [
+    "a",
+    "b",
+    "r",
+    "c",
+    "two_a_record",
+    "ta",
+    "f"
+   ],
+   "types": [
+    "INTEGER",
+    "INTEGER",
+    "STRUCT(a INTEGER, b INTEGER)",
+    "INTEGER",
+    "STRUCT(two_a INTEGER)",
+    "INTEGER",
+    "STRUCT(col0 INTEGER, logica_value STRUCT(a INTEGER, b INTEGER))"
+   ],
+   "rows": [
+    [
+     1,
+     2,
+     {
+      "a": 1,
+      "b": 2
+     },
+     1,
+     {
+      "two_a": 2
+     },
+     2,
+     {
+      "col0": 5,
+      "logica_value": {
+       "a": 5,
+       "b": 10
+      }
+     }
+    ],
+    [
+     1,
+     2,
+     {
+      "a": 1,
+      "b": 2
+     },
+     1,
+     {
+      "two_a": 6
+     },
+     6,
+     {
+      "col0": 5,
+      "logica_value": {
+       "a": 5,
+       "b": 10
+      }
+     }
+    ],
+    [
+     3,
+     4,
+     {
+      "a": 3,
+      "b": 4
+     },
+     1,
+     {
+      "two_a": 2
+     },
+     2,
+     {
+      "col0": 5,
+      "logica_value": {
+       "a": 5,
+       "b": 10
+      }
+     }
+    ],
+    [
+     3,
+     4,
+     {
+      "a": 3,
+      "b": 4
+     },
+     1,
+     {
+      "two_a": 6
+     },
+     6,
+     {
+      "col0": 5,
+      "logica_value": {
+       "a": 5,
+       "b": 10
+      }
+     }
+    ]
+   ]
+  }
+ ]
+}

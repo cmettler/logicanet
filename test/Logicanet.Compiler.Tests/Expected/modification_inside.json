@@ -1,0 +1,80 @@
+{
+ "why": "V5: decision D2 of rung 7 (record types inline as STRUCT; the reference's run fails creating its type logicarecord...). Country (no golden): the program's two facts. BetterCountry, the golden's goal, both refuse: its @OrderBy column col0.name is not a column.",
+ "corpus": "parse",
+ "program": "integration_tests/modification_inside.l",
+ "goals": [
+  {
+   "goal": "Country",
+   "ordered": false,
+   "volatile": false,
+   "second": "same",
+   "header": [
+    "col0"
+   ],
+   "types": [
+    "STRUCT(country_name VARCHAR, cities STRUCT(\"name\" VARCHAR, population STRUCT(dishwasher VARCHAR, \"name\" VARCHAR, wants_new_washer BOOLEAN, washer VARCHAR)[])[])"
+   ],
+   "rows": [
+    [
+     {
+      "country_name": "USA",
+      "cities": [
+       {
+        "name": "Seattle",
+        "population": [
+         {
+          "dishwasher": "Bosh",
+          "name": "John",
+          "wants_new_washer": false,
+          "washer": "Samsung"
+         },
+         {
+          "dishwasher": "Samsung",
+          "name": "James",
+          "wants_new_washer": true,
+          "washer": "Indesit"
+         }
+        ]
+       },
+       {
+        "name": "Chicago",
+        "population": [
+         {
+          "dishwasher": "Bosh",
+          "name": "Maria",
+          "wants_new_washer": true,
+          "washer": "Samsung"
+         },
+         {
+          "dishwasher": "Samsung",
+          "name": "Cleopatra",
+          "wants_new_washer": false,
+          "washer": "Indesit"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "country_name": "Canada",
+      "cities": [
+       {
+        "name": "Vancouver",
+        "population": [
+         {
+          "dishwasher": "Bosh",
+          "name": "Jean",
+          "wants_new_washer": true,
+          "washer": "Samsung"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ]
+}

@@ -89,6 +89,7 @@ public sealed class TypesCorrespondenceTests
         }
 
         bool renumbered = Renumbered(expected, model);
+        ImmutableHashSet<string> restAfterFields = FixedDefects.RestAfterFields(model);
         var reference = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
         foreach (JsonElement signature in expected.GetProperty("signatures").EnumerateArray())
         {
@@ -98,7 +99,7 @@ public sealed class TypesCorrespondenceTests
         var failures = new StringBuilder();
         foreach (var (predicate, signature) in types.Signatures.OrderBy(static s => s.Key, StringComparer.Ordinal))
         {
-            if (renumbered && model.OriginOf(predicate) != predicate)
+            if ((renumbered && model.OriginOf(predicate) != predicate) || restAfterFields.Contains(predicate))
             {
                 continue;
             }
@@ -133,6 +134,7 @@ public sealed class TypesCorrespondenceTests
 
         bool renumbered = Renumbered(expected, model);
         HashSet<string> learned = Learned(model);
+        ImmutableHashSet<string> restAfterFields = FixedDefects.RestAfterFields(model);
 
         // The reference's rules by head; recursive components are compared by phase (PhasesAreTheReferences).
         var reference = new Dictionary<string, List<string>>(StringComparer.Ordinal);
@@ -160,7 +162,7 @@ public sealed class TypesCorrespondenceTests
             }
 
             string predicate = typing.Clause.Predicate;
-            if (learned.Contains(predicate) || (renumbered && model.OriginOf(predicate) != predicate))
+            if (learned.Contains(predicate) || (renumbered && model.OriginOf(predicate) != predicate) || restAfterFields.Contains(predicate))
             {
                 continue;
             }
@@ -265,6 +267,12 @@ public sealed class TypesCorrespondenceTests
         List<string> theirs = [.. expected.GetProperty("definitions").EnumerateArray()
             .Select(d => Pair(d[0].GetString()!, d[1].GetString()!)).Order(StringComparer.Ordinal)];
         List<string> ours = [.. types.Definitions.Select(d => Pair(d.Key, d.Value)).Order(StringComparer.Ordinal)];
+        if (!FixedDefects.RestAfterFields(model).IsEmpty)
+        {
+            // C3 fixed: a record type the reference derives from ..r after other fields has those fields too.
+            return;
+        }
+
         if (model.Recursion.Any(static c => c.Fixpoint))
         {
             // The reference detects a fixpoint with rules of its own (P_before, P_fixpoint: Array{...} == Array{...}),
@@ -387,9 +395,12 @@ public sealed class TypesCorrespondenceTests
 
     /// <summary>The program as a DuckDB program: every <c>@Engine</c>'s engine replaced by <c>"duckdb"</c>, as the dump
     /// does.</summary>
-    internal static ProgramModel Model(string name)
+    internal static ProgramModel Model(string name) => DuckDbModel(Corpus.Parse(name).Rules);
+
+    /// <summary>The model of a program typed as a DuckDB program: every <c>@Engine</c> says <c>duckdb</c>.</summary>
+    internal static ProgramModel DuckDbModel(IReadOnlyList<Rule> rules)
     {
-        CoreProgram core = CoreLowering.Lower(Corpus.Parse(name).Rules);
+        CoreProgram core = CoreLowering.Lower(rules);
         var clauses = core.Clauses.Select(static clause =>
             clause.Predicate == "@Engine" && clause.Head.Items is [{ Value: StringTerm engine } first, ..]
                 ? clause with { Head = new Arguments(clause.Head.Items.SetItem(0, first with { Value = new StringTerm("duckdb", engine.Heritage) })) }

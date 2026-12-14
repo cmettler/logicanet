@@ -1,0 +1,81 @@
+{
+ "why": "V5: decision D2 of rung 7, as modification_inside. The three preferences (no golden): the program's facts.",
+ "corpus": "parse",
+ "program": "docs/robots/stations.l",
+ "goals": [
+  {
+   "goal": "RobotPreference",
+   "ordered": false,
+   "volatile": false,
+   "second": "same",
+   "header": [
+    "beacons",
+    "final"
+   ],
+   "types": [
+    "VARCHAR[]",
+    "VARCHAR"
+   ],
+   "rows": [
+    [
+     [
+      "A",
+      "B",
+      "C",
+      "Plumbing Station"
+     ],
+     "Plumbing Station"
+    ]
+   ]
+  },
+  {
+   "goal": "JulietPreference",
+   "ordered": false,
+   "volatile": false,
+   "second": "same",
+   "header": [
+    "beacons",
+    "final"
+   ],
+   "types": [
+    "VARCHAR[]",
+    "VARCHAR"
+   ],
+   "rows": [
+    [
+     [
+      "A",
+      "B",
+      "D",
+      "Fire Station"
+     ],
+     "Fire Station"
+    ]
+   ]
+  },
+  {
+   "goal": "MinerPreference",
+   "ordered": false,
+   "volatile": false,
+   "second": "same",
+   "header": [
+    "beacons",
+    "final"
+   ],
+   "types": [
+    "VARCHAR[]",
+    "VARCHAR"
+   ],
+   "rows": [
+    [
+     [
+      "E",
+      "B",
+      "Mining"
+     ],
+     "Mining"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "why": "V5: S13 and D2 fixed (the field \"from\" is quoted and record types are written inline; the reference creates a type with a bare from). The rows of the golden shipping_funfacts_test.txt (ClickHouse), with DuckDB's text of a DOUBLE: \"22.0 tons/crew\" where ClickHouse prints 22, as the reference's ToString gives on DuckDB.",
+ "corpus": "parse",
+ "program": "integration_tests/dialects/clickhouse/shipping_funfacts_test.l",
+ "goals": [
+  {
+   "goal": "Test",
+   "ordered": false,
+   "volatile": false,
+   "second": "same",
+   "header": [
+    "kind",
+    "subject",
+    "value"
+   ],
+   "types": [
+    "VARCHAR",
+    "VARCHAR",
+    "VARCHAR"
+   ],
+   "rows": [
+    [
+     "Best ship",
+     "Pioneer (captain Rin)",
+     "22.0 tons/crew"
+    ],
+    [
+     "Busiest day",
+     "1",
+     "49 total tons"
+    ],
+    [
+     "Heaviest route",
+     "Draco -> Borealis",
+     "28 tons"
+    ],
+    [
+     "Hub planet",
+     "Astra",
+     "4 destinations"
+    ],
+    [
+     "Most incoming",
+     "Borealis",
+     "55 tons received"
+    ],
+    [
+     "Most outgoing",
+     "Draco",
+     "40 tons shipped"
+    ]
+   ]
+  }
+ ]
+}

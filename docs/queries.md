@@ -89,8 +89,12 @@ Report 09 §16 asked six questions; these are the answers taken, following the d
    does not reproduce the reference's aliases, CTE names or the FROM order of independent unnestings, which follow
    its allocator. "Faithful by default" is about results; the user confirmed this reading on 2026-12-14
    (`CLAUDE.md`, Decisions).
-2. **`..rest` after other fields** (`T(a:, ..r)`, C3) is rejected with a message; the reference prints BigQuery's
-   `SELECT AS STRUCT … EXCEPT`, which DuckDB does not have. `..r` alone works.
+2. **`..rest` after other fields** (`T(a:, ..r)`, C3) is the row without those fields; the reference prints BigQuery's
+   `SELECT AS STRUCT … EXCEPT`, which DuckDB does not have. First rejected with a message; built by the review of the
+   deferred items (F3, `docs/deferred.md`): the column of the row carries the fields left out (`QueryColumn.Except`),
+   an injected predicate gives its head's record without them, and rung 7 prints `t.* EXCLUDE (…)` or, as a value,
+   `struct_pack(*COLUMNS(t.* EXCLUDE (…)))`. Reading a predicate whose head has `..rest` of its own this way cannot be
+   injected and is an error that asks for `@NoInject`.
 3. **C1 is fixed** (below).
 4. **A nested conjunction inside a negation or aggregation is flattened** (C7).
 5. **Aggregation subqueries are kept per use**; sharing them is an optimisation for rung 6, off in faithful mode.
@@ -104,7 +108,8 @@ Defects of report 09 §17, fixed ("keep quirks, fix bugs"):
   `Bad(y) :- y == x + 1, T(q, s), {a: x} == F(q)` fails while the same body in another order compiles. No corpus rule
   changes.
 - **C2**: no name-based aliases, so a predicate named like a numbered alias (`t_0_T`) cannot collide with one.
-- **C3**: `..rest` after other fields is an error (choice 2).
+- **C3**: `..rest` after other fields is the row without them (choice 2); rung 4 types it so too (the reference types
+  it as the whole row).
 - **C5**: the variables in "While compiling predicate P there was found no way to assign variables: …" are sorted.
 - **C7**: a nested conjunction inside a negation or aggregation is flattened.
 - The "too deep" error for runaway injection or nesting of subqueries is raised after 1,000 injection passes or 64
@@ -129,8 +134,9 @@ types, error and its stage), its outcome as a whole, and for every recursive mem
 final, levels) as a multiset with the reference's machinery names mapped to Logicanet's relations; and the library.
 Known divergences it names: socratic recursion, neural recursion and neural targets (out of scope: the reference
 rewrites or grounds what they read); functor copies in a program with recursion (the reference numbers them
-differently, so tables are compared by the predicate a copy copies, and a member's phases by inclusion); `..rest`
-after other fields (C3); the `@OrderBy` columns check (rung 6). In flat recursion the reference's final and last level
+differently, so tables are compared by the predicate a copy copies, and a member's phases by inclusion); the
+predicates that read `..rest` after other fields and those that depend on them (C3 fixed, `FixedDefects`); the
+`@OrderBy` columns check (rung 6). In flat recursion the reference's final and last level
 read one copy of a helper, which its dump names after the final; the test maps Logicanet's last-level helper to that
 name. Swapping two constraints, changing a column, a table or one type in the reference's file makes the test fail
 with both sides shown. `QueriesTests` checks injection, the messages, the fixed defects, recursion per phase, nil and
@@ -151,8 +157,12 @@ can replace it under the same oracle.
 
 ## Known gaps
 
-- Vertical and horizontal recursion do not occur in the corpora typed as DuckDB; their tables follow §11.5 by reading
-  only, and a vertical component's final is not injected (the reference's grounding there was not verified).
+- Vertical and horizontal recursion do not occur in the corpora typed as DuckDB. Their tables follow §11.5, except
+  that in the vertical style only the representative is levelled: the other members (helpers included) are computed
+  inside each level from the representative's level below, and their finals read the finals (the reference's
+  `C_recursive_head` copies, report 02 §3.2; found by F4 of the review). Ten probe programs check both styles on
+  results (`docs/sql.md`). A vertical component's final is not injected, where the reference injects a single-rule
+  member into each level: the rows are the same.
 - A final proven empty whose name has `_` is read as nil by the reference outside its component; here it is read as
   the final (as in rung 4).
 - Error locations: the reference raises with the rule's text; so does Logicanet, but a second-pass type error on a

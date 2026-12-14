@@ -61,6 +61,7 @@ removed. Points still open are marked **Open** there and listed below; the user'
 | `docs/queries.md` | rung 5, conjunctive queries: extraction, injection, elimination, subqueries, recursion per phase, the second type pass, choices, correspondence |
 | `docs/algebra.md` | rung 6, relational algebra: operators, placement, the Fixpoint node and its loop rule, plans, choices, fixed defects, correspondence |
 | `docs/sql.md` | rung 7, DuckDB SQL and the execution plan: the tree, printer and function table, statements and loops, setup, macros, the host interface, choices, fixed defects, correspondence on results |
+| `docs/deferred.md` | the review of the deferred items of all rungs: features not built, the user's ideas, divergences, test gaps, cost; the decision per item |
 
 ## Layout
 
@@ -74,7 +75,8 @@ removed. Points still open are marked **Open** there and listed below; the user'
   `Queries` (rung 5), `Algebra` (rung 6) and `Sql` (rung 7).
 - `test/Logicanet.Syntax.Tests` — xUnit v3; `Quirks/` holds the quirk corpus.
 - `test/Logicanet.Compiler.Tests` — reads the same corpora through the manifests in `artifacts/reference/`; runs
-  rung 7's SQL on DuckDB 2.0.1 through DuckDB.NET (`DuckDbHost`).
+  rung 7's SQL on DuckDB 2.0.1 through DuckDB.NET (`DuckDbHost`, capped at 2 GB, no spilling). `Expected/` holds the
+  committed expectations the oracle cannot give (probes of vertical and horizontal recursion, fixed defects).
 - `test/Logicanet.Syntax.Benchmarks` — BenchmarkDotNet over the Logica corpus (`LOGICA_ROOT`).
 - `tools/reference/` — Python drivers that produce the reference's outputs into `artifacts/reference/`
   (gitignored, generated: run them before the tests): `dump_parse.py` (`docs/parser.md`), then `dump_model.py`
@@ -108,18 +110,22 @@ out-of-scope parts; merged into `main`. Rung 6, relational algebra (`docs/algebr
 (and raised back), the placement of every predicate, each recursive component as a Fixpoint node whose loop rule is
 executable, and the plan of every goal match the reference's on all programs typed as DuckDB, apart from the named
 out-of-scope parts; merged into `main`. Rung 7, DuckDB SQL and the execution plan (`docs/sql.md`), is in place on
-branch `duckdb-sql`: every goal the reference runs on DuckDB (655 over both corpora) gives the reference's header,
+merged into `main`: every goal the reference runs on DuckDB (655 over both corpora) gives the reference's header,
 column types and rows when Logicanet's plan runs on DuckDB 2.0.1; the built-ins the reference breaks on DuckDB are
-fixed, functions of `@CompileAsUdf` are macros, a loop's state is temporary. The compiler pipeline is complete; next:
-the review of the deferred items (decision of 2026-12-13), then the Fabricator adapter.
+fixed, functions of `@CompileAsUdf` are macros, a loop's state is temporary. The compiler pipeline is complete. The review of the deferred
+items (`docs/deferred.md`) is decided and its items for now are done on branch `deferred-review`: `..rest` after other
+fields, vertical recursion fixed and checked on results, expectations for the fixed defects (`Expected/`), every plan
+bound on DuckDB (four printer defects fixed), flags end to end. Next: the Fabricator adapter, with the review's adapter
+items.
 
 ## Open questions
 
 (none)
 
-## Ideas not yet placed
+## The user's ideas
 
-The user's ideas, recorded so they are not lost; where they belong is open (user, 2026-12-14).
+Recorded so they are not lost (user, 2026-12-14); placed by the review of 2026-12-14 (`docs/deferred.md`, U1–U3): the
+first two with the Fabricator adapter, the grammar-based parser later as its own project.
 
 - **What a run leaves in DuckDB.** Sometimes only a result, read through a table function, with no side effects:
   then even `@Ground` tables would be temporary. Sometimes everything materialised, closer to a pragma or `CALL`.
@@ -157,6 +163,13 @@ Record each with its date.
 - 2026-12-13 — **Deferred items wait until the pipeline is complete.** What a rung does not implement yet or leaves
   out on purpose (each rung's document lists it under deliberate differences, known gaps and the test's known
   divergences) is reviewed together once all rungs are through, not rung by rung.
+
+- 2026-12-14 — **The review of the deferred items** (`docs/deferred.md`): every recommendation accepted. Now, before
+  the adapter: `..rest` after other fields (F3), vertical and horizontal recursion checked on results (F4), expected
+  rows for the fixed defects (V5), every plan bound on DuckDB (T1), flags end to end (T4). With the Fabricator
+  adapter: the opt-in fixpoint and its native lowering (F1), a loop as one statement (F2), TKP and timeline host
+  functions (F9), a materialisation mode per call (U1), DuckDB functions and macros looked up at bind time (U2).
+  Later, each when its trigger comes: F5–F7, F11–F13, U3, V1, T3, C1–C3. Accepted as they are: F8, F10, V2–V4.
 
 - 2026-12-13 — **Own host functions where SQL falls short.** Where a construct cannot be expressed in DuckDB SQL,
   Logicanet may supply its own functions through the host: Fabricator scalar, table, in-out, lateral and aggregate

@@ -1,0 +1,65 @@
+{
+ "why": "V5: decision D8 of rung 7 (a function of @CompileAsUdf is a DuckDB macro; the reference prints BigQuery's CREATE TEMP FUNCTION). Test: the rows of the golden udf_test.txt; Min1 and Min2 (no golden): its two values.",
+ "corpus": "parse",
+ "program": "integration_tests/udf_test.l",
+ "goals": [
+  {
+   "goal": "Test",
+   "ordered": false,
+   "volatile": false,
+   "second": "same",
+   "header": [
+    "col0",
+    "logica_value"
+   ],
+   "types": [
+    "VARCHAR",
+    "DOUBLE"
+   ],
+   "rows": [
+    [
+     "f1",
+     3.0
+    ],
+    [
+     "f2",
+     -2.0
+    ]
+   ]
+  },
+  {
+   "goal": "Min1",
+   "ordered": false,
+   "volatile": false,
+   "second": "same",
+   "header": [
+    "logica_value"
+   ],
+   "types": [
+    "DOUBLE"
+   ],
+   "rows": [
+    [
+     3.0
+    ]
+   ]
+  },
+  {
+   "goal": "Min2",
+   "ordered": false,
+   "volatile": false,
+   "second": "same",
+   "header": [
+    "logica_value"
+   ],
+   "types": [
+    "DOUBLE"
+   ],
+   "rows": [
+    [
+     -2.0
+    ]
+   ]
+  }
+ ]
+}
