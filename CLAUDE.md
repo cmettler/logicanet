@@ -222,7 +222,9 @@ Record each with its date.
   least-fixpoint semantics (until nothing changes, set semantics, no bound, no final pass; the depth is irrelevant and a
   `stop:` is an error, rung 6 D9), lowered to DuckDB's native recursion. A component that does not qualify (a member
   not `distinct`, negation or an aggregation other than `Min=`/`Max=` through a member) is a compile error. The first
-  version covers everything monotone: linear and non-linear rules, mutual recursion, `Min=`/`Max=`.
+  version covers everything monotone: linear and non-linear rules, mutual recursion, `Min=`/`Max=`. `Sum=`, `Count=`
+  and the like stay an error there, with no silent fallback to `@Recursive(P, -1)`: the message names that switch
+  (user, 2026-12-14).
 
 - 2026-12-14 — **DuckDB's functions in Logica (U2)**:
   - A function, macro, aggregate or table function DuckDB knows and Logica does not is called by its exact name
