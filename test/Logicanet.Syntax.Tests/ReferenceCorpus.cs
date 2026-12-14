@@ -52,6 +52,9 @@ internal sealed class ReferenceCorpus
         + (sources is null ? "" : $"--sources {sources} ")
         + $"--out artifacts/reference/{name}";
 
+    /// <summary>The copy of the reference's programs in this repository: <c>corpus/logica</c>.</summary>
+    public static string CopyRoot => Path.Combine(RepositoryRoot, "corpus", "logica");
+
     public static ReferenceCorpus? Load(string name)
     {
         string directory = Path.Combine(RepositoryRoot, "artifacts", "reference", name);
@@ -71,6 +74,13 @@ internal sealed class ReferenceCorpus
 
         string reference = root.GetProperty("reference").GetString()!;
         string sources = root.TryGetProperty("sources", out JsonElement s) ? s.GetString()! : reference;
+        if (name == "parse" && System.IO.Directory.Exists(CopyRoot))
+        {
+            // The reference's programs as this repository holds them (corpus/logica, tools/reference/copy_corpus.py).
+            sources = CopyRoot;
+            reference = CopyRoot;
+        }
+
         return new ReferenceCorpus(name, directory, sources, reference, root.GetProperty("commit").GetString()!, outcomes);
     }
 

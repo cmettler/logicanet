@@ -23,7 +23,10 @@ removed. Points still open are marked **Open** there and listed below; the user'
 - Analysed at commit `dd47d3089332cceaec2168a5497b08e6386d307a` (2026-12-07, "Enable stand-alone Logica
   compilation"). Cite source as `file:line` at that commit; if the reference moves, record the new commit here.
 - Golden tests: `D:\repos\logica\integration_tests\` (145 `.l` programs, 140 expected outputs; ~50 are
-  `duckdb_*`). The reference runs on Python 3.12 + duckdb 1.5.2, but **`logica.py` does not start on Windows**
+  `duckdb_*`). Since 2026-12-14 the reference's programs, goldens, tutorials, examples and test drivers are copied into
+  `corpus/logica/` (`tools/reference/copy_corpus.py`, LF line endings, otherwise unchanged; `corpus/logica/README.md`):
+  the tests read the parse corpus from there, and `CorpusCopyTests` checks the copy against the checkout. Generating
+  the reference's outputs (`tools/reference/dump_*.py`) still runs the reference implementation in its checkout. The reference runs on Python 3.12 + duckdb 1.5.2, but **`logica.py` does not start on Windows**
   (`tools/proposition_repl.py` imports `readline`). Use the driver
   `docs/analysis/probes/compiler/run_patched.py <file.l> <Pred>`: it stubs `readline`, compiles, runs the plan
   through Concertina on DuckDB, and redirects the `/tmp/logical_stop_*` stop files next to itself. Delete stale
@@ -78,6 +81,8 @@ removed. Points still open are marked **Open** there and listed below; the user'
 - `src/Logicanet.Fabricator` — the Fabricator adapter (`docs/fabricator.md`): references `Fabricator.Abstractions.dll`
   from the host's payload (`FabricatorPayloadDir`, default `../fabricator-extension/build/release-v2/…`) and
   Apache.Arrow 23.0.0, neither copied; packs `bin/<configuration>/Logicanet.Fabricator.<framework>.plugin.zip`.
+- `corpus/logica/` — the reference's programs, goldens, tutorials, examples and integration test drivers at
+  `dd47d30` (Apache-2.0, Google LLC), the parse corpus's sources and import root.
 - `test/Logicanet.Syntax.Tests` — xUnit v3; `Quirks/` holds the quirk corpus.
 - `test/Logicanet.Compiler.Tests` — reads the same corpora through the manifests in `artifacts/reference/`; runs
   rung 7's SQL on DuckDB 2.0.1 through DuckDB.NET (`DuckDbHost`, capped at 2 GB, no spilling). `Expected/` holds the
@@ -129,8 +134,8 @@ bound on DuckDB (four printer defects fixed), flags end to end; merged into `mai
 `CALL logica_run`, every corpus goal giving rung 7's rows through it in both run modes. F2 (a plan as one SELECT, each loop a
 recursive CTE, report 12) is built and is the adapter's default where a plan fits:
 the host loop's rows on all 178 corpus goals that fit; merged into `main`. F1 (`mode: "fixpoint"`, the least fixpoint
-as DuckDB's native recursion, `docs/recursion.md`) is built on branch `fixpoint-mode`. Next (decision of 2026-12-14):
-U2, F9.
+as DuckDB's native recursion, `docs/recursion.md`) is built, merged into `main`. The reference's programs are copied
+into `corpus/logica/`. Next (decision of 2026-12-14): U2, F9.
 
 ## Open questions
 

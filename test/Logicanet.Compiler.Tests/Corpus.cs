@@ -66,6 +66,13 @@ internal static class Corpus
             using JsonDocument document = JsonDocument.Parse(File.ReadAllBytes(manifest));
             string reference = document.RootElement.GetProperty("reference").GetString()!;
             string sources = document.RootElement.TryGetProperty("sources", out JsonElement s) ? s.GetString()! : reference;
+            string copy = Path.Combine(Root.Value, "corpus", "logica");
+            if (corpus == "parse" && Directory.Exists(copy))
+            {
+                // The reference's programs as this repository holds them (corpus/logica, tools/reference/copy_corpus.py).
+                sources = copy;
+                reference = copy;
+            }
             foreach (JsonElement file in document.RootElement.GetProperty("files").EnumerateArray())
             {
                 if (file.GetProperty("outcome").GetString() == "rules")

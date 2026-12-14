@@ -3,10 +3,24 @@ using BenchmarkDotNet.Running;
 
 namespace Logicanet.Syntax.Benchmarks;
 
-/// <summary>Programs from the Logica checkout: LOGICA_ROOT, default D:\repos\logica.</summary>
+/// <summary>Logica's programs: LOGICA_ROOT, default this repository's copy, corpus/logica.</summary>
 internal static class Corpus
 {
-    public static string Root { get; } = Environment.GetEnvironmentVariable("LOGICA_ROOT") ?? @"D:\repos\logica";
+    // The directory above the benchmarks' output that holds Logicanet.slnx.
+    private static string FindRepository()
+    {
+        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+        {
+            if (File.Exists(Path.Combine(directory.FullName, "Logicanet.slnx")))
+            {
+                return directory.FullName;
+            }
+        }
+
+        throw new InvalidOperationException("Logicanet.slnx not found above " + AppContext.BaseDirectory);
+    }
+
+    public static string Root { get; } = Environment.GetEnvironmentVariable("LOGICA_ROOT") ?? Path.Combine(FindRepository(), "corpus", "logica");
 
     /// <summary>Imports are read once and then served from memory, so that the benchmarks measure parsing, not disk.</summary>
     public static ParseOptions Options { get; } =
