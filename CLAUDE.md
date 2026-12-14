@@ -59,6 +59,7 @@ removed. Points still open are marked **Open** there and listed below; the user'
 | `docs/model.md` | rung 3, the program model: annotations, predicates, dependency graph, function table, correspondence |
 | `docs/types.md` | rung 4, types: cells and unification, the walk of a clause, recursion typed per phase without unfolding, fixed defects, correspondence |
 | `docs/queries.md` | rung 5, conjunctive queries: extraction, injection, elimination, subqueries, recursion per phase, the second type pass, choices, correspondence |
+| `docs/algebra.md` | rung 6, relational algebra: operators, placement, the Fixpoint node and its loop rule, plans, choices, fixed defects, correspondence |
 
 ## Layout
 
@@ -68,22 +69,22 @@ removed. Points still open are marked **Open** there and listed below; the user'
 `src/Directory.Build.props`: `net10.0;net11.0`, `IsAotCompatible`, `TreatWarningsAsErrors`.
 
 - `src/Logicanet.Syntax` — rung 1: parser, syntax tree, AST JSON writer.
-- `src/Logicanet.Compiler` — rungs 2-6, one namespace per rung; so far `Core` (rung 2), `Model` (rung 3), `Types`
-  (rung 4) and `Queries` (rung 5).
+- `src/Logicanet.Compiler` — rungs 2-6, one namespace per rung: `Core` (rung 2), `Model` (rung 3), `Types` (rung 4),
+  `Queries` (rung 5) and `Algebra` (rung 6).
 - `test/Logicanet.Syntax.Tests` — xUnit v3; `Quirks/` holds the quirk corpus.
 - `test/Logicanet.Compiler.Tests` — reads the same corpora through the manifests in `artifacts/reference/`.
 - `test/Logicanet.Syntax.Benchmarks` — BenchmarkDotNet over the Logica corpus (`LOGICA_ROOT`).
 - `tools/reference/` — Python drivers that produce the reference's outputs into `artifacts/reference/`
   (gitignored, generated: run them before the tests): `dump_parse.py` (`docs/parser.md`), then `dump_model.py`
-  (`docs/model.md`), `dump_types.py` (`docs/types.md`; it imports `dump_model.py`) and `dump_cq.py`
-  (`docs/queries.md`; it imports both).
+  (`docs/model.md`), `dump_types.py` (`docs/types.md`; it imports `dump_model.py`), `dump_cq.py`
+  (`docs/queries.md`; it imports both) and `dump_ra.py` (`docs/algebra.md`; it imports both).
 
 Build and test: `dotnet build Logicanet.slnx`; `dotnet test --project test/Logicanet.Syntax.Tests/Logicanet.Syntax.Tests.csproj`
 and `dotnet test --project test/Logicanet.Compiler.Tests/Logicanet.Compiler.Tests.csproj` (both runtimes).
 
-## State (2026-12-13)
+## State (2026-12-14)
 
-Analysis done (reports 00–09, `docs/analysis/synthesis.md`; 08 and 09 written for rungs 4 and 5). The parser is ported (`src/Logicanet.Syntax`):
+Analysis done (reports 00–10, `docs/analysis/synthesis.md`; 08, 09 and 10 written for rungs 4, 5 and 6). The parser is ported (`src/Logicanet.Syntax`):
 its JSON output equals the reference's byte for byte on all 310 `.l` files of the checkout and on the 97-file
 quirk corpus, errors included (message, location, `ShowMessage()`), on `net10.0` and `net11.0`. Splitting
 questions are answered from a per-statement structure map, checked against the traversal by a differential
@@ -97,11 +98,15 @@ origin's decisions), the function table and the DuckDB library match the referen
 and type error messages, signatures, the type of every expression of every rule, per phase of the reference's
 unfolding for recursive components (recursion is typed without unfolding it), and the record type definitions, apart
 from the named out-of-scope parts (socratic, neural targets, renumbered functor copies, fixpoint machinery). Eight
-defects of the reference are fixed; merged into `main`. Rung 5, conjunctive queries (`docs/queries.md`), is in place on
-branch `conjunctive-queries`: every rule of every program, in every phase of recursion, compiles to the reference's
-structure after injection and elimination, with the second type pass's type on every node, its errors and its
-predicate-level outcome, apart from the named out-of-scope parts. Next: rung 6, relational algebra with the Fixpoint
-node.
+defects of the reference are fixed; merged into `main`. Rung 5, conjunctive queries (`docs/queries.md`): every rule of
+every program, in every phase of recursion, compiles to the reference's structure after injection and elimination,
+with the second type pass's type on every node, its errors and its predicate-level outcome, apart from the named
+out-of-scope parts; merged into `main`. Rung 6, relational algebra (`docs/algebra.md`), is in place on branch
+`relational-algebra`: operators lowered from rung 5 (and raised back), the placement of every predicate, each recursive
+component as a Fixpoint node whose loop rule is executable, and the plan of every goal (statements, CTEs, requires,
+reads, nil rules, closure, loops, first error) match the reference's on all programs typed as DuckDB, apart from the
+named out-of-scope parts; eleven defects fixed, the decisions of 2026-12-14 applied. Next: rung 7, DuckDB SQL and the
+execution plan.
 
 ## Open questions
 
@@ -145,6 +150,17 @@ Record each with its date.
   at rung 5 (the canonical conjunctive query of each rule and phase) and on results at rung 7. The reference's SQL
   text (table aliases, CTE names, the FROM order of independent unnestings, all set by its allocator) is not
   reproduced (`docs/queries.md`, Choices).
+
+- 2026-12-14 — **Rung 6 decisions** (report 10 §9, answers to D1, D3, D4, D7):
+  - Fixpoint detection compares **every member** of the component, and empty equals empty (fixes R3, R4); the
+    overshoot round stays.
+  - A goal with `@Ground` is **stored** and selected from its table, so the table and its `copy_to_file` exist
+    whether the predicate is the goal or not, computed once (fixes R14).
+  - Flags are substituted **in the tree**, in literals and table names, with values escaped; a value cannot change
+    the statement's structure (fixes R16).
+  - Placement follows the reference by default but is **not a contract** for volatile functions (`Rand`,
+    `UniqueNumber`, `CurrentTimestamp`, …): their results are unspecified and excluded from tests; an optimiser
+    may share or hoist only deterministic relations.
 
 - 2026-12-13 — **DbspNet may be extended for Logica.** Where Logica needs more recursion support than DbspNet
   has (report 07: today one linear, set-semantic relation per recursive CTE; no mutual recursion, no

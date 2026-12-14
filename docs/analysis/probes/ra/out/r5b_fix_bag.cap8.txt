@@ -1,0 +1,7 @@
+iteration P_diamond_iter: repetitions 1000000000 -> 8, stop_signal True
+executions: P_portal, [P_before P_diamond P_fixpoint] x8, Test
+stop checks that fired: []
+result Test ['n']: [(18,)]
+P_fixpoint rows: [(0,)]
+P_portal rows: [(16,)]
+[(None,)]

@@ -1,0 +1,53 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  N                                with             t_0_N
+  N_diamond                        ground           logica_home.N_portal
+  N_portal                         ground           logica_home.N_portal
+  Stop_diamond                     ground           logica_home.Stop_portal
+  X                                with             t_0_X
+  Y_diamond                        ground           logica_home.Y_portal
+  Z_portal                         ground           logica_home.Z_portal
+reads per statement:
+  Test                             N:with, N_diamond:ground, Stop_diamond:ground
+  N_diamond                        N_portal:ground
+  Stop_diamond                     X:with, Y_diamond:ground, N_portal:ground
+  Y_diamond                        Z_portal:ground
+with lists:
+  Test                             N
+  Stop_diamond                     X
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  N_portal                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  N_diamond                        x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N                                x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Z_portal                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Y_diamond                        x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  X                                x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  Stop_diamond                     x1 rules=1 nil=0 distinct=False order_by=None limit=None
+== plan
+  N_diamond                    intermediate requires ['N_portal']
+  N_portal                     intermediate requires []
+  Stop_diamond                 intermediate requires ['N_portal', 'Y_diamond']
+  Test                         final        requires ['N_diamond']
+  Y_diamond                    intermediate requires ['Z_portal']
+  Z_portal                     intermediate requires []
+  iteration N_diamond_iter: {"predicates": ["N_diamond", "Stop_diamond"], "repetitions": 10, "stop_signal": "/tmp/logical_stop_17972109590904925_Stop.json", "stop_cadence": null, "mode": "diamond"}
+  iteration X_diamond_iter: {"predicates": ["X_diamond", "Z_diamond", "Y_diamond"], "repetitions": 3, "stop_signal": null, "stop_cadence": null, "mode": "diamond"}
+Traceback (most recent call last):
+  File "<scratchpad>\ra\probes\plan.py", line 75, in <module>
+    c = concertina_lib.Concertina(config, Dry(), display_mode='silent', iterations=iterations)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\repos\logica\common\concertina_lib.py", line 215, in __init__
+    self.actions_to_run = self.SortActions()
+                          ^^^^^^^^^^^^^^^^^^
+  File "D:\repos\logica\common\concertina_lib.py", line 139, in SortActions
+    assert False, "Could not schedule: %s from %s, \n%s" % (
+           ^^^^^
+AssertionError: Could not schedule: {'Test', 'Stop_diamond', 'Y_diamond', 'N_diamond'} from {'name': 'N_portal', 'type': 'intermediate', 'requires': [], 'action': {'predicate': 'N_portal', 'launcher': 'query', 'engine': 'duckdb', 'sql': "CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT\n  0 AS logica_value\nFROM\n  (SELECT 'singleton' as s) as unused_singleton\nWHERE\n  (1 = 0);"}}
+{'name': 'N_diamond', 'type': 'intermediate', 'requires': ['N_portal'], 'action': {'predicate': 'N_diamond', 'launcher': 'query', 'engine': 'duckdb', 'sql': "CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (\n  \n    SELECT\n      ((N_portal.logica_value) + (1)) AS logica_value\n    FROM\n      logica_home.N_portal AS N_portal\n   UNION ALL\n  \n    SELECT\n      0 AS logica_value\n    FROM\n      (SELECT 'singleton' as s) as unused_singleton\n    WHERE\n      ((SELECT\n        MIN((CASE WHEN x_13.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value\n      FROM\n        logica_home.N_portal AS t_2_N_portal, (select unnest([0]::double[]) as unnested_pod) as x_13) IS NULL)\n  \n) AS UNUSED_TABLE_NAME  ;"}}
+{'name': 'Z_portal', 'type': 'intermediate', 'requires': [], 'action': {'predicate': 'Z_portal', 'launcher': 'query', 'engine': 'duckdb', 'sql': "CREATE OR REPLACE TABLE logica_home.Z_portal AS SELECT\n  0 AS col0\nFROM\n  (SELECT 'singleton' as s) as unused_singleton\nWHERE\n  (1 = 0);"}}
+{'name': 'Y_diamond', 'type': 'intermediate', 'requires': ['Z_portal'], 'action': {'predicate': 'Y_diamond', 'launcher': 'query', 'engine': 'duckdb', 'sql': 'CREATE OR REPLACE TABLE logica_home.Y_portal AS SELECT\n  Z_portal.col0 AS col0\nFROM\n  logica_home.Z_portal AS Z_portal;'}}
+{'name': 'Stop_diamond', 'type': 'intermediate', 'requires': ['Y_diamond', 'N_portal'], 'action': {'predicate': 'Stop_diamond', 'launcher': 'query', 'engine': 'duckdb', 'sql': "CREATE OR REPLACE TABLE logica_home.Stop_portal AS WITH t_0_X AS (SELECT * FROM (\n  \n    SELECT\n      ((Y_diamond.col0) + (1)) AS col0\n    FROM\n      logica_home.Y_portal AS Y_diamond\n    WHERE\n      (Y_diamond.col0 < 20)\n   UNION ALL\n  \n    SELECT\n      0 AS col0\n  \n) AS UNUSED_TABLE_NAME  )\nSELECT\n  E'yes' AS atom\nFROM\n  t_0_X AS X, logica_home.N_portal AS N_portal\nWHERE\n  (N_portal.logica_value >= 3) AND\n  (X.col0 >= 0);COPY logica_home.Stop_portal TO '/tmp/logical_stop_17972109590904925_Stop.json';\n"}}
+{'name': 'Test', 'type': 'final', 'requires': ['N_diamond'], 'action': {'predicate': 'Test', 'launcher': 'query', 'engine': 'duckdb', 'sql': "WITH t_0_N AS (SELECT * FROM (\n  \n    SELECT\n      ((N_diamond.logica_value) + (1)) AS logica_value\n    FROM\n      logica_home.N_portal AS N_diamond\n   UNION ALL\n  \n    SELECT\n      0 AS logica_value\n    FROM\n      (SELECT 'singleton' as s) as unused_singleton\n    WHERE\n      ((SELECT\n        MIN((CASE WHEN x_15.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value\n      FROM\n        logica_home.N_portal AS t_3_N_diamond, (select unnest([0]::double[]) as unnested_pod) as x_15) IS NULL)\n  \n) AS UNUSED_TABLE_NAME  )\nSELECT\n  N.logica_value AS n\nFROM\n  t_0_N AS N"}}, 
+{'N_portal': set(), 'N_diamond': {'N_portal', 'Y_diamond'}, 'Z_portal': set(), 'Y_diamond': {'Z_portal'}, 'Stop_diamond': {'Y_diamond', 'N_portal'}, 'Test': {'N_diamond'}}

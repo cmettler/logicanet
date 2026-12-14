@@ -1,0 +1,101 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  B                                ground           logica_home.A
+  A                                ground           logica_home.A
+  Base                             with             t_0_Base
+reads per statement:
+  Test                             B:ground
+  B                                A:ground
+  A                                Base:with
+with lists:
+  A                                Base
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  Base                             x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  A                                x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  B                                x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.A AS WITH t_0_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      2 AS col0
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  Base.col0 AS col0
+FROM
+  t_0_Base AS Base;
+
+-- Interacting with table logica_home.A
+
+CREATE OR REPLACE TABLE logica_home.A AS SELECT
+  ((A.col0) + (10)) AS col0
+FROM
+  logica_home.A AS A;
+
+-- Interacting with table logica_home.A
+
+SELECT
+  B.col0 AS col0
+FROM
+  logica_home.A AS B;
+== plan
+  A                            intermediate requires []
+  B                            intermediate requires ['A']
+  Test                         final        requires ['B']
+  order: A B Test
+  requires after UnderstandIterations: {'B': ['A'], 'Test': ['B']}
+-- node A
+CREATE OR REPLACE TABLE logica_home.A AS WITH t_0_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      2 AS col0
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  Base.col0 AS col0
+FROM
+  t_0_Base AS Base;
+-- node B
+CREATE OR REPLACE TABLE logica_home.A AS SELECT
+  ((A.col0) + (10)) AS col0
+FROM
+  logica_home.A AS A;
+-- node Test
+SELECT
+  B.col0 AS col0
+FROM
+  logica_home.A AS B
+== run
+  executions: A, B, Test
+  counts: {'A': 1, 'B': 1, 'Test': 1}
+  result Test ['col0']: 2 rows
+    (11,)
+    (12,)

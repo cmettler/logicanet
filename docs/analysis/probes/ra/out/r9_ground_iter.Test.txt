@@ -1,0 +1,2 @@
+Could not import IPython in Concertina.
+BUILD ERROR RuleCompileException: @Ground annotates N_ifr0 more than once: @Ground(N_ifr0), @Ground(N, "logica_home.my_n")

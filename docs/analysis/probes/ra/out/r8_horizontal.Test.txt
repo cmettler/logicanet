@@ -1,0 +1,486 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  A                                with             t_1_A
+  B_fr5                            with             t_2_B_fr5
+  A_fr4                            with             t_3_A_fr4
+  B_fr3                            with             t_4_B_fr3
+  A_fr2                            with             t_5_A_fr2
+  B_fr1                            with             t_6_B_fr1
+  A_fr0                            with             t_7_A_fr0
+  A_fr1                            with             t_11_A_fr1
+  A_fr3                            with             t_22_A_fr3
+  B_fr2                            with             t_23_B_fr2
+  A_fr5                            with             t_40_A_fr5
+  B_fr4                            with             t_41_B_fr4
+  B                                with             t_55_B
+reads per statement:
+  Test                             A:with, B_fr5:with, A_fr4:with, B_fr3:with, A_fr2:with, B_fr1:with, A_fr0:with, A_fr1:with, A_fr3:with, B_fr2:with, A_fr5:with, B_fr4:with, B:with
+with lists:
+  Test                             A_fr0, B_fr1, A_fr1, A_fr2, B_fr3, B_fr2, A_fr3, A_fr4, B_fr5, B_fr4, A_fr5, A, B
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  A_fr0                            x2 rules=2 nil=1 distinct=False order_by=None limit=None
+  B_fr1                            x2 rules=2 nil=1 distinct=False order_by=None limit=None
+  A_fr1                            x2 rules=2 nil=1 distinct=False order_by=None limit=None
+  A_fr2                            x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  B_fr3                            x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  B_fr2                            x2 rules=2 nil=1 distinct=False order_by=None limit=None
+  A_fr3                            x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  A_fr4                            x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  B_fr5                            x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  B_fr4                            x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  A_fr5                            x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  A                                x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  B                                x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+WITH t_7_A_fr0 AS (SELECT * FROM (
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((/* nil */ SELECT NULL FROM (SELECT 42 AS MONAD) AS NIRVANA WHERE MONAD = 0) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_6_B_fr1 AS (SELECT * FROM (
+  
+    SELECT
+      ((A_fr0.logica_value) + (1)) AS logica_value
+    FROM
+      t_7_A_fr0 AS A_fr0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_11_A_fr1 AS (SELECT * FROM (
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_37.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        t_7_A_fr0 AS t_13_A_fr0, (select unnest([0]::double[]) as unnested_pod) as x_37) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_5_A_fr2 AS (SELECT * FROM (
+  
+    SELECT
+      ((B_fr1.logica_value) + (1)) AS logica_value
+    FROM
+      t_6_B_fr1 AS B_fr1
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_33.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        t_11_A_fr1 AS A_fr1, (select unnest([0]::double[]) as unnested_pod) as x_33) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_4_B_fr3 AS (SELECT * FROM (
+  
+    SELECT
+      ((A_fr2.logica_value) + (1)) AS logica_value
+    FROM
+      t_5_A_fr2 AS A_fr2
+   UNION ALL
+  
+    SELECT
+      ((((t_18_B_fr1.logica_value) + (1))) + (100)) AS logica_value
+    FROM
+      t_6_B_fr1 AS t_17_B_fr1, t_6_B_fr1 AS t_18_B_fr1
+    WHERE
+      (((t_17_B_fr1.logica_value) + (1)) < 0)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_23_B_fr2 AS (SELECT * FROM (
+  
+    SELECT
+      ((t_24_A_fr1.logica_value) + (1)) AS logica_value
+    FROM
+      t_11_A_fr1 AS t_24_A_fr1
+  
+) AS UNUSED_TABLE_NAME  ),
+t_22_A_fr3 AS (SELECT * FROM (
+  
+    SELECT
+      ((B_fr2.logica_value) + (1)) AS logica_value
+    FROM
+      t_23_B_fr2 AS B_fr2
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_71.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        t_5_A_fr2 AS t_29_A_fr2, (select unnest([0]::double[]) as unnested_pod) as x_71) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_3_A_fr4 AS (SELECT * FROM (
+  
+    SELECT
+      ((B_fr3.logica_value) + (1)) AS logica_value
+    FROM
+      t_4_B_fr3 AS B_fr3
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_57.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        t_22_A_fr3 AS A_fr3, (select unnest([0]::double[]) as unnested_pod) as x_57) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_B_fr5 AS (SELECT * FROM (
+  
+    SELECT
+      ((A_fr4.logica_value) + (1)) AS logica_value
+    FROM
+      t_3_A_fr4 AS A_fr4
+   UNION ALL
+  
+    SELECT
+      ((((t_34_B_fr3.logica_value) + (1))) + (100)) AS logica_value
+    FROM
+      t_4_B_fr3 AS t_33_B_fr3, t_4_B_fr3 AS t_34_B_fr3
+    WHERE
+      (((t_33_B_fr3.logica_value) + (1)) < 0)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_41_B_fr4 AS (SELECT * FROM (
+  
+    SELECT
+      ((t_42_A_fr3.logica_value) + (1)) AS logica_value
+    FROM
+      t_22_A_fr3 AS t_42_A_fr3
+   UNION ALL
+  
+    SELECT
+      ((((t_50_B_fr2.logica_value) + (1))) + (100)) AS logica_value
+    FROM
+      t_23_B_fr2 AS t_49_B_fr2, t_23_B_fr2 AS t_50_B_fr2
+    WHERE
+      (((t_49_B_fr2.logica_value) + (1)) < 0)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_40_A_fr5 AS (SELECT * FROM (
+  
+    SELECT
+      ((B_fr4.logica_value) + (1)) AS logica_value
+    FROM
+      t_41_B_fr4 AS B_fr4
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_119.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        t_3_A_fr4 AS t_51_A_fr4, (select unnest([0]::double[]) as unnested_pod) as x_119) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_1_A AS (SELECT * FROM (
+  
+    SELECT
+      ((B_fr5.logica_value) + (1)) AS logica_value
+    FROM
+      t_2_B_fr5 AS B_fr5
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_95.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        t_40_A_fr5 AS A_fr5, (select unnest([0]::double[]) as unnested_pod) as x_95) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_55_B AS (SELECT * FROM (
+  
+    SELECT
+      ((t_56_A_fr5.logica_value) + (1)) AS logica_value
+    FROM
+      t_40_A_fr5 AS t_56_A_fr5
+   UNION ALL
+  
+    SELECT
+      ((((t_66_B_fr4.logica_value) + (1))) + (100)) AS logica_value
+    FROM
+      t_41_B_fr4 AS t_65_B_fr4, t_41_B_fr4 AS t_66_B_fr4
+    WHERE
+      (((t_65_B_fr4.logica_value) + (1)) < 0)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_7.unnested_pod = 0 THEN A.logica_value ELSE NULL END)) AS logica_value
+FROM
+  t_1_A AS A, (select unnest([0]::double[]) as unnested_pod) as x_7) AS a,
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_128.unnested_pod = 0 THEN B.logica_value ELSE NULL END)) AS logica_value
+FROM
+  t_55_B AS B, (select unnest([0]::double[]) as unnested_pod) as x_128) AS b,
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_161.unnested_pod = 0 THEN ((t_68_B_fr5.logica_value) + (1)) ELSE NULL END)) AS logica_value
+FROM
+  t_2_B_fr5 AS t_68_B_fr5, (select unnest([0]::double[]) as unnested_pod) as x_161) AS c;
+== plan
+  Test                         final        requires []
+  order: Test
+  requires after UnderstandIterations: {}
+-- node Test
+WITH t_7_A_fr0 AS (SELECT * FROM (
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((/* nil */ SELECT NULL FROM (SELECT 42 AS MONAD) AS NIRVANA WHERE MONAD = 0) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_6_B_fr1 AS (SELECT * FROM (
+  
+    SELECT
+      ((A_fr0.logica_value) + (1)) AS logica_value
+    FROM
+      t_7_A_fr0 AS A_fr0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_11_A_fr1 AS (SELECT * FROM (
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_37.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        t_7_A_fr0 AS t_13_A_fr0, (select unnest([0]::double[]) as unnested_pod) as x_37) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_5_A_fr2 AS (SELECT * FROM (
+  
+    SELECT
+      ((B_fr1.logica_value) + (1)) AS logica_value
+    FROM
+      t_6_B_fr1 AS B_fr1
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_33.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        t_11_A_fr1 AS A_fr1, (select unnest([0]::double[]) as unnested_pod) as x_33) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_4_B_fr3 AS (SELECT * FROM (
+  
+    SELECT
+      ((A_fr2.logica_value) + (1)) AS logica_value
+    FROM
+      t_5_A_fr2 AS A_fr2
+   UNION ALL
+  
+    SELECT
+      ((((t_18_B_fr1.logica_value) + (1))) + (100)) AS logica_value
+    FROM
+      t_6_B_fr1 AS t_17_B_fr1, t_6_B_fr1 AS t_18_B_fr1
+    WHERE
+      (((t_17_B_fr1.logica_value) + (1)) < 0)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_23_B_fr2 AS (SELECT * FROM (
+  
+    SELECT
+      ((t_24_A_fr1.logica_value) + (1)) AS logica_value
+    FROM
+      t_11_A_fr1 AS t_24_A_fr1
+  
+) AS UNUSED_TABLE_NAME  ),
+t_22_A_fr3 AS (SELECT * FROM (
+  
+    SELECT
+      ((B_fr2.logica_value) + (1)) AS logica_value
+    FROM
+      t_23_B_fr2 AS B_fr2
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_71.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        t_5_A_fr2 AS t_29_A_fr2, (select unnest([0]::double[]) as unnested_pod) as x_71) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_3_A_fr4 AS (SELECT * FROM (
+  
+    SELECT
+      ((B_fr3.logica_value) + (1)) AS logica_value
+    FROM
+      t_4_B_fr3 AS B_fr3
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_57.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        t_22_A_fr3 AS A_fr3, (select unnest([0]::double[]) as unnested_pod) as x_57) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_B_fr5 AS (SELECT * FROM (
+  
+    SELECT
+      ((A_fr4.logica_value) + (1)) AS logica_value
+    FROM
+      t_3_A_fr4 AS A_fr4
+   UNION ALL
+  
+    SELECT
+      ((((t_34_B_fr3.logica_value) + (1))) + (100)) AS logica_value
+    FROM
+      t_4_B_fr3 AS t_33_B_fr3, t_4_B_fr3 AS t_34_B_fr3
+    WHERE
+      (((t_33_B_fr3.logica_value) + (1)) < 0)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_41_B_fr4 AS (SELECT * FROM (
+  
+    SELECT
+      ((t_42_A_fr3.logica_value) + (1)) AS logica_value
+    FROM
+      t_22_A_fr3 AS t_42_A_fr3
+   UNION ALL
+  
+    SELECT
+      ((((t_50_B_fr2.logica_value) + (1))) + (100)) AS logica_value
+    FROM
+      t_23_B_fr2 AS t_49_B_fr2, t_23_B_fr2 AS t_50_B_fr2
+    WHERE
+      (((t_49_B_fr2.logica_value) + (1)) < 0)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_40_A_fr5 AS (SELECT * FROM (
+  
+    SELECT
+      ((B_fr4.logica_value) + (1)) AS logica_value
+    FROM
+      t_41_B_fr4 AS B_fr4
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_119.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        t_3_A_fr4 AS t_51_A_fr4, (select unnest([0]::double[]) as unnested_pod) as x_119) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_1_A AS (SELECT * FROM (
+  
+    SELECT
+      ((B_fr5.logica_value) + (1)) AS logica_value
+    FROM
+      t_2_B_fr5 AS B_fr5
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_95.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        t_40_A_fr5 AS A_fr5, (select unnest([0]::double[]) as unnested_pod) as x_95) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_55_B AS (SELECT * FROM (
+  
+    SELECT
+      ((t_56_A_fr5.logica_value) + (1)) AS logica_value
+    FROM
+      t_40_A_fr5 AS t_56_A_fr5
+   UNION ALL
+  
+    SELECT
+      ((((t_66_B_fr4.logica_value) + (1))) + (100)) AS logica_value
+    FROM
+      t_41_B_fr4 AS t_65_B_fr4, t_41_B_fr4 AS t_66_B_fr4
+    WHERE
+      (((t_65_B_fr4.logica_value) + (1)) < 0)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_7.unnested_pod = 0 THEN A.logica_value ELSE NULL END)) AS logica_value
+FROM
+  t_1_A AS A, (select unnest([0]::double[]) as unnested_pod) as x_7) AS a,
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_128.unnested_pod = 0 THEN B.logica_value ELSE NULL END)) AS logica_value
+FROM
+  t_55_B AS B, (select unnest([0]::double[]) as unnested_pod) as x_128) AS b,
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_161.unnested_pod = 0 THEN ((t_68_B_fr5.logica_value) + (1)) ELSE NULL END)) AS logica_value
+FROM
+  t_2_B_fr5 AS t_68_B_fr5, (select unnest([0]::double[]) as unnested_pod) as x_161) AS c
+== run
+  executions: Test
+  counts: {'Test': 1}
+  result Test ['a', 'b', 'c']: 1 rows
+    ([6, 4, 2, 0], None, [6, 4, 2])

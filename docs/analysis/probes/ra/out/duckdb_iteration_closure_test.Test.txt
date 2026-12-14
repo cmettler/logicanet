@@ -1,0 +1,375 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  A                                ground           logica_home.A
+  C_ifr5                           ground           logica_home.C_ifr3
+  B_ifr4                           ground           logica_home.B_ifr4
+  A_ifr3                           ground           logica_home.A_ifr3
+  C_ifr2                           ground           logica_home.C_ifr2
+  B_ifr1                           ground           logica_home.B_ifr1
+  A_ifr0                           ground           logica_home.A_ifr0
+  A_ifr4                           ground           logica_home.A_ifr4
+  C_ifr3                           ground           logica_home.C_ifr3
+  B_ifr2                           ground           logica_home.B_ifr2
+  A_ifr1                           ground           logica_home.A_ifr1
+  C_ifr4                           ground           logica_home.C_ifr4
+  B_ifr3                           ground           logica_home.B_ifr3
+  A_ifr2                           ground           logica_home.A_ifr2
+  B_ifr5                           ground           logica_home.B_ifr3
+  A_ifr5                           ground           logica_home.A_ifr3
+reads per statement:
+  Test                             A:ground, A_ifr4:ground, C_ifr4:ground, B_ifr5:ground, A_ifr5:ground, C_ifr5:ground, B_ifr4:ground
+  A                                C_ifr5:ground
+  C_ifr5                           B_ifr4:ground
+  B_ifr4                           A_ifr3:ground
+  A_ifr3                           C_ifr2:ground
+  C_ifr2                           B_ifr1:ground
+  B_ifr1                           A_ifr0:ground
+  A_ifr4                           C_ifr3:ground
+  C_ifr3                           B_ifr2:ground
+  B_ifr2                           A_ifr1:ground
+  C_ifr4                           B_ifr3:ground
+  B_ifr3                           A_ifr2:ground
+  B_ifr5                           A_ifr4:ground
+  A_ifr5                           C_ifr4:ground
+with lists:
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  A_ifr0                           x1 rules=2 nil=1 distinct=False order_by=None limit=None
+  B_ifr1                           x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  C_ifr2                           x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  A_ifr3                           x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  B_ifr4                           x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  C_ifr5                           x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  A                                x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  A_ifr1                           x1 rules=2 nil=1 distinct=False order_by=None limit=None
+  B_ifr2                           x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  C_ifr3                           x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  A_ifr4                           x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  A_ifr2                           x1 rules=2 nil=1 distinct=False order_by=None limit=None
+  B_ifr3                           x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  C_ifr4                           x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  B_ifr5                           x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  A_ifr5                           x1 rules=2 nil=0 distinct=False order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.A_ifr0 AS SELECT * FROM (
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.A_ifr0
+
+CREATE OR REPLACE TABLE logica_home.B_ifr1 AS SELECT
+  ((A_ifr0.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.A_ifr0 AS A_ifr0;
+
+-- Interacting with table logica_home.B_ifr1
+
+CREATE OR REPLACE TABLE logica_home.C_ifr2 AS SELECT
+  ((B_ifr1.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.B_ifr1 AS B_ifr1;
+
+-- Interacting with table logica_home.C_ifr2
+
+CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (
+  
+    SELECT
+      ((C_ifr2.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_ifr2 AS C_ifr2
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.A_ifr3
+
+CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT
+  ((A_ifr3.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.A_ifr3 AS A_ifr3;
+
+-- Interacting with table logica_home.B_ifr4
+
+CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT
+  ((B_ifr4.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.B_ifr4 AS B_ifr4;
+
+-- Interacting with table logica_home.C_ifr3
+
+CREATE OR REPLACE TABLE logica_home.A AS SELECT * FROM (
+  
+    SELECT
+      ((C_ifr5.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_ifr3 AS C_ifr5
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.A
+
+CREATE OR REPLACE TABLE logica_home.A_ifr1 AS SELECT * FROM (
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.A_ifr1
+
+CREATE OR REPLACE TABLE logica_home.B_ifr2 AS SELECT
+  ((A_ifr1.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.A_ifr1 AS A_ifr1;
+
+-- Interacting with table logica_home.B_ifr2
+
+CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT
+  ((B_ifr2.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.B_ifr2 AS B_ifr2;
+
+-- Interacting with table logica_home.C_ifr3
+
+CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (
+  
+    SELECT
+      ((C_ifr3.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_ifr3 AS C_ifr3
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.A_ifr4
+
+CREATE OR REPLACE TABLE logica_home.A_ifr2 AS SELECT * FROM (
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.A_ifr2
+
+CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT
+  ((A_ifr2.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.A_ifr2 AS A_ifr2;
+
+-- Interacting with table logica_home.B_ifr3
+
+CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT
+  ((B_ifr3.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.B_ifr3 AS B_ifr3;
+
+-- Interacting with table logica_home.C_ifr4
+
+CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT
+  ((A_ifr4.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.A_ifr4 AS A_ifr4;
+
+-- Interacting with table logica_home.B_ifr3
+
+CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (
+  
+    SELECT
+      ((C_ifr4.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_ifr4 AS C_ifr4
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.A_ifr3
+
+SELECT
+  MAX(A.logica_value) AS logica_value
+FROM
+  logica_home.A AS A;
+== plan
+  A                            intermediate requires ['C_ifr5']
+  A_ifr0                       intermediate requires []
+  A_ifr1                       intermediate requires []
+  A_ifr2                       intermediate requires []
+  A_ifr3                       intermediate requires ['C_ifr2']
+  A_ifr4                       intermediate requires ['C_ifr3']
+  A_ifr5                       intermediate requires ['C_ifr4']
+  B_ifr1                       intermediate requires ['A_ifr0']
+  B_ifr2                       intermediate requires ['A_ifr1']
+  B_ifr3                       intermediate requires ['A_ifr2']
+  B_ifr4                       intermediate requires ['A_ifr3']
+  B_ifr5                       intermediate requires ['A_ifr4']
+  C_ifr2                       intermediate requires ['B_ifr1']
+  C_ifr3                       intermediate requires ['B_ifr2']
+  C_ifr4                       intermediate requires ['B_ifr3']
+  C_ifr5                       intermediate requires ['B_ifr4']
+  Test                         final        requires ['A']
+  iteration A: {"predicates": ["A_ifr4", "B_ifr4", "C_ifr4", "A_ifr5", "B_ifr5", "C_ifr5"], "repetitions": 14, "stop_signal": null, "stop_cadence": null, "mode": null}
+  order: A_ifr0 A_ifr1 A_ifr2 B_ifr1 B_ifr2 B_ifr3 C_ifr2 C_ifr3 A_ifr3 A_ifr4 B_ifr4 C_ifr4 A_ifr5 B_ifr5 C_ifr5 A Test
+  requires after UnderstandIterations: {'A': ['C_ifr5'], 'A_ifr3': ['C_ifr2'], 'A_ifr4': ['A_ifr3', 'B_ifr3', 'C_ifr3'], 'A_ifr5': ['A_ifr4', 'B_ifr4', 'C_ifr4'], 'B_ifr1': ['A_ifr0'], 'B_ifr2': ['A_ifr1'], 'B_ifr3': ['A_ifr2'], 'B_ifr4': ['A_ifr3', 'B_ifr3', 'C_ifr3'], 'B_ifr5': ['A_ifr4', 'B_ifr4', 'C_ifr4'], 'C_ifr2': ['B_ifr1'], 'C_ifr3': ['B_ifr2'], 'C_ifr4': ['A_ifr3', 'B_ifr3', 'C_ifr3'], 'C_ifr5': ['A_ifr4', 'B_ifr4', 'C_ifr4'], 'Test': ['A']}
+-- node A
+CREATE OR REPLACE TABLE logica_home.A AS SELECT * FROM (
+  
+    SELECT
+      ((C_ifr5.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_ifr3 AS C_ifr5
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node A_ifr0
+CREATE OR REPLACE TABLE logica_home.A_ifr0 AS SELECT * FROM (
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node A_ifr1
+CREATE OR REPLACE TABLE logica_home.A_ifr1 AS SELECT * FROM (
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node A_ifr2
+CREATE OR REPLACE TABLE logica_home.A_ifr2 AS SELECT * FROM (
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node A_ifr3
+CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (
+  
+    SELECT
+      ((C_ifr2.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_ifr2 AS C_ifr2
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node A_ifr4
+CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT * FROM (
+  
+    SELECT
+      ((C_ifr3.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_ifr3 AS C_ifr3
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node A_ifr5
+CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT * FROM (
+  
+    SELECT
+      ((C_ifr4.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_ifr4 AS C_ifr4
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node B_ifr1
+CREATE OR REPLACE TABLE logica_home.B_ifr1 AS SELECT
+  ((A_ifr0.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.A_ifr0 AS A_ifr0;
+-- node B_ifr2
+CREATE OR REPLACE TABLE logica_home.B_ifr2 AS SELECT
+  ((A_ifr1.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.A_ifr1 AS A_ifr1;
+-- node B_ifr3
+CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT
+  ((A_ifr2.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.A_ifr2 AS A_ifr2;
+-- node B_ifr4
+CREATE OR REPLACE TABLE logica_home.B_ifr4 AS SELECT
+  ((A_ifr3.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.A_ifr3 AS A_ifr3;
+-- node B_ifr5
+CREATE OR REPLACE TABLE logica_home.B_ifr3 AS SELECT
+  ((A_ifr4.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.A_ifr4 AS A_ifr4;
+-- node C_ifr2
+CREATE OR REPLACE TABLE logica_home.C_ifr2 AS SELECT
+  ((B_ifr1.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.B_ifr1 AS B_ifr1;
+-- node C_ifr3
+CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT
+  ((B_ifr2.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.B_ifr2 AS B_ifr2;
+-- node C_ifr4
+CREATE OR REPLACE TABLE logica_home.C_ifr4 AS SELECT
+  ((B_ifr3.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.B_ifr3 AS B_ifr3;
+-- node C_ifr5
+CREATE OR REPLACE TABLE logica_home.C_ifr3 AS SELECT
+  ((B_ifr4.logica_value) + (1)) AS logica_value
+FROM
+  logica_home.B_ifr4 AS B_ifr4;
+-- node Test
+SELECT
+  MAX(A.logica_value) AS logica_value
+FROM
+  logica_home.A AS A
+== run
+  executions: A_ifr0, A_ifr1, A_ifr2, B_ifr1, B_ifr2, B_ifr3, C_ifr2, C_ifr3, A_ifr3, [A_ifr4 B_ifr4 C_ifr4 A_ifr5 B_ifr5 C_ifr5] x14, A, Test
+  counts: {'A_ifr0': 1, 'A_ifr1': 1, 'A_ifr2': 1, 'B_ifr1': 1, 'B_ifr2': 1, 'B_ifr3': 1, 'C_ifr2': 1, 'C_ifr3': 1, 'A_ifr3': 1, 'A_ifr4': 14, 'B_ifr4': 14, 'C_ifr4': 14, 'A_ifr5': 14, 'B_ifr5': 14, 'C_ifr5': 14, 'A': 1, 'Test': 1}
+  result Test ['logica_value']: 1 rows
+    (30,)

@@ -1,0 +1,455 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  Reach                            with             t_0_Reach
+  Reach_MultBodyAggAux_f4          with             t_1_Reach_MultBodyAggAux_f4
+  Reach_diamond                    ground           logica_home.Reach_portal
+  Reach_MultBodyAggAux_f3          with             t_2_Reach_MultBodyAggAux_f3
+  Reach_portal                     ground           logica_home.Reach_portal
+  TC                               with             t_5_TC
+  TC_MultBodyAggAux_f2             with             t_6_TC_MultBodyAggAux_f2
+  Edge                             with             t_7_Edge
+  TC_diamond                       ground           logica_home.TC_portal
+  TC_MultBodyAggAux_f1             with             t_10_TC_MultBodyAggAux_f1
+  TC_portal                        ground           logica_home.TC_portal
+reads per statement:
+  Test                             Reach:with, Reach_MultBodyAggAux_f4:with, Reach_diamond:ground, TC:with, TC_MultBodyAggAux_f2:with, Edge:with, TC_diamond:ground
+  Reach_diamond                    Reach_MultBodyAggAux_f3:with, Reach_portal:ground, TC:with, TC_MultBodyAggAux_f2:with, Edge:with, TC_diamond:ground
+  TC_diamond                       TC_MultBodyAggAux_f1:with, Edge:with, TC_portal:ground
+with lists:
+  Reach_diamond                    Edge, TC_MultBodyAggAux_f2, TC, Reach_MultBodyAggAux_f3
+  TC_diamond                       Edge, TC_MultBodyAggAux_f1
+  Test                             Edge, TC_MultBodyAggAux_f2, TC, Reach_MultBodyAggAux_f4, Reach
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  Reach_portal                     x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Edge                             x4 rules=2 nil=0 distinct=False order_by=None limit=None
+  TC_portal                        x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  TC_MultBodyAggAux_f1             x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  TC_diamond                       x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  TC_MultBodyAggAux_f2             x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  TC                               x2 rules=1 nil=0 distinct=True order_by=None limit=None
+  Reach_MultBodyAggAux_f3          x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  Reach_diamond                    x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  Reach_MultBodyAggAux_f4          x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  Reach                            x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=['col0'] limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.Reach_portal AS SELECT
+  0 AS col0
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+
+-- Interacting with table logica_home.Reach_portal
+
+CREATE OR REPLACE TABLE logica_home.TC_portal AS SELECT
+  0 AS col0,
+  0 AS col1
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+
+-- Interacting with table logica_home.TC_portal
+
+CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_7_Edge AS (SELECT * FROM (
+  
+    SELECT
+      x_32.unnested_pod AS col0,
+      ((x_32.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(6)) as unnested_pod) as x_32
+   UNION ALL
+  
+    SELECT
+      ((x_38.unnested_pod) + (1)) AS col0,
+      x_38.unnested_pod AS col1
+    FROM
+      (select unnest(Range(6)) as unnested_pod) as x_38
+    WHERE
+      (((x_38.unnested_pod) + (1)) > 100)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_10_TC_MultBodyAggAux_f1 AS (SELECT * FROM (
+  
+    SELECT
+      t_11_Edge.col0 AS col0,
+      t_11_Edge.col1 AS col1
+    FROM
+      t_7_Edge AS t_11_Edge
+   UNION ALL
+  
+    SELECT
+      TC_portal.col0 AS col0,
+      t_14_Edge.col1 AS col1
+    FROM
+      logica_home.TC_portal AS TC_portal, t_7_Edge AS t_14_Edge
+    WHERE
+      (t_14_Edge.col0 = TC_portal.col1)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  TC_MultBodyAggAux_f1.col0 AS col0,
+  TC_MultBodyAggAux_f1.col1 AS col1
+FROM
+  t_10_TC_MultBodyAggAux_f1 AS TC_MultBodyAggAux_f1
+GROUP BY TC_MultBodyAggAux_f1.col0, TC_MultBodyAggAux_f1.col1;
+
+-- Interacting with table logica_home.TC_portal
+
+CREATE OR REPLACE TABLE logica_home.Reach_portal AS WITH t_7_Edge AS (SELECT * FROM (
+  
+    SELECT
+      x_32.unnested_pod AS col0,
+      ((x_32.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(6)) as unnested_pod) as x_32
+   UNION ALL
+  
+    SELECT
+      ((x_38.unnested_pod) + (1)) AS col0,
+      x_38.unnested_pod AS col1
+    FROM
+      (select unnest(Range(6)) as unnested_pod) as x_38
+    WHERE
+      (((x_38.unnested_pod) + (1)) > 100)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_6_TC_MultBodyAggAux_f2 AS (SELECT * FROM (
+  
+    SELECT
+      Edge.col0 AS col0,
+      Edge.col1 AS col1
+    FROM
+      t_7_Edge AS Edge
+   UNION ALL
+  
+    SELECT
+      TC_diamond.col0 AS col0,
+      t_9_Edge.col1 AS col1
+    FROM
+      logica_home.TC_portal AS TC_diamond, t_7_Edge AS t_9_Edge
+    WHERE
+      (t_9_Edge.col0 = TC_diamond.col1)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_5_TC AS (SELECT
+  TC_MultBodyAggAux_f2.col0 AS col0,
+  TC_MultBodyAggAux_f2.col1 AS col1
+FROM
+  t_6_TC_MultBodyAggAux_f2 AS TC_MultBodyAggAux_f2
+GROUP BY TC_MultBodyAggAux_f2.col0, TC_MultBodyAggAux_f2.col1),
+t_2_Reach_MultBodyAggAux_f3 AS (SELECT * FROM (
+  
+    SELECT
+      0 AS col0
+   UNION ALL
+  
+    SELECT
+      t_3_TC.col1 AS col0
+    FROM
+      logica_home.Reach_portal AS Reach_portal, t_5_TC AS t_3_TC
+    WHERE
+      (t_3_TC.col0 = Reach_portal.col0) AND
+      (t_3_TC.col1 = ((Reach_portal.col0) + (2)))
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  Reach_MultBodyAggAux_f3.col0 AS col0
+FROM
+  t_2_Reach_MultBodyAggAux_f3 AS Reach_MultBodyAggAux_f3
+GROUP BY Reach_MultBodyAggAux_f3.col0;
+
+-- Interacting with table logica_home.Reach_portal
+
+WITH t_7_Edge AS (SELECT * FROM (
+  
+    SELECT
+      x_32.unnested_pod AS col0,
+      ((x_32.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(6)) as unnested_pod) as x_32
+   UNION ALL
+  
+    SELECT
+      ((x_38.unnested_pod) + (1)) AS col0,
+      x_38.unnested_pod AS col1
+    FROM
+      (select unnest(Range(6)) as unnested_pod) as x_38
+    WHERE
+      (((x_38.unnested_pod) + (1)) > 100)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_6_TC_MultBodyAggAux_f2 AS (SELECT * FROM (
+  
+    SELECT
+      Edge.col0 AS col0,
+      Edge.col1 AS col1
+    FROM
+      t_7_Edge AS Edge
+   UNION ALL
+  
+    SELECT
+      TC_diamond.col0 AS col0,
+      t_9_Edge.col1 AS col1
+    FROM
+      logica_home.TC_portal AS TC_diamond, t_7_Edge AS t_9_Edge
+    WHERE
+      (t_9_Edge.col0 = TC_diamond.col1)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_5_TC AS (SELECT
+  TC_MultBodyAggAux_f2.col0 AS col0,
+  TC_MultBodyAggAux_f2.col1 AS col1
+FROM
+  t_6_TC_MultBodyAggAux_f2 AS TC_MultBodyAggAux_f2
+GROUP BY TC_MultBodyAggAux_f2.col0, TC_MultBodyAggAux_f2.col1),
+t_1_Reach_MultBodyAggAux_f4 AS (SELECT * FROM (
+  
+    SELECT
+      0 AS col0
+   UNION ALL
+  
+    SELECT
+      TC.col1 AS col0
+    FROM
+      logica_home.Reach_portal AS Reach_diamond, t_5_TC AS TC
+    WHERE
+      (TC.col0 = Reach_diamond.col0) AND
+      (TC.col1 = ((Reach_diamond.col0) + (2)))
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_Reach AS (SELECT
+  Reach_MultBodyAggAux_f4.col0 AS col0
+FROM
+  t_1_Reach_MultBodyAggAux_f4 AS Reach_MultBodyAggAux_f4
+GROUP BY Reach_MultBodyAggAux_f4.col0)
+SELECT
+  Reach.col0 AS col0
+FROM
+  t_0_Reach AS Reach ORDER BY col0;
+== plan
+  Reach_diamond                intermediate requires ['Reach_portal', 'TC_diamond']
+  Reach_portal                 intermediate requires []
+  TC_diamond                   intermediate requires ['TC_portal']
+  TC_portal                    intermediate requires []
+  Test                         final        requires ['Reach_diamond', 'TC_diamond']
+  iteration Reach_diamond_iter: {"predicates": ["Reach_diamond"], "repetitions": 3, "stop_signal": null, "stop_cadence": null, "mode": "diamond"}
+  iteration TC_diamond_iter: {"predicates": ["TC_diamond"], "repetitions": 4, "stop_signal": null, "stop_cadence": null, "mode": "diamond"}
+  order: Reach_portal TC_portal TC_diamond Reach_diamond Test
+  requires after UnderstandIterations: {'Reach_diamond': ['Reach_portal', 'TC_diamond'], 'TC_diamond': ['TC_portal'], 'Test': ['Reach_diamond', 'TC_diamond']}
+-- node Reach_diamond
+CREATE OR REPLACE TABLE logica_home.Reach_portal AS WITH t_7_Edge AS (SELECT * FROM (
+  
+    SELECT
+      x_32.unnested_pod AS col0,
+      ((x_32.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(6)) as unnested_pod) as x_32
+   UNION ALL
+  
+    SELECT
+      ((x_38.unnested_pod) + (1)) AS col0,
+      x_38.unnested_pod AS col1
+    FROM
+      (select unnest(Range(6)) as unnested_pod) as x_38
+    WHERE
+      (((x_38.unnested_pod) + (1)) > 100)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_6_TC_MultBodyAggAux_f2 AS (SELECT * FROM (
+  
+    SELECT
+      Edge.col0 AS col0,
+      Edge.col1 AS col1
+    FROM
+      t_7_Edge AS Edge
+   UNION ALL
+  
+    SELECT
+      TC_diamond.col0 AS col0,
+      t_9_Edge.col1 AS col1
+    FROM
+      logica_home.TC_portal AS TC_diamond, t_7_Edge AS t_9_Edge
+    WHERE
+      (t_9_Edge.col0 = TC_diamond.col1)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_5_TC AS (SELECT
+  TC_MultBodyAggAux_f2.col0 AS col0,
+  TC_MultBodyAggAux_f2.col1 AS col1
+FROM
+  t_6_TC_MultBodyAggAux_f2 AS TC_MultBodyAggAux_f2
+GROUP BY TC_MultBodyAggAux_f2.col0, TC_MultBodyAggAux_f2.col1),
+t_2_Reach_MultBodyAggAux_f3 AS (SELECT * FROM (
+  
+    SELECT
+      0 AS col0
+   UNION ALL
+  
+    SELECT
+      t_3_TC.col1 AS col0
+    FROM
+      logica_home.Reach_portal AS Reach_portal, t_5_TC AS t_3_TC
+    WHERE
+      (t_3_TC.col0 = Reach_portal.col0) AND
+      (t_3_TC.col1 = ((Reach_portal.col0) + (2)))
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  Reach_MultBodyAggAux_f3.col0 AS col0
+FROM
+  t_2_Reach_MultBodyAggAux_f3 AS Reach_MultBodyAggAux_f3
+GROUP BY Reach_MultBodyAggAux_f3.col0;
+-- node Reach_portal
+CREATE OR REPLACE TABLE logica_home.Reach_portal AS SELECT
+  0 AS col0
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+-- node TC_diamond
+CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_7_Edge AS (SELECT * FROM (
+  
+    SELECT
+      x_32.unnested_pod AS col0,
+      ((x_32.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(6)) as unnested_pod) as x_32
+   UNION ALL
+  
+    SELECT
+      ((x_38.unnested_pod) + (1)) AS col0,
+      x_38.unnested_pod AS col1
+    FROM
+      (select unnest(Range(6)) as unnested_pod) as x_38
+    WHERE
+      (((x_38.unnested_pod) + (1)) > 100)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_10_TC_MultBodyAggAux_f1 AS (SELECT * FROM (
+  
+    SELECT
+      t_11_Edge.col0 AS col0,
+      t_11_Edge.col1 AS col1
+    FROM
+      t_7_Edge AS t_11_Edge
+   UNION ALL
+  
+    SELECT
+      TC_portal.col0 AS col0,
+      t_14_Edge.col1 AS col1
+    FROM
+      logica_home.TC_portal AS TC_portal, t_7_Edge AS t_14_Edge
+    WHERE
+      (t_14_Edge.col0 = TC_portal.col1)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  TC_MultBodyAggAux_f1.col0 AS col0,
+  TC_MultBodyAggAux_f1.col1 AS col1
+FROM
+  t_10_TC_MultBodyAggAux_f1 AS TC_MultBodyAggAux_f1
+GROUP BY TC_MultBodyAggAux_f1.col0, TC_MultBodyAggAux_f1.col1;
+-- node TC_portal
+CREATE OR REPLACE TABLE logica_home.TC_portal AS SELECT
+  0 AS col0,
+  0 AS col1
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+-- node Test
+WITH t_7_Edge AS (SELECT * FROM (
+  
+    SELECT
+      x_32.unnested_pod AS col0,
+      ((x_32.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(6)) as unnested_pod) as x_32
+   UNION ALL
+  
+    SELECT
+      ((x_38.unnested_pod) + (1)) AS col0,
+      x_38.unnested_pod AS col1
+    FROM
+      (select unnest(Range(6)) as unnested_pod) as x_38
+    WHERE
+      (((x_38.unnested_pod) + (1)) > 100)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_6_TC_MultBodyAggAux_f2 AS (SELECT * FROM (
+  
+    SELECT
+      Edge.col0 AS col0,
+      Edge.col1 AS col1
+    FROM
+      t_7_Edge AS Edge
+   UNION ALL
+  
+    SELECT
+      TC_diamond.col0 AS col0,
+      t_9_Edge.col1 AS col1
+    FROM
+      logica_home.TC_portal AS TC_diamond, t_7_Edge AS t_9_Edge
+    WHERE
+      (t_9_Edge.col0 = TC_diamond.col1)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_5_TC AS (SELECT
+  TC_MultBodyAggAux_f2.col0 AS col0,
+  TC_MultBodyAggAux_f2.col1 AS col1
+FROM
+  t_6_TC_MultBodyAggAux_f2 AS TC_MultBodyAggAux_f2
+GROUP BY TC_MultBodyAggAux_f2.col0, TC_MultBodyAggAux_f2.col1),
+t_1_Reach_MultBodyAggAux_f4 AS (SELECT * FROM (
+  
+    SELECT
+      0 AS col0
+   UNION ALL
+  
+    SELECT
+      TC.col1 AS col0
+    FROM
+      logica_home.Reach_portal AS Reach_diamond, t_5_TC AS TC
+    WHERE
+      (TC.col0 = Reach_diamond.col0) AND
+      (TC.col1 = ((Reach_diamond.col0) + (2)))
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_Reach AS (SELECT
+  Reach_MultBodyAggAux_f4.col0 AS col0
+FROM
+  t_1_Reach_MultBodyAggAux_f4 AS Reach_MultBodyAggAux_f4
+GROUP BY Reach_MultBodyAggAux_f4.col0)
+SELECT
+  Reach.col0 AS col0
+FROM
+  t_0_Reach AS Reach ORDER BY col0
+== run
+  executions: Reach_portal, TC_portal, [TC_diamond] x4, [Reach_diamond] x3, Test
+  counts: {'Reach_portal': 1, 'TC_portal': 1, 'TC_diamond': 4, 'Reach_diamond': 3, 'Test': 1}
+  result Test ['col0']: 4 rows
+    (0,)
+    (2,)
+    (4,)
+    (6,)

@@ -1,0 +1,445 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  Base                             with             t_1_Base
+  Two                              with             t_2_Two
+  D                                with             t_5_D
+  W                                with             t_7_W
+  NW                               inline           
+  NI                               with             t_11_NI
+  G                                ground           logica_home.G
+  GN                               ground           logica_home.named_table
+  OL                               with             t_21_OL
+  Ext                              external         
+  Agg                              with             t_23_Agg
+reads per statement:
+  Test                             Base:with, Two:with, D:with, W:with, NW:inline, NI:with, G:ground, GN:ground, OL:with, Ext:external, Agg:with
+  G                                Two:with, Base:with
+  GN                               Two:with, Base:with, NI:with
+with lists:
+  Test                             Base, Two, D, W, NI, OL, Agg
+  G                                Base, Two
+  GN                               Base, Two, NI
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  Base                             x4 rules=3 nil=0 distinct=False order_by=None limit=None
+  Two                              x3 rules=2 nil=0 distinct=False order_by=None limit=None
+  D                                x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  W                                x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  NW                               x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  NI                               x2 rules=1 nil=0 distinct=False order_by=None limit=None
+  G                                x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  GN                               x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  OL                               x1 rules=1 nil=0 distinct=False order_by=['col0 desc'] limit=2
+  Agg                              x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.G AS WITH t_1_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      E'a' AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      E'b' AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      E'c' AS col1
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_Two AS (SELECT * FROM (
+  
+    SELECT
+      t_3_Base.col0 AS col0
+    FROM
+      t_1_Base AS t_3_Base
+    WHERE
+      (t_3_Base.col1 = E'a')
+   UNION ALL
+  
+    SELECT
+      t_4_Base.col0 AS col0
+    FROM
+      t_1_Base AS t_4_Base
+    WHERE
+      (t_4_Base.col1 = E'c')
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  t_13_Two.col0 AS col0
+FROM
+  t_2_Two AS t_13_Two;
+
+-- Interacting with table logica_home.G
+
+CREATE OR REPLACE TABLE logica_home.named_table AS WITH t_1_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      E'a' AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      E'b' AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      E'c' AS col1
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_Two AS (SELECT * FROM (
+  
+    SELECT
+      t_3_Base.col0 AS col0
+    FROM
+      t_1_Base AS t_3_Base
+    WHERE
+      (t_3_Base.col1 = E'a')
+   UNION ALL
+  
+    SELECT
+      t_4_Base.col0 AS col0
+    FROM
+      t_1_Base AS t_4_Base
+    WHERE
+      (t_4_Base.col1 = E'c')
+  
+) AS UNUSED_TABLE_NAME  ),
+t_11_NI AS (SELECT
+  t_12_Base.col0 AS col0
+FROM
+  t_1_Base AS t_12_Base
+WHERE
+  (t_12_Base.col0 != 2))
+SELECT
+  t_16_Two.col0 AS col0
+FROM
+  t_2_Two AS t_16_Two, t_11_NI AS t_17_NI
+WHERE
+  (t_17_NI.col0 = t_16_Two.col0);
+
+-- Interacting with table logica_home.named_table
+
+WITH t_1_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      E'a' AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      E'b' AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      E'c' AS col1
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_Two AS (SELECT * FROM (
+  
+    SELECT
+      t_3_Base.col0 AS col0
+    FROM
+      t_1_Base AS t_3_Base
+    WHERE
+      (t_3_Base.col1 = E'a')
+   UNION ALL
+  
+    SELECT
+      t_4_Base.col0 AS col0
+    FROM
+      t_1_Base AS t_4_Base
+    WHERE
+      (t_4_Base.col1 = E'c')
+  
+) AS UNUSED_TABLE_NAME  ),
+t_5_D AS (SELECT
+  t_6_Base.col1 AS col0
+FROM
+  t_1_Base AS t_6_Base
+GROUP BY t_6_Base.col1),
+t_7_W AS (SELECT
+  t_8_Base.col0 AS col0
+FROM
+  t_1_Base AS t_8_Base
+WHERE
+  (t_8_Base.col0 < 3)),
+t_11_NI AS (SELECT
+  t_12_Base.col0 AS col0
+FROM
+  t_1_Base AS t_12_Base
+WHERE
+  (t_12_Base.col0 != 2)),
+t_21_OL AS (SELECT
+  t_22_Base.col0 AS col0
+FROM
+  t_1_Base AS t_22_Base ORDER BY col0 desc LIMIT 2),
+t_23_Agg AS (SELECT
+  t_24_Base.col1 AS col0,
+  SUM(t_24_Base.col0) AS logica_value
+FROM
+  t_1_Base AS t_24_Base
+GROUP BY t_24_Base.col1)
+SELECT
+  Ext.col0 AS a,
+  Two.col0 AS b,
+  D.col0 AS c,
+  Agg.logica_value AS d,
+  W.col0 AS e,
+  NW.col0 AS f,
+  NI.col0 AS g,
+  G.col0 AS h,
+  GN.col0 AS i,
+  OL.col0 AS j
+FROM
+  t_1_Base AS Base, t_2_Two AS Two, t_5_D AS D, t_7_W AS W, (SELECT * FROM (
+    
+      SELECT
+        t_9_Base.col0 AS col0
+      FROM
+        t_1_Base AS t_9_Base
+      WHERE
+        (t_9_Base.col0 < 3)
+     UNION ALL
+    
+      SELECT
+        t_10_Base.col0 AS col0
+      FROM
+        t_1_Base AS t_10_Base
+      WHERE
+        (t_10_Base.col0 > 2)
+    
+  ) AS UNUSED_TABLE_NAME  ) AS NW, t_11_NI AS NI, logica_home.G AS G, logica_home.named_table AS GN, t_21_OL AS OL, Ext, t_23_Agg AS Agg
+WHERE
+  (Base.col0 > 1) AND
+  (Base.col0 = Ext.col0) AND
+  (Ext.col0 = 2) AND
+  (Two.col0 = 1) AND
+  (W.col0 = 1) AND
+  (NW.col0 = 1) AND
+  (NI.col0 = 1) AND
+  (D.col0 = E'a') AND
+  (Agg.col0 = D.col0);
+== plan
+  Ext                          data         requires []
+  G                            intermediate requires []
+  GN                           intermediate requires []
+  Test                         final        requires ['Ext', 'G', 'GN']
+  order: Ext G GN Test
+  requires after UnderstandIterations: {'Test': ['Ext', 'G', 'GN']}
+-- node G
+CREATE OR REPLACE TABLE logica_home.G AS WITH t_1_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      E'a' AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      E'b' AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      E'c' AS col1
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_Two AS (SELECT * FROM (
+  
+    SELECT
+      t_3_Base.col0 AS col0
+    FROM
+      t_1_Base AS t_3_Base
+    WHERE
+      (t_3_Base.col1 = E'a')
+   UNION ALL
+  
+    SELECT
+      t_4_Base.col0 AS col0
+    FROM
+      t_1_Base AS t_4_Base
+    WHERE
+      (t_4_Base.col1 = E'c')
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  t_13_Two.col0 AS col0
+FROM
+  t_2_Two AS t_13_Two;
+-- node GN
+CREATE OR REPLACE TABLE logica_home.named_table AS WITH t_1_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      E'a' AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      E'b' AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      E'c' AS col1
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_Two AS (SELECT * FROM (
+  
+    SELECT
+      t_3_Base.col0 AS col0
+    FROM
+      t_1_Base AS t_3_Base
+    WHERE
+      (t_3_Base.col1 = E'a')
+   UNION ALL
+  
+    SELECT
+      t_4_Base.col0 AS col0
+    FROM
+      t_1_Base AS t_4_Base
+    WHERE
+      (t_4_Base.col1 = E'c')
+  
+) AS UNUSED_TABLE_NAME  ),
+t_11_NI AS (SELECT
+  t_12_Base.col0 AS col0
+FROM
+  t_1_Base AS t_12_Base
+WHERE
+  (t_12_Base.col0 != 2))
+SELECT
+  t_16_Two.col0 AS col0
+FROM
+  t_2_Two AS t_16_Two, t_11_NI AS t_17_NI
+WHERE
+  (t_17_NI.col0 = t_16_Two.col0);
+-- node Test
+WITH t_1_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      E'a' AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      E'b' AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      E'c' AS col1
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_Two AS (SELECT * FROM (
+  
+    SELECT
+      t_3_Base.col0 AS col0
+    FROM
+      t_1_Base AS t_3_Base
+    WHERE
+      (t_3_Base.col1 = E'a')
+   UNION ALL
+  
+    SELECT
+      t_4_Base.col0 AS col0
+    FROM
+      t_1_Base AS t_4_Base
+    WHERE
+      (t_4_Base.col1 = E'c')
+  
+) AS UNUSED_TABLE_NAME  ),
+t_5_D AS (SELECT
+  t_6_Base.col1 AS col0
+FROM
+  t_1_Base AS t_6_Base
+GROUP BY t_6_Base.col1),
+t_7_W AS (SELECT
+  t_8_Base.col0 AS col0
+FROM
+  t_1_Base AS t_8_Base
+WHERE
+  (t_8_Base.col0 < 3)),
+t_11_NI AS (SELECT
+  t_12_Base.col0 AS col0
+FROM
+  t_1_Base AS t_12_Base
+WHERE
+  (t_12_Base.col0 != 2)),
+t_21_OL AS (SELECT
+  t_22_Base.col0 AS col0
+FROM
+  t_1_Base AS t_22_Base ORDER BY col0 desc LIMIT 2),
+t_23_Agg AS (SELECT
+  t_24_Base.col1 AS col0,
+  SUM(t_24_Base.col0) AS logica_value
+FROM
+  t_1_Base AS t_24_Base
+GROUP BY t_24_Base.col1)
+SELECT
+  Ext.col0 AS a,
+  Two.col0 AS b,
+  D.col0 AS c,
+  Agg.logica_value AS d,
+  W.col0 AS e,
+  NW.col0 AS f,
+  NI.col0 AS g,
+  G.col0 AS h,
+  GN.col0 AS i,
+  OL.col0 AS j
+FROM
+  t_1_Base AS Base, t_2_Two AS Two, t_5_D AS D, t_7_W AS W, (SELECT * FROM (
+    
+      SELECT
+        t_9_Base.col0 AS col0
+      FROM
+        t_1_Base AS t_9_Base
+      WHERE
+        (t_9_Base.col0 < 3)
+     UNION ALL
+    
+      SELECT
+        t_10_Base.col0 AS col0
+      FROM
+        t_1_Base AS t_10_Base
+      WHERE
+        (t_10_Base.col0 > 2)
+    
+  ) AS UNUSED_TABLE_NAME  ) AS NW, t_11_NI AS NI, logica_home.G AS G, logica_home.named_table AS GN, t_21_OL AS OL, Ext, t_23_Agg AS Agg
+WHERE
+  (Base.col0 > 1) AND
+  (Base.col0 = Ext.col0) AND
+  (Ext.col0 = 2) AND
+  (Two.col0 = 1) AND
+  (W.col0 = 1) AND
+  (NW.col0 = 1) AND
+  (NI.col0 = 1) AND
+  (D.col0 = E'a') AND
+  (Agg.col0 = D.col0)

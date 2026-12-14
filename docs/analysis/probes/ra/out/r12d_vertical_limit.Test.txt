@@ -1,0 +1,382 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  N                                with             t_0_N
+  N_r6                             with             t_1_N_r6
+  N_r5                             with             t_2_N_r5
+  N_r4                             with             t_3_N_r4
+  N_r3                             with             t_4_N_r3
+  N_r2                             with             t_5_N_r2
+  N_r1                             with             t_6_N_r1
+  N_r0                             with             t_7_N_r0
+reads per statement:
+  Test                             N:with, N_r6:with, N_r5:with, N_r4:with, N_r3:with, N_r2:with, N_r1:with, N_r0:with
+with lists:
+  Test                             N_r0, N_r1, N_r2, N_r3, N_r4, N_r5, N_r6, N
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  N_r0                             x2 rules=3 nil=2 distinct=False order_by=['col0 desc'] limit=3
+  N_r1                             x2 rules=3 nil=0 distinct=False order_by=['col0 desc'] limit=3
+  N_r2                             x2 rules=3 nil=0 distinct=False order_by=['col0 desc'] limit=3
+  N_r3                             x2 rules=3 nil=0 distinct=False order_by=['col0 desc'] limit=3
+  N_r4                             x2 rules=3 nil=0 distinct=False order_by=['col0 desc'] limit=3
+  N_r5                             x2 rules=3 nil=0 distinct=False order_by=['col0 desc'] limit=3
+  N_r6                             x2 rules=3 nil=0 distinct=False order_by=['col0 desc'] limit=3
+  N                                x1 rules=3 nil=0 distinct=False order_by=['col0 desc'] limit=3
+  Test                             x1 rules=1 nil=0 distinct=True order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+WITH t_7_N_r0 AS (SELECT * FROM (
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3),
+t_6_N_r1 AS (SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_r0.col0)) AS col0
+    FROM
+      t_7_N_r0 AS N_r0
+    WHERE
+      (N_r0.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_9_N_r0.col0) + (1)) AS col0
+    FROM
+      t_7_N_r0 AS t_9_N_r0
+    WHERE
+      (t_9_N_r0.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3),
+t_5_N_r2 AS (SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_r1.col0)) AS col0
+    FROM
+      t_6_N_r1 AS N_r1
+    WHERE
+      (N_r1.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_12_N_r1.col0) + (1)) AS col0
+    FROM
+      t_6_N_r1 AS t_12_N_r1
+    WHERE
+      (t_12_N_r1.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3),
+t_4_N_r3 AS (SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_r2.col0)) AS col0
+    FROM
+      t_5_N_r2 AS N_r2
+    WHERE
+      (N_r2.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_15_N_r2.col0) + (1)) AS col0
+    FROM
+      t_5_N_r2 AS t_15_N_r2
+    WHERE
+      (t_15_N_r2.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3),
+t_3_N_r4 AS (SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_r3.col0)) AS col0
+    FROM
+      t_4_N_r3 AS N_r3
+    WHERE
+      (N_r3.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_18_N_r3.col0) + (1)) AS col0
+    FROM
+      t_4_N_r3 AS t_18_N_r3
+    WHERE
+      (t_18_N_r3.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3),
+t_2_N_r5 AS (SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_r4.col0)) AS col0
+    FROM
+      t_3_N_r4 AS N_r4
+    WHERE
+      (N_r4.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_21_N_r4.col0) + (1)) AS col0
+    FROM
+      t_3_N_r4 AS t_21_N_r4
+    WHERE
+      (t_21_N_r4.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3),
+t_1_N_r6 AS (SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_r5.col0)) AS col0
+    FROM
+      t_2_N_r5 AS N_r5
+    WHERE
+      (N_r5.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_24_N_r5.col0) + (1)) AS col0
+    FROM
+      t_2_N_r5 AS t_24_N_r5
+    WHERE
+      (t_24_N_r5.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3),
+t_0_N AS (SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_r6.col0)) AS col0
+    FROM
+      t_1_N_r6 AS N_r6
+    WHERE
+      (N_r6.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_27_N_r6.col0) + (1)) AS col0
+    FROM
+      t_1_N_r6 AS t_27_N_r6
+    WHERE
+      (t_27_N_r6.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3)
+SELECT
+  ARRAY_AGG(N.col0) AS l
+FROM
+  t_0_N AS N;
+== plan
+  Test                         final        requires []
+  order: Test
+  requires after UnderstandIterations: {}
+-- node Test
+WITH t_7_N_r0 AS (SELECT * FROM (
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3),
+t_6_N_r1 AS (SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_r0.col0)) AS col0
+    FROM
+      t_7_N_r0 AS N_r0
+    WHERE
+      (N_r0.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_9_N_r0.col0) + (1)) AS col0
+    FROM
+      t_7_N_r0 AS t_9_N_r0
+    WHERE
+      (t_9_N_r0.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3),
+t_5_N_r2 AS (SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_r1.col0)) AS col0
+    FROM
+      t_6_N_r1 AS N_r1
+    WHERE
+      (N_r1.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_12_N_r1.col0) + (1)) AS col0
+    FROM
+      t_6_N_r1 AS t_12_N_r1
+    WHERE
+      (t_12_N_r1.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3),
+t_4_N_r3 AS (SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_r2.col0)) AS col0
+    FROM
+      t_5_N_r2 AS N_r2
+    WHERE
+      (N_r2.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_15_N_r2.col0) + (1)) AS col0
+    FROM
+      t_5_N_r2 AS t_15_N_r2
+    WHERE
+      (t_15_N_r2.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3),
+t_3_N_r4 AS (SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_r3.col0)) AS col0
+    FROM
+      t_4_N_r3 AS N_r3
+    WHERE
+      (N_r3.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_18_N_r3.col0) + (1)) AS col0
+    FROM
+      t_4_N_r3 AS t_18_N_r3
+    WHERE
+      (t_18_N_r3.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3),
+t_2_N_r5 AS (SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_r4.col0)) AS col0
+    FROM
+      t_3_N_r4 AS N_r4
+    WHERE
+      (N_r4.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_21_N_r4.col0) + (1)) AS col0
+    FROM
+      t_3_N_r4 AS t_21_N_r4
+    WHERE
+      (t_21_N_r4.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3),
+t_1_N_r6 AS (SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_r5.col0)) AS col0
+    FROM
+      t_2_N_r5 AS N_r5
+    WHERE
+      (N_r5.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_24_N_r5.col0) + (1)) AS col0
+    FROM
+      t_2_N_r5 AS t_24_N_r5
+    WHERE
+      (t_24_N_r5.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3),
+t_0_N AS (SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_r6.col0)) AS col0
+    FROM
+      t_1_N_r6 AS N_r6
+    WHERE
+      (N_r6.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_27_N_r6.col0) + (1)) AS col0
+    FROM
+      t_1_N_r6 AS t_27_N_r6
+    WHERE
+      (t_27_N_r6.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3)
+SELECT
+  ARRAY_AGG(N.col0) AS l
+FROM
+  t_0_N AS N
+== run
+  executions: Test
+  counts: {'Test': 1}
+  result Test ['l']: 1 rows
+    ([7, 6, 0],)

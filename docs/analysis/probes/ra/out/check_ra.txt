@@ -1,0 +1,26 @@
+files: 351
+programs: 8 compile_error, 5 crash, 7 type_error, 327 typed, 4 untyped
+predicates: 2377 cte, 894 distinct, 1031 injectable, 948 rules>1, 974 table
+order/limit: 10 limit, 179 order_by, 7 order_by and limit
+tables: 12 another predicate's table, 959 copy: None, 15 copy: stop, 2 named by the user, 0 overwrite: false, 960 own name
+grounds without rules (external tables with a name): 16
+loops: 103 diamond, 10 diamond, with stop, 2 fixpoint detection, 8 in a functor copy, 7 iterative, 1 iterative, with stop, 64 python plan (neural, socratic), 210 steps, 17 user, 0 user, with stop, 0 with cadence
+goals: 420 compile_error, 1727 ok, 3 type_error
+goal plans: 3137 ctes, 841 externals, 535 loops, 932 one statement, 7104 statements, 4536 tables, 208 with closure-only statements, 535 with external tables, 427 with loops, 18 with nil rules, 795 with tables
+statement kinds: 4 Before, 4 Converged, 617 Init, 218 Level, 647 Step, 13 `, 5601 predicate
+reads by placement: 3027 cte, 860 external, 5918 table
+largest plan: 30 statements (mnist_topology.l.json:Correct); longest WITH list: 16 (shipping_funfacts_test.l.json:FunFact)
+goals Concertina cannot schedule: 9 ['mnist.l.json:HiddenBias', 'mnist.l.json:W2', 'mnist.l.json:OutputBias', 'mnist_topology.l.json:HiddenBias', 'mnist_topology.l.json:W2', 'mnist_topology.l.json:OutputBias', 'neural_functional_macro.l.json:B', 'neural_mlp.l.json:Bias', 'neural_xor.l.json:Bias']
+goal errors:
+   357 Found no way to assign variables: ...
+    44 Type is needed, but not determined for ...
+     5 Predicate P is ordered by columns C which it lacks.
+     4 Predicate P is ordered by columns C which i
+     4 SqlExpr must have 2 positional arguments, got: {0: "E'CAST(ROW({
+     2 Type analysis: Anonymize(..r) :- Table(cookie:, ..r) [ Error ] P
+     2 Disjunction is disallowed inside of aggregation and negation, pl
+     1 Predicate P is ordered by columns C which it lack
+     1 Recursion in this rule is too deep. It is running over Python de
+     1 Predicate P is ordered by columns C which it
+     1 Type analysis: Test(a: 2 * a, ..r) :- T(a:, b:, ..r) [ Error ] P
+     1 Predicate P is ordered by columns C which

@@ -1,0 +1,143 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  M                                with             t_1_M
+  M_MultBodyAggAux                 with             t_2_M_MultBodyAggAux
+  T                                with             t_3_T
+reads per statement:
+  Test                             M:with, M_MultBodyAggAux:with, T:with
+with lists:
+  Test                             T, M_MultBodyAggAux, M
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  T                                x2 rules=3 nil=0 distinct=False order_by=None limit=None
+  M_MultBodyAggAux                 x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  M                                x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=['col0'] limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+WITH t_3_T AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      E'a' AS col1,
+      10 AS col2
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      E'a' AS col1,
+      20 AS col2
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      E'b' AS col1,
+      30 AS col2
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_M_MultBodyAggAux AS (SELECT * FROM (
+  
+    SELECT
+      T.col1 AS col0,
+      T.col2 AS logica_value
+    FROM
+      t_3_T AS T
+   UNION ALL
+  
+    SELECT
+      t_4_T.col1 AS col0,
+      1 AS logica_value
+    FROM
+      t_3_T AS t_4_T
+    WHERE
+      (t_4_T.col0 > 1)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_1_M AS (SELECT
+  M_MultBodyAggAux.col0 AS col0,
+  SUM(M_MultBodyAggAux.logica_value) AS logica_value
+FROM
+  t_2_M_MultBodyAggAux AS M_MultBodyAggAux
+GROUP BY M_MultBodyAggAux.col0)
+SELECT
+  M.col0 AS col0,
+  M.logica_value AS col1
+FROM
+  t_1_M AS M ORDER BY col0;
+== plan
+  Test                         final        requires []
+  order: Test
+  requires after UnderstandIterations: {}
+-- node Test
+WITH t_3_T AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      E'a' AS col1,
+      10 AS col2
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      E'a' AS col1,
+      20 AS col2
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      E'b' AS col1,
+      30 AS col2
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_M_MultBodyAggAux AS (SELECT * FROM (
+  
+    SELECT
+      T.col1 AS col0,
+      T.col2 AS logica_value
+    FROM
+      t_3_T AS T
+   UNION ALL
+  
+    SELECT
+      t_4_T.col1 AS col0,
+      1 AS logica_value
+    FROM
+      t_3_T AS t_4_T
+    WHERE
+      (t_4_T.col0 > 1)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_1_M AS (SELECT
+  M_MultBodyAggAux.col0 AS col0,
+  SUM(M_MultBodyAggAux.logica_value) AS logica_value
+FROM
+  t_2_M_MultBodyAggAux AS M_MultBodyAggAux
+GROUP BY M_MultBodyAggAux.col0)
+SELECT
+  M.col0 AS col0,
+  M.logica_value AS col1
+FROM
+  t_1_M AS M ORDER BY col0
+== run
+  executions: Test
+  counts: {'Test': 1}
+  result Test ['col0', 'col1']: 2 rows
+    ('a', 31)
+    ('b', 31)

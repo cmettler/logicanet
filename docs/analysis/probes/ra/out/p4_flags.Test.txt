@@ -1,0 +1,136 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  G                                ground           ${tbl}
+  Base                             with             t_0_Base
+  `${ext}`                         external         
+reads per statement:
+  Test                             G:ground, `${ext}`:external
+  G                                Base:with
+with lists:
+  G                                Base
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  Base                             x1 rules=3 nil=0 distinct=False order_by=None limit=None
+  G                                x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.flagged_a AS WITH t_0_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      E'a' AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      E'b' AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      E'a' AS col1
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  Base.col0 AS col0,
+  Base.col1 AS col1
+FROM
+  t_0_Base AS Base;
+
+-- Interacting with table logica_home.flagged_a
+
+SELECT
+  G.col0 AS col0,
+  E'a' AS col1,
+  ext.col0 AS col2
+FROM
+  logica_home.flagged_a AS G, `logica_home.flagged_a` AS ext
+WHERE
+  (G.col1 = E'a') AND
+  (ext.col0 = G.col0);
+== plan
+  G                            intermediate requires []
+  Test                         final        requires ['G', '`${ext}`']
+  `${ext}`                     data         requires []
+  order: G `${ext}` Test
+  requires after UnderstandIterations: {'Test': ['G', '`${ext}`']}
+-- node G
+CREATE OR REPLACE TABLE logica_home.flagged_a AS WITH t_0_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      E'a' AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      E'b' AS col1
+   UNION ALL
+  
+    SELECT
+      3 AS col0,
+      E'a' AS col1
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  Base.col0 AS col0,
+  Base.col1 AS col1
+FROM
+  t_0_Base AS Base;
+-- node Test
+SELECT
+  G.col0 AS col0,
+  E'a' AS col1,
+  ext.col0 AS col2
+FROM
+  logica_home.flagged_a AS G, `logica_home.flagged_a` AS ext
+WHERE
+  (G.col1 = E'a') AND
+  (ext.col0 = G.col0)
+Traceback (most recent call last):
+  File "<scratchpad>\ra\probes\plan.py", line 83, in <module>
+    results, log, runs, _ = ralib.Trace(executions)
+                            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratchpad>\ra\probes\ralib.py", line 206, in Trace
+    results = concertina_lib.ExecuteLogicaProgram(executions, Runner, engine, display_mode='silent')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\repos\logica\common\concertina_lib.py", line 640, in ExecuteLogicaProgram
+    return ExecuteConcertina(config, preambles, iterations, final_predicates,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\repos\logica\common\concertina_lib.py", line 669, in ExecuteConcertina
+    concertina.Run()
+  File "D:\repos\logica\common\concertina_lib.py", line 335, in Run
+    self.RunOneAction()
+  File "D:\repos\logica\common\concertina_lib.py", line 286, in RunOneAction
+    self.engine.Run(self.action[one_action].get('action', {}))
+  File "<scratchpad>\ra\probes\ralib.py", line 191, in Run
+    r = saved_run(self, action)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\repos\logica\common\concertina_lib.py", line 44, in Run
+    result = self.sql_runner(action['sql'], action['engine'],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratchpad>\ra\probes\ralib.py", line 178, in Runner
+    cur = connection.sql(sql)
+          ^^^^^^^^^^^^^^^^^^^
+_duckdb.ParserException: Parser Error: syntax error at or near "`"
+
+LINE 6:   logica_home.flagged_a AS G, `logica_home.flagged_a` AS ext
+                                      ^

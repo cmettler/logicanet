@@ -1,0 +1,191 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  P                                with             t_0_P
+  E                                with             t_1_E
+  P_diamond                        ground           logica_home.P_portal
+  P_portal                         ground           logica_home.P_portal
+reads per statement:
+  Test                             P:with, E:with, P_diamond:ground
+  P_diamond                        E:with, P_portal:ground
+with lists:
+  Test                             E, P
+  P_diamond                        E
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  E                                x3 rules=2 nil=0 distinct=False order_by=None limit=None
+  P_portal                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  P_diamond                        x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  P                                x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=True order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.P_portal AS SELECT
+  0 AS col0
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+
+-- Interacting with table logica_home.P_portal
+
+CREATE OR REPLACE TABLE logica_home.P_portal AS WITH t_1_E AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      2 AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      1 AS col1
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT * FROM (
+  
+    SELECT
+      t_3_E.col0 AS col0
+    FROM
+      t_1_E AS t_3_E
+   UNION ALL
+  
+    SELECT
+      t_4_E.col1 AS col0
+    FROM
+      logica_home.P_portal AS P_portal, t_1_E AS t_4_E
+    WHERE
+      (t_4_E.col0 = P_portal.col0)
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.P_portal
+
+WITH t_1_E AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      2 AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      1 AS col1
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_P AS (SELECT * FROM (
+  
+    SELECT
+      E.col0 AS col0
+    FROM
+      t_1_E AS E
+   UNION ALL
+  
+    SELECT
+      t_2_E.col1 AS col0
+    FROM
+      logica_home.P_portal AS P_diamond, t_1_E AS t_2_E
+    WHERE
+      (t_2_E.col0 = P_diamond.col0)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  SUM(1) AS n
+FROM
+  t_0_P AS P;
+== plan
+  P_diamond                    intermediate requires ['P_portal']
+  P_portal                     intermediate requires []
+  Test                         final        requires ['P_diamond']
+  iteration P_diamond_iter: {"predicates": ["P_diamond"], "repetitions": 3, "stop_signal": null, "stop_cadence": null, "mode": "diamond"}
+  order: P_portal P_diamond Test
+  requires after UnderstandIterations: {'P_diamond': ['P_portal'], 'Test': ['P_diamond']}
+-- node P_diamond
+CREATE OR REPLACE TABLE logica_home.P_portal AS WITH t_1_E AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      2 AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      1 AS col1
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT * FROM (
+  
+    SELECT
+      t_3_E.col0 AS col0
+    FROM
+      t_1_E AS t_3_E
+   UNION ALL
+  
+    SELECT
+      t_4_E.col1 AS col0
+    FROM
+      logica_home.P_portal AS P_portal, t_1_E AS t_4_E
+    WHERE
+      (t_4_E.col0 = P_portal.col0)
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node P_portal
+CREATE OR REPLACE TABLE logica_home.P_portal AS SELECT
+  0 AS col0
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+-- node Test
+WITH t_1_E AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0,
+      2 AS col1
+   UNION ALL
+  
+    SELECT
+      2 AS col0,
+      1 AS col1
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_P AS (SELECT * FROM (
+  
+    SELECT
+      E.col0 AS col0
+    FROM
+      t_1_E AS E
+   UNION ALL
+  
+    SELECT
+      t_2_E.col1 AS col0
+    FROM
+      logica_home.P_portal AS P_diamond, t_1_E AS t_2_E
+    WHERE
+      (t_2_E.col0 = P_diamond.col0)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  SUM(1) AS n
+FROM
+  t_0_P AS P
+== run
+  executions: P_portal, [P_diamond] x3, Test
+  counts: {'P_portal': 1, 'P_diamond': 3, 'Test': 1}
+  result Test ['n']: 1 rows
+    (8,)

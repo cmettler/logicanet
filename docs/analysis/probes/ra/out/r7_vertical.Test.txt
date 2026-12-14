@@ -1,0 +1,342 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  TC                               with             t_0_TC
+  TC_MultBodyAggAux_recursive_head_f6 with             t_1_TC_MultBodyAggAux_recursive_head_f6
+  TC_r4                            with             t_3_TC_r4
+  TC_MultBodyAggAux_recursive_head_f5 with             t_4_TC_MultBodyAggAux_recursive_head_f5
+  TC_r3                            with             t_7_TC_r3
+  TC_MultBodyAggAux_recursive_head_f4 with             t_8_TC_MultBodyAggAux_recursive_head_f4
+  TC_r2                            with             t_11_TC_r2
+  TC_MultBodyAggAux_recursive_head_f3 with             t_12_TC_MultBodyAggAux_recursive_head_f3
+  TC_r1                            with             t_15_TC_r1
+  TC_MultBodyAggAux_recursive_head_f2 with             t_16_TC_MultBodyAggAux_recursive_head_f2
+  TC_r0                            with             t_19_TC_r0
+  TC_MultBodyAggAux_recursive_head_f1 with             t_20_TC_MultBodyAggAux_recursive_head_f1
+reads per statement:
+  Test                             TC:with, TC_MultBodyAggAux_recursive_head_f6:with, TC_r4:with, TC_MultBodyAggAux_recursive_head_f5:with, TC_r3:with, TC_MultBodyAggAux_recursive_head_f4:with, TC_r2:with, TC_MultBodyAggAux_recursive_head_f3:with, TC_r1:with, TC_MultBodyAggAux_recursive_head_f2:with, TC_r0:with, TC_MultBodyAggAux_recursive_head_f1:with
+with lists:
+  Test                             TC_MultBodyAggAux_recursive_head_f1, TC_r0, TC_MultBodyAggAux_recursive_head_f2, TC_r1, TC_MultBodyAggAux_recursive_head_f3, TC_r2, TC_MultBodyAggAux_recursive_head_f4, TC_r3, TC_MultBodyAggAux_recursive_head_f5, TC_r4, TC_MultBodyAggAux_recursive_head_f6, TC
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  TC_MultBodyAggAux_recursive_head_f1 x1 rules=2 nil=1 distinct=False order_by=None limit=None
+  TC_r0                            x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  TC_MultBodyAggAux_recursive_head_f2 x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  TC_r1                            x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  TC_MultBodyAggAux_recursive_head_f3 x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  TC_r2                            x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  TC_MultBodyAggAux_recursive_head_f4 x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  TC_r3                            x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  TC_MultBodyAggAux_recursive_head_f5 x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  TC_r4                            x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  TC_MultBodyAggAux_recursive_head_f6 x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  TC                               x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=True order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+WITH t_20_TC_MultBodyAggAux_recursive_head_f1 AS (SELECT * FROM (
+  
+    SELECT
+      x_101.unnested_pod AS col0,
+      ((x_101.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_101
+  
+) AS UNUSED_TABLE_NAME  ),
+t_19_TC_r0 AS (SELECT
+  TC_MultBodyAggAux_recursive_head_f1.col0 AS col0,
+  TC_MultBodyAggAux_recursive_head_f1.col1 AS col1
+FROM
+  t_20_TC_MultBodyAggAux_recursive_head_f1 AS TC_MultBodyAggAux_recursive_head_f1
+GROUP BY TC_MultBodyAggAux_recursive_head_f1.col0, TC_MultBodyAggAux_recursive_head_f1.col1),
+t_16_TC_MultBodyAggAux_recursive_head_f2 AS (SELECT * FROM (
+  
+    SELECT
+      x_83.unnested_pod AS col0,
+      ((x_83.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_83
+   UNION ALL
+  
+    SELECT
+      TC_r0.col0 AS col0,
+      ((x_91.unnested_pod) + (1)) AS col1
+    FROM
+      t_19_TC_r0 AS TC_r0, (select unnest(Range(40)) as unnested_pod) as x_91
+    WHERE
+      (TC_r0.col1 = x_91.unnested_pod)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_15_TC_r1 AS (SELECT
+  TC_MultBodyAggAux_recursive_head_f2.col0 AS col0,
+  TC_MultBodyAggAux_recursive_head_f2.col1 AS col1
+FROM
+  t_16_TC_MultBodyAggAux_recursive_head_f2 AS TC_MultBodyAggAux_recursive_head_f2
+GROUP BY TC_MultBodyAggAux_recursive_head_f2.col0, TC_MultBodyAggAux_recursive_head_f2.col1),
+t_12_TC_MultBodyAggAux_recursive_head_f3 AS (SELECT * FROM (
+  
+    SELECT
+      x_65.unnested_pod AS col0,
+      ((x_65.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_65
+   UNION ALL
+  
+    SELECT
+      TC_r1.col0 AS col0,
+      ((x_73.unnested_pod) + (1)) AS col1
+    FROM
+      t_15_TC_r1 AS TC_r1, (select unnest(Range(40)) as unnested_pod) as x_73
+    WHERE
+      (TC_r1.col1 = x_73.unnested_pod)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_11_TC_r2 AS (SELECT
+  TC_MultBodyAggAux_recursive_head_f3.col0 AS col0,
+  TC_MultBodyAggAux_recursive_head_f3.col1 AS col1
+FROM
+  t_12_TC_MultBodyAggAux_recursive_head_f3 AS TC_MultBodyAggAux_recursive_head_f3
+GROUP BY TC_MultBodyAggAux_recursive_head_f3.col0, TC_MultBodyAggAux_recursive_head_f3.col1),
+t_8_TC_MultBodyAggAux_recursive_head_f4 AS (SELECT * FROM (
+  
+    SELECT
+      x_47.unnested_pod AS col0,
+      ((x_47.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_47
+   UNION ALL
+  
+    SELECT
+      TC_r2.col0 AS col0,
+      ((x_55.unnested_pod) + (1)) AS col1
+    FROM
+      t_11_TC_r2 AS TC_r2, (select unnest(Range(40)) as unnested_pod) as x_55
+    WHERE
+      (TC_r2.col1 = x_55.unnested_pod)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_7_TC_r3 AS (SELECT
+  TC_MultBodyAggAux_recursive_head_f4.col0 AS col0,
+  TC_MultBodyAggAux_recursive_head_f4.col1 AS col1
+FROM
+  t_8_TC_MultBodyAggAux_recursive_head_f4 AS TC_MultBodyAggAux_recursive_head_f4
+GROUP BY TC_MultBodyAggAux_recursive_head_f4.col0, TC_MultBodyAggAux_recursive_head_f4.col1),
+t_4_TC_MultBodyAggAux_recursive_head_f5 AS (SELECT * FROM (
+  
+    SELECT
+      x_29.unnested_pod AS col0,
+      ((x_29.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_29
+   UNION ALL
+  
+    SELECT
+      TC_r3.col0 AS col0,
+      ((x_37.unnested_pod) + (1)) AS col1
+    FROM
+      t_7_TC_r3 AS TC_r3, (select unnest(Range(40)) as unnested_pod) as x_37
+    WHERE
+      (TC_r3.col1 = x_37.unnested_pod)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_3_TC_r4 AS (SELECT
+  TC_MultBodyAggAux_recursive_head_f5.col0 AS col0,
+  TC_MultBodyAggAux_recursive_head_f5.col1 AS col1
+FROM
+  t_4_TC_MultBodyAggAux_recursive_head_f5 AS TC_MultBodyAggAux_recursive_head_f5
+GROUP BY TC_MultBodyAggAux_recursive_head_f5.col0, TC_MultBodyAggAux_recursive_head_f5.col1),
+t_1_TC_MultBodyAggAux_recursive_head_f6 AS (SELECT * FROM (
+  
+    SELECT
+      x_11.unnested_pod AS col0,
+      ((x_11.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_11
+   UNION ALL
+  
+    SELECT
+      TC_r4.col0 AS col0,
+      ((x_19.unnested_pod) + (1)) AS col1
+    FROM
+      t_3_TC_r4 AS TC_r4, (select unnest(Range(40)) as unnested_pod) as x_19
+    WHERE
+      (TC_r4.col1 = x_19.unnested_pod)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_TC AS (SELECT
+  TC_MultBodyAggAux_recursive_head_f6.col0 AS col0,
+  TC_MultBodyAggAux_recursive_head_f6.col1 AS col1
+FROM
+  t_1_TC_MultBodyAggAux_recursive_head_f6 AS TC_MultBodyAggAux_recursive_head_f6
+GROUP BY TC_MultBodyAggAux_recursive_head_f6.col0, TC_MultBodyAggAux_recursive_head_f6.col1)
+SELECT
+  MAX(((TC.col1) - (TC.col0))) AS longest,
+  SUM(1) AS pairs
+FROM
+  t_0_TC AS TC;
+== plan
+  Test                         final        requires []
+  order: Test
+  requires after UnderstandIterations: {}
+-- node Test
+WITH t_20_TC_MultBodyAggAux_recursive_head_f1 AS (SELECT * FROM (
+  
+    SELECT
+      x_101.unnested_pod AS col0,
+      ((x_101.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_101
+  
+) AS UNUSED_TABLE_NAME  ),
+t_19_TC_r0 AS (SELECT
+  TC_MultBodyAggAux_recursive_head_f1.col0 AS col0,
+  TC_MultBodyAggAux_recursive_head_f1.col1 AS col1
+FROM
+  t_20_TC_MultBodyAggAux_recursive_head_f1 AS TC_MultBodyAggAux_recursive_head_f1
+GROUP BY TC_MultBodyAggAux_recursive_head_f1.col0, TC_MultBodyAggAux_recursive_head_f1.col1),
+t_16_TC_MultBodyAggAux_recursive_head_f2 AS (SELECT * FROM (
+  
+    SELECT
+      x_83.unnested_pod AS col0,
+      ((x_83.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_83
+   UNION ALL
+  
+    SELECT
+      TC_r0.col0 AS col0,
+      ((x_91.unnested_pod) + (1)) AS col1
+    FROM
+      t_19_TC_r0 AS TC_r0, (select unnest(Range(40)) as unnested_pod) as x_91
+    WHERE
+      (TC_r0.col1 = x_91.unnested_pod)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_15_TC_r1 AS (SELECT
+  TC_MultBodyAggAux_recursive_head_f2.col0 AS col0,
+  TC_MultBodyAggAux_recursive_head_f2.col1 AS col1
+FROM
+  t_16_TC_MultBodyAggAux_recursive_head_f2 AS TC_MultBodyAggAux_recursive_head_f2
+GROUP BY TC_MultBodyAggAux_recursive_head_f2.col0, TC_MultBodyAggAux_recursive_head_f2.col1),
+t_12_TC_MultBodyAggAux_recursive_head_f3 AS (SELECT * FROM (
+  
+    SELECT
+      x_65.unnested_pod AS col0,
+      ((x_65.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_65
+   UNION ALL
+  
+    SELECT
+      TC_r1.col0 AS col0,
+      ((x_73.unnested_pod) + (1)) AS col1
+    FROM
+      t_15_TC_r1 AS TC_r1, (select unnest(Range(40)) as unnested_pod) as x_73
+    WHERE
+      (TC_r1.col1 = x_73.unnested_pod)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_11_TC_r2 AS (SELECT
+  TC_MultBodyAggAux_recursive_head_f3.col0 AS col0,
+  TC_MultBodyAggAux_recursive_head_f3.col1 AS col1
+FROM
+  t_12_TC_MultBodyAggAux_recursive_head_f3 AS TC_MultBodyAggAux_recursive_head_f3
+GROUP BY TC_MultBodyAggAux_recursive_head_f3.col0, TC_MultBodyAggAux_recursive_head_f3.col1),
+t_8_TC_MultBodyAggAux_recursive_head_f4 AS (SELECT * FROM (
+  
+    SELECT
+      x_47.unnested_pod AS col0,
+      ((x_47.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_47
+   UNION ALL
+  
+    SELECT
+      TC_r2.col0 AS col0,
+      ((x_55.unnested_pod) + (1)) AS col1
+    FROM
+      t_11_TC_r2 AS TC_r2, (select unnest(Range(40)) as unnested_pod) as x_55
+    WHERE
+      (TC_r2.col1 = x_55.unnested_pod)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_7_TC_r3 AS (SELECT
+  TC_MultBodyAggAux_recursive_head_f4.col0 AS col0,
+  TC_MultBodyAggAux_recursive_head_f4.col1 AS col1
+FROM
+  t_8_TC_MultBodyAggAux_recursive_head_f4 AS TC_MultBodyAggAux_recursive_head_f4
+GROUP BY TC_MultBodyAggAux_recursive_head_f4.col0, TC_MultBodyAggAux_recursive_head_f4.col1),
+t_4_TC_MultBodyAggAux_recursive_head_f5 AS (SELECT * FROM (
+  
+    SELECT
+      x_29.unnested_pod AS col0,
+      ((x_29.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_29
+   UNION ALL
+  
+    SELECT
+      TC_r3.col0 AS col0,
+      ((x_37.unnested_pod) + (1)) AS col1
+    FROM
+      t_7_TC_r3 AS TC_r3, (select unnest(Range(40)) as unnested_pod) as x_37
+    WHERE
+      (TC_r3.col1 = x_37.unnested_pod)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_3_TC_r4 AS (SELECT
+  TC_MultBodyAggAux_recursive_head_f5.col0 AS col0,
+  TC_MultBodyAggAux_recursive_head_f5.col1 AS col1
+FROM
+  t_4_TC_MultBodyAggAux_recursive_head_f5 AS TC_MultBodyAggAux_recursive_head_f5
+GROUP BY TC_MultBodyAggAux_recursive_head_f5.col0, TC_MultBodyAggAux_recursive_head_f5.col1),
+t_1_TC_MultBodyAggAux_recursive_head_f6 AS (SELECT * FROM (
+  
+    SELECT
+      x_11.unnested_pod AS col0,
+      ((x_11.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_11
+   UNION ALL
+  
+    SELECT
+      TC_r4.col0 AS col0,
+      ((x_19.unnested_pod) + (1)) AS col1
+    FROM
+      t_3_TC_r4 AS TC_r4, (select unnest(Range(40)) as unnested_pod) as x_19
+    WHERE
+      (TC_r4.col1 = x_19.unnested_pod)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_TC AS (SELECT
+  TC_MultBodyAggAux_recursive_head_f6.col0 AS col0,
+  TC_MultBodyAggAux_recursive_head_f6.col1 AS col1
+FROM
+  t_1_TC_MultBodyAggAux_recursive_head_f6 AS TC_MultBodyAggAux_recursive_head_f6
+GROUP BY TC_MultBodyAggAux_recursive_head_f6.col0, TC_MultBodyAggAux_recursive_head_f6.col1)
+SELECT
+  MAX(((TC.col1) - (TC.col0))) AS longest,
+  SUM(1) AS pairs
+FROM
+  t_0_TC AS TC
+== run
+  executions: Test
+  counts: {'Test': 1}
+  result Test ['longest', 'pairs']: 1 rows
+    (6, 225)

@@ -1,0 +1,220 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  G1                               ground           logica_home.G1
+  N                                with             t_0_N
+  N_diamond                        ground           logica_home.N_portal
+  N_portal                         ground           logica_home.N_portal
+  G2                               ground           logica_home.G2
+reads per statement:
+  Test                             G1:ground, G2:ground, N_diamond:ground
+  G1                               N:with, N_diamond:ground
+  N_diamond                        N_portal:ground
+  G2                               N:with, N_diamond:ground
+with lists:
+  G1                               N
+  G2                               N
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  N_portal                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  N_diamond                        x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N                                x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  G1                               x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  G2                               x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT
+  0 AS col0,
+  NULL AS col1
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+
+-- Interacting with table logica_home.N_portal
+
+CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (
+  
+    SELECT
+      ((N_portal.col0) + (1)) AS col0,
+      RANDOM() AS col1
+    FROM
+      logica_home.N_portal AS N_portal
+    WHERE
+      (N_portal.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0,
+      RANDOM() AS col1
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.N_portal
+
+CREATE OR REPLACE TABLE logica_home.G1 AS WITH t_0_N AS (SELECT * FROM (
+  
+    SELECT
+      ((N_diamond.col0) + (1)) AS col0,
+      RANDOM() AS col1
+    FROM
+      logica_home.N_portal AS N_diamond
+    WHERE
+      (N_diamond.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0,
+      RANDOM() AS col1
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  N.col0 AS col0,
+  N.col1 AS col1
+FROM
+  t_0_N AS N;
+
+-- Interacting with table logica_home.G1
+
+CREATE OR REPLACE TABLE logica_home.G2 AS WITH t_0_N AS (SELECT * FROM (
+  
+    SELECT
+      ((N_diamond.col0) + (1)) AS col0,
+      RANDOM() AS col1
+    FROM
+      logica_home.N_portal AS N_diamond
+    WHERE
+      (N_diamond.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0,
+      RANDOM() AS col1
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  t_2_N.col0 AS col0,
+  t_2_N.col1 AS col1
+FROM
+  t_0_N AS t_2_N;
+
+-- Interacting with table logica_home.G2
+
+SELECT
+  G1.col0 AS col0,
+  (G1.col1 = G2.col1) AS same_final
+FROM
+  logica_home.G1 AS G1, logica_home.G2 AS G2
+WHERE
+  (G2.col0 = G1.col0);
+== plan
+  G1                           intermediate requires ['N_diamond']
+  G2                           intermediate requires ['N_diamond']
+  N_diamond                    intermediate requires ['N_portal']
+  N_portal                     intermediate requires []
+  Test                         final        requires ['G1', 'G2']
+  iteration N_diamond_iter: {"predicates": ["N_diamond"], "repetitions": 3, "stop_signal": null, "stop_cadence": null, "mode": "diamond"}
+  order: N_portal N_diamond G1 G2 Test
+  requires after UnderstandIterations: {'G1': ['N_diamond'], 'G2': ['N_diamond'], 'N_diamond': ['N_portal'], 'Test': ['G1', 'G2']}
+-- node G1
+CREATE OR REPLACE TABLE logica_home.G1 AS WITH t_0_N AS (SELECT * FROM (
+  
+    SELECT
+      ((N_diamond.col0) + (1)) AS col0,
+      RANDOM() AS col1
+    FROM
+      logica_home.N_portal AS N_diamond
+    WHERE
+      (N_diamond.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0,
+      RANDOM() AS col1
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  N.col0 AS col0,
+  N.col1 AS col1
+FROM
+  t_0_N AS N;
+-- node G2
+CREATE OR REPLACE TABLE logica_home.G2 AS WITH t_0_N AS (SELECT * FROM (
+  
+    SELECT
+      ((N_diamond.col0) + (1)) AS col0,
+      RANDOM() AS col1
+    FROM
+      logica_home.N_portal AS N_diamond
+    WHERE
+      (N_diamond.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0,
+      RANDOM() AS col1
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  t_2_N.col0 AS col0,
+  t_2_N.col1 AS col1
+FROM
+  t_0_N AS t_2_N;
+-- node N_diamond
+CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (
+  
+    SELECT
+      ((N_portal.col0) + (1)) AS col0,
+      RANDOM() AS col1
+    FROM
+      logica_home.N_portal AS N_portal
+    WHERE
+      (N_portal.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0,
+      RANDOM() AS col1
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_portal
+CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT
+  0 AS col0,
+  NULL AS col1
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+-- node Test
+SELECT
+  G1.col0 AS col0,
+  (G1.col1 = G2.col1) AS same_final
+FROM
+  logica_home.G1 AS G1, logica_home.G2 AS G2
+WHERE
+  (G2.col0 = G1.col0)
+== run
+  executions: N_portal, [N_diamond] x3, G1, G2, Test
+  counts: {'N_portal': 1, 'N_diamond': 3, 'G1': 1, 'G2': 1, 'Test': 1}
+  result Test ['col0', 'same_final']: 4 rows
+    (0, False)
+    (1, False)
+    (2, False)
+    (3, False)

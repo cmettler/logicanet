@@ -1,0 +1,392 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  M                                with             t_0_M
+  M_MultBodyAggAux_f3              with             t_1_M_MultBodyAggAux_f3
+  C_diamond                        ground           logica_home.C_portal
+  C_portal                         ground           logica_home.C_portal
+  M_diamond                        ground           logica_home.M_portal
+  M_MultBodyAggAux_f2              with             t_6_M_MultBodyAggAux_f2
+  M_portal                         ground           logica_home.M_portal
+  C                                with             t_9_C
+  M_before                         ground           logica_home.M_before
+  M_fixpoint                       ground           logica_home.M_fixpoint
+reads per statement:
+  Test                             M:with, M_MultBodyAggAux_f3:with, C_diamond:ground, M_diamond:ground, C:with, M_before:ground, M_fixpoint:ground
+  C_diamond                        C_portal:ground
+  M_diamond                        M_MultBodyAggAux_f2:with, C_portal:ground, M_portal:ground
+  M_before                         M_portal:ground
+  M_fixpoint                       M_before:ground, M_diamond:ground
+with lists:
+  M_diamond                        M_MultBodyAggAux_f2
+  Test                             M_MultBodyAggAux_f3, M, C
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  C_portal                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  C_diamond                        x1 rules=3 nil=0 distinct=False order_by=None limit=None
+  M_portal                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  M_MultBodyAggAux_f2              x1 rules=3 nil=0 distinct=False order_by=None limit=None
+  M_diamond                        x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  M_MultBodyAggAux_f3              x1 rules=3 nil=0 distinct=False order_by=None limit=None
+  M                                x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  C                                x1 rules=3 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  M_before                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  M_fixpoint                       x1 rules=1 nil=0 distinct=False order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord600342109
+drop type if exists logicarecord600342109 cascade; create type logicarecord600342109 as struct(col0 double);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord489220187
+drop type if exists logicarecord489220187 cascade; create type logicarecord489220187 as struct(arg logicarecord600342109, value logicarecord600342109);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT
+  0 AS logica_value
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+
+-- Interacting with table logica_home.C_portal
+
+CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT * FROM (
+  
+    SELECT
+      ((t_2_C_portal.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_portal AS C_portal, logica_home.C_portal AS t_2_C_portal
+    WHERE
+      (C_portal.logica_value < 10)
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_21.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.C_portal AS t_4_C_portal, (select unnest([0]::double[]) as unnested_pod) as x_21) IS NULL)
+   UNION ALL
+  
+    SELECT
+      10 AS logica_value
+    FROM
+      logica_home.C_portal AS t_5_C_portal
+    WHERE
+      (t_5_C_portal.logica_value >= 10)
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.C_portal
+
+CREATE OR REPLACE TABLE logica_home.M_portal AS SELECT
+  0 AS col0
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+
+-- Interacting with table logica_home.M_portal
+
+CREATE OR REPLACE TABLE logica_home.M_portal AS WITH t_6_M_MultBodyAggAux_f2 AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      2 AS col0
+    FROM
+      logica_home.C_portal AS t_7_C_portal
+    WHERE
+      (t_7_C_portal.logica_value >= 5)
+   UNION ALL
+  
+    SELECT
+      M_portal.col0 AS col0
+    FROM
+      logica_home.M_portal AS M_portal
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  M_MultBodyAggAux_f2.col0 AS col0
+FROM
+  t_6_M_MultBodyAggAux_f2 AS M_MultBodyAggAux_f2
+GROUP BY M_MultBodyAggAux_f2.col0;
+
+-- Interacting with table logica_home.M_portal
+
+CREATE OR REPLACE TABLE logica_home.M_before AS SELECT
+  M_portal.*
+FROM
+  logica_home.M_portal AS M_portal;
+
+-- Interacting with table logica_home.M_before
+
+CREATE OR REPLACE TABLE logica_home.M_fixpoint AS SELECT
+  E'yes' AS atom
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  ((SELECT
+    ARRAY_AGG((CASE WHEN x_7.unnested_pod = 0 THEN {arg: M_before, value: M_before} ELSE NULL END).value order by (CASE WHEN x_7.unnested_pod = 0 THEN {arg: M_before, value: M_before} ELSE NULL END).arg) AS logica_value
+  FROM
+    logica_home.M_before AS M_before, (select unnest([0]::double[]) as unnested_pod) as x_7) = (SELECT
+    ARRAY_AGG((CASE WHEN x_21.unnested_pod = 0 THEN {arg: M_diamond, value: M_diamond} ELSE NULL END).value order by (CASE WHEN x_21.unnested_pod = 0 THEN {arg: M_diamond, value: M_diamond} ELSE NULL END).arg) AS logica_value
+  FROM
+    logica_home.M_portal AS M_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21));COPY logica_home.M_fixpoint TO '/tmp/logical_stop_17972099487704563_M_fixpoint.json';
+
+
+-- Interacting with table logica_home.M_fixpoint
+
+WITH t_1_M_MultBodyAggAux_f3 AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      2 AS col0
+    FROM
+      logica_home.C_portal AS C_diamond
+    WHERE
+      (C_diamond.logica_value >= 5)
+   UNION ALL
+  
+    SELECT
+      M_diamond.col0 AS col0
+    FROM
+      logica_home.M_portal AS M_diamond
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_M AS (SELECT
+  M_MultBodyAggAux_f3.col0 AS col0
+FROM
+  t_1_M_MultBodyAggAux_f3 AS M_MultBodyAggAux_f3
+GROUP BY M_MultBodyAggAux_f3.col0),
+t_9_C AS (SELECT * FROM (
+  
+    SELECT
+      ((t_11_C_diamond.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_portal AS t_10_C_diamond, logica_home.C_portal AS t_11_C_diamond
+    WHERE
+      (t_10_C_diamond.logica_value < 10)
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_42.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.C_portal AS t_12_C_diamond, (select unnest([0]::double[]) as unnested_pod) as x_42) IS NULL)
+   UNION ALL
+  
+    SELECT
+      10 AS logica_value
+    FROM
+      logica_home.C_portal AS t_13_C_diamond
+    WHERE
+      (t_13_C_diamond.logica_value >= 10)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_6.unnested_pod = 0 THEN M.col0 ELSE NULL END)) AS logica_value
+FROM
+  t_0_M AS M, (select unnest([0]::double[]) as unnested_pod) as x_6) AS m,
+  C.logica_value AS c
+FROM
+  t_9_C AS C;
+== plan
+  C_diamond                    intermediate requires ['C_portal']
+  C_portal                     intermediate requires []
+  M_before                     intermediate requires ['M_portal']
+  M_diamond                    intermediate requires ['C_portal', 'M_portal']
+  M_fixpoint                   intermediate requires ['M_before', 'M_diamond']
+  M_portal                     intermediate requires []
+  Test                         final        requires ['C_diamond', 'M_diamond']
+  iteration M_diamond_iter: {"predicates": ["M_before", "M_diamond", "C_diamond", "M_fixpoint"], "repetitions": 1000000000, "stop_signal": "/tmp/logical_stop_17972099487704563_M_fixpoint.json", "stop_cadence": null, "mode": "diamond"}
+  order: C_portal M_portal M_before M_diamond C_diamond M_fixpoint Test
+  requires after UnderstandIterations: {'C_diamond': ['C_portal', 'M_portal'], 'M_before': ['C_portal', 'M_portal'], 'M_diamond': ['C_portal', 'M_portal'], 'M_fixpoint': ['C_portal', 'M_before', 'M_diamond', 'M_portal'], 'Test': ['C_diamond', 'M_diamond']}
+-- node C_diamond
+CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT * FROM (
+  
+    SELECT
+      ((t_2_C_portal.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_portal AS C_portal, logica_home.C_portal AS t_2_C_portal
+    WHERE
+      (C_portal.logica_value < 10)
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_21.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.C_portal AS t_4_C_portal, (select unnest([0]::double[]) as unnested_pod) as x_21) IS NULL)
+   UNION ALL
+  
+    SELECT
+      10 AS logica_value
+    FROM
+      logica_home.C_portal AS t_5_C_portal
+    WHERE
+      (t_5_C_portal.logica_value >= 10)
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node C_portal
+CREATE OR REPLACE TABLE logica_home.C_portal AS SELECT
+  0 AS logica_value
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+-- node M_before
+CREATE OR REPLACE TABLE logica_home.M_before AS SELECT
+  M_portal.*
+FROM
+  logica_home.M_portal AS M_portal;
+-- node M_diamond
+CREATE OR REPLACE TABLE logica_home.M_portal AS WITH t_6_M_MultBodyAggAux_f2 AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      2 AS col0
+    FROM
+      logica_home.C_portal AS t_7_C_portal
+    WHERE
+      (t_7_C_portal.logica_value >= 5)
+   UNION ALL
+  
+    SELECT
+      M_portal.col0 AS col0
+    FROM
+      logica_home.M_portal AS M_portal
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  M_MultBodyAggAux_f2.col0 AS col0
+FROM
+  t_6_M_MultBodyAggAux_f2 AS M_MultBodyAggAux_f2
+GROUP BY M_MultBodyAggAux_f2.col0;
+-- node M_fixpoint
+CREATE OR REPLACE TABLE logica_home.M_fixpoint AS SELECT
+  E'yes' AS atom
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  ((SELECT
+    ARRAY_AGG((CASE WHEN x_7.unnested_pod = 0 THEN {arg: M_before, value: M_before} ELSE NULL END).value order by (CASE WHEN x_7.unnested_pod = 0 THEN {arg: M_before, value: M_before} ELSE NULL END).arg) AS logica_value
+  FROM
+    logica_home.M_before AS M_before, (select unnest([0]::double[]) as unnested_pod) as x_7) = (SELECT
+    ARRAY_AGG((CASE WHEN x_21.unnested_pod = 0 THEN {arg: M_diamond, value: M_diamond} ELSE NULL END).value order by (CASE WHEN x_21.unnested_pod = 0 THEN {arg: M_diamond, value: M_diamond} ELSE NULL END).arg) AS logica_value
+  FROM
+    logica_home.M_portal AS M_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21));COPY logica_home.M_fixpoint TO '/tmp/logical_stop_17972099487704563_M_fixpoint.json';
+
+-- node M_portal
+CREATE OR REPLACE TABLE logica_home.M_portal AS SELECT
+  0 AS col0
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+-- node Test
+WITH t_1_M_MultBodyAggAux_f3 AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      2 AS col0
+    FROM
+      logica_home.C_portal AS C_diamond
+    WHERE
+      (C_diamond.logica_value >= 5)
+   UNION ALL
+  
+    SELECT
+      M_diamond.col0 AS col0
+    FROM
+      logica_home.M_portal AS M_diamond
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_M AS (SELECT
+  M_MultBodyAggAux_f3.col0 AS col0
+FROM
+  t_1_M_MultBodyAggAux_f3 AS M_MultBodyAggAux_f3
+GROUP BY M_MultBodyAggAux_f3.col0),
+t_9_C AS (SELECT * FROM (
+  
+    SELECT
+      ((t_11_C_diamond.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.C_portal AS t_10_C_diamond, logica_home.C_portal AS t_11_C_diamond
+    WHERE
+      (t_10_C_diamond.logica_value < 10)
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_42.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.C_portal AS t_12_C_diamond, (select unnest([0]::double[]) as unnested_pod) as x_42) IS NULL)
+   UNION ALL
+  
+    SELECT
+      10 AS logica_value
+    FROM
+      logica_home.C_portal AS t_13_C_diamond
+    WHERE
+      (t_13_C_diamond.logica_value >= 10)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_6.unnested_pod = 0 THEN M.col0 ELSE NULL END)) AS logica_value
+FROM
+  t_0_M AS M, (select unnest([0]::double[]) as unnested_pod) as x_6) AS m,
+  C.logica_value AS c
+FROM
+  t_9_C AS C
+== run
+  executions: C_portal, M_portal, [M_before M_diamond C_diamond M_fixpoint] x2, M_before, M_diamond, C_diamond, Test
+  counts: {'C_portal': 1, 'M_portal': 1, 'M_before': 3, 'M_diamond': 3, 'C_diamond': 3, 'M_fixpoint': 2, 'Test': 1}
+  stop first seen: M_fixpoint after run 2
+  stop seen by: M_fixpoint@2, M_before@3, M_diamond@3, C_diamond@3
+  result Test ['m', 'c']: 1 rows
+    ([1], 3)

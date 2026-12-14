@@ -1,0 +1,75 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  P                                with             t_0_P
+reads per statement:
+  Test                             P:with
+with lists:
+  Test                             P
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  P                                x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=['a'] limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+WITH t_0_P AS (SELECT * FROM (
+  
+    SELECT
+      1 AS a,
+      20 AS b
+   UNION ALL
+  
+    SELECT
+      30 AS b,
+      4 AS a
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  P.a AS a,
+  P.b AS b
+FROM
+  t_0_P AS P ORDER BY a;
+== plan
+  Test                         final        requires []
+  order: Test
+  requires after UnderstandIterations: {}
+-- node Test
+WITH t_0_P AS (SELECT * FROM (
+  
+    SELECT
+      1 AS a,
+      20 AS b
+   UNION ALL
+  
+    SELECT
+      30 AS b,
+      4 AS a
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  P.a AS a,
+  P.b AS b
+FROM
+  t_0_P AS P ORDER BY a
+== run
+  executions: Test
+  counts: {'Test': 1}
+  result Test ['a', 'b']: 2 rows
+    (1, 20)
+    (30, 4)

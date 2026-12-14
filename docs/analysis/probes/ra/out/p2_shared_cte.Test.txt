@@ -1,0 +1,351 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  G1                               ground           logica_home.G1
+  Mid                              with             t_0_Mid
+  Shared                           with             t_2_Shared
+  Base                             with             t_3_Base
+  G2                               ground           logica_home.G2
+reads per statement:
+  Test                             G1:ground, G2:ground, Shared:with, Base:with
+  G1                               Mid:with, Shared:with, Base:with
+  G2                               Mid:with, Shared:with, Base:with, G1:ground
+with lists:
+  G1                               Base, Shared, Mid
+  G2                               Base, Shared, Mid
+  Test                             Base, Shared
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  Base                             x4 rules=3 nil=0 distinct=False order_by=None limit=None
+  Shared                           x4 rules=2 nil=0 distinct=False order_by=None limit=None
+  Mid                              x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  G1                               x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  G2                               x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.G1 AS WITH t_3_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      2 AS col0
+   UNION ALL
+  
+    SELECT
+      3 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_Shared AS (SELECT * FROM (
+  
+    SELECT
+      Base.col0 AS col0
+    FROM
+      t_3_Base AS Base
+   UNION ALL
+  
+    SELECT
+      ((t_4_Base.col0) + (10)) AS col0
+    FROM
+      t_3_Base AS t_4_Base
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_Mid AS (SELECT * FROM (
+  
+    SELECT
+      t_1_Shared.col0 AS col0
+    FROM
+      t_2_Shared AS t_1_Shared
+    WHERE
+      (t_1_Shared.col0 > 1)
+   UNION ALL
+  
+    SELECT
+      t_5_Shared.col0 AS col0
+    FROM
+      t_2_Shared AS t_5_Shared
+    WHERE
+      (t_5_Shared.col0 > 11)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  Mid.col0 AS col0
+FROM
+  t_0_Mid AS Mid
+WHERE
+  (Mid.col0 < 10);
+
+-- Interacting with table logica_home.G1
+
+CREATE OR REPLACE TABLE logica_home.G2 AS WITH t_3_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      2 AS col0
+   UNION ALL
+  
+    SELECT
+      3 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_Shared AS (SELECT * FROM (
+  
+    SELECT
+      Base.col0 AS col0
+    FROM
+      t_3_Base AS Base
+   UNION ALL
+  
+    SELECT
+      ((t_4_Base.col0) + (10)) AS col0
+    FROM
+      t_3_Base AS t_4_Base
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_Mid AS (SELECT * FROM (
+  
+    SELECT
+      t_1_Shared.col0 AS col0
+    FROM
+      t_2_Shared AS t_1_Shared
+    WHERE
+      (t_1_Shared.col0 > 1)
+   UNION ALL
+  
+    SELECT
+      t_5_Shared.col0 AS col0
+    FROM
+      t_2_Shared AS t_5_Shared
+    WHERE
+      (t_5_Shared.col0 > 11)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  t_8_Mid.col0 AS col0
+FROM
+  t_0_Mid AS t_8_Mid, logica_home.G1 AS t_9_G1
+WHERE
+  (t_8_Mid.col0 > ((t_9_G1.col0) + (9)));
+
+-- Interacting with table logica_home.G2
+
+WITH t_3_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      2 AS col0
+   UNION ALL
+  
+    SELECT
+      3 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_Shared AS (SELECT * FROM (
+  
+    SELECT
+      Base.col0 AS col0
+    FROM
+      t_3_Base AS Base
+   UNION ALL
+  
+    SELECT
+      ((t_4_Base.col0) + (10)) AS col0
+    FROM
+      t_3_Base AS t_4_Base
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  G1.col0 AS col0,
+  G2.col0 AS col1
+FROM
+  logica_home.G1 AS G1, logica_home.G2 AS G2, t_2_Shared AS Shared
+WHERE
+  (Shared.col0 = G1.col0);
+== plan
+  G1                           intermediate requires []
+  G2                           intermediate requires ['G1']
+  Test                         final        requires ['G1', 'G2']
+  order: G1 G2 Test
+  requires after UnderstandIterations: {'G2': ['G1'], 'Test': ['G1', 'G2']}
+-- node G1
+CREATE OR REPLACE TABLE logica_home.G1 AS WITH t_3_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      2 AS col0
+   UNION ALL
+  
+    SELECT
+      3 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_Shared AS (SELECT * FROM (
+  
+    SELECT
+      Base.col0 AS col0
+    FROM
+      t_3_Base AS Base
+   UNION ALL
+  
+    SELECT
+      ((t_4_Base.col0) + (10)) AS col0
+    FROM
+      t_3_Base AS t_4_Base
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_Mid AS (SELECT * FROM (
+  
+    SELECT
+      t_1_Shared.col0 AS col0
+    FROM
+      t_2_Shared AS t_1_Shared
+    WHERE
+      (t_1_Shared.col0 > 1)
+   UNION ALL
+  
+    SELECT
+      t_5_Shared.col0 AS col0
+    FROM
+      t_2_Shared AS t_5_Shared
+    WHERE
+      (t_5_Shared.col0 > 11)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  Mid.col0 AS col0
+FROM
+  t_0_Mid AS Mid
+WHERE
+  (Mid.col0 < 10);
+-- node G2
+CREATE OR REPLACE TABLE logica_home.G2 AS WITH t_3_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      2 AS col0
+   UNION ALL
+  
+    SELECT
+      3 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_Shared AS (SELECT * FROM (
+  
+    SELECT
+      Base.col0 AS col0
+    FROM
+      t_3_Base AS Base
+   UNION ALL
+  
+    SELECT
+      ((t_4_Base.col0) + (10)) AS col0
+    FROM
+      t_3_Base AS t_4_Base
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_Mid AS (SELECT * FROM (
+  
+    SELECT
+      t_1_Shared.col0 AS col0
+    FROM
+      t_2_Shared AS t_1_Shared
+    WHERE
+      (t_1_Shared.col0 > 1)
+   UNION ALL
+  
+    SELECT
+      t_5_Shared.col0 AS col0
+    FROM
+      t_2_Shared AS t_5_Shared
+    WHERE
+      (t_5_Shared.col0 > 11)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  t_8_Mid.col0 AS col0
+FROM
+  t_0_Mid AS t_8_Mid, logica_home.G1 AS t_9_G1
+WHERE
+  (t_8_Mid.col0 > ((t_9_G1.col0) + (9)));
+-- node Test
+WITH t_3_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      2 AS col0
+   UNION ALL
+  
+    SELECT
+      3 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_Shared AS (SELECT * FROM (
+  
+    SELECT
+      Base.col0 AS col0
+    FROM
+      t_3_Base AS Base
+   UNION ALL
+  
+    SELECT
+      ((t_4_Base.col0) + (10)) AS col0
+    FROM
+      t_3_Base AS t_4_Base
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  G1.col0 AS col0,
+  G2.col0 AS col1
+FROM
+  logica_home.G1 AS G1, logica_home.G2 AS G2, t_2_Shared AS Shared
+WHERE
+  (Shared.col0 = G1.col0)
+== run
+  executions: G1, G2, Test
+  counts: {'G1': 1, 'G2': 1, 'Test': 1}
+  result Test ['col0', 'col1']: 12 rows
+    (2, 12)
+    (2, 12)
+    (2, 13)
+    (2, 13)
+    (2, 13)
+    (2, 13)
+    (3, 12)
+    (3, 12)
+    (3, 13)
+    (3, 13)
+    (3, 13)
+    (3, 13)

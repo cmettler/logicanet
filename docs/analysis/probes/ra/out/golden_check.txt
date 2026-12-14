@@ -1,0 +1,167 @@
+Could not import IPython in Concertina.
+python_plan     neural/neural_coordinate_use                 concertina 
+python_plan     neural/neural_basic                          concertina 
+python_plan     neural/neural_functional_macro               concertina 
+python_plan     neural/neural_d                              concertina 
+python_plan     neural/neural_pagerank                       concertina 
+python_plan     neural/neural_flow                           concertina 
+python_plan     neural/neural_counter                        concertina 
+python_plan     neural/neural_static_hoist                   concertina 
+python_plan     neural/neural_const_keys                     concertina 
+python_plan     neural/neural_game_of_life                   concertina 
+golden_ok       neural/neural_hash_functions                 concertina loops=0 tables=0 order_by=True
+python_plan     neural/neural_target_linear                  concertina 
+python_plan     neural/neural_animal_fights                  concertina 
+python_plan     neural/neural_mlp                            concertina 
+python_plan     neural/neural_xor                            concertina 
+python_plan     neural/neural_heat                           concertina 
+python_plan     neural/neural_functor_walk                   concertina 
+python_plan     neural/neural_stop                           concertina 
+python_plan     neural/neural_flow_pairs                     concertina 
+python_plan     neural/neural_bellman                        concertina 
+other_engine    dialects/presto/basics_test                  script    presto
+other_engine    dialects/presto/arg_min_max_test             script    presto
+other_engine    dialects/presto/joins_test                   script    presto
+other_engine    dialects/trino/trino_reachability_test       script    trino
+other_engine    dialects/trino/basics_test                   script    trino
+other_engine    dialects/trino/arg_min_max_test              script    trino
+other_engine    dialects/trino/joins_test                    script    trino
+other_engine    dialects/trino/joins_test                    script    trino
+other_engine    dialects/clickhouse/shipping_funfacts_test   script    clickhouse
+other_engine    dialects/clickhouse/purchase_test            script    clickhouse
+needs_clingo    duckdb_clingo_blinking_test                  concertina 
+needs_clingo    clingo_recursive_test                        script    
+needs_clingo    clingo_sum_test                              script    
+needs_clingo    duckdb_clingo                                script    
+needs_clingo    clingo_basic_test                            script    
+needs_clingo    manual_coloring_first_test                   script    
+needs_clingo    manual_coloring_second_test                  script    
+needs_clingo    manual_salesman                              script    
+needs_clingo    extract_clingo_test                          script    
+needs_clingo    clingo_pipeline_test                         concertina 
+fails           duckdb_timeline_test                         script    IOException: IO Error: Extension "timeline.duckdb_extension" not found.  Candidate extensions: "md", "inet", "motherduck", 
+fails           duckdb_tkp_test                              concertina IOException: IO Error: Extension "tkp.duckdb_extension" not found.  Candidate extensions: "tpch", "tpcds", "motherduck", "s
+python_plan     duckdb_tkp_learn_test                        concertina 
+python_plan     duckdb_tkp_grid_test                         concertina 
+python_plan     duckdb_tkp_grid_edges_test                   concertina 
+python_plan     duckdb_tkp_hop_test                          concertina 
+python_plan     duckdb_tkp_grid_jax_test                     concertina 
+fails           duckdb_tkp_parity_test                       concertina IOException: IO Error: Extension "tkp.duckdb_extension" not found.  Candidate extensions: "tpch", "tpcds", "motherduck", "s
+python_plan     duckdb_tkp_parity_neural_test                concertina 
+golden_ok       duckdb_plusplus_agg_test                     script    loops=0 tables=0 order_by=False
+golden_ok       duckdb_json_test                             script    loops=0 tables=0 order_by=True
+golden_ok       orderby_limit_test                           script    loops=0 tables=0 order_by=True
+needs_clingo    strategic_test                               script    
+golden_ok       string_screening_test                        script    loops=0 tables=0 order_by=False
+golden_ok       propositional_implication_test               script    loops=0 tables=0 order_by=True
+golden_ok       duckdb_negation_test                         script    loops=0 tables=0 order_by=True
+golden_ok       duckdb_is_default                            script    loops=0 tables=0 order_by=False
+other_engine    bq_plusplus_test                             script    bigquery
+other_engine    sqlite_functors_test                         script    sqlite
+other_engine    import_root_test                             script    sqlite
+other_engine    import_roots_test                            script    sqlite
+other_engine    unification_priority_test                    script    sqlite
+other_engine    functor_arg_update_test                      script    sqlite
+other_engine    ultra_short_cycle_test                       script    sqlite
+other_engine    rec_small_cycle_test                         script    sqlite
+other_engine    rec_cycle_test                               script    sqlite
+other_engine    psqld_empty_list_type_test                   script    psql
+golden_ok       duck_psqld_empty_list_type_test              concertina loops=0 tables=1 order_by=False
+other_engine    sqlite_deep_recursion_test                   concertina sqlite
+other_engine    sqlite_nil_test                              script    bigquery
+other_engine    sqlite_flat_recursion_test                   script    sqlite
+other_engine    sqlite_winmove_test                          script    sqlite
+other_engine    sqlite_shortest_path_test                    script    sqlite
+other_engine    sqlite_records_test                          script    sqlite
+other_engine    sqlite_is_test                               script    sqlite
+other_engine    sqlite_record_assembler                      script    sqlite
+other_engine    sqlite_assignment_test                       script    sqlite
+other_engine    sqlite_unwrapping_test                       script    sqlite
+other_engine    sqlite_array_sub_test                        script    sqlite
+other_engine    sqlite_combine_test                          script    sqlite
+other_engine    sqlite_funcs_test                            script    sqlite
+other_engine    sqlite_math_test                             script    sqlite
+other_engine    sqlite_array_test                            script    sqlite
+other_engine    sqlite_groupby_test                          script    sqlite
+other_engine    sqlite_in_expr_test                          script    sqlite
+other_engine    sqlite_file_test                             script    sqlite
+other_engine    sqlite_recursion                             script    sqlite
+other_engine    sqlite_rec_depth                             script    sqlite
+other_engine    sqlite_rec_functor                           script    sqlite
+other_engine    sqlite_pagerank                              script    sqlite
+other_engine    sqlite_composite_test                        script    sqlite
+other_engine    sqlite_reachability                          script    sqlite
+other_engine    sqlite_element_test                          script    sqlite
+other_engine    sqlite_functor_over_constant_test            script    sqlite
+golden_ok       duckdb_smoothed_winmove_test                 concertina loops=1 tables=21 order_by=True
+golden_ok       duckdb_iteration_closure_test                concertina loops=1 tables=16 order_by=False
+golden_ok       duckdb_diamond_abc_test                      concertina loops=1 tables=6 order_by=False
+golden_ok       duckdb_diamond_stop_order_test               concertina loops=1 tables=5 order_by=True
+golden_ok       duckdb_diamond_fixpoint_test                 concertina loops=1 tables=4 order_by=True
+golden_ok       duckdb_diamond_fixpoint_tc_test              concertina loops=1 tables=4 order_by=True
+golden_ok       duckdb_stop_test                             concertina loops=1 tables=7 order_by=False
+golden_ok       duckdb_purchase_test                         concertina loops=0 tables=0 order_by=False
+golden_ok       duckdb_pair_test                             concertina loops=0 tables=0 order_by=False
+golden_ok       duckdb_combine_test                          concertina loops=0 tables=0 order_by=True
+golden_ok       duckdb_recursion_test                        concertina loops=1 tables=2 order_by=True
+golden_ok       duckdb_flow_test                             concertina loops=1 tables=9 order_by=True
+golden_ok       duckdb_graph_coloring_test                   concertina loops=5 tables=24 order_by=True
+other_engine    psql_udf_test                                script    psql
+other_engine    psql_flow_test                               script    psql
+other_engine    psql_graph_coloring_test                     concertina psql
+other_engine    psql_win_move_test                           script    psql
+other_engine    psql_plusplus_test                           script    psql
+other_engine    psql_argmax2_combine_test                    script    psql
+other_engine    psql_game_test                               script    psql
+other_engine    psql_explicit_typing_test                    script    psql
+other_engine    psql_argmin_list_test                        script    psql
+other_engine    psql_purchase_test                           script    psql
+other_engine    psql_purchase2_test                          script    psql
+other_engine    psql_purchase3_test                          script    psql
+other_engine    psql_combine_test                            script    psql
+other_engine    psql_combine2_test                           script    psql
+other_engine    psql_record_combine_test                     script    psql
+other_engine    psql_structs_ground_test                     script    psql
+other_engine    psql_simple_structs_test                     script    psql
+other_engine    psql_recursion_test                          script    psql
+other_engine    psql_test                                    script    psql
+other_engine    psql_arg_min_test                            script    psql
+other_engine    psql_arg_min_max_k_test                      script    psql
+other_engine    psql_pair_test                               script    psql
+other_engine    sqlite_subquery_test                         script    sqlite
+other_engine    sqlite_test                                  script    sqlite
+other_engine    sub_if_test                                  script    bigquery
+other_engine    in_expr_test                                 script    bigquery
+other_engine    equals_true_test                             script    bigquery
+other_engine    functor_chain_test                           script    bigquery
+other_engine    quote_escape_test                            script    bigquery
+other_engine    array_test                                   script    bigquery
+other_engine    udf_test                                     script    bigquery
+other_engine    with_test                                    script    bigquery
+other_engine    factorial_test                               script    bigquery
+other_engine    sql_expr_test                                script    bigquery
+other_engine    unnest_order_test                            script    bigquery
+other_engine    nested_combines_test                         script    bigquery
+other_engine    analytic_test                                script    bigquery
+other_engine    simple_functors_test                         script    bigquery
+other_engine    composite_functor_test                       script    bigquery
+other_engine    long_functor_test                            script    bigquery
+other_engine    nontrivial_restof_test                       script    bigquery
+other_engine    cast_test                                    script    bigquery
+other_engine    disjunction_test                             script    bigquery
+other_engine    arg_min_max_test                             script    bigquery
+other_engine    operation_order_test                         script    bigquery
+other_engine    no_from_test                                 script    bigquery
+other_engine    if_then_test                                 script    bigquery
+other_engine    modification_inside_test                     script    bigquery
+other_engine    outer_join_test                              script    bigquery
+other_engine    outer_join_some_value_test                   script    bigquery
+other_engine    outer_join_disjunction_test                  script    bigquery
+other_engine    outer_join_combine_test                      script    bigquery
+other_engine    outer_join_verbose_test                      script    bigquery
+other_engine    multi_body_aggregation_test                  script    bigquery
+other_engine    bulk_functions_test                          script    bigquery
+other_engine    define_aggregation_test                      script    bigquery
+other_engine    unary_test                                   script    bigquery
+other_engine    sql_string_table_test                        script    bigquery
+TOTAL: 3 fails, 22 golden_ok, 11 needs_clingo, 104 other_engine, 25 python_plan

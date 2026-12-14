@@ -95,7 +95,11 @@ public sealed record QueryVariable(string Name) : QueryTerm;
 public sealed record QueryLiteral(string Kind, string Text) : QueryTerm;
 
 /// <summary>A list literal.</summary>
-public sealed record QueryList(ImmutableArray<QueryTerm> Elements) : QueryTerm;
+public sealed record QueryList(ImmutableArray<QueryTerm> Elements) : QueryTerm
+{
+    /// <summary>The literal's source text (its heritage), for messages; null where it has none.</summary>
+    public string? Text { get; init; }
+}
 
 /// <summary>A call of a function or operator.</summary>
 public sealed record QueryCall(string Function, ImmutableArray<KeyValuePair<FieldKey, QueryTerm>> Arguments) : QueryTerm;

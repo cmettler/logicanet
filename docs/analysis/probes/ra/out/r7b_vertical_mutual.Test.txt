@@ -1,0 +1,350 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  Even                             with             t_0_Even
+  Odd_recursive_head_f5            with             t_1_Odd_recursive_head_f5
+  Even_r3                          with             t_2_Even_r3
+  Odd_recursive_head_f4            with             t_3_Odd_recursive_head_f4
+  Even_r2                          with             t_4_Even_r2
+  Odd_recursive_head_f3            with             t_5_Odd_recursive_head_f3
+  Even_r1                          with             t_6_Even_r1
+  Odd_recursive_head_f2            with             t_7_Odd_recursive_head_f2
+  Even_r0                          with             t_8_Even_r0
+  Odd_recursive_head_f1            with             t_9_Odd_recursive_head_f1
+  Odd                              with             t_10_Odd
+reads per statement:
+  Test                             Even:with, Odd_recursive_head_f5:with, Even_r3:with, Odd_recursive_head_f4:with, Even_r2:with, Odd_recursive_head_f3:with, Even_r1:with, Odd_recursive_head_f2:with, Even_r0:with, Odd_recursive_head_f1:with, Odd:with
+with lists:
+  Test                             Odd_recursive_head_f1, Even_r0, Odd_recursive_head_f2, Even_r1, Odd_recursive_head_f3, Even_r2, Odd_recursive_head_f4, Even_r3, Odd_recursive_head_f5, Even, Odd
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  Odd_recursive_head_f1            x2 rules=2 nil=1 distinct=False order_by=None limit=None
+  Even_r0                          x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  Odd_recursive_head_f2            x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  Even_r1                          x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  Odd_recursive_head_f3            x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  Even_r2                          x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  Odd_recursive_head_f4            x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  Even_r3                          x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  Odd_recursive_head_f5            x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  Even                             x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  Odd                              x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+WITH t_9_Odd_recursive_head_f1 AS (SELECT * FROM (
+  
+    SELECT
+      -1 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_8_Even_r0 AS (SELECT * FROM (
+  
+    SELECT
+      ((Odd_recursive_head_f1.col0) + (1)) AS col0
+    FROM
+      t_9_Odd_recursive_head_f1 AS Odd_recursive_head_f1
+    WHERE
+      (Odd_recursive_head_f1.col0 > 0)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_7_Odd_recursive_head_f2 AS (SELECT * FROM (
+  
+    SELECT
+      ((Even_r0.col0) + (1)) AS col0
+    FROM
+      t_8_Even_r0 AS Even_r0
+   UNION ALL
+  
+    SELECT
+      -1 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_6_Even_r1 AS (SELECT * FROM (
+  
+    SELECT
+      ((Odd_recursive_head_f2.col0) + (1)) AS col0
+    FROM
+      t_7_Odd_recursive_head_f2 AS Odd_recursive_head_f2
+    WHERE
+      (Odd_recursive_head_f2.col0 > 0)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_5_Odd_recursive_head_f3 AS (SELECT * FROM (
+  
+    SELECT
+      ((Even_r1.col0) + (1)) AS col0
+    FROM
+      t_6_Even_r1 AS Even_r1
+   UNION ALL
+  
+    SELECT
+      -1 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_4_Even_r2 AS (SELECT * FROM (
+  
+    SELECT
+      ((Odd_recursive_head_f3.col0) + (1)) AS col0
+    FROM
+      t_5_Odd_recursive_head_f3 AS Odd_recursive_head_f3
+    WHERE
+      (Odd_recursive_head_f3.col0 > 0)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_3_Odd_recursive_head_f4 AS (SELECT * FROM (
+  
+    SELECT
+      ((Even_r2.col0) + (1)) AS col0
+    FROM
+      t_4_Even_r2 AS Even_r2
+   UNION ALL
+  
+    SELECT
+      -1 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_Even_r3 AS (SELECT * FROM (
+  
+    SELECT
+      ((Odd_recursive_head_f4.col0) + (1)) AS col0
+    FROM
+      t_3_Odd_recursive_head_f4 AS Odd_recursive_head_f4
+    WHERE
+      (Odd_recursive_head_f4.col0 > 0)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_1_Odd_recursive_head_f5 AS (SELECT * FROM (
+  
+    SELECT
+      ((Even_r3.col0) + (1)) AS col0
+    FROM
+      t_2_Even_r3 AS Even_r3
+   UNION ALL
+  
+    SELECT
+      -1 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_Even AS (SELECT * FROM (
+  
+    SELECT
+      ((Odd_recursive_head_f5.col0) + (1)) AS col0
+    FROM
+      t_1_Odd_recursive_head_f5 AS Odd_recursive_head_f5
+    WHERE
+      (Odd_recursive_head_f5.col0 > 0)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_10_Odd AS (SELECT * FROM (
+  
+    SELECT
+      ((t_11_Even.col0) + (1)) AS col0
+    FROM
+      t_0_Even AS t_11_Even
+   UNION ALL
+  
+    SELECT
+      -1 AS col0
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_4.unnested_pod = 0 THEN Even.col0 ELSE NULL END)) AS logica_value
+FROM
+  t_0_Even AS Even, (select unnest([0]::double[]) as unnested_pod) as x_4) AS e,
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_17.unnested_pod = 0 THEN Odd.col0 ELSE NULL END)) AS logica_value
+FROM
+  t_10_Odd AS Odd, (select unnest([0]::double[]) as unnested_pod) as x_17) AS o;
+== plan
+  Test                         final        requires []
+  order: Test
+  requires after UnderstandIterations: {}
+-- node Test
+WITH t_9_Odd_recursive_head_f1 AS (SELECT * FROM (
+  
+    SELECT
+      -1 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_8_Even_r0 AS (SELECT * FROM (
+  
+    SELECT
+      ((Odd_recursive_head_f1.col0) + (1)) AS col0
+    FROM
+      t_9_Odd_recursive_head_f1 AS Odd_recursive_head_f1
+    WHERE
+      (Odd_recursive_head_f1.col0 > 0)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_7_Odd_recursive_head_f2 AS (SELECT * FROM (
+  
+    SELECT
+      ((Even_r0.col0) + (1)) AS col0
+    FROM
+      t_8_Even_r0 AS Even_r0
+   UNION ALL
+  
+    SELECT
+      -1 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_6_Even_r1 AS (SELECT * FROM (
+  
+    SELECT
+      ((Odd_recursive_head_f2.col0) + (1)) AS col0
+    FROM
+      t_7_Odd_recursive_head_f2 AS Odd_recursive_head_f2
+    WHERE
+      (Odd_recursive_head_f2.col0 > 0)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_5_Odd_recursive_head_f3 AS (SELECT * FROM (
+  
+    SELECT
+      ((Even_r1.col0) + (1)) AS col0
+    FROM
+      t_6_Even_r1 AS Even_r1
+   UNION ALL
+  
+    SELECT
+      -1 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_4_Even_r2 AS (SELECT * FROM (
+  
+    SELECT
+      ((Odd_recursive_head_f3.col0) + (1)) AS col0
+    FROM
+      t_5_Odd_recursive_head_f3 AS Odd_recursive_head_f3
+    WHERE
+      (Odd_recursive_head_f3.col0 > 0)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_3_Odd_recursive_head_f4 AS (SELECT * FROM (
+  
+    SELECT
+      ((Even_r2.col0) + (1)) AS col0
+    FROM
+      t_4_Even_r2 AS Even_r2
+   UNION ALL
+  
+    SELECT
+      -1 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_2_Even_r3 AS (SELECT * FROM (
+  
+    SELECT
+      ((Odd_recursive_head_f4.col0) + (1)) AS col0
+    FROM
+      t_3_Odd_recursive_head_f4 AS Odd_recursive_head_f4
+    WHERE
+      (Odd_recursive_head_f4.col0 > 0)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_1_Odd_recursive_head_f5 AS (SELECT * FROM (
+  
+    SELECT
+      ((Even_r3.col0) + (1)) AS col0
+    FROM
+      t_2_Even_r3 AS Even_r3
+   UNION ALL
+  
+    SELECT
+      -1 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_Even AS (SELECT * FROM (
+  
+    SELECT
+      ((Odd_recursive_head_f5.col0) + (1)) AS col0
+    FROM
+      t_1_Odd_recursive_head_f5 AS Odd_recursive_head_f5
+    WHERE
+      (Odd_recursive_head_f5.col0 > 0)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_10_Odd AS (SELECT * FROM (
+  
+    SELECT
+      ((t_11_Even.col0) + (1)) AS col0
+    FROM
+      t_0_Even AS t_11_Even
+   UNION ALL
+  
+    SELECT
+      -1 AS col0
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_4.unnested_pod = 0 THEN Even.col0 ELSE NULL END)) AS logica_value
+FROM
+  t_0_Even AS Even, (select unnest([0]::double[]) as unnested_pod) as x_4) AS e,
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_17.unnested_pod = 0 THEN Odd.col0 ELSE NULL END)) AS logica_value
+FROM
+  t_10_Odd AS Odd, (select unnest([0]::double[]) as unnested_pod) as x_17) AS o
+== run
+  executions: Test
+  counts: {'Test': 1}
+  result Test ['e', 'o']: 1 rows
+    ([2, 4, 0, 8, 6], [-1, 3, 5, 1, 9, 7])

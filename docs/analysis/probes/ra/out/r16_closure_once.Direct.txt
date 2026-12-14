@@ -1,0 +1,59 @@
+Could not import IPython in Concertina.
+== goal Direct
+placement:
+  X                                with             t_0_X
+  Y_diamond                        ground           logica_home.Y_portal
+  Z_portal                         ground           logica_home.Z_portal
+  N                                with             t_2_N
+  N_diamond                        ground           logica_home.N_portal
+  N_portal                         ground           logica_home.N_portal
+  Stop_diamond                     ground           logica_home.Stop_portal
+  Z_diamond                        ground           logica_home.Z_portal
+  X_portal                         ground           logica_home.X_portal
+  X_diamond                        ground           logica_home.X_portal
+  Y_portal                         ground           logica_home.Y_portal
+reads per statement:
+  Direct                           X:with, Y_diamond:ground, N:with, N_diamond:ground, Stop_diamond:ground, Z_diamond:ground, X_diamond:ground
+  Y_diamond                        Z_portal:ground
+  N_diamond                        N_portal:ground
+  Stop_diamond                     X:with, Y_diamond:ground, N_portal:ground
+  Z_diamond                        X_portal:ground
+  X_diamond                        Y_portal:ground
+with lists:
+  Direct                           X, N
+  Stop_diamond                     X
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  Z_portal                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Y_diamond                        x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  X                                x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  N_portal                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  N_diamond                        x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N                                x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  Direct                           x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  Stop_diamond                     x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  X_portal                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Z_diamond                        x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Y_portal                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  X_diamond                        x1 rules=2 nil=0 distinct=False order_by=None limit=None
+== plan
+  Direct                       final        requires ['N_diamond', 'Y_diamond']
+  N_diamond                    intermediate requires ['N_portal']
+  N_portal                     intermediate requires []
+  Stop_diamond                 intermediate requires ['N_portal', 'Y_diamond']
+  X_diamond                    intermediate requires ['Y_portal']
+  X_portal                     intermediate requires []
+  Y_diamond                    intermediate requires ['Z_portal']
+  Y_portal                     intermediate requires []
+  Z_diamond                    intermediate requires ['X_portal']
+  Z_portal                     intermediate requires []
+  iteration N_diamond_iter: {"predicates": ["N_diamond", "Stop_diamond"], "repetitions": 10, "stop_signal": "/tmp/logical_stop_17972109603078878_Stop.json", "stop_cadence": null, "mode": "diamond"}
+  iteration X_diamond_iter: {"predicates": ["X_diamond", "Z_diamond", "Y_diamond"], "repetitions": 3, "stop_signal": null, "stop_cadence": null, "mode": "diamond"}
+  order: N_portal X_portal Y_portal Z_portal X_diamond Z_diamond Y_diamond N_diamond Stop_diamond Direct
+  requires after UnderstandIterations: {'Direct': ['N_diamond', 'Y_diamond'], 'N_diamond': ['N_portal', 'Y_diamond'], 'Stop_diamond': ['N_portal', 'Y_diamond'], 'X_diamond': ['X_portal', 'Y_portal', 'Z_portal'], 'Y_diamond': ['X_portal', 'Y_portal', 'Z_portal'], 'Z_diamond': ['X_portal', 'Y_portal', 'Z_portal']}
+== run
+  executions: N_portal, X_portal, Y_portal, Z_portal, [X_diamond Z_diamond Y_diamond] x3, [N_diamond Stop_diamond] x4, N_diamond, Direct
+  counts: {'N_portal': 1, 'X_portal': 1, 'Y_portal': 1, 'Z_portal': 1, 'X_diamond': 3, 'Z_diamond': 3, 'Y_diamond': 3, 'N_diamond': 5, 'Stop_diamond': 4, 'Direct': 1}
+  stop first seen: Stop_diamond after run 4
+  stop seen by: Stop_diamond@4, N_diamond@5
+  result Direct ['n', 'm']: 1 rows
+    (5, 3)

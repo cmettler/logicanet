@@ -1,0 +1,495 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  N                                ground           logica_home.N
+  N_ifr5                           ground           logica_home.N_ifr3
+  N_ifr4                           ground           logica_home.N_ifr4
+  N_ifr3                           ground           logica_home.N_ifr3
+  N_ifr2                           ground           logica_home.N_ifr2
+  N_ifr1                           ground           logica_home.N_ifr1
+  N_ifr0                           ground           logica_home.N_ifr0
+  A                                ground           logica_home.A
+  Z                                ground           logica_home.Z
+  Z_ifr4                           ground           logica_home.Z_ifr4
+  A_ifr5                           ground           logica_home.A_ifr3
+  S_ifr4                           ground           logica_home.S_ifr4
+  Z_ifr5                           ground           logica_home.Z_ifr3
+  S_ifr5                           ground           logica_home.S_ifr3
+  A_ifr4                           ground           logica_home.A_ifr4
+reads per statement:
+  Test                             N:ground, A:ground, Z:ground, Z_ifr4:ground, N_ifr5:ground, A_ifr5:ground, N_ifr4:ground, S_ifr4:ground, Z_ifr5:ground, S_ifr5:ground, A_ifr4:ground
+  N                                N_ifr5:ground
+  N_ifr5                           N_ifr4:ground
+  N_ifr4                           N_ifr3:ground
+  N_ifr3                           N_ifr2:ground
+  N_ifr2                           N_ifr1:ground
+  N_ifr1                           N_ifr0:ground
+  A                                N_ifr5:ground
+  Z                                N_ifr5:ground
+  Z_ifr4                           N_ifr3:ground
+  A_ifr5                           N_ifr4:ground
+  S_ifr4                           N_ifr3:ground
+  Z_ifr5                           N_ifr4:ground
+  S_ifr5                           N_ifr4:ground
+  A_ifr4                           N_ifr3:ground
+with lists:
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  N_ifr0                           x1 rules=2 nil=1 distinct=False order_by=None limit=None
+  N_ifr1                           x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N_ifr2                           x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N_ifr3                           x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N_ifr4                           x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N_ifr5                           x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N                                x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  A                                x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Z                                x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Z_ifr4                           x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  A_ifr5                           x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  S_ifr4                           x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Z_ifr5                           x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  S_ifr5                           x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  A_ifr4                           x1 rules=1 nil=0 distinct=False order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.N_ifr0 AS SELECT * FROM (
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((/* nil */ SELECT NULL FROM (SELECT 42 AS MONAD) AS NIRVANA WHERE MONAD = 0) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.N_ifr0
+
+CREATE OR REPLACE TABLE logica_home.N_ifr1 AS SELECT * FROM (
+  
+    SELECT
+      ((N_ifr0.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_ifr0 AS N_ifr0
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_26.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_ifr0 AS t_1_N_ifr0, (select unnest([0]::double[]) as unnested_pod) as x_26) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.N_ifr1
+
+CREATE OR REPLACE TABLE logica_home.N_ifr2 AS SELECT * FROM (
+  
+    SELECT
+      ((N_ifr1.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_ifr1 AS N_ifr1
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_28.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_ifr1 AS t_2_N_ifr1, (select unnest([0]::double[]) as unnested_pod) as x_28) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.N_ifr2
+
+CREATE OR REPLACE TABLE logica_home.N_ifr3 AS SELECT * FROM (
+  
+    SELECT
+      ((N_ifr2.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_ifr2 AS N_ifr2
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_30.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_ifr2 AS t_3_N_ifr2, (select unnest([0]::double[]) as unnested_pod) as x_30) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.N_ifr3
+
+CREATE OR REPLACE TABLE logica_home.N_ifr4 AS SELECT * FROM (
+  
+    SELECT
+      ((N_ifr3.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_ifr3 AS N_ifr3
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_32.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_ifr3 AS t_4_N_ifr3, (select unnest([0]::double[]) as unnested_pod) as x_32) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.N_ifr4
+
+CREATE OR REPLACE TABLE logica_home.N_ifr3 AS SELECT * FROM (
+  
+    SELECT
+      ((N_ifr4.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_ifr4 AS N_ifr4
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_34.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_ifr4 AS t_5_N_ifr4, (select unnest([0]::double[]) as unnested_pod) as x_34) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.N_ifr3
+
+CREATE OR REPLACE TABLE logica_home.N AS SELECT * FROM (
+  
+    SELECT
+      ((N_ifr5.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_ifr3 AS N_ifr5
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_36.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_ifr3 AS t_6_N_ifr5, (select unnest([0]::double[]) as unnested_pod) as x_36) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.N
+
+CREATE OR REPLACE TABLE logica_home.A AS SELECT
+  t_7_N_ifr5.logica_value AS logica_value
+FROM
+  logica_home.N_ifr3 AS t_7_N_ifr5;
+
+-- Interacting with table logica_home.A
+
+CREATE OR REPLACE TABLE logica_home.Z AS SELECT
+  t_8_N_ifr5.logica_value AS logica_value
+FROM
+  logica_home.N_ifr3 AS t_8_N_ifr5;
+
+-- Interacting with table logica_home.Z
+
+CREATE OR REPLACE TABLE logica_home.Z_ifr4 AS SELECT
+  N_ifr3.logica_value AS logica_value
+FROM
+  logica_home.N_ifr3 AS N_ifr3;
+
+-- Interacting with table logica_home.Z_ifr4
+
+CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT
+  N_ifr4.logica_value AS logica_value
+FROM
+  logica_home.N_ifr4 AS N_ifr4;
+
+-- Interacting with table logica_home.A_ifr3
+
+CREATE OR REPLACE TABLE logica_home.S_ifr4 AS SELECT
+  E'yes' AS atom
+FROM
+  logica_home.N_ifr3 AS N_ifr3
+WHERE
+  (N_ifr3.logica_value >= 10);COPY logica_home.S_ifr4 TO '/tmp/logical_stop_17972099071228893_S.json';
+
+
+-- Interacting with table logica_home.S_ifr4
+
+CREATE OR REPLACE TABLE logica_home.Z_ifr3 AS SELECT
+  N_ifr4.logica_value AS logica_value
+FROM
+  logica_home.N_ifr4 AS N_ifr4;
+
+-- Interacting with table logica_home.Z_ifr3
+
+CREATE OR REPLACE TABLE logica_home.S_ifr3 AS SELECT
+  E'yes' AS atom
+FROM
+  logica_home.N_ifr4 AS N_ifr4
+WHERE
+  (N_ifr4.logica_value >= 10);COPY logica_home.S_ifr3 TO '/tmp/logical_stop_17972099071228893_S.json';
+
+
+-- Interacting with table logica_home.S_ifr3
+
+CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT
+  N_ifr3.logica_value AS logica_value
+FROM
+  logica_home.N_ifr3 AS N_ifr3;
+
+-- Interacting with table logica_home.A_ifr4
+
+SELECT
+  N.logica_value AS n,
+  A.logica_value AS a,
+  Z.logica_value AS z
+FROM
+  logica_home.N AS N, logica_home.A AS A, logica_home.Z AS Z;
+== plan
+  A                            intermediate requires ['N_ifr5']
+  A_ifr4                       intermediate requires ['N_ifr3']
+  A_ifr5                       intermediate requires ['N_ifr4']
+  N                            intermediate requires ['N_ifr5']
+  N_ifr0                       intermediate requires []
+  N_ifr1                       intermediate requires ['N_ifr0']
+  N_ifr2                       intermediate requires ['N_ifr1']
+  N_ifr3                       intermediate requires ['N_ifr2']
+  N_ifr4                       intermediate requires ['N_ifr3']
+  N_ifr5                       intermediate requires ['N_ifr4']
+  S_ifr4                       intermediate requires ['N_ifr3']
+  S_ifr5                       intermediate requires ['N_ifr4']
+  Test                         final        requires ['A', 'N', 'Z']
+  Z                            intermediate requires ['N_ifr5']
+  Z_ifr4                       intermediate requires ['N_ifr3']
+  Z_ifr5                       intermediate requires ['N_ifr4']
+  iteration A: {"predicates": ["A_ifr4", "N_ifr4", "S_ifr4", "Z_ifr4", "A_ifr5", "N_ifr5", "S_ifr5", "Z_ifr5"], "repetitions": 28, "stop_signal": "/tmp/logical_stop_17972099071228893_S.json", "stop_cadence": null, "mode": null}
+  order: N_ifr0 N_ifr1 N_ifr2 N_ifr3 A_ifr4 N_ifr4 S_ifr4 Z_ifr4 A_ifr5 N_ifr5 S_ifr5 Z_ifr5 A N Z Test
+  requires after UnderstandIterations: {'A': ['N_ifr5'], 'A_ifr4': ['N_ifr3'], 'A_ifr5': ['N_ifr4'], 'N': ['N_ifr5'], 'N_ifr1': ['N_ifr0'], 'N_ifr2': ['N_ifr1'], 'N_ifr3': ['N_ifr2'], 'N_ifr4': ['N_ifr3'], 'N_ifr5': ['N_ifr4'], 'S_ifr4': ['N_ifr3'], 'S_ifr5': ['N_ifr4'], 'Test': ['A', 'N', 'Z'], 'Z': ['N_ifr5'], 'Z_ifr4': ['N_ifr3'], 'Z_ifr5': ['N_ifr4']}
+-- node A
+CREATE OR REPLACE TABLE logica_home.A AS SELECT
+  t_7_N_ifr5.logica_value AS logica_value
+FROM
+  logica_home.N_ifr3 AS t_7_N_ifr5;
+-- node A_ifr4
+CREATE OR REPLACE TABLE logica_home.A_ifr4 AS SELECT
+  N_ifr3.logica_value AS logica_value
+FROM
+  logica_home.N_ifr3 AS N_ifr3;
+-- node A_ifr5
+CREATE OR REPLACE TABLE logica_home.A_ifr3 AS SELECT
+  N_ifr4.logica_value AS logica_value
+FROM
+  logica_home.N_ifr4 AS N_ifr4;
+-- node N
+CREATE OR REPLACE TABLE logica_home.N AS SELECT * FROM (
+  
+    SELECT
+      ((N_ifr5.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_ifr3 AS N_ifr5
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_36.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_ifr3 AS t_6_N_ifr5, (select unnest([0]::double[]) as unnested_pod) as x_36) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_ifr0
+CREATE OR REPLACE TABLE logica_home.N_ifr0 AS SELECT * FROM (
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((/* nil */ SELECT NULL FROM (SELECT 42 AS MONAD) AS NIRVANA WHERE MONAD = 0) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_ifr1
+CREATE OR REPLACE TABLE logica_home.N_ifr1 AS SELECT * FROM (
+  
+    SELECT
+      ((N_ifr0.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_ifr0 AS N_ifr0
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_26.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_ifr0 AS t_1_N_ifr0, (select unnest([0]::double[]) as unnested_pod) as x_26) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_ifr2
+CREATE OR REPLACE TABLE logica_home.N_ifr2 AS SELECT * FROM (
+  
+    SELECT
+      ((N_ifr1.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_ifr1 AS N_ifr1
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_28.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_ifr1 AS t_2_N_ifr1, (select unnest([0]::double[]) as unnested_pod) as x_28) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_ifr3
+CREATE OR REPLACE TABLE logica_home.N_ifr3 AS SELECT * FROM (
+  
+    SELECT
+      ((N_ifr2.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_ifr2 AS N_ifr2
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_30.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_ifr2 AS t_3_N_ifr2, (select unnest([0]::double[]) as unnested_pod) as x_30) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_ifr4
+CREATE OR REPLACE TABLE logica_home.N_ifr4 AS SELECT * FROM (
+  
+    SELECT
+      ((N_ifr3.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_ifr3 AS N_ifr3
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_32.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_ifr3 AS t_4_N_ifr3, (select unnest([0]::double[]) as unnested_pod) as x_32) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_ifr5
+CREATE OR REPLACE TABLE logica_home.N_ifr3 AS SELECT * FROM (
+  
+    SELECT
+      ((N_ifr4.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_ifr4 AS N_ifr4
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_34.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_ifr4 AS t_5_N_ifr4, (select unnest([0]::double[]) as unnested_pod) as x_34) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node S_ifr4
+CREATE OR REPLACE TABLE logica_home.S_ifr4 AS SELECT
+  E'yes' AS atom
+FROM
+  logica_home.N_ifr3 AS N_ifr3
+WHERE
+  (N_ifr3.logica_value >= 10);COPY logica_home.S_ifr4 TO '/tmp/logical_stop_17972099071228893_S.json';
+
+-- node S_ifr5
+CREATE OR REPLACE TABLE logica_home.S_ifr3 AS SELECT
+  E'yes' AS atom
+FROM
+  logica_home.N_ifr4 AS N_ifr4
+WHERE
+  (N_ifr4.logica_value >= 10);COPY logica_home.S_ifr3 TO '/tmp/logical_stop_17972099071228893_S.json';
+
+-- node Test
+SELECT
+  N.logica_value AS n,
+  A.logica_value AS a,
+  Z.logica_value AS z
+FROM
+  logica_home.N AS N, logica_home.A AS A, logica_home.Z AS Z
+-- node Z
+CREATE OR REPLACE TABLE logica_home.Z AS SELECT
+  t_8_N_ifr5.logica_value AS logica_value
+FROM
+  logica_home.N_ifr3 AS t_8_N_ifr5;
+-- node Z_ifr4
+CREATE OR REPLACE TABLE logica_home.Z_ifr4 AS SELECT
+  N_ifr3.logica_value AS logica_value
+FROM
+  logica_home.N_ifr3 AS N_ifr3;
+-- node Z_ifr5
+CREATE OR REPLACE TABLE logica_home.Z_ifr3 AS SELECT
+  N_ifr4.logica_value AS logica_value
+FROM
+  logica_home.N_ifr4 AS N_ifr4;
+== run
+  executions: N_ifr0, N_ifr1, N_ifr2, N_ifr3, [A_ifr4 N_ifr4 S_ifr4 Z_ifr4 A_ifr5 N_ifr5 S_ifr5 Z_ifr5] x4, A_ifr4, N_ifr4, S_ifr4, Z_ifr4, A_ifr5, N_ifr5, A, N, Z, Test
+  counts: {'N_ifr0': 1, 'N_ifr1': 1, 'N_ifr2': 1, 'N_ifr3': 1, 'A_ifr4': 5, 'N_ifr4': 5, 'S_ifr4': 5, 'Z_ifr4': 5, 'A_ifr5': 5, 'N_ifr5': 5, 'S_ifr5': 4, 'Z_ifr5': 4, 'A': 1, 'N': 1, 'Z': 1, 'Test': 1}
+  stop first seen: S_ifr5 after run 4
+  stop seen by: S_ifr5@4, Z_ifr5@4, A_ifr4@5, N_ifr4@5, S_ifr4@5, Z_ifr4@5, A_ifr5@5, N_ifr5@5
+  result Test ['n', 'a', 'z']: 1 rows
+    (14, 13, 13)

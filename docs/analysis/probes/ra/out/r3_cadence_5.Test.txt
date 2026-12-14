@@ -1,0 +1,194 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  N                                with             t_1_N
+  N_diamond                        ground           logica_home.N_portal
+  N_portal                         ground           logica_home.N_portal
+  Later_diamond                    ground           logica_home.Later_portal
+  Stop_diamond                     ground           logica_home.Stop_portal
+reads per statement:
+  Test                             N:with, N_diamond:ground, Later_diamond:ground, Stop_diamond:ground
+  N_diamond                        N_portal:ground
+  Later_diamond                    N_portal:ground
+  Stop_diamond                     N_portal:ground
+with lists:
+  Test                             N
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  N_portal                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  N_diamond                        x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N                                x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Later_diamond                    x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Stop_diamond                     x1 rules=1 nil=0 distinct=False order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT
+  0 AS logica_value
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+
+-- Interacting with table logica_home.N_portal
+
+CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (
+  
+    SELECT
+      ((N_portal.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_portal AS N_portal
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_19.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_portal AS t_3_N_portal, (select unnest([0]::double[]) as unnested_pod) as x_19) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.N_portal
+
+CREATE OR REPLACE TABLE logica_home.Later_portal AS SELECT
+  N_portal.logica_value AS logica_value
+FROM
+  logica_home.N_portal AS N_portal;
+
+-- Interacting with table logica_home.Later_portal
+
+CREATE OR REPLACE TABLE logica_home.Stop_portal AS SELECT
+  E'yes' AS atom
+FROM
+  logica_home.N_portal AS N_portal
+WHERE
+  (N_portal.logica_value >= 5);COPY logica_home.Stop_portal TO '/tmp/logical_stop_17972098788220723_Stop.json';
+
+
+-- Interacting with table logica_home.Stop_portal
+
+WITH t_1_N AS (SELECT * FROM (
+  
+    SELECT
+      ((N_diamond.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_portal AS N_diamond
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_21.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_portal AS t_4_N_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  N.logica_value AS n,
+  t_0_N.logica_value AS later
+FROM
+  t_1_N AS N, t_1_N AS t_0_N;
+== plan
+  Later_diamond                intermediate requires ['N_portal']
+  N_diamond                    intermediate requires ['N_portal']
+  N_portal                     intermediate requires []
+  Stop_diamond                 intermediate requires ['N_portal']
+  Test                         final        requires ['N_diamond']
+  iteration N_diamond_iter: {"predicates": ["N_diamond", "Stop_diamond", "Later_diamond"], "repetitions": 100, "stop_signal": "/tmp/logical_stop_17972098788220723_Stop.json", "stop_cadence": 3, "mode": "diamond"}
+  order: N_portal N_diamond Stop_diamond Later_diamond Test
+  requires after UnderstandIterations: {'Later_diamond': ['N_portal'], 'N_diamond': ['N_portal'], 'Stop_diamond': ['N_portal'], 'Test': ['N_diamond']}
+-- node Later_diamond
+CREATE OR REPLACE TABLE logica_home.Later_portal AS SELECT
+  N_portal.logica_value AS logica_value
+FROM
+  logica_home.N_portal AS N_portal;
+-- node N_diamond
+CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT * FROM (
+  
+    SELECT
+      ((N_portal.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_portal AS N_portal
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_19.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_portal AS t_3_N_portal, (select unnest([0]::double[]) as unnested_pod) as x_19) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_portal
+CREATE OR REPLACE TABLE logica_home.N_portal AS SELECT
+  0 AS logica_value
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+-- node Stop_diamond
+CREATE OR REPLACE TABLE logica_home.Stop_portal AS SELECT
+  E'yes' AS atom
+FROM
+  logica_home.N_portal AS N_portal
+WHERE
+  (N_portal.logica_value >= 5);COPY logica_home.Stop_portal TO '/tmp/logical_stop_17972098788220723_Stop.json';
+
+-- node Test
+WITH t_1_N AS (SELECT * FROM (
+  
+    SELECT
+      ((N_diamond.logica_value) + (1)) AS logica_value
+    FROM
+      logica_home.N_portal AS N_diamond
+   UNION ALL
+  
+    SELECT
+      0 AS logica_value
+    FROM
+      (SELECT 'singleton' as s) as unused_singleton
+    WHERE
+      ((SELECT
+        MIN((CASE WHEN x_21.unnested_pod = 0 THEN 1 ELSE NULL END)) AS logica_value
+      FROM
+        logica_home.N_portal AS t_4_N_diamond, (select unnest([0]::double[]) as unnested_pod) as x_21) IS NULL)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  N.logica_value AS n,
+  t_0_N.logica_value AS later
+FROM
+  t_1_N AS N, t_1_N AS t_0_N
+== run
+  executions: N_portal, [N_diamond Stop_diamond Later_diamond] x6, [N_diamond] x3, Test
+  counts: {'N_portal': 1, 'N_diamond': 9, 'Stop_diamond': 6, 'Later_diamond': 6, 'Test': 1}
+  stop first seen: Stop_diamond after run 6
+  stop seen by: Stop_diamond@6, Later_diamond@6, N_diamond@9
+  result Test ['n', 'later']: 1 rows
+    (9, 9)

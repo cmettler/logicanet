@@ -1,0 +1,6 @@
+<unknown>:1: SyntaxWarning: invalid escape sequence '\q'
+Could not import IPython in Concertina.
+351 programs: 8 compile_error, 5 crash, 7 type_error, 327 typed, 4 untyped; 221 s
+goals: 420 compile_error, 1727 ok, 3 type_error
+totals: 208 closure_goals, 3137 ctes, 841 externals, 427 goals_with_loops, 795 goals_with_tables, 0 inline_reads, 535 loops_in_goals, 36 nil_unions, 3351 predicates, 127 program_loops, 7104 statements, 4536 tables
+finished

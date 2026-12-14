@@ -1,0 +1,128 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  R                                with             t_3_R
+  Base                             with             t_5_Base
+reads per statement:
+  Test                             R:with, Base:with
+with lists:
+  Test                             Base, R
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  Base                             x2 rules=3 nil=0 distinct=False order_by=None limit=None
+  R                                x2 rules=2 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+WITH t_5_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      2 AS col0
+   UNION ALL
+  
+    SELECT
+      3 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_3_R AS (SELECT * FROM (
+  
+    SELECT
+      t_4_Base.col0 AS col0,
+      RANDOM() AS col1
+    FROM
+      t_5_Base AS t_4_Base
+   UNION ALL
+  
+    SELECT
+      ((t_6_Base.col0) + (10)) AS col0,
+      RANDOM() AS col1
+    FROM
+      t_5_Base AS t_6_Base
+    WHERE
+      (1 = 0)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  R.col0 AS col0,
+  (R.col1 = t_0_R.col1) AS same_cte,
+  (RANDOM() = RANDOM()) AS same_inj
+FROM
+  t_3_R AS R, t_3_R AS t_0_R, t_5_Base AS Base, t_5_Base AS t_2_Base
+WHERE
+  (t_0_R.col0 = R.col0) AND
+  (R.col0 = Base.col0) AND
+  (R.col0 = t_2_Base.col0);
+== plan
+  Test                         final        requires []
+  order: Test
+  requires after UnderstandIterations: {}
+-- node Test
+WITH t_5_Base AS (SELECT * FROM (
+  
+    SELECT
+      1 AS col0
+   UNION ALL
+  
+    SELECT
+      2 AS col0
+   UNION ALL
+  
+    SELECT
+      3 AS col0
+  
+) AS UNUSED_TABLE_NAME  ),
+t_3_R AS (SELECT * FROM (
+  
+    SELECT
+      t_4_Base.col0 AS col0,
+      RANDOM() AS col1
+    FROM
+      t_5_Base AS t_4_Base
+   UNION ALL
+  
+    SELECT
+      ((t_6_Base.col0) + (10)) AS col0,
+      RANDOM() AS col1
+    FROM
+      t_5_Base AS t_6_Base
+    WHERE
+      (1 = 0)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  R.col0 AS col0,
+  (R.col1 = t_0_R.col1) AS same_cte,
+  (RANDOM() = RANDOM()) AS same_inj
+FROM
+  t_3_R AS R, t_3_R AS t_0_R, t_5_Base AS Base, t_5_Base AS t_2_Base
+WHERE
+  (t_0_R.col0 = R.col0) AND
+  (R.col0 = Base.col0) AND
+  (R.col0 = t_2_Base.col0)
+== run
+  executions: Test
+  counts: {'Test': 1}
+  result Test ['col0', 'same_cte', 'same_inj']: 3 rows
+    (1, True, False)
+    (2, True, False)
+    (3, True, False)

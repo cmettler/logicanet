@@ -1,0 +1,221 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  N                                ground           logica_home.N
+  N_ifr2                           ground           logica_home.N_ifr0
+  N_ifr1                           ground           logica_home.N_ifr1
+  N_ifr0                           ground           logica_home.N_ifr0
+reads per statement:
+  Test                             N:ground, N_ifr2:ground, N_ifr1:ground
+  N                                N_ifr2:ground
+  N_ifr2                           N_ifr1:ground
+  N_ifr1                           N_ifr0:ground
+with lists:
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  N_ifr0                           x1 rules=3 nil=2 distinct=False order_by=['col0 desc'] limit=3
+  N_ifr1                           x1 rules=3 nil=0 distinct=False order_by=['col0 desc'] limit=3
+  N_ifr2                           x1 rules=3 nil=0 distinct=False order_by=['col0 desc'] limit=3
+  N                                x1 rules=3 nil=0 distinct=False order_by=['col0 desc'] limit=3
+  Test                             x1 rules=1 nil=0 distinct=True order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.N_ifr0 AS SELECT * FROM (
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3;
+
+-- Interacting with table logica_home.N_ifr0
+
+CREATE OR REPLACE TABLE logica_home.N_ifr1 AS SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_ifr0.col0)) AS col0
+    FROM
+      logica_home.N_ifr0 AS N_ifr0
+    WHERE
+      (N_ifr0.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_1_N_ifr0.col0) + (1)) AS col0
+    FROM
+      logica_home.N_ifr0 AS t_1_N_ifr0
+    WHERE
+      (t_1_N_ifr0.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3;
+
+-- Interacting with table logica_home.N_ifr1
+
+CREATE OR REPLACE TABLE logica_home.N_ifr0 AS SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_ifr1.col0)) AS col0
+    FROM
+      logica_home.N_ifr1 AS N_ifr1
+    WHERE
+      (N_ifr1.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_2_N_ifr1.col0) + (1)) AS col0
+    FROM
+      logica_home.N_ifr1 AS t_2_N_ifr1
+    WHERE
+      (t_2_N_ifr1.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3;
+
+-- Interacting with table logica_home.N_ifr0
+
+CREATE OR REPLACE TABLE logica_home.N AS SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_ifr2.col0)) AS col0
+    FROM
+      logica_home.N_ifr0 AS N_ifr2
+    WHERE
+      (N_ifr2.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_3_N_ifr2.col0) + (1)) AS col0
+    FROM
+      logica_home.N_ifr0 AS t_3_N_ifr2
+    WHERE
+      (t_3_N_ifr2.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3;
+
+-- Interacting with table logica_home.N
+
+SELECT
+  ARRAY_AGG(N.col0) AS l
+FROM
+  logica_home.N AS N;
+== plan
+  N                            intermediate requires ['N_ifr2']
+  N_ifr0                       intermediate requires []
+  N_ifr1                       intermediate requires ['N_ifr0']
+  N_ifr2                       intermediate requires ['N_ifr1']
+  Test                         final        requires ['N']
+  iteration N: {"predicates": ["N_ifr1", "N_ifr2"], "repetitions": 3, "stop_signal": null, "stop_cadence": null, "mode": null}
+  order: N_ifr0 N_ifr1 N_ifr2 N Test
+  requires after UnderstandIterations: {'N': ['N_ifr2'], 'N_ifr1': ['N_ifr0'], 'N_ifr2': ['N_ifr1'], 'Test': ['N']}
+-- node N
+CREATE OR REPLACE TABLE logica_home.N AS SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_ifr2.col0)) AS col0
+    FROM
+      logica_home.N_ifr0 AS N_ifr2
+    WHERE
+      (N_ifr2.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_3_N_ifr2.col0) + (1)) AS col0
+    FROM
+      logica_home.N_ifr0 AS t_3_N_ifr2
+    WHERE
+      (t_3_N_ifr2.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3;
+-- node N_ifr0
+CREATE OR REPLACE TABLE logica_home.N_ifr0 AS SELECT * FROM (
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3;
+-- node N_ifr1
+CREATE OR REPLACE TABLE logica_home.N_ifr1 AS SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_ifr0.col0)) AS col0
+    FROM
+      logica_home.N_ifr0 AS N_ifr0
+    WHERE
+      (N_ifr0.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_1_N_ifr0.col0) + (1)) AS col0
+    FROM
+      logica_home.N_ifr0 AS t_1_N_ifr0
+    WHERE
+      (t_1_N_ifr0.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3;
+-- node N_ifr2
+CREATE OR REPLACE TABLE logica_home.N_ifr0 AS SELECT * FROM (
+  
+    SELECT
+      ((100) + (N_ifr1.col0)) AS col0
+    FROM
+      logica_home.N_ifr1 AS N_ifr1
+    WHERE
+      (N_ifr1.col0 = 0)
+   UNION ALL
+  
+    SELECT
+      ((t_2_N_ifr1.col0) + (1)) AS col0
+    FROM
+      logica_home.N_ifr1 AS t_2_N_ifr1
+    WHERE
+      (t_2_N_ifr1.col0 < 50)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ORDER BY col0 desc  LIMIT 3;
+-- node Test
+SELECT
+  ARRAY_AGG(N.col0) AS l
+FROM
+  logica_home.N AS N
+== run
+  executions: N_ifr0, [N_ifr1 N_ifr2] x3, N, Test
+  counts: {'N_ifr0': 1, 'N_ifr1': 3, 'N_ifr2': 3, 'N': 1, 'Test': 1}
+  result Test ['l']: 1 rows
+    ([7, 6, 0],)

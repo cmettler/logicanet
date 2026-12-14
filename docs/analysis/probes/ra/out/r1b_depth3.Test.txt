@@ -1,0 +1,181 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  TC                               with             t_0_TC
+  TC_MultBodyAggAux_f2             with             t_1_TC_MultBodyAggAux_f2
+  TC_diamond                       ground           logica_home.TC_portal
+  TC_MultBodyAggAux_f1             with             t_3_TC_MultBodyAggAux_f1
+  TC_portal                        ground           logica_home.TC_portal
+reads per statement:
+  Test                             TC:with, TC_MultBodyAggAux_f2:with, TC_diamond:ground
+  TC_diamond                       TC_MultBodyAggAux_f1:with, TC_portal:ground
+with lists:
+  TC_diamond                       TC_MultBodyAggAux_f1
+  Test                             TC_MultBodyAggAux_f2, TC
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  TC_portal                        x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  TC_MultBodyAggAux_f1             x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  TC_diamond                       x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  TC_MultBodyAggAux_f2             x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  TC                               x1 rules=1 nil=0 distinct=True order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=True order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.TC_portal AS SELECT
+  0 AS col0,
+  0 AS col1
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+
+-- Interacting with table logica_home.TC_portal
+
+CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_3_TC_MultBodyAggAux_f1 AS (SELECT * FROM (
+  
+    SELECT
+      x_29.unnested_pod AS col0,
+      ((x_29.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_29
+   UNION ALL
+  
+    SELECT
+      TC_portal.col0 AS col0,
+      ((x_37.unnested_pod) + (1)) AS col1
+    FROM
+      logica_home.TC_portal AS TC_portal, (select unnest(Range(40)) as unnested_pod) as x_37
+    WHERE
+      (TC_portal.col1 = x_37.unnested_pod)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  TC_MultBodyAggAux_f1.col0 AS col0,
+  TC_MultBodyAggAux_f1.col1 AS col1
+FROM
+  t_3_TC_MultBodyAggAux_f1 AS TC_MultBodyAggAux_f1
+GROUP BY TC_MultBodyAggAux_f1.col0, TC_MultBodyAggAux_f1.col1;
+
+-- Interacting with table logica_home.TC_portal
+
+WITH t_1_TC_MultBodyAggAux_f2 AS (SELECT * FROM (
+  
+    SELECT
+      x_11.unnested_pod AS col0,
+      ((x_11.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_11
+   UNION ALL
+  
+    SELECT
+      TC_diamond.col0 AS col0,
+      ((x_19.unnested_pod) + (1)) AS col1
+    FROM
+      logica_home.TC_portal AS TC_diamond, (select unnest(Range(40)) as unnested_pod) as x_19
+    WHERE
+      (TC_diamond.col1 = x_19.unnested_pod)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_TC AS (SELECT
+  TC_MultBodyAggAux_f2.col0 AS col0,
+  TC_MultBodyAggAux_f2.col1 AS col1
+FROM
+  t_1_TC_MultBodyAggAux_f2 AS TC_MultBodyAggAux_f2
+GROUP BY TC_MultBodyAggAux_f2.col0, TC_MultBodyAggAux_f2.col1)
+SELECT
+  MAX(((TC.col1) - (TC.col0))) AS longest,
+  SUM(1) AS pairs
+FROM
+  t_0_TC AS TC;
+== plan
+  TC_diamond                   intermediate requires ['TC_portal']
+  TC_portal                    intermediate requires []
+  Test                         final        requires ['TC_diamond']
+  iteration TC_diamond_iter: {"predicates": ["TC_diamond"], "repetitions": 3, "stop_signal": null, "stop_cadence": null, "mode": "diamond"}
+  order: TC_portal TC_diamond Test
+  requires after UnderstandIterations: {'TC_diamond': ['TC_portal'], 'Test': ['TC_diamond']}
+-- node TC_diamond
+CREATE OR REPLACE TABLE logica_home.TC_portal AS WITH t_3_TC_MultBodyAggAux_f1 AS (SELECT * FROM (
+  
+    SELECT
+      x_29.unnested_pod AS col0,
+      ((x_29.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_29
+   UNION ALL
+  
+    SELECT
+      TC_portal.col0 AS col0,
+      ((x_37.unnested_pod) + (1)) AS col1
+    FROM
+      logica_home.TC_portal AS TC_portal, (select unnest(Range(40)) as unnested_pod) as x_37
+    WHERE
+      (TC_portal.col1 = x_37.unnested_pod)
+  
+) AS UNUSED_TABLE_NAME  )
+SELECT
+  TC_MultBodyAggAux_f1.col0 AS col0,
+  TC_MultBodyAggAux_f1.col1 AS col1
+FROM
+  t_3_TC_MultBodyAggAux_f1 AS TC_MultBodyAggAux_f1
+GROUP BY TC_MultBodyAggAux_f1.col0, TC_MultBodyAggAux_f1.col1;
+-- node TC_portal
+CREATE OR REPLACE TABLE logica_home.TC_portal AS SELECT
+  0 AS col0,
+  0 AS col1
+FROM
+  (SELECT 'singleton' as s) as unused_singleton
+WHERE
+  (1 = 0);
+-- node Test
+WITH t_1_TC_MultBodyAggAux_f2 AS (SELECT * FROM (
+  
+    SELECT
+      x_11.unnested_pod AS col0,
+      ((x_11.unnested_pod) + (1)) AS col1
+    FROM
+      (select unnest(Range(40)) as unnested_pod) as x_11
+   UNION ALL
+  
+    SELECT
+      TC_diamond.col0 AS col0,
+      ((x_19.unnested_pod) + (1)) AS col1
+    FROM
+      logica_home.TC_portal AS TC_diamond, (select unnest(Range(40)) as unnested_pod) as x_19
+    WHERE
+      (TC_diamond.col1 = x_19.unnested_pod)
+  
+) AS UNUSED_TABLE_NAME  ),
+t_0_TC AS (SELECT
+  TC_MultBodyAggAux_f2.col0 AS col0,
+  TC_MultBodyAggAux_f2.col1 AS col1
+FROM
+  t_1_TC_MultBodyAggAux_f2 AS TC_MultBodyAggAux_f2
+GROUP BY TC_MultBodyAggAux_f2.col0, TC_MultBodyAggAux_f2.col1)
+SELECT
+  MAX(((TC.col1) - (TC.col0))) AS longest,
+  SUM(1) AS pairs
+FROM
+  t_0_TC AS TC
+== run
+  executions: TC_portal, [TC_diamond] x3, Test
+  counts: {'TC_portal': 1, 'TC_diamond': 3, 'Test': 1}
+  result Test ['longest', 'pairs']: 1 rows
+    (4, 154)

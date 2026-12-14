@@ -1,0 +1,302 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  Even                             ground           logica_home.Even
+  Odd_ifr4                         ground           logica_home.Odd_ifr2
+  Even_ifr3                        ground           logica_home.Even_ifr3
+  Odd_ifr2                         ground           logica_home.Odd_ifr2
+  Even_ifr1                        ground           logica_home.Even_ifr1
+  Odd                              ground           logica_home.Odd
+  Even_ifr4                        ground           logica_home.Even_ifr2
+  Odd_ifr3                         ground           logica_home.Odd_ifr3
+  Even_ifr2                        ground           logica_home.Even_ifr2
+  Odd_ifr1                         ground           logica_home.Odd_ifr1
+  Even_ifr0                        ground           logica_home.Even_ifr0
+reads per statement:
+  Test                             Even:ground, Odd:ground, Even_ifr4:ground, Even_ifr3:ground, Odd_ifr4:ground, Odd_ifr3:ground
+  Even                             Odd_ifr4:ground
+  Odd_ifr4                         Even_ifr3:ground
+  Even_ifr3                        Odd_ifr2:ground
+  Odd_ifr2                         Even_ifr1:ground
+  Odd                              Even_ifr4:ground
+  Even_ifr4                        Odd_ifr3:ground
+  Odd_ifr3                         Even_ifr2:ground
+  Even_ifr2                        Odd_ifr1:ground
+  Odd_ifr1                         Even_ifr0:ground
+with lists:
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  Even_ifr1                        x1 rules=2 nil=1 distinct=False order_by=None limit=None
+  Odd_ifr2                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Even_ifr3                        x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  Odd_ifr4                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Even                             x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  Even_ifr0                        x1 rules=2 nil=1 distinct=False order_by=None limit=None
+  Odd_ifr1                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Even_ifr2                        x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  Odd_ifr3                         x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Even_ifr4                        x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  Odd                              x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.Even_ifr1 AS SELECT * FROM (
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.Even_ifr1
+
+CREATE OR REPLACE TABLE logica_home.Odd_ifr2 AS SELECT
+  ((Even_ifr1.col0) + (1)) AS col0
+FROM
+  logica_home.Even_ifr1 AS Even_ifr1;
+
+-- Interacting with table logica_home.Odd_ifr2
+
+CREATE OR REPLACE TABLE logica_home.Even_ifr3 AS SELECT * FROM (
+  
+    SELECT
+      ((Odd_ifr2.col0) + (1)) AS col0
+    FROM
+      logica_home.Odd_ifr2 AS Odd_ifr2
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.Even_ifr3
+
+CREATE OR REPLACE TABLE logica_home.Odd_ifr2 AS SELECT
+  ((Even_ifr3.col0) + (1)) AS col0
+FROM
+  logica_home.Even_ifr3 AS Even_ifr3;
+
+-- Interacting with table logica_home.Odd_ifr2
+
+CREATE OR REPLACE TABLE logica_home.Even AS SELECT * FROM (
+  
+    SELECT
+      ((Odd_ifr4.col0) + (1)) AS col0
+    FROM
+      logica_home.Odd_ifr2 AS Odd_ifr4
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.Even
+
+CREATE OR REPLACE TABLE logica_home.Even_ifr0 AS SELECT * FROM (
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.Even_ifr0
+
+CREATE OR REPLACE TABLE logica_home.Odd_ifr1 AS SELECT
+  ((Even_ifr0.col0) + (1)) AS col0
+FROM
+  logica_home.Even_ifr0 AS Even_ifr0;
+
+-- Interacting with table logica_home.Odd_ifr1
+
+CREATE OR REPLACE TABLE logica_home.Even_ifr2 AS SELECT * FROM (
+  
+    SELECT
+      ((Odd_ifr1.col0) + (1)) AS col0
+    FROM
+      logica_home.Odd_ifr1 AS Odd_ifr1
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.Even_ifr2
+
+CREATE OR REPLACE TABLE logica_home.Odd_ifr3 AS SELECT
+  ((Even_ifr2.col0) + (1)) AS col0
+FROM
+  logica_home.Even_ifr2 AS Even_ifr2;
+
+-- Interacting with table logica_home.Odd_ifr3
+
+CREATE OR REPLACE TABLE logica_home.Even_ifr2 AS SELECT * FROM (
+  
+    SELECT
+      ((Odd_ifr3.col0) + (1)) AS col0
+    FROM
+      logica_home.Odd_ifr3 AS Odd_ifr3
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.Even_ifr2
+
+CREATE OR REPLACE TABLE logica_home.Odd AS SELECT
+  ((Even_ifr4.col0) + (1)) AS col0
+FROM
+  logica_home.Even_ifr2 AS Even_ifr4;
+
+-- Interacting with table logica_home.Odd
+
+SELECT
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_4.unnested_pod = 0 THEN Even.col0 ELSE NULL END)) AS logica_value
+FROM
+  logica_home.Even AS Even, (select unnest([0]::double[]) as unnested_pod) as x_4) AS e,
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_12.unnested_pod = 0 THEN Odd.col0 ELSE NULL END)) AS logica_value
+FROM
+  logica_home.Odd AS Odd, (select unnest([0]::double[]) as unnested_pod) as x_12) AS o;
+== plan
+  Even                         intermediate requires ['Odd_ifr4']
+  Even_ifr0                    intermediate requires []
+  Even_ifr1                    intermediate requires []
+  Even_ifr2                    intermediate requires ['Odd_ifr1']
+  Even_ifr3                    intermediate requires ['Odd_ifr2']
+  Even_ifr4                    intermediate requires ['Odd_ifr3']
+  Odd                          intermediate requires ['Even_ifr4']
+  Odd_ifr1                     intermediate requires ['Even_ifr0']
+  Odd_ifr2                     intermediate requires ['Even_ifr1']
+  Odd_ifr3                     intermediate requires ['Even_ifr2']
+  Odd_ifr4                     intermediate requires ['Even_ifr3']
+  Test                         final        requires ['Even', 'Odd']
+  iteration Even: {"predicates": ["Even_ifr3", "Odd_ifr3", "Even_ifr4", "Odd_ifr4"], "repetitions": 5, "stop_signal": null, "stop_cadence": null, "mode": null}
+  order: Even_ifr0 Even_ifr1 Odd_ifr1 Odd_ifr2 Even_ifr2 Even_ifr3 Odd_ifr3 Even_ifr4 Odd_ifr4 Even Odd Test
+  requires after UnderstandIterations: {'Even': ['Odd_ifr4'], 'Even_ifr2': ['Odd_ifr1'], 'Even_ifr3': ['Even_ifr2', 'Odd_ifr2'], 'Even_ifr4': ['Even_ifr3', 'Odd_ifr3'], 'Odd': ['Even_ifr4'], 'Odd_ifr1': ['Even_ifr0'], 'Odd_ifr2': ['Even_ifr1'], 'Odd_ifr3': ['Even_ifr2', 'Odd_ifr2'], 'Odd_ifr4': ['Even_ifr3', 'Odd_ifr3'], 'Test': ['Even', 'Odd']}
+-- node Even
+CREATE OR REPLACE TABLE logica_home.Even AS SELECT * FROM (
+  
+    SELECT
+      ((Odd_ifr4.col0) + (1)) AS col0
+    FROM
+      logica_home.Odd_ifr2 AS Odd_ifr4
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node Even_ifr0
+CREATE OR REPLACE TABLE logica_home.Even_ifr0 AS SELECT * FROM (
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node Even_ifr1
+CREATE OR REPLACE TABLE logica_home.Even_ifr1 AS SELECT * FROM (
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node Even_ifr2
+CREATE OR REPLACE TABLE logica_home.Even_ifr2 AS SELECT * FROM (
+  
+    SELECT
+      ((Odd_ifr1.col0) + (1)) AS col0
+    FROM
+      logica_home.Odd_ifr1 AS Odd_ifr1
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node Even_ifr3
+CREATE OR REPLACE TABLE logica_home.Even_ifr3 AS SELECT * FROM (
+  
+    SELECT
+      ((Odd_ifr2.col0) + (1)) AS col0
+    FROM
+      logica_home.Odd_ifr2 AS Odd_ifr2
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node Even_ifr4
+CREATE OR REPLACE TABLE logica_home.Even_ifr2 AS SELECT * FROM (
+  
+    SELECT
+      ((Odd_ifr3.col0) + (1)) AS col0
+    FROM
+      logica_home.Odd_ifr3 AS Odd_ifr3
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node Odd
+CREATE OR REPLACE TABLE logica_home.Odd AS SELECT
+  ((Even_ifr4.col0) + (1)) AS col0
+FROM
+  logica_home.Even_ifr2 AS Even_ifr4;
+-- node Odd_ifr1
+CREATE OR REPLACE TABLE logica_home.Odd_ifr1 AS SELECT
+  ((Even_ifr0.col0) + (1)) AS col0
+FROM
+  logica_home.Even_ifr0 AS Even_ifr0;
+-- node Odd_ifr2
+CREATE OR REPLACE TABLE logica_home.Odd_ifr2 AS SELECT
+  ((Even_ifr1.col0) + (1)) AS col0
+FROM
+  logica_home.Even_ifr1 AS Even_ifr1;
+-- node Odd_ifr3
+CREATE OR REPLACE TABLE logica_home.Odd_ifr3 AS SELECT
+  ((Even_ifr2.col0) + (1)) AS col0
+FROM
+  logica_home.Even_ifr2 AS Even_ifr2;
+-- node Odd_ifr4
+CREATE OR REPLACE TABLE logica_home.Odd_ifr2 AS SELECT
+  ((Even_ifr3.col0) + (1)) AS col0
+FROM
+  logica_home.Even_ifr3 AS Even_ifr3;
+-- node Test
+SELECT
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_4.unnested_pod = 0 THEN Even.col0 ELSE NULL END)) AS logica_value
+FROM
+  logica_home.Even AS Even, (select unnest([0]::double[]) as unnested_pod) as x_4) AS e,
+  (SELECT
+  ARRAY_AGG((CASE WHEN x_12.unnested_pod = 0 THEN Odd.col0 ELSE NULL END)) AS logica_value
+FROM
+  logica_home.Odd AS Odd, (select unnest([0]::double[]) as unnested_pod) as x_12) AS o
+== run
+  executions: Even_ifr0, Even_ifr1, Odd_ifr1, Odd_ifr2, Even_ifr2, [Even_ifr3 Odd_ifr3 Even_ifr4 Odd_ifr4] x5, Even, Odd, Test
+  counts: {'Even_ifr0': 1, 'Even_ifr1': 1, 'Odd_ifr1': 1, 'Odd_ifr2': 1, 'Even_ifr2': 1, 'Even_ifr3': 5, 'Odd_ifr3': 5, 'Even_ifr4': 5, 'Odd_ifr4': 5, 'Even': 1, 'Odd': 1, 'Test': 1}
+  result Test ['e', 'o']: 1 rows
+    ([12, 10, 8, 6, 4, 2, 0], [13, 11, 9, 7, 5, 3, 1])

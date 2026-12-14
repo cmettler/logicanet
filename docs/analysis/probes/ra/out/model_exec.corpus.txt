@@ -1,0 +1,181 @@
+compile_error  parse/examples/mnist_topology/mnist_topology.l  No rules are defining Test, but compilation was requested.
+build_error    parse/integration_tests/analytic_test.l TypeErrorCaughtException
+same           parse/integration_tests/arg_min_max_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/array_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/bq_plusplus_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/bulk_functions.l  1 nodes, 0 loops, 1 executions
+reference_fails parse/integration_tests/clingo_basic_test.l  CatalogException: Catalog Error: Scalar Function with name clingo does not exist! Did you mean "ceiling"?
+reference_fails parse/integration_tests/clingo_models_limit_test.l  CatalogException: Catalog Error: Scalar Function with name clingo does not exist! Did you mean "ceiling"?
+reference_fails parse/integration_tests/clingo_pipeline_test.l  CatalogException: Catalog Error: Scalar Function with name clingo does not exist! Did you mean "ceiling"?  LINE 7:   l
+reference_fails parse/integration_tests/clingo_recursive_test.l  CatalogException: Catalog Error: Scalar Function with name clingo does not exist! Did you mean "ceiling"?
+reference_fails parse/integration_tests/clingo_sum_test.l  CatalogException: Catalog Error: Scalar Function with name clingo does not exist! Did you mean "ceiling"?
+reference_fails parse/integration_tests/clingo_timeout_test.l  CatalogException: Catalog Error: Scalar Function with name clingo does not exist! Did you mean "ceiling"?
+same           parse/integration_tests/closure_test.l  8 nodes, 0 loops, 8 executions
+same           parse/integration_tests/dialects/clickhouse/purchase_test.l  1 nodes, 0 loops, 1 executions
+reference_fails parse/integration_tests/dialects/clickhouse/shipping_funfacts_test.l  ParserException: Parser Error: syntax error at or near "from"  LINE 21: ...67007 cascade; create type logicarecord656
+same           parse/integration_tests/dialects/presto/arg_min_max_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/dialects/presto/basics_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/dialects/presto/grounding_test.l  6 nodes, 0 loops, 6 executions
+same           parse/integration_tests/dialects/presto/joins_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/dialects/presto/reachability_test.l  13 nodes, 0 loops, 13 executions
+same           parse/integration_tests/dialects/trino/arg_min_max_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/dialects/trino/basics_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/dialects/trino/grounding_test.l  6 nodes, 0 loops, 6 executions
+same           parse/integration_tests/dialects/trino/joins_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/dialects/trino/reachability_test.l  13 nodes, 0 loops, 13 executions
+reference_fails parse/integration_tests/dialects/trino/trino_reachability_test.l  CatalogException: Catalog Error: Schema with name logica does not exist!
+reference_fails parse/integration_tests/duckdb_clingo.l  CatalogException: Catalog Error: Scalar Function with name runclingo does not exist! Did you mean "trunc"?
+reference_fails parse/integration_tests/duckdb_clingo_blinking_test.l  CatalogException: Catalog Error: Scalar Function with name clingo does not exist! Did you mean "ceiling"?  LINE 2:   C
+same_loops     parse/integration_tests/duckdb_diamond_abc_test.l  7 nodes, 1 loops, 34 executions
+same_loops     parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l  5 nodes, 1 loops, 34 executions
+same_loops     parse/integration_tests/duckdb_diamond_fixpoint_test.l  5 nodes, 1 loops, 40 executions
+same_loops     parse/integration_tests/duckdb_diamond_stop_order_test.l  6 nodes, 1 loops, 31 executions
+same_loops     parse/integration_tests/duckdb_diamond_tc_test.l  7 nodes, 1 loops, 20 executions
+same           parse/integration_tests/duckdb_is_default.l  1 nodes, 0 loops, 1 executions
+same_loops     parse/integration_tests/duckdb_iteration_closure_test.l  17 nodes, 1 loops, 95 executions
+same           parse/integration_tests/duckdb_json_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/duckdb_negation_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/duckdb_plusplus_agg_test.l  1 nodes, 0 loops, 1 executions
+same_loops     parse/integration_tests/duckdb_smoothed_winmove_test.l  22 nodes, 1 loops, 304 executions
+same_loops     parse/integration_tests/duckdb_stop_test.l  8 nodes, 1 loops, 29 executions
+reference_fails parse/integration_tests/duckdb_timeline_test.l  IOException: IO Error: Extension "timeline.duckdb_extension" not found.  Candidate extensions: "md", "inet", "mot
+reference_fails parse/integration_tests/duckdb_tkp_test.l  IOException: IO Error: Extension "tkp.duckdb_extension" not found.  Candidate extensions: "tpch", "tpcds", "mothe
+same           parse/integration_tests/equals_true_test.l  1 nodes, 0 loops, 1 executions
+reference_fails parse/integration_tests/extract_clingo_test.l  CatalogException: Catalog Error: Scalar Function with name clingo does not exist! Did you mean "ceiling"?
+reference_fails parse/integration_tests/factorial_test.l  CatalogException: Catalog Error: Scalar Function with name generate_array does not exist! Did you mean "generate_serie
+same           parse/integration_tests/functor_arg_update_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/functor_chain_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/ground_psql_test.l  6 nodes, 0 loops, 6 executions
+same           parse/integration_tests/ground_test.l  6 nodes, 0 loops, 6 executions
+same           parse/integration_tests/import_tests/functor_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/in_expr_test.l  1 nodes, 0 loops, 1 executions
+reference_fails parse/integration_tests/manual_coloring_first_test.l  CatalogException: Catalog Error: Scalar Function with name clingo does not exist! Did you mean "ceiling"?
+reference_fails parse/integration_tests/manual_coloring_second_test.l  CatalogException: Catalog Error: Scalar Function with name clingo does not exist! Did you mean "ceiling"?
+reference_fails parse/integration_tests/manual_salesman.l  CatalogException: Catalog Error: Scalar Function with name clingo does not exist! Did you mean "ceiling"?
+reference_fails parse/integration_tests/nested_combines_test.l  CatalogException: Catalog Error: Scalar Function with name sortlist does not exist! Did you mean "str_split"?
+python_plan    parse/integration_tests/neural/neural_animal_fights.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_basic.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_bellman.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_const_keys.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_coordinate_use.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_counter.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_d.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_flow.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_flow_pairs.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_functional_macro.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_functor_walk.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_game_of_life.l  neural or socratic iteration
+same           parse/integration_tests/neural/neural_hash_functions.l  1 nodes, 0 loops, 1 executions
+python_plan    parse/integration_tests/neural/neural_heat.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_mlp.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_pagerank.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_static_hoist.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_stop.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_target_linear.l  neural or socratic iteration
+python_plan    parse/integration_tests/neural/neural_xor.l  neural or socratic iteration
+same           parse/integration_tests/no_from_test.l  1 nodes, 0 loops, 1 executions
+compile_error  parse/integration_tests/nontrivial_restof_test.l  Type analysis: Test(a: 2 * a, ..r) :- T(a:, b:, ..r)  [ Error ] Predicate T does not have argument (SELECT AS STRUCT T.*
+same           parse/integration_tests/operation_order_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/orderby_limit_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/propositional_implication_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/psql_arg_min_max_k_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/psql_arg_min_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/psql_argmax2_combine_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/psql_argmin_list_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/psql_bool_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/psql_combine2_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/psql_combine_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/psql_explicit_typing_test.l  6 nodes, 0 loops, 4 executions
+same_loops     parse/integration_tests/psql_flow_test.l  10 nodes, 1 loops, 86 executions
+reference_fails parse/integration_tests/psql_game_test.l  ConversionException: Conversion Error: Could not cast value 1 to DECIMAL(38,38) when casting from source column logica_va
+same_loops     parse/integration_tests/psql_graph_coloring_test.l  25 nodes, 5 loops, 124 executions
+same           parse/integration_tests/psql_pair_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/psql_plusplus_test.l  1 nodes, 0 loops, 1 executions
+same_but_list_order parse/integration_tests/psql_purchase2_test.l  1 nodes, 0 loops, 1 executions
+same_but_list_order parse/integration_tests/psql_purchase3_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/psql_purchase_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/psql_record_combine_test.l  1 nodes, 0 loops, 1 executions
+same_loops     parse/integration_tests/psql_recursion_test.l  3 nodes, 1 loops, 52 executions
+same           parse/integration_tests/psql_simple_structs_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/psql_single_arg_min.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/psql_structs_ground_test.l  2 nodes, 0 loops, 2 executions
+ROWS_DIFFER    parse/integration_tests/psql_test.l  1 nodes, 0 loops, 1 executions; 19 vs 19 rows
+build_error    parse/integration_tests/psql_udf_test.l RuleCompileException
+reference_fails parse/integration_tests/psql_win_move_test.l  ParserException: Parser Error: syntax error at or near "0"  LINE 24:   {0: Move.col0}.*             ^
+same           parse/integration_tests/psqld_empty_list_type_test.l  2 nodes, 0 loops, 2 executions
+same           parse/integration_tests/reachability_test.l  13 nodes, 0 loops, 13 executions
+same_loops     parse/integration_tests/rec_cycle_test.l  17 nodes, 2 loops, 85 executions
+same_loops     parse/integration_tests/rec_small_cycle_test.l  7 nodes, 1 loops, 100 executions
+same           parse/integration_tests/simple_functors_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/single_arg_min.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/socratic/closure_test.l  8 nodes, 0 loops, 8 executions
+python_plan    parse/integration_tests/socratic/duckdb_diamond_abc_test.l  neural or socratic iteration
+python_plan    parse/integration_tests/socratic/duckdb_diamond_fixpoint_tc_test.l  neural or socratic iteration
+python_plan    parse/integration_tests/socratic/duckdb_diamond_fixpoint_test.l  neural or socratic iteration
+python_plan    parse/integration_tests/socratic/duckdb_diamond_stop_order_test.l  neural or socratic iteration
+build_error    parse/integration_tests/socratic/duckdb_diamond_tc_test.l SocraticCompileException
+python_plan    parse/integration_tests/socratic/duckdb_iteration_closure_test.l  neural or socratic iteration
+python_plan    parse/integration_tests/socratic/duckdb_smoothed_winmove_test.l  neural or socratic iteration
+python_plan    parse/integration_tests/socratic/duckdb_stop_test.l  neural or socratic iteration
+python_plan    parse/integration_tests/socratic/psql_flow_test.l  neural or socratic iteration
+python_plan    parse/integration_tests/socratic/psql_game_test.l  neural or socratic iteration
+python_plan    parse/integration_tests/socratic/psql_graph_coloring_test.l  neural or socratic iteration
+python_plan    parse/integration_tests/socratic/psql_recursion_test.l  neural or socratic iteration
+build_error    parse/integration_tests/socratic/rec_cycle_test.l SocraticCompileException
+python_plan    parse/integration_tests/socratic/rec_small_cycle_test.l  neural or socratic iteration
+python_plan    parse/integration_tests/socratic/sqlite_deep_recursion_test.l  neural or socratic iteration
+python_plan    parse/integration_tests/socratic/sqlite_pagerank.l  neural or socratic iteration
+python_plan    parse/integration_tests/socratic/sqlite_reachability.l  neural or socratic iteration
+compile_error  parse/integration_tests/socratic/sqlite_rec_depth.l  Found no way to assign variables: a.
+python_plan    parse/integration_tests/socratic/sqlite_rec_functor.l  neural or socratic iteration
+python_plan    parse/integration_tests/socratic/sqlite_recursion.l  neural or socratic iteration
+python_plan    parse/integration_tests/socratic/sqlite_winmove_test.l  neural or socratic iteration
+build_error    parse/integration_tests/socratic/ultra_short_cycle_test.l SocraticCompileException
+reference_fails parse/integration_tests/sql_expr_test.l  CatalogException: Catalog Error: Scalar Function with name datetime does not exist! Did you mean "datediff"?
+reference_fails parse/integration_tests/sql_string_table_test.l  BinderException: Binder Error: Referenced column "success" was not found because the FROM clause is missing
+compile_error  parse/integration_tests/sqlite_array_sub_test.l  Type is needed, but not determined for [     {         book_name: "The Hobbit",         author: "J.R.R. Tolkien"     }, 
+same           parse/integration_tests/sqlite_array_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/sqlite_assignment_test.l  1 nodes, 0 loops, 1 executions
+build_error    parse/integration_tests/sqlite_combine_test.l TypeErrorCaughtException
+same           parse/integration_tests/sqlite_composite_test.l  1 nodes, 0 loops, 1 executions
+same_loops     parse/integration_tests/sqlite_deep_recursion_test.l  9 nodes, 4 loops, 2064 executions
+same           parse/integration_tests/sqlite_element_test.l  1 nodes, 0 loops, 1 executions
+reference_fails parse/integration_tests/sqlite_file_test.l  CatalogException: Catalog Error: Table with name WriteFile does not exist! Did you mean "pg_indexes"?
+same_loops     parse/integration_tests/sqlite_flat_recursion_test.l  5 nodes, 1 loops, 9 executions
+compile_error  parse/integration_tests/sqlite_funcs_test.l  Type is needed, but not determined for {'literal': {'the_list': {'element': [{'literal': {'the_number': {'number': '0'}}
+build_error    parse/integration_tests/sqlite_functor_over_constant_test.l TypeErrorCaughtException
+same           parse/integration_tests/sqlite_functors_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/sqlite_groupby_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/sqlite_in_expr_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/sqlite_is_test.l  1 nodes, 0 loops, 1 executions
+build_error    parse/integration_tests/sqlite_math_test.l TypeErrorCaughtException
+same_loops     parse/integration_tests/sqlite_nil_test.l  5 nodes, 1 loops, 67 executions
+same_loops     parse/integration_tests/sqlite_pagerank.l  3 nodes, 1 loops, 8 executions
+same_loops     parse/integration_tests/sqlite_reachability.l  3 nodes, 1 loops, 7 executions
+build_error    parse/integration_tests/sqlite_rec_depth.l RuleCompileException
+same_loops     parse/integration_tests/sqlite_rec_functor.l  3 nodes, 1 loops, 8 executions
+compile_error  parse/integration_tests/sqlite_record_assembler.l  Type is needed, but not determined for ["planet" -> "Earth", "species" -> "Humans"]. Please give hints with ~ operator!
+reference_fails parse/integration_tests/sqlite_records_test.l  ParserException: Parser Error: syntax error at or near "0"  LINE 20:   {0: 5, logica_value: {a: 5, b: ((2) * (5))}} A
+same_loops     parse/integration_tests/sqlite_recursion.l  3 nodes, 1 loops, 4 executions
+ROWS_DIFFER    parse/integration_tests/sqlite_shortest_path_test.l  3 nodes, 1 loops, 5 executions; 20 vs 20 rows
+same           parse/integration_tests/sqlite_subquery_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/sqlite_test.l  1 nodes, 0 loops, 1 executions
+compile_error  parse/integration_tests/sqlite_unwrapping_test.l  Type is needed, but not determined for [{a: "va1", b: "vb1"}, {a: "va2", b: "vb2"}]. Please give hints with ~ operator!
+same_loops     parse/integration_tests/sqlite_winmove_test.l  5 nodes, 1 loops, 67 executions
+reference_fails parse/integration_tests/strategic_test.l  CatalogException: Catalog Error: Scalar Function with name clingo does not exist! Did you mean "ceiling"?
+same           parse/integration_tests/string_screening_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/sub_if_test.l  1 nodes, 0 loops, 1 executions
+reference_fails parse/integration_tests/udf_test.l  ParserException: Parser Error: syntax error at or near "ANY"  LINE 1: CREATE TEMP FUNCTION F1(x ANY TYPE) AS ((((POW(
+same_loops     parse/integration_tests/ultra_short_cycle_test.l  5 nodes, 2 loops, 67 executions
+same           parse/integration_tests/unary_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/unification_priority_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/unnest_order_test.l  1 nodes, 0 loops, 1 executions
+same           parse/integration_tests/with_test.l  1 nodes, 0 loops, 1 executions
+reference_fails parse/type_inference/research/integration_tests/typing_aggregation_test.l  CatalogException: Catalog Error: Table with name T does not exist!
+same           parse/type_inference/research/integration_tests/typing_combine2_test.l  1 nodes, 0 loops, 1 executions
+same           parse/type_inference/research/integration_tests/typing_combines_test.l  1 nodes, 0 loops, 1 executions
+same           parse/type_inference/research/integration_tests/typing_kitchensync_test.l  1 nodes, 0 loops, 1 executions
+reference_fails parse/type_inference/research/integration_tests/typing_lists_test.l  CatalogException: Catalog Error: Table with name T does not exist!
+same           parse/type_inference/research/integration_tests/typing_nested_test.l  1 nodes, 0 loops, 1 executions
+<unknown>:1: SyntaxWarning: invalid escape sequence '\q'
+TOTAL 351 programs in 66 s: 2 ROWS_DIFFER, 9 build_error, 7 compile_error, 172 no_goal, 37 python_plan, 28 reference_fails, 72 same, 2 same_but_list_order, 22 same_loops

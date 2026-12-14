@@ -1,0 +1,352 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  N                                ground           logica_home.my_n
+  N_r7                             ground           logica_home.my_n
+  N_r6                             ground           logica_home.my_n
+  N_r5                             ground           logica_home.my_n
+  N_r4                             ground           logica_home.my_n
+  N_r3                             ground           logica_home.my_n
+  N_r2                             ground           logica_home.my_n
+  N_r1                             ground           logica_home.my_n
+  N_r0                             ground           logica_home.my_n
+reads per statement:
+  Test                             N:ground
+  N                                N_r7:ground
+  N_r7                             N_r6:ground
+  N_r6                             N_r5:ground
+  N_r5                             N_r4:ground
+  N_r4                             N_r3:ground
+  N_r3                             N_r2:ground
+  N_r2                             N_r1:ground
+  N_r1                             N_r0:ground
+with lists:
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  N_r0                             x1 rules=2 nil=1 distinct=False order_by=None limit=None
+  N_r1                             x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N_r2                             x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N_r3                             x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N_r4                             x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N_r5                             x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N_r6                             x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N_r7                             x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  N                                x1 rules=2 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=True order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.my_n
+
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r0.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r0
+    WHERE
+      (N_r0.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.my_n
+
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r1.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r1
+    WHERE
+      (N_r1.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.my_n
+
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r2.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r2
+    WHERE
+      (N_r2.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.my_n
+
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r3.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r3
+    WHERE
+      (N_r3.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.my_n
+
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r4.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r4
+    WHERE
+      (N_r4.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.my_n
+
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r5.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r5
+    WHERE
+      (N_r5.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.my_n
+
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r6.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r6
+    WHERE
+      (N_r6.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.my_n
+
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r7.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r7
+    WHERE
+      (N_r7.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+
+-- Interacting with table logica_home.my_n
+
+SELECT
+  MAX(N.col0) AS m
+FROM
+  logica_home.my_n AS N;
+== plan
+  N                            intermediate requires ['N_r7']
+  N_r0                         intermediate requires []
+  N_r1                         intermediate requires ['N_r0']
+  N_r2                         intermediate requires ['N_r1']
+  N_r3                         intermediate requires ['N_r2']
+  N_r4                         intermediate requires ['N_r3']
+  N_r5                         intermediate requires ['N_r4']
+  N_r6                         intermediate requires ['N_r5']
+  N_r7                         intermediate requires ['N_r6']
+  Test                         final        requires ['N']
+  order: N_r0 N_r1 N_r2 N_r3 N_r4 N_r5 N_r6 N_r7 N Test
+  requires after UnderstandIterations: {'N': ['N_r7'], 'N_r1': ['N_r0'], 'N_r2': ['N_r1'], 'N_r3': ['N_r2'], 'N_r4': ['N_r3'], 'N_r5': ['N_r4'], 'N_r6': ['N_r5'], 'N_r7': ['N_r6'], 'Test': ['N']}
+-- node N
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r7.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r7
+    WHERE
+      (N_r7.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_r0
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_r1
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r0.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r0
+    WHERE
+      (N_r0.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_r2
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r1.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r1
+    WHERE
+      (N_r1.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_r3
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r2.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r2
+    WHERE
+      (N_r2.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_r4
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r3.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r3
+    WHERE
+      (N_r3.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_r5
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r4.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r4
+    WHERE
+      (N_r4.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_r6
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r5.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r5
+    WHERE
+      (N_r5.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node N_r7
+CREATE OR REPLACE TABLE logica_home.my_n AS SELECT * FROM (
+  
+    SELECT
+      ((N_r6.col0) + (1)) AS col0
+    FROM
+      logica_home.my_n AS N_r6
+    WHERE
+      (N_r6.col0 < 100)
+   UNION ALL
+  
+    SELECT
+      0 AS col0
+  
+) AS UNUSED_TABLE_NAME  ;
+-- node Test
+SELECT
+  MAX(N.col0) AS m
+FROM
+  logica_home.my_n AS N
+== run
+  executions: N_r0, N_r1, N_r2, N_r3, N_r4, N_r5, N_r6, N_r7, N, Test
+  counts: {'N_r0': 1, 'N_r1': 1, 'N_r2': 1, 'N_r3': 1, 'N_r4': 1, 'N_r5': 1, 'N_r6': 1, 'N_r7': 1, 'N': 1, 'Test': 1}
+  result Test ['m']: 1 rows
+    (8,)

@@ -40,7 +40,7 @@ public sealed class ConjunctiveQueries
     private const int InjectionLimit = 1000;
     private const int CombineDepthLimit = 64;
 
-    private static LogicaCompileException TooDeep(SourceSpan text) =>
+    internal static LogicaCompileException TooDeep(SourceSpan text) =>
         new LogicaCompileException(
             "Recursion in this rule is too deep. It is running over Python defualt recursion limit. If this is "
             + "intentional use sys.setrecursionlimit(10000) command in your notebook, or script.",
@@ -478,7 +478,7 @@ public sealed class ConjunctiveQueries
                     DKind.Bool => new QueryLiteral("bool", n.BoolValue ? "true" : "false"),
                     DKind.Null => new QueryLiteral("null", "1"),
                     DKind.PredicateLiteral => new QueryLiteral("pred", n.Name),
-                    DKind.List => new QueryList([.. n.Elements.Select(e => Term(e, compileCombines))]),
+                    DKind.List => new QueryList([.. n.Elements.Select(e => Term(e, compileCombines))]) { Text = n.Heritage.Text },
                     DKind.Call => new QueryCall(n.Name, [.. n.Arguments.Select(a => new KeyValuePair<FieldKey, QueryTerm>(a.Key, Term(a.Value, compileCombines)))]),
                     DKind.Record => new QueryRecord([.. n.Arguments.Select(a => new KeyValuePair<FieldKey, QueryTerm>(a.Key, Term(a.Value, compileCombines)))]),
                     DKind.Subscript => new QueryField(Term(n.Child!, compileCombines), n.Field),

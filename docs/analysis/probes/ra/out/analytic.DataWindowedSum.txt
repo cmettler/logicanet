@@ -1,0 +1,6 @@
+Could not import IPython in Concertina.
+BUILD ERROR TypeErrorCaughtException: Type analysis:
+DataSum(n, x, y) Aggr= CumulativeSum(y, [n], [n, x]) :-
+  Data(n, x, y)
+
+[ Error ] Variable n is implied to be Str and simultaneously Num, which is impossible.

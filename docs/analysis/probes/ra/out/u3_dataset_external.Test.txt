@@ -1,0 +1,94 @@
+Could not import IPython in Concertina.
+== goal Test
+placement:
+  Ext                              ground_external  main.A
+  Once                             ground           main.Once
+reads per statement:
+  Test                             Ext:ground_external, Once:ground
+  Once                             Ext:ground_external
+with lists:
+predicates compiled (times; rules, nil, distinct, order_by, limit):
+  Once                             x1 rules=1 nil=0 distinct=False order_by=None limit=None
+  Test                             x1 rules=1 nil=0 distinct=False order_by=None limit=None
+-- formatted sql
+-- Initializing DuckDB environment.
+create schema if not exists logica_home;
+-- Empty record, has to have a field by DuckDB syntax.
+drop type if exists logicarecord893574736 cascade; create type logicarecord893574736 as struct(nirvana numeric);
+create sequence if not exists eternal_logical_sequence;
+
+
+-- Logica type: logicarecord481217614
+drop type if exists logicarecord481217614 cascade; create type logicarecord481217614 as struct(r logicarecord893574736);
+
+-- Logica type: logicarecord383307722
+drop type if exists logicarecord383307722 cascade; create type logicarecord383307722 as struct(a timestamp);
+
+-- Logica type: logicarecord519939597
+drop type if exists logicarecord519939597 cascade; create type logicarecord519939597 as struct(args text[], predicate text);
+
+-- Logica type: logicarecord943788025
+drop type if exists logicarecord943788025 cascade; create type logicarecord943788025 as struct(model logicarecord519939597[], model_id double);
+-- Interacting with table main.A
+
+CREATE TABLE main.Once AS SELECT
+  t_0_Ext.col0 AS col0
+FROM
+  main.A AS t_0_Ext;
+
+-- Interacting with table main.Once
+
+SELECT
+  Ext.col0 AS col0,
+  Once.col0 AS col1
+FROM
+  main.A AS Ext, main.Once AS Once
+WHERE
+  (Ext.col0 = Once.col0);
+== plan
+  Ext                          data         requires []
+  Once                         intermediate requires ['Ext']
+  Test                         final        requires ['Ext', 'Once']
+  order: Ext Once Test
+  requires after UnderstandIterations: {'Once': ['Ext'], 'Test': ['Ext', 'Once']}
+-- node Once
+CREATE TABLE main.Once AS SELECT
+  t_0_Ext.col0 AS col0
+FROM
+  main.A AS t_0_Ext;
+-- node Test
+SELECT
+  Ext.col0 AS col0,
+  Once.col0 AS col1
+FROM
+  main.A AS Ext, main.Once AS Once
+WHERE
+  (Ext.col0 = Once.col0)
+Traceback (most recent call last):
+  File "<scratchpad>\ra\probes\plan.py", line 83, in <module>
+    results, log, runs, _ = ralib.Trace(executions)
+                            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratchpad>\ra\probes\ralib.py", line 207, in Trace
+    results = concertina_lib.ExecuteLogicaProgram(executions, Runner, engine, display_mode='silent')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\repos\logica\common\concertina_lib.py", line 640, in ExecuteLogicaProgram
+    return ExecuteConcertina(config, preambles, iterations, final_predicates,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\repos\logica\common\concertina_lib.py", line 669, in ExecuteConcertina
+    concertina.Run()
+  File "D:\repos\logica\common\concertina_lib.py", line 335, in Run
+    self.RunOneAction()
+  File "D:\repos\logica\common\concertina_lib.py", line 286, in RunOneAction
+    self.engine.Run(self.action[one_action].get('action', {}))
+  File "<scratchpad>\ra\probes\ralib.py", line 192, in Run
+    r = saved_run(self, action)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\repos\logica\common\concertina_lib.py", line 44, in Run
+    result = self.sql_runner(action['sql'], action['engine'],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratchpad>\ra\probes\ralib.py", line 181, in Runner
+    connection.sql(sql)
+_duckdb.CatalogException: Catalog Error: Table with name A does not exist!
+
+LINE 4:   main.A AS t_0_Ext;
+          ^
