@@ -54,7 +54,7 @@ reference runs correctly. Listed so that the user sees them together.
 |---|---|---|
 | T1 | **The printer is checked on the 655 goals that run.** The plans of goals that read tables missing from a test database (most of the reference's 525 run errors) are compiled, not bound | **now**: bind every statement of every plan (`EXPLAIN` or `DESCRIBE` over typed empty tables for the external ones), so that printing is checked on all 1,727 plans |
 | T2 | **Lowering symmetry** (host loop, unrolled, one statement give the same rows) | with F1/F2 |
-| T3 | **Hash-seed stability of the dumps**: checked on 73 programs only | **later**: run the dumps under a second seed once |
+| T3 | **Hash-seed stability of the dumps**: checked on 73 programs only | **later**: run the dumps under a second seed once; done 2026-12-15 (Outcome) |
 | T4 | **Goldens with flags or import roots**: none of the 22 DuckDB goldens has them, so no test passes user flags through rung 7 | **now**, cheaply: a unit test with `@DefineFlag` and a user flag end to end |
 
 ## 5. Cost
@@ -105,6 +105,17 @@ partition and order lists were typed as list values (a string and a number in on
 `'predicate_name:P'`, so `p.predicate_name` did not bind (`docs/sql.md`). The corpus's `analytic_test.l` (a BigQuery
 program) gives its golden rows as a DuckDB copy (`Expected/analytic_duckdb.l`). With it, the adapter takes
 `parser := 'grammar'` (U3) in every function and run mode (`docs/fabricator.md`).
+
+**T3 done** (2026-12-15, `docs/analysis/probes/hashseed/`): every dump (parse, quirks, model, types, cq, ra, functions,
+results with `Test` and with every own goal) ran on all 310 `.l` files of the checkout and the 97 quirks (the 351
+programs that parse) under `PYTHONHASHSEED` 1 and 7
+and was compared with the other seed and with the oracle in `artifacts/reference/` (made under a random seed). Up to
+rung 6 all three are identical. In the results the only differences are DuckDB's, not the seed's: goals whose rows
+vary from run to run (list order inside a row, ties, `differs`), each of which the oracle already classes as at
+least as unstable as any of the new runs saw it, so the tests' handling of them holds; and one DOUBLE of
+`sqlite_pagerank.l` in its 17th digit (a parallel sum; the tests compare 12 digits). What differs besides is what the
+scripts added or the oracle ran in addition (the parse manifest's `sources`, `--model`/`--cli`/`--inline`/`--plans`).
+The oracle does not depend on the hash seed.
 
 The test database is now capped at 2 GB with spilling off: a first run of T1 met a runaway query that filled memory and
 137 GB of disk (cleaned up); with the cap such a query fails instead.
