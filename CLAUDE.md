@@ -151,7 +151,7 @@ reference's programs into `corpus/logica/`, merged into `main`. F9 (the referenc
 extensions timeline, tkp and mergekv as C# functions of the adapter, `docs/extensions.md`) is built, merged into
 `main`. With it the review's adapter items are done; what is left is the review's "later" list, each item
 when its trigger comes. U3, the grammar parser (`docs/grammar.md`: a tokenizer and a Pratt parser beside the faithful
-one, opt-in), is built on branch `grammar-parser`: the faithful trees on both corpora and on generated rules, the
+one, opt-in), is built and merged into `main`: the faithful trees on both corpora and on generated rules, the
 reference's textual rejections in group B accepted, errors with line and column.
 
 ## Open questions
