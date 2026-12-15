@@ -58,6 +58,7 @@ removed. Points still open are marked **Open** there and listed below; the user'
 | `docs/analysis/README.md` | index of the source analysis of Logica and the integration targets |
 | `docs/analysis/0N-*.md` | one report per area, with `file:line` citations into the reference |
 | `docs/parser.md` | the parser port: file map, how correspondence is tested, deliberate differences, known gaps |
+| `docs/grammar.md` | the second parser (U3): tokenizer and Pratt, its grammar, what it takes from the reference, what it accepts beyond it, where it differs on purpose, errors with line and column |
 | `docs/core.md` | rung 2, the core program: vocabulary, negation recovery, conservation test, what is left to rung 3 |
 | `docs/model.md` | rung 3, the program model: annotations, predicates, dependency graph, function table, correspondence |
 | `docs/types.md` | rung 4, types: cells and unification, the walk of a clause, recursion typed per phase without unfolding, fixed defects, correspondence |
@@ -77,7 +78,8 @@ removed. Points still open are marked **Open** there and listed below; the user'
 `.editorconfig`), `Directory.Packages.props` (central versions: xunit.v3.mtp-v2, BenchmarkDotNet).
 `src/Directory.Build.props`: `net10.0;net11.0`, `IsAotCompatible`, `TreatWarningsAsErrors`.
 
-- `src/Logicanet.Syntax` — rung 1: parser, syntax tree, AST JSON writer.
+- `src/Logicanet.Syntax` — rung 1: parser, syntax tree, AST JSON writer; `Internal/Grammar` holds the second parser
+  (`docs/grammar.md`), chosen with `ParseOptions.Parser`.
 - `src/Logicanet.Compiler` — rungs 2-7, one namespace per rung: `Core` (rung 2), `Model` (rung 3), `Types` (rung 4),
   `Queries` (rung 5), `Algebra` (rung 6) and `Sql` (rung 7). `Model/DuckDbFunctions.tsv` is DuckDB 2.0.1's function
   list (U2), embedded; `DuckDbCatalogTests` keeps it equal to DuckDB.NET's (`LOGICANET_WRITE_CATALOG=1` rewrites it).
@@ -148,7 +150,9 @@ aggregates and table functions called from Logica, `docs/duckdb-functions.md`) i
 reference's programs into `corpus/logica/`, merged into `main`. F9 (the reference's example
 extensions timeline, tkp and mergekv as C# functions of the adapter, `docs/extensions.md`) is built, merged into
 `main`. With it the review's adapter items are done; what is left is the review's "later" list, each item
-when its trigger comes.
+when its trigger comes. U3, the grammar parser (`docs/grammar.md`: a tokenizer and a Pratt parser beside the faithful
+one, opt-in), is built on branch `grammar-parser`: the faithful trees on both corpora and on generated rules, the
+reference's textual rejections in group B accepted, errors with line and column.
 
 ## Open questions
 
@@ -157,7 +161,8 @@ when its trigger comes.
 ## The user's ideas
 
 Recorded so they are not lost (user, 2026-12-14); placed by the review of 2026-12-14 (`docs/deferred.md`, U1–U3): the
-first two with the Fabricator adapter, the grammar-based parser later as its own project.
+first two with the Fabricator adapter, the grammar-based parser later as its own project (built 2026-12-15 as an opt-in
+second parser, `docs/grammar.md`).
 
 - **What a run leaves in DuckDB.** Sometimes only a result, read through a table function, with no side effects:
   then even `@Ground` tables would be temporary. Sometimes everything materialised, closer to a pragma or `CALL`.
@@ -241,6 +246,15 @@ Record each with its date.
     scalar functions (DuckDB has none). A table function is a predicate in a body: positional arguments and named
     ones that are parameters of the function go into the call, the other named arguments are its result's columns
     (Claude's proposal, the user may change it).
+
+- 2026-12-15 — **The grammar parser (U3)**: a second parser beside the faithful one, not a replacement: a handwritten
+  tokenizer with recursive descent and a Pratt parser (not Parlot), in `Logicanet.Syntax`, chosen with
+  `ParseOptions.Parser`; the faithful parser stays the default and the reference. Its errors are its own, with line and
+  column. On what the reference accepts it gives the same trees (groups A, C, D of report 01's quirks kept); what the
+  reference rejects only because it splits text (group B: `Q (x)`, `a * -b`, `y in[1]`, `Q(a ++? b)`, `a.b[0]`,
+  `r . a`, denotations in any order, keywords inside names, a nested `if` in `then`) it accepts. Found while building
+  it and confirmed by the user (2026-12-15): line breaks where the reference wants a space are accepted too, and three
+  garbage readings of the reference (D1–D3 in `docs/grammar.md`) are not reproduced.
 
 - 2026-12-13 — **Own host functions where SQL falls short.** Where a construct cannot be expressed in DuckDB SQL,
   Logicanet may supply its own functions through the host: Fabricator scalar, table, in-out, lateral and aggregate

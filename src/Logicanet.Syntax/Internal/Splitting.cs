@@ -29,7 +29,9 @@ namespace Logicanet.Syntax.Internal;
 internal static class Splitting
 {
     /// <summary>The text without comments. A <c>/* */</c> comment leaves nothing behind; a <c>#</c> comment leaves its newline.</summary>
-    public static string RemoveComments(SourceSpan s)
+    /// <param name="s">The text.</param>
+    /// <param name="offsets">If not null, receives for every character kept its offset in <paramref name="s"/>.</param>
+    public static string RemoveComments(SourceSpan s, List<int>? offsets = null)
     {
         var builder = new StringBuilder(s.Length);
         ReadOnlySpan<char> text = s.Text;
@@ -49,6 +51,7 @@ internal static class Splitting
             }
 
             builder.Append(text[idx]);
+            offsets?.Add(idx);
         }
 
         return builder.ToString();

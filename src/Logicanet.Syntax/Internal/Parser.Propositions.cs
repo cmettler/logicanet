@@ -154,7 +154,7 @@ internal sealed partial class Parser
         return PropositionalImplication(s, consequenceText, condition, consequence);
     }
 
-    private static PredicateProposition PropositionalImplication(
+    internal static PredicateProposition PropositionalImplication(
         SourceSpan s, SourceSpan consequenceText, Proposition condition, Proposition consequence)
     {
         ImmutableArray<Proposition> conjuncts = condition is ConjunctionProposition conjunction
@@ -202,7 +202,7 @@ internal sealed partial class Parser
         return NegationTree(s, ParseConjunction(negated, allowSingleton: true)!);
     }
 
-    private static PredicateProposition NegationTree(SourceSpan s, Proposition negatedProposition)
+    internal static PredicateProposition NegationTree(SourceSpan s, Proposition negatedProposition)
     {
         var numberOne = new LiteralExpression(new NumberLiteral("1"), null);
         var combine = new Rule(

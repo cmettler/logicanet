@@ -25,15 +25,15 @@ namespace Logicanet.Syntax.Internal;
 /// <param name="funMode">The reference's <c>TOO_MUCH == 'fun'</c>: extra infix operators, enabled by an incantation
 /// in the main file. Per parse here, where the reference keeps it for the rest of the process.</param>
 /// <param name="minimumMappedLength">See <see cref="Splitter"/>; tests vary it to compare the two paths.</param>
-internal sealed partial class Parser(bool funMode, int minimumMappedLength = Splitter.DefaultMinimumMappedLength)
+internal sealed partial class Parser(bool funMode, int minimumMappedLength = Splitter.DefaultMinimumMappedLength) : IStatementParser
 {
-    private static readonly string[] Operators =
+    internal static readonly string[] Operators =
     [
         "||", "&&", "->", "==", "<=", ">=", "<", ">", "!=", "=", "~",
         " in ", " is not ", " is ", "++?", "++", "+", "-", "*", "/", "%", "^", "!",
     ];
 
-    private static readonly string[] FunOperators =
+    internal static readonly string[] FunOperators =
     [
         "---", "-+-", "-*-", "-/-", "-%-", "-^-", "◇", "○", "♡", "⊕", "⊗",
         .. Operators,
@@ -190,7 +190,7 @@ internal sealed partial class Parser(bool funMode, int minimumMappedLength = Spl
     }
 
     // The reference's observed_fields, which only a '..rest' field reads: the fields so far, 'colN' for positional ones.
-    private static ImmutableArray<string> ObservedFields(ImmutableArray<FieldValue>.Builder fields)
+    internal static ImmutableArray<string> ObservedFields(ImmutableArray<FieldValue>.Builder fields)
     {
         var observed = ImmutableArray.CreateBuilder<string>(fields.Count);
         foreach (FieldValue field in fields)
@@ -201,7 +201,7 @@ internal sealed partial class Parser(bool funMode, int minimumMappedLength = Spl
         return observed.MoveToImmutable();
     }
 
-    private static string? ParseVariable(SourceSpan s)
+    internal static string? ParseVariable(SourceSpan s)
     {
         if (!s.IsEmpty && s[0] is (>= 'a' and <= 'z') or '_' && IsVariableText(s.Text))
         {
@@ -232,7 +232,7 @@ internal sealed partial class Parser(bool funMode, int minimumMappedLength = Spl
         return true;
     }
 
-    private static string? ParseNumber(SourceSpan s)
+    internal static string? ParseNumber(SourceSpan s)
     {
         if (!s.IsEmpty && s[^1] == 'u')
         {
@@ -248,7 +248,7 @@ internal sealed partial class Parser(bool funMode, int minimumMappedLength = Spl
         return PythonText.IsFloat(s.Text) ? s.ToString() : null;
     }
 
-    private static string? ParseString(SourceSpan s)
+    internal static string? ParseString(SourceSpan s)
     {
         if (s.Length >= 2 && s[0] == '"' && s[^1] == '"' && !s[1..^1].Text.Contains('"'))
         {
@@ -318,7 +318,7 @@ internal sealed partial class Parser(bool funMode, int minimumMappedLength = Spl
         return null;
     }
 
-    private static string? ParsePredicateLiteral(SourceSpan s)
+    internal static string? ParsePredicateLiteral(SourceSpan s)
     {
         if (s.TextEquals("++?") || s.TextEquals("nil") || (!s.IsEmpty && IsPredicateText(s.Text) && s[0] is >= 'A' and <= 'Z'))
         {
@@ -427,7 +427,7 @@ internal sealed partial class Parser(bool funMode, int minimumMappedLength = Spl
         return null;
     }
 
-    private static Rule BuildTreeForCombine(Expression parsedExpression, string op, ConjunctionProposition? parsedBody, SourceSpan fullText)
+    internal static Rule BuildTreeForCombine(Expression parsedExpression, string op, ConjunctionProposition? parsedBody, SourceSpan fullText)
     {
         Aggregation aggregation = Aggregation.Create(op, parsedExpression, fullText);
         var head = new Call("Combine", new Record([FieldValue.Of(FieldKey.LogicaValue, aggregation)]));
@@ -680,13 +680,13 @@ internal sealed partial class Parser(bool funMode, int minimumMappedLength = Spl
         return null;
     }
 
-    private static readonly System.Buffers.SearchValues<char> AsciiAlphanumericOrUnderscore =
+    internal static readonly System.Buffers.SearchValues<char> AsciiAlphanumericOrUnderscore =
         System.Buffers.SearchValues.Create("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_");
 
-    private static readonly System.Buffers.SearchValues<char> NameChars =
+    internal static readonly System.Buffers.SearchValues<char> NameChars =
         System.Buffers.SearchValues.Create("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@_.${}+-`");
 
-    private static readonly System.Buffers.SearchValues<char> FunNameChars =
+    internal static readonly System.Buffers.SearchValues<char> FunNameChars =
         System.Buffers.SearchValues.Create(
             "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@_.${}+-`*^%/◇○♡⊕⊗");
 
@@ -725,7 +725,7 @@ internal sealed partial class Parser(bool funMode, int minimumMappedLength = Spl
         return NestedElement(s, array, arguments);
     }
 
-    private static Call? NestedElement(SourceSpan s, Expression array, Record arguments)
+    internal static Call? NestedElement(SourceSpan s, Expression array, Record arguments)
     {
         Call? result = null;
         ImmutableArray<FieldValue> fieldValues = arguments.FieldValues;

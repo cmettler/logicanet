@@ -18,11 +18,11 @@ namespace Logicanet.Syntax.Internal;
 
 internal sealed partial class Parser
 {
-    private const string FunctorSyntaxErrorMessage =
+    internal const string FunctorSyntaxErrorMessage =
         "Incorrect syntax for functor call. Functor call to be made as\n  R := F(A: V, ...)\nor\n  @Make(R, F, {A: V, ...})\n"
         + "Where R, F, A's and V's are all predicate names.";
 
-    private const string DenotationOrder = "Denotations go as [distrinct] [order_by(...)] [limit(...)].";
+    internal const string DenotationOrder = "Denotations go as [distrinct] [order_by(...)] [limit(...)].";
 
     /// <summary>The rule head without <c>distinct</c>: the call, and its value (<c>= e</c> or <c>Op= e</c>).</summary>
     /// <returns>The call, and whether it has an aggregating value (which makes the rule distinct).</returns>
@@ -68,7 +68,7 @@ internal sealed partial class Parser
         return (call, true);
     }
 
-    private static void CheckAggregationCoherence(Call call, SourceSpan callText, bool distinctFromOutside)
+    internal static void CheckAggregationCoherence(Call call, SourceSpan callText, bool distinctFromOutside)
     {
         if (distinctFromOutside)
         {

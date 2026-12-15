@@ -25,7 +25,7 @@ namespace Logicanet.Syntax.Internal;
 /// <c>parsed_imports</c> dictionary (insertion-ordered: the order imports are first met is the order their rules
 /// follow main's).
 /// </summary>
-internal sealed class FileParser(Parser parser, ParseOptions options)
+internal sealed class FileParser(IStatementParser parser, ParseOptions options)
 {
     private const string MainFile = "main";
 
@@ -33,56 +33,108 @@ internal sealed class FileParser(Parser parser, ParseOptions options)
 
     public ParsedFile ParseMain(string text) => ParseFile(text, MainFile, []);
 
+    // The grammar parser reports where an error is; the faithful parser's messages are the reference's.
+    private readonly bool positions = parser is Grammar.GrammarParser;
+
     private ParsedFile ParseFile(string text, string fileName, ImmutableArray<string> importChain)
     {
-        var s = new SourceSpan(RemoveComments(new SourceSpan(text)));
+        List<int>? offsets = positions ? new List<int>(text.Length) : null;
+        SourceSpan s;
+        List<SourceSpan> statements;
+        try
+        {
+            s = new SourceSpan(RemoveComments(new SourceSpan(text), offsets));
+        }
+        catch (LogicaParseException e) when (positions && e.File is null)
+        {
+            throw Locate(e, fileName, text, e.Location.Start);
+        }
+
+        try
+        {
+            statements = Split(s, ";");
+        }
+        catch (LogicaParseException e) when (positions && e.File is null)
+        {
+            throw Locate(e, fileName, text, Original(offsets!, text, e.Location.Start));
+        }
+
         importChain = importChain.Add(fileName);
         var rules = new List<Rule>();
         var importedPredicates = new List<ImportedPredicate>();
         var predicatesCreatedByImport = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
-        foreach (SourceSpan statement in Split(s, ";"))
+        foreach (SourceSpan statement in statements)
         {
             if (statement.IsEmpty)
             {
                 continue;
             }
 
-            if (statement.StartsWith("import "))
+            try
             {
-                SourceSpan importText = statement["import ".Length..];
-                var (file, predicate, synonym) = SplitImport(importText);
-                ParseImport(file, importChain);
-                importedPredicates.Add(new ImportedPredicate(file, predicate, synonym));
-                if (!predicatesCreatedByImport.ContainsKey(file))
-                {
-                    ImmutableArray<Rule> importedRules = parsedImports[file]!.Rules;
-                    predicatesCreatedByImport[file] =
-                        new HashSet<string>([.. Definitions.Defined(importedRules), .. Definitions.Made(importedRules)], StringComparer.Ordinal);
-                }
-
-                continue;
+                ParseStatement(statement, importChain, rules, importedPredicates, predicatesCreatedByImport);
             }
-
-            // Each statement is its own heritage.
-            var statementText = new SourceSpan(statement.ToString());
-            Rule? rule = null;
-            if (parser.ParseFunctionRule(statementText) is { } annotationAndRule)
+            catch (LogicaParseException e) when (positions && e.File is null)
             {
-                rules.Add(annotationAndRule.Annotation);
-                rule = annotationAndRule.Rule;
+                // An error in the statement's own text is located; one in text the parser made up, at the statement.
+                int offset = statement.Start
+                    + (e.Location.Heritage.Length == statement.Length && e.Location.Heritage == statement.ToString() ? e.Location.Start : 0);
+                throw Locate(e, fileName, text, Original(offsets!, text, offset));
             }
-
-            rule ??= parser.ParseFunctorRule(statementText);
-            if (rule is null)
-            {
-                (List<Rule> annotations, rule) = Denotations.Annotations(parser.ParseRule(statementText));
-                rules.AddRange(annotations);
-            }
-
-            rules.Add(rule);
-            parser.EndStatement();
         }
 
+        return Assemble(fileName, rules, importedPredicates, predicatesCreatedByImport);
+    }
+
+    private void ParseStatement(
+        SourceSpan statement,
+        ImmutableArray<string> importChain,
+        List<Rule> rules,
+        List<ImportedPredicate> importedPredicates,
+        Dictionary<string, HashSet<string>> predicatesCreatedByImport)
+    {
+        if (statement.StartsWith("import "))
+        {
+            SourceSpan importText = statement["import ".Length..];
+            var (file, predicate, synonym) = SplitImport(importText);
+            ParseImport(file, importChain);
+            importedPredicates.Add(new ImportedPredicate(file, predicate, synonym));
+            if (!predicatesCreatedByImport.ContainsKey(file))
+            {
+                ImmutableArray<Rule> importedRules = parsedImports[file]!.Rules;
+                predicatesCreatedByImport[file] =
+                    new HashSet<string>([.. Definitions.Defined(importedRules), .. Definitions.Made(importedRules)], StringComparer.Ordinal);
+            }
+
+            return;
+        }
+
+        // Each statement is its own heritage.
+        var statementText = new SourceSpan(statement.ToString());
+        Rule? rule = null;
+        if (parser.ParseFunctionRule(statementText) is { } annotationAndRule)
+        {
+            rules.Add(annotationAndRule.Annotation);
+            rule = annotationAndRule.Rule;
+        }
+
+        rule ??= parser.ParseFunctorRule(statementText);
+        if (rule is null)
+        {
+            (List<Rule> annotations, rule) = Denotations.Annotations(parser.ParseRule(statementText));
+            rules.AddRange(annotations);
+        }
+
+        rules.Add(rule);
+        parser.EndStatement();
+    }
+
+    private ParsedFile Assemble(
+        string fileName,
+        List<Rule> rules,
+        List<ImportedPredicate> importedPredicates,
+        Dictionary<string, HashSet<string>> predicatesCreatedByImport)
+    {
         // Eliminate explicit disjunctions via DNF reduction.
         rules = DisjunctiveNormalForm.Rewrite(rules);
         // Multi-body aggregation. (The reference's third rewrite, AggergationsAsExpressions, is built into
@@ -151,6 +203,18 @@ internal sealed class FileParser(Parser parser, ParseOptions options)
         }
 
         return new ParsedFile([.. rules], [.. importedPredicates], prefix, fileName);
+    }
+
+    // The offset in the file of an offset in its text without comments.
+    private static int Original(List<int> offsets, string text, int offset) =>
+        offset < offsets.Count ? offsets[offset] : offsets.Count == 0 ? 0 : Math.Min(text.Length, offsets[^1] + 1);
+
+    private static LogicaParseException Locate(LogicaParseException e, string fileName, string text, int offset)
+    {
+        offset = Math.Clamp(offset, 0, text.Length);
+        int lineStart = offset == 0 ? 0 : text.LastIndexOf('\n', offset - 1) + 1;
+        int line = 1 + text.AsSpan(0, lineStart).Count('\n');
+        return e.At(fileName, line, offset - lineStart + 1);
     }
 
     /// <summary><c>path.to.file.Predicate [as Synonym]</c>: the file path, the predicate and the synonym.</summary>

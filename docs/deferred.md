@@ -95,5 +95,9 @@ reference's Python on 4,381 random cases) and registered by the adapter as DuckD
 loads nothing there; the reference's three goldens that need them (`duckdb_timeline_test`, `duckdb_tkp_test`,
 `duckdb_tkp_parity_test`) give their rows in every run mode. The adapter items of the review are done.
 
+**U3 built** (2026-12-15, `docs/grammar.md`): the grammar parser, a tokenizer with recursive descent and a Pratt
+parser, opt-in beside the faithful parser (`ParseOptions.Parser`). The faithful trees on both corpora and on generated
+rules; the reference's textual rejections of group B accepted; errors with line and column.
+
 The test database is now capped at 2 GB with spilling off: a first run of T1 met a runaway query that filled memory and
 137 GB of disk (cleaned up); with the cap such a query fails instead.

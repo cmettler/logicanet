@@ -18,6 +18,25 @@ public sealed class ParseOptions
 
     /// <summary>Where imported files are read from.</summary>
     public ILogicaFileSystem FileSystem { get; init; } = PhysicalFileSystem.CurrentDirectory;
+
+    /// <summary>Which parser reads the program; the faithful one by default.</summary>
+    public ParserKind Parser { get; init; } = ParserKind.Faithful;
+}
+
+/// <summary>The two parsers of <see cref="LogicaParser"/>.</summary>
+public enum ParserKind
+{
+    /// <summary>
+    /// The port of the reference's parser: the same trees and the same errors, quirks included (<c>docs/parser.md</c>).
+    /// </summary>
+    Faithful,
+
+    /// <summary>
+    /// A tokenizer with a Pratt parser (<c>docs/grammar.md</c>): the faithful parser's trees on the programs it
+    /// accepts, a few programs more that the reference rejects only because it splits text, and errors in its own
+    /// words with their line and column.
+    /// </summary>
+    Grammar,
 }
 
 /// <summary>The files a parse may import.</summary>

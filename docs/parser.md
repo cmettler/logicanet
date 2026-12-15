@@ -3,7 +3,8 @@
 Rung 1 of the representation ladder (`docs/analysis/synthesis.md` §3). A faithful port of the reference's
 `parser_py/parse.py` at `dd47d30`: the same cascade of "try this shape, else the next" over text slices, in
 the same order, with the same splitting rules. The order of attempts is the language definition (report 01 §0),
-so the port keeps the reference's function names and structure. Read report 01 next to the code.
+so the port keeps the reference's function names and structure. Read report 01 next to the code. A second parser, a
+tokenizer with a Pratt parser that gives the same trees, is described in `docs/grammar.md`.
 
 ## What it produces
 

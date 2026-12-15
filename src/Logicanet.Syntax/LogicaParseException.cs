@@ -48,6 +48,17 @@ public sealed class LogicaParseException : Exception
         : this(rawMessage, location) =>
         ReferenceCrash = referenceCrash;
 
+    private LogicaParseException(LogicaParseException inner, string file, int line, int column)
+        : base(Position(file, line, column) + inner.Message, inner)
+    {
+        RawMessage = inner.RawMessage;
+        Location = inner.Location;
+        ReferenceCrash = inner.ReferenceCrash;
+        File = file;
+        Line = line;
+        Column = column;
+    }
+
     /// <summary>The message with the reference's &gt;&gt;highlight&lt;&lt; markers.</summary>
     public string RawMessage { get; }
 
@@ -59,6 +70,18 @@ public sealed class LogicaParseException : Exception
     /// it raises a <c>ParsingException</c>.
     /// </summary>
     public string? ReferenceCrash { get; }
+
+    /// <summary>
+    /// The file of the error: <c>main</c> or the dotted import path. Set by <see cref="ParserKind.Grammar"/>, which
+    /// reports where an error is; null from the faithful parser, whose messages are the reference's.
+    /// </summary>
+    public string? File { get; }
+
+    /// <summary>The line of the error in <see cref="File"/>, from 1; 0 when <see cref="File"/> is null.</summary>
+    public int Line { get; }
+
+    /// <summary>The column of the error in its line, from 1; 0 when <see cref="File"/> is null.</summary>
+    public int Column { get; }
 
     /// <summary>The reference's <c>ShowMessage()</c> output: the location in context, then the message.</summary>
     public string ShowMessage()
@@ -88,6 +111,12 @@ public sealed class LogicaParseException : Exception
 
     internal static LogicaParseException Crash(string pythonException, string rawMessage, SourceSpan location) =>
         new LogicaParseException(rawMessage, location, pythonException);
+
+    /// <summary>This error with its position in the program's text.</summary>
+    internal LogicaParseException At(string file, int line, int column) => new LogicaParseException(this, file, line, column);
+
+    private static string Position(string file, int line, int column) =>
+        file == "main" ? $"Line {line}, column {column}: " : $"{file}, line {line}, column {column}: ";
 
     private static string Highlight(string rawMessage) =>
         rawMessage.Replace(">>", Bold, StringComparison.Ordinal).Replace("<<", Reset, StringComparison.Ordinal);

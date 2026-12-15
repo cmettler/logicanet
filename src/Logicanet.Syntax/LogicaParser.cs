@@ -21,7 +21,8 @@ namespace Logicanet.Syntax;
 
 /// <summary>
 /// The Logica parser: a faithful port of the reference's <c>parser_py/parse.py</c>. Same program text, same syntax
-/// tree; <see cref="AstJsonWriter"/> renders it exactly as <c>logica.py &lt;file&gt; parse</c> does.
+/// tree; <see cref="AstJsonWriter"/> renders it exactly as <c>logica.py &lt;file&gt; parse</c> does. A second parser,
+/// a tokenizer with a Pratt parser, is chosen with <see cref="ParseOptions.Parser"/> (<see cref="ParserKind.Grammar"/>).
 /// </summary>
 /// <remarks>
 /// Deliberate differences from the reference: fun mode is per parse, not per process; no Python recursion limit;
@@ -46,9 +47,12 @@ public static class LogicaParser
     internal static ParsedFile ParseFile(string text, ParseOptions? options, int minimumMappedLength)
     {
         ArgumentNullException.ThrowIfNull(text);
+        options ??= ParseOptions.Default;
         bool funMode = text.Contains(Incantation, StringComparison.Ordinal);
-        var parser = new Parser(funMode, minimumMappedLength);
-        var fileParser = new FileParser(parser, options ?? ParseOptions.Default);
+        IStatementParser parser = options.Parser == ParserKind.Grammar
+            ? new Internal.Grammar.GrammarParser(funMode)
+            : new Parser(funMode, minimumMappedLength);
+        var fileParser = new FileParser(parser, options);
         try
         {
             return Guard(() => fileParser.ParseMain(text));
@@ -63,18 +67,26 @@ public static class LogicaParser
     /// Parses one statement that is a rule, without comment removal or any whole-file rewrite (the reference's
     /// <c>ParseRule</c>, which its compiler calls on generated text).
     /// </summary>
+    /// <param name="text">The rule.</param>
+    /// <param name="funMode">The reference's fun mode: extra infix operators.</param>
+    /// <param name="parser">Which parser reads it.</param>
     /// <exception cref="LogicaParseException">The rule does not parse.</exception>
-    public static Rule ParseRule(string text, bool funMode = false)
+    public static Rule ParseRule(string text, bool funMode = false, ParserKind parser = ParserKind.Faithful)
     {
         ArgumentNullException.ThrowIfNull(text);
-        var parser = new Parser(funMode);
+        if (parser == ParserKind.Grammar)
+        {
+            return Guard(() => new Internal.Grammar.GrammarParser(funMode).ParseRule(new SourceSpan(text)));
+        }
+
+        var faithful = new Parser(funMode);
         try
         {
-            return Guard(() => parser.ParseRule(new SourceSpan(text)));
+            return Guard(() => faithful.ParseRule(new SourceSpan(text)));
         }
         finally
         {
-            parser.EndStatement();
+            faithful.EndStatement();
         }
     }
 
