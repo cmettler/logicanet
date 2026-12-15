@@ -14,7 +14,7 @@ as in the reference: `@Extension("tkp")` and the extension's Logica header, impo
 | timeline | `TimelineUnion(a, b)` | scalar | the intervals where `a` or `b` has one |
 | | `TimelineIntersect(a, b)` | scalar | where both have one |
 | | `TimelineRender(a)` | scalar | `1->3, 7->10`, numbers as C++ prints them (`%g`) |
-| | `PulseMult(a, s)`, `PulseSum(a)`, `Threshold(a, t)` | scalar | a pulse (changes `at -> delta`) scaled, summed up, cut at a level |
+| | `PulseMult(a, s)`, `PulseSum(a)`, `Threshold(a, t)` | scalar | a pulse (changes `at -> delta`) scaled; its level after each change; where the level is `t` or more, as a pulse |
 | | `TimelineUnionAgg=`, `TimelineIntersectAgg=`, `PulseAdd=` | aggregate | the union, the intersection, the sum of a group's timelines or pulses |
 | tkp | `TkpProbConjunction(a, b)` | scalar | every proof of `a` with every proof of `b`, canonical |
 | | `TkpTop(proofs, k)` | scalar | duplicates and absorbed proofs dropped, likeliest first, cut to `k` |
@@ -43,6 +43,58 @@ defines each function as a Logica function over `SqlExpr`; the import root must 
 ```sql
 SELECT * FROM logica_file('prog.l', 'Test', import_root := 'D:/repos/logicanet/corpus/logica');
 ```
+
+A pulse is a step function written as its changes: `[8 -> 1, 12 -> -1]` is one from 8 to 12. Pulses add up with
+`PulseAdd=`, `PulseSum` gives the level after each change, `PulseMult` scales it, and `Threshold(p, t)` gives, again as a
+pulse, where the level is `t` or more: `+1` where it reaches `t`, `-1` where it falls below. A shift plan (run by
+`ExtensionTests` with the import root `corpus/logica`; the rows in any order):
+
+```logica
+# goal: Test
+import examples.extensions.timeline.PulseAdd;
+import examples.extensions.timeline.PulseMult;
+import examples.extensions.timeline.PulseSum;
+import examples.extensions.timeline.Threshold;
+import examples.extensions.timeline.TimelineUnionAgg;
+import examples.extensions.timeline.TimelineRender;
+
+Shift(who: "anna", from: 8, to: 12);
+Shift(who: "ben", from: 10, to: 16);
+Shift(who: "cara", from: 11, to: 13);
+Shift(who: "dora", from: 18, to: 22);
+
+# Each shift is +1 at its start and -1 at its end; the sum over all shifts.
+Staff() PulseAdd= [{arg: from, value: 1}, {arg: to, value: -1}] :- Shift(from:, to:);
+# The hours someone is there.
+Covered() TimelineUnionAgg= [{arg: from, value: to}] :- Shift(from:, to:);
+# The opening hours 8 to 22 less the staff: where one is left, no one is there.
+Open([{arg: 8, value: 1}, {arg: 22, value: -1}]);
+Open([{arg: from, value: -1}, {arg: to, value: 1}]) :- Shift(from:, to:);
+Uncovered() PulseAdd= p :- Open(p);
+
+Test("level", TimelineRender(PulseSum(Staff())));
+Test("cost", TimelineRender(PulseSum(PulseMult(Staff(), 30))));
+Test("two or more", TimelineRender(Threshold(Staff(), 2)));
+Test("covered", TimelineRender(Covered()));
+Test("uncovered", TimelineRender(Threshold(Uncovered(), 1)));
+```
+
+```text
+cost|8->30, 10->60, 11->90, 12->60, 13->30, 16->0, 18->30, 22->0
+covered|8->16, 18->22
+level|8->1, 10->2, 11->3, 12->2, 13->1, 16->0, 18->1, 22->0
+two or more|10->1, 13->-1
+uncovered|16->1, 18->-1
+```
+
+Two or more are there from 10 to 13, no one from 16 to 18. Two things to know, the reference's behaviour, kept:
+
+- `Threshold` returns a pulse, not a timeline: `10->1, 13->-1` is the interval from 10 to 13. The extension exports no
+  function that turns one into the other (its `PulseToTimeline` is internal).
+- `Threshold` starts below the level: the time before the first change never counts, even for a level of 0 or less
+  (`Threshold([8 -> 1, 12 -> -1], 0)` is `8->1`). "No staff" as `Threshold(PulseMult(Staff(), -1), 0)` is
+  `16->1, 18->-1, 22->1`: the gap from 16 to 18 and everything after 22, but not the hours before 8. To ask within the
+  opening hours, subtract the staff from them and ask for 1, as above.
 
 The top-k-proof path of the reference's `duckdb_tkp_test.l`, a user-defined aggregation over the extension inside
 recursion, runs unchanged:
@@ -80,7 +132,12 @@ are case-insensitive), and from Logica without the header by their lowercase Duc
   as C++'s `%g`.
 - `ExtensionTests` (the adapter, in DuckDB 2.0.1 with Fabricator) runs the reference's `duckdb_timeline_test.l`,
   `duckdb_tkp_test.l` and `duckdb_tkp_parity_test.l` in every run mode: their golden files' rows. The reference's
-  oracle could not run them (the extensions were not installed there).
+  oracle could not run them (the extensions were not installed there). It runs the reference's two programs without a
+  golden file, `examples/extensions/timeline_tests/timeline_test.l` and `timeline_agg_test.l` (import root
+  `examples/extensions`), in every run mode: each goal gives the value its comment names. And it runs every
+  `` ```logica `` example of this document whose first line is `# goal: P` in every run mode: its rows, in any order, are
+  the `` ```text `` block after it (cells joined by `|`, as DuckDB's list mode prints them). With these, each of the
+  nine timeline functions runs in a program.
 
 ## Differences from the reference
 

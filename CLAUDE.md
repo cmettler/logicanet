@@ -67,7 +67,7 @@ removed. Points still open are marked **Open** there and listed below; the user'
 | `docs/sql.md` | rung 7, DuckDB SQL and the execution plan: the tree, printer and function table, statements and loops, setup, macros, the host interface, choices, fixed defects, correspondence on results |
 | `docs/fabricator.md` | the Fabricator adapter: `logica`, `logica_file`, `logica_execute`, `CALL logica_run`; how a call runs (one SELECT, at execution, at bind), building and deploying, how it is checked, limits |
 | `docs/recursion.md` | for users: the modes of `@Recursive`, each with a tested example, and which run natively in DuckDB |
-| `docs/extensions.md` | for users: the reference's example extensions (timeline, tkp, mergekv) as the adapter's functions, how a program uses them, how they are checked |
+| `docs/extensions.md` | for users: the reference's example extensions (timeline, tkp, mergekv) as the adapter's functions, how a program uses them (a tested example of pulses), how they are checked |
 | `docs/duckdb-functions.md` | for users: calling DuckDB's functions, macros, aggregates and table functions from Logica, which name wins, arguments, limits; tested examples |
 | `docs/deferred.md` | the review of the deferred items of all rungs: features not built, the user's ideas, divergences, test gaps, cost; the decision per item |
 

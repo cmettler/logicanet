@@ -114,7 +114,8 @@ with the adapter's build output as the plugin directory (skipped where there is 
 
 - **`ExtensionTests`** (F9): the reference's three integration tests that need its example extensions,
   `duckdb_timeline_test.l`, `duckdb_tkp_test.l` and `duckdb_tkp_parity_test.l`, give their golden files' rows in every
-  run mode; the functions are there by the reference's names, NULL in gives NULL out.
+  run mode; so do the reference's two timeline programs without a golden file (the values their comments name) and the
+  examples of `docs/extensions.md`; the functions are there by the reference's names, NULL in gives NULL out.
 
 The corpus run found one gap, fixed: a program reading its own stored table under another name in temporary mode.
 
