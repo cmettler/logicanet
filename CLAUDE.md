@@ -114,7 +114,7 @@ Build and test: `dotnet build Logicanet.slnx`; `dotnet test --project test/Logic
 
 ## State (2026-12-14)
 
-Analysis done (reports 00–12, `docs/analysis/synthesis.md`; 08 to 11 written for rungs 4 to 7, 12 for F2). The parser is ported (`src/Logicanet.Syntax`):
+Analysis done (reports 00–13, `docs/analysis/synthesis.md`; 08 to 11 written for rungs 4 to 7, 12 for F2, 13 for F13: DbspNet against the corpus's recursion). The parser is ported (`src/Logicanet.Syntax`):
 its JSON output equals the reference's byte for byte on all 310 `.l` files of the checkout and on the 97-file
 quirk corpus, errors included (message, location, `ShowMessage()`), on `net10.0` and `net11.0`. Splitting
 questions are answered from a per-statement structure map, checked against the traversal by a differential

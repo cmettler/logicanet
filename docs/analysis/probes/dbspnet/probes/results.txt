@@ -1,0 +1,53 @@
+# Probe output, DbspNet 600edee, 2026-12-15
+## net10.0 (a, b, c, c2, d*, e*, f*, h*)
+[   0.71s] a  linear TC | accepted: yes | correct: yes | 405 steps equal the oracle
+[   0.35s] a2 linear TC, two recursive branches | accepted: yes | correct: yes | 305 steps equal the oracle
+[   0.67s] b  non-linear TC (tc JOIN tc) | accepted: yes | correct: **no** | 53/305 steps differ; first: tick 1 (insert chain 1-2-3-4): missing [1,4], extra [], wrong weight []
+[   0.41s] c  recursive branch joins two tables, one changes | accepted: yes | correct: **no** | 197/303 steps differ; first: tick 2 (insert e1(3,4) only: (1,5) via (1,3)): missing [1,5], extra [], wrong weight []
+[   0.09s] c2 base branch joins two tables, one changes | accepted: yes | correct: **no** | 297/303 steps differ; first: tick 2 (insert e2(1,5) only): missing [1,5 1,6], extra [], wrong weight []
+[   0.13s] d1 body reads a view used once (inlined) | accepted: no | correct: - | KeyNotFoundException: The given key 'ev' was not present in the dictionary.
+[   0.27s] d2 body reads a view that is also an output | accepted: yes | correct: yes | 205 steps equal the oracle
+[   0.16s] d3 body reads a view used twice | accepted: yes | correct: yes | 205 steps equal the oracle
+[   0.00s] d4 non-recursive CTE in the same WITH RECURSIVE | accepted: no | correct: - | ResolveException: recursive CTE 'ev' must be a UNION ALL of a base case and a recursive step
+[   0.19s] d5 derived table (subquery) in the recursive branch | accepted: yes | correct: yes | 205 steps equal the oracle
+[   0.19s] d6 body reads a UNION (distinct) view | accepted: yes | correct: yes | 205 steps equal the oracle
+[   0.00s] d7 recursive CTE reads an earlier recursive CTE | accepted: no | correct: - | InvalidOperationException: recursive CTE body cannot reference other CTE 'a' in v1
+[   0.32s] e1 hand-built RecursiveCtePlan as the view's query | accepted: yes | correct: yes | 205 steps equal the oracle; CteRef.Plan left at the base plan; the view's query is the RecursiveCtePlan itself
+[   0.03s] e2 hand-built, read through CteScanPlan (Plan not settable) | accepted: yes | correct: **no** | 205/205 steps differ; first: tick 1 (insert chain 1-2-3-4): missing [1,3 1,4 2,4], extra [], wrong weight []; a CteScanPlan of the self-ref compiles CteRef.Plan, which is only the base
+[   0.17s] e3 hand-built, CteRef.Plan set by reflection | accepted: yes | correct: yes | 205 steps equal the oracle; the resolver's shape, cycle closed through the internal setter
+[   0.13s] f1 MIN aggregate inside the recursive branch | accepted: no | correct: - | InvalidOperationException: AggregatePlan is not supported inside a recursive CTE body
+[ 855.37s] f1b MIN outside the recursion (path enumeration) | accepted: yes | correct: yes | 4 steps equal the oracle (acyclic); insert of a cycle: InvalidOperationException: recursive fixpoint did not converge after 10000 iterations
+[   0.01s] f2 NOT EXISTS against a base table in the recursive branch | accepted: no | correct: - | InvalidOperationException: SemiJoinPlan is not supported inside a recursive CTE body
+[   0.00s] f3 NOT EXISTS against the recursive relation | accepted: no | correct: - | InvalidOperationException: SemiJoinPlan is not supported inside a recursive CTE body
+[   0.00s] f4 UNION instead of UNION ALL | accepted: no | correct: - | ResolveException: recursive CTE 'r' must be a UNION ALL of a base case and a recursive step
+[   0.00s] f5 two mutually recursive CTEs | accepted: no | correct: - | ResolveException: recursive CTE 'odd' is declared RECURSIVE but never references itself
+[   0.00s] f5b two mutually recursive views | accepted: no | correct: - | ResolveException: unknown table 'ev'
+[   0.00s] f6 SELECT DISTINCT in the recursive branch | accepted: no | correct: - | InvalidOperationException: DistinctPlan is not supported inside a recursive CTE body
+[   0.00s] f7 LEFT JOIN in the recursive branch | accepted: no | correct: - | InvalidOperationException: JoinPlan is not supported inside a recursive CTE body
+[   0.39s] h1 Core SemiNaiveFixpoint, tagged union of two linear mutually recursive relations | accepted: yes | correct: yes | 403 steps equal the oracle; base relations must be lifted to the tagged row type outside the loop
+[   0.16s] h2 Core SemiNaiveFixpoint, non-linear TC | accepted: yes | correct: **no** | 47/303 differ; first: tick 1: missing [(1, 4)], extra []
+[   0.06s] h3 Core Fixpoint (naive), non-linear TC | accepted: yes | correct: yes | 303 steps equal the oracle
+[   0.00s] h4 NestedScopeBuilder's public operators | accepted: n/a | correct: n/a | NestedScopeBuilder: Distinct, Filter, Import, Join, Map, Union; public constructors: 0; NestedOperators: Fixpoint, SemiNaiveFixpoint
+[exited with code 0]
+## net11.0 (c3, c4, c5, f5c, g*)
+[   0.37s] c3 base branch joins a table with itself | accepted: yes | correct: **no** | 72/205 steps differ; first: tick 2 (insert 4-1 (cycle)): missing [3,1 3,2 3,3 3,4 4,1 4,2 4,3 4,4], extra [], wrong weight []
+[   0.39s] c4 case c with the import join hoisted into a view | accepted: yes | correct: yes | 303 steps equal the oracle
+[   0.10s] c5 case c4, the hoisted view not an output (used once) | accepted: no | correct: - | KeyNotFoundException: The given key 'hop' was not present in the dictionary.
+[   0.62s] f5c mutual recursion as one tagged recursive CTE in SQL | accepted: yes | correct: yes | 305 steps equal the oracle
+[   0.31s] g1 input delta with weight 2 (recompute fallback) | accepted: yes | correct: yes | 205 steps equal the oracle; output is a set (weight 1) whatever the input multiplicity
+[   0.00s] g1b non-linear TC, tick with a weight-2 delta | accepted: yes | correct: tick 1 yes, tick 2 **no** | the |w|>1 tick recomputes naively and is right; the next weight-1 tick is semi-naive again: tick 2 (insert e(4,5) at weight 1): missing [1,5 2,5 3,5], extra [], wrong weight []
+[   3.42s] g2 recursion that does not terminate | accepted: yes | correct: n/a | step threw after 3.4s: InvalidOperationException: recursive fixpoint did not converge after 10000 iterations; output then has 0 rows; next step: DbspPoisonedException: The circuit faulted on a previous step (InvalidOperationException: recursive fixpoint did not converge after 10000 iterations) and is poisoned: its state is partly updated. Recover it from the last checkpoint (ProgramRunner.RecoverAsync, or a new runner). [inner InvalidOperationException: recursive fixpoint did not converge after 10000 iterations]
+[  79.60s] g3 long chain: cost per iteration and the 10,000 cap | accepted: yes | correct: n/a | n=1000: first step 0.41s (1000 rows), append one edge 0.9ms, delete middle edge 0.10s (500 rows); n=2000: first step 2.13s (2000 rows), append one edge 1.0ms, delete middle edge 0.91s (1000 rows); n=4000: first step 8.59s (4000 rows), append one edge 12.3ms, delete middle edge 3.74s (2000 rows); n=10001: threw after 63.66s: InvalidOperationException: recursive fixpoint did not converge after 10000 iterations
+[exited with code 0]
+## NativeAOT win-x64 (aot\Probes.exe)
+[   0.13s] a  linear TC | accepted: yes | correct: yes | 405 steps equal the oracle
+[   0.13s] a2 linear TC, two recursive branches | accepted: yes | correct: yes | 305 steps equal the oracle
+[   0.18s] b  non-linear TC (tc JOIN tc) | accepted: yes | correct: **no** | 53/305 steps differ; first: tick 1 (insert chain 1-2-3-4): missing [1,4], extra [], wrong weight []
+[   0.09s] c3 base branch joins a table with itself | accepted: yes | correct: **no** | 72/205 steps differ; first: tick 2 (insert 4-1 (cycle)): missing [3,1 3,2 3,3 3,4 4,1 4,2 4,3 4,4], extra [], wrong weight []
+[   0.07s] d2 body reads a view that is also an output | accepted: yes | correct: yes | 205 steps equal the oracle
+[   0.24s] f5c mutual recursion as one tagged recursive CTE in SQL | accepted: yes | correct: yes | 305 steps equal the oracle
+[   0.04s] g1 input delta with weight 2 (recompute fallback) | accepted: yes | correct: yes | 205 steps equal the oracle; output is a set (weight 1) whatever the input multiplicity
+[   0.00s] g1b non-linear TC, tick with a weight-2 delta | accepted: yes | correct: tick 1 yes, tick 2 **no** | the |w|>1 tick recomputes naively and is right; the next weight-1 tick is semi-naive again: tick 2 (insert e(4,5) at weight 1): missing [1,5 2,5 3,5], extra [], wrong weight []
+[   0.08s] h1 Core SemiNaiveFixpoint, tagged union of two linear mutually recursive relations | accepted: yes | correct: yes | 403 steps equal the oracle; base relations must be lifted to the tagged row type outside the loop
+[   0.02s] h3 Core Fixpoint (naive), non-linear TC | accepted: yes | correct: yes | 303 steps equal the oracle
+Runtime: .NET 10.0.16, dynamic code: False

@@ -1,0 +1,121 @@
+program	oracle_ok	rep	visible	helpers	style	depth	stop	satellites	neural	socratic	copy	set	head_aggs	neg_member	agg_member	max_member_reads	max_imports	unnest	nested_types	f1
+parse/examples/extensions/tkp_tests/tkp_graph_test.l	0	Path	1	1	Diamond	8	-	-	-	-	-	set	T3P	-	-	2	1	-	yes	no: a member may aggregate only with Min= or Max=; Path uses T3P=
+parse/examples/extensions/tkp_tests/tkp_k5.l	0	Path	1	1	Diamond	12	-	-	-	-	-	set	T4P	-	-	2	1	-	yes	no: a member may aggregate only with Min= or Max=; Path uses T4P=
+parse/examples/extensions/tkp_tests/tkp_learn_test.l	0	Path	1	1	Diamond	12	-	-	-	-	-	set	T4P	-	-	2	1	-	yes	no: a member may aggregate only with Min= or Max=; Path uses T4P=
+parse/examples/graph/arrival.l	0	Arrival	1	1	Diamond	32	-	-	-	-	-	set	Min	-	-	2	1	-	-	yes
+parse/examples/graph/common_ancestors.l	0	E	3	1	Diamond	-1	FoundCommonAncestor	-	-	-	-	bag	Agg+	yes	-	1	1	-	-	-
+parse/examples/graph/connectivity.l	0	C	1	0	Diamond	32	-	-	-	-	-	bag	-	-	-	1	1	-	-	no: every member must be distinct (a set); C is not
+parse/examples/graph/distance.l	0	D	1	1	Diamond	32	-	-	-	-	-	set	Min	-	-	1	1	-	-	yes
+parse/examples/graph/tgdk/sg_tree7.l	0	SG	3	1	Diamond	-1	Done	-	-	-	-	bag	-	-	yes	1	2	-	-	-
+parse/examples/graph/tgdk/tc_g1k.l	0	TC	3	1	Diamond	-1	Stop	-	-	-	-	bag	Agg+	-	yes	1	1	-	-	-
+parse/examples/graph/transitive_reduction.l	0	TC	1	1	Diamond	32	-	-	-	-	-	set	-	-	-	2	0	-	-	yes
+parse/examples/graph/winmove.l	0	W	1	0	Diamond	32	-	-	-	-	-	bag	-	yes	-	0	0	-	-	no: every member must be distinct (a set); W is not
+parse/examples/mnist_topology/mnist_topology.l	0	TrainRegion	1	1	Diamond	-1	-	-	yes	-	-	set	Min	-	-	1	5	yes	-	-
+parse/examples/mnist_topology/mnist_topology.l	0	TrainRegion_f1	1	1	Diamond	-1	-	-	yes	-	yes	set	Min	-	-	1	5	yes	-	-
+parse/examples/scripts/path_explanation_demo.l	5	Path	1	1	Diamond	32	-	-	-	-	-	set	ArgMin,Min	-	-	2	1	-	yes	no: a member may aggregate only with Min= or Max=; Path uses ArgMin=
+parse/examples/scripts/recursion.l	3	Ancestor	1	1	Diamond	32	-	-	-	-	-	set	-	-	-	2	0	-	-	yes
+parse/examples/scripts/ticket.l	3	Expression	1	0	Diamond	5	-	-	-	-	-	bag	-	-	-	2	1	yes	yes	no: every member must be distinct (a set); Expression is not
+parse/integration_tests/clingo_basic_test.l	0	Hamlet	1	0	Diamond	32	-	-	-	-	-	bag	-	-	-	1	0	-	-	no: every member must be distinct (a set); Hamlet is not
+parse/integration_tests/clingo_recursive_test.l	0	N	1	0	Diamond	0	-	-	-	-	-	bag	-	-	-	1	0	-	-	-
+parse/integration_tests/dialects/trino/trino_reachability_test.l	3	Path	1	1	Diamond	32	-	-	-	-	-	set	ArgMin,Min	-	-	2	1	-	yes	no: a member may aggregate only with Min= or Max=; Path uses ArgMin=
+parse/integration_tests/duckdb_clingo_blinking_test.l	0	Out	4	2	Diamond	5	-	-	-	-	-	bag	List	-	-	1	2	-	yes	no: a member may aggregate only with Min= or Max=; Facts uses List=
+parse/integration_tests/duckdb_diamond_abc_test.l	4	A	3	1	Diamond	10	-	-	-	-	-	set	Max	-	-	1	0	-	-	yes
+parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l	3	TC	1	0	Diamond	-1	-	-	-	-	-	bag	-	-	-	1	1	-	-	no: every member must be distinct (a set); TC is not
+parse/integration_tests/duckdb_diamond_fixpoint_test.l	2	N	1	0	Diamond	-1	-	-	-	-	-	bag	-	-	-	1	0	-	-	no: every member must be distinct (a set); N is not
+parse/integration_tests/duckdb_diamond_stop_order_test.l	4	N	3	0	Diamond	32	Stop	-	-	-	-	bag	-	-	yes	1	1	-	-	-
+parse/integration_tests/duckdb_diamond_stop_order_test.l	4	Test	3	0	Diamond	32	Stop_f1	-	-	-	yes	bag	-	-	yes	1	1	-	-	-
+parse/integration_tests/duckdb_diamond_tc_test.l	5	TC	3	1	Diamond	1000	Stop	-	-	-	-	bag	Array	-	yes	1	1	-	yes	-
+parse/integration_tests/duckdb_iteration_closure_test.l	4	A	3	0	Iterative	32	-	-	-	-	-	bag	-	-	-	1	0	-	-	-
+parse/integration_tests/duckdb_smoothed_winmove_test.l	6	Win	3	2	Iterative	101	-	yes	-	-	-	bag	Agg+	yes	-	3	1	-	-	-
+parse/integration_tests/duckdb_stop_test.l	3	N	2	0	Iterative	-1	S	-	-	-	-	bag	-	yes	-	1	0	-	-	-
+parse/integration_tests/duckdb_tkp_grid_jax_test.l	0	Path	1	1	Diamond	10	-	-	-	-	-	set	T4P	-	-	2	1	-	yes	no: a member may aggregate only with Min= or Max=; Path uses T4P=
+parse/integration_tests/duckdb_tkp_grid_test.l	0	Path	1	1	Diamond	10	-	-	-	-	-	set	T4P	-	-	2	1	-	yes	no: a member may aggregate only with Min= or Max=; Path uses T4P=
+parse/integration_tests/duckdb_tkp_learn_test.l	0	Path	1	1	Diamond	12	-	-	-	-	-	set	T4P	-	-	2	1	-	yes	no: a member may aggregate only with Min= or Max=; Path uses T4P=
+parse/integration_tests/duckdb_tkp_parity_neural_test.l	0	Path	1	1	Diamond	2	-	-	-	-	-	set	T2P	-	-	2	1	-	yes	no: a member may aggregate only with Min= or Max=; Path uses T2P=
+parse/integration_tests/duckdb_tkp_parity_test.l	0	Path	1	1	Diamond	2	-	-	-	-	-	set	T2P	-	-	2	1	-	yes	no: a member may aggregate only with Min= or Max=; Path uses T2P=
+parse/integration_tests/duckdb_tkp_test.l	0	Path	1	1	Diamond	10	-	-	-	-	-	set	T4P	-	-	2	1	-	yes	no: a member may aggregate only with Min= or Max=; Path uses T4P=
+parse/integration_tests/manual_salesman.l	0	Distance	1	0	Diamond	32	-	-	-	-	-	bag	-	-	-	1	0	-	-	no: every member must be distinct (a set); Distance is not
+parse/integration_tests/neural/neural_basic.l	0	V	1	1	Diamond	-1	-	-	yes	-	-	set	Max	-	-	1	1	-	-	-
+parse/integration_tests/neural/neural_bellman.l	0	Dist	1	1	Diamond	30	-	-	yes	-	-	set	Min	-	-	1	2	-	-	-
+parse/integration_tests/neural/neural_const_keys.l	0	P	1	1	Diamond	3	-	-	yes	-	-	set	Max	-	-	1	0	-	-	-
+parse/integration_tests/neural/neural_counter.l	0	N	1	1	Diamond	100	-	-	yes	-	-	set	Agg+	-	-	1	0	-	-	-
+parse/integration_tests/neural/neural_d.l	0	D	1	1	Diamond	-1	-	-	yes	-	-	set	Min	-	-	2	0	-	-	-
+parse/integration_tests/neural/neural_flow.l	0	Volume	2	1	Diamond	1000	-	-	yes	-	-	set	Agg+	-	yes	2	5	-	-	-
+parse/integration_tests/neural/neural_flow_pairs.l	0	Volume	4	3	Diamond	1000	-	-	yes	-	-	set	Agg+	-	-	2	5	-	-	-
+parse/integration_tests/neural/neural_functor_walk.l	0	BigWalk	1	1	Diamond	-1	-	-	yes	-	yes	set	Min	-	-	2	2	-	-	-
+parse/integration_tests/neural/neural_functor_walk.l	0	Walk	1	1	Diamond	-1	-	-	yes	-	-	set	Min	-	-	2	2	-	-	-
+parse/integration_tests/neural/neural_game_of_life.l	0	Life	2	1	Diamond	-1	-	-	yes	-	-	set	Agg+,Max	-	-	2	5	yes	-	-
+parse/integration_tests/neural/neural_heat.l	0	Heat	1	0	Diamond	-1	-	-	yes	-	-	bag	-	-	yes	1	2	-	-	-
+parse/integration_tests/neural/neural_mlp.l	0	Activation	1	0	Diamond	32	-	-	-	-	-	bag	-	-	yes	0	0	-	-	no: every member must be distinct (a set); Activation is not
+parse/integration_tests/neural/neural_pagerank.l	0	PageRank	1	1	Diamond	-1	-	-	yes	-	-	set	Agg+	-	-	1	3	-	-	-
+parse/integration_tests/neural/neural_static_hoist.l	0	Best	1	1	Diamond	3	-	-	yes	-	-	set	Max	-	-	1	2	-	-	-
+parse/integration_tests/neural/neural_static_hoist.l	0	Hits	1	1	Diamond	3	-	-	yes	-	-	set	Agg+	-	-	1	1	-	-	-
+parse/integration_tests/neural/neural_static_hoist.l	0	Total	1	1	Diamond	3	-	-	yes	-	-	set	Agg+	-	-	1	1	-	-	-
+parse/integration_tests/neural/neural_stop.l	0	D	3	1	Diamond	100000	StopNow	yes	yes	-	-	set	Agg+,Max	-	-	1	1	-	-	-
+parse/integration_tests/neural/neural_xor.l	0	Activation	1	0	Diamond	32	-	-	-	-	-	bag	-	-	yes	0	0	-	-	no: every member must be distinct (a set); Activation is not
+parse/integration_tests/psql_flow_test.l	14	Flow	4	2	Diamond	20	-	-	-	-	-	bag	Agg+,ArgMax,Max	yes	-	2	3	yes	yes	no: every member must be distinct (a set); ActivePath is not
+parse/integration_tests/psql_game_test.l	4	BestMove	2	1	Diamond	20	-	-	-	-	-	set	Agg+,ArgMin,Min	-	-	2	2	-	-	no: a member may aggregate only with Min= or Max=; Advantage uses +=
+parse/integration_tests/psql_game_test.l	4	Test	2	1	Diamond	20	-	-	-	-	yes	set	Agg+,ArgMin,Min	-	-	2	2	-	-	-
+parse/integration_tests/psql_graph_coloring_test.l	13	Color	1	1	Iterative	30	-	-	-	-	-	set	-	-	-	1	2	-	-	-
+parse/integration_tests/psql_graph_coloring_test.l	13	Color_f1	1	1	Iterative	30	-	-	-	-	yes	set	-	-	-	1	2	-	-	-
+parse/integration_tests/psql_graph_coloring_test.l	13	ComponentOf	1	1	Iterative	25	-	-	-	-	-	set	Min	-	-	1	1	-	-	-
+parse/integration_tests/psql_graph_coloring_test.l	13	ComponentOf_f1	1	1	Iterative	25	-	-	-	-	yes	set	Min	-	-	1	1	-	-	-
+parse/integration_tests/psql_graph_coloring_test.l	13	L	1	1	Diamond	8	-	-	-	-	-	set	-	-	-	1	0	-	-	yes
+parse/integration_tests/psql_recursion_test.l	5	Distance	1	1	Diamond	50	-	-	-	-	-	set	Min	-	-	2	0	-	-	yes
+parse/integration_tests/psql_win_move_test.l	3	Win	1	0	Diamond	32	-	-	-	-	-	bag	-	yes	-	0	0	-	-	no: every member must be distinct (a set); Win is not
+parse/integration_tests/rec_cycle_test.l	13	A	6	0	Diamond	2	-	-	-	-	-	bag	-	-	-	2	0	-	-	no: every member must be distinct (a set); A is not
+parse/integration_tests/rec_cycle_test.l	13	K	2	0	Diamond	32	-	-	-	-	-	bag	-	-	-	1	0	-	-	no: every member must be distinct (a set); K is not
+parse/integration_tests/rec_small_cycle_test.l	4	A	3	0	Diamond	32	-	-	-	-	-	bag	-	-	-	1	0	-	-	no: every member must be distinct (a set); B is not
+parse/integration_tests/socratic/custom_shortest_path.l	0	Path	1	1	Diamond	-1	-	-	-	yes	-	set	Shortest	-	-	2	0	-	yes	-
+parse/integration_tests/socratic/duckdb_diamond_abc_test.l	0	A	3	1	Diamond	10	-	-	-	yes	-	set	Max	-	-	1	0	-	-	-
+parse/integration_tests/socratic/duckdb_diamond_fixpoint_tc_test.l	0	TC	1	1	Diamond	-1	-	-	-	yes	-	set	-	-	-	1	1	-	-	-
+parse/integration_tests/socratic/duckdb_diamond_fixpoint_test.l	0	N	1	1	Diamond	-1	-	-	-	yes	-	set	-	-	-	1	0	-	-	-
+parse/integration_tests/socratic/duckdb_diamond_stop_order_test.l	0	N	3	0	Diamond	-1	Stop	-	-	yes	-	bag	-	-	yes	1	1	-	-	-
+parse/integration_tests/socratic/duckdb_diamond_stop_order_test.l	0	Test	3	0	Diamond	-1	Stop_f1	-	-	yes	yes	bag	-	-	yes	1	1	-	-	-
+parse/integration_tests/socratic/duckdb_diamond_tc_test.l	0	TC	3	1	Diamond	1000	Stop	-	-	yes	-	bag	Array	-	yes	1	1	-	yes	-
+parse/integration_tests/socratic/duckdb_iteration_closure_test.l	0	A	3	0	Diamond	32	-	-	-	yes	-	bag	-	-	-	1	0	-	-	-
+parse/integration_tests/socratic/duckdb_smoothed_winmove_test.l	0	Win	3	2	Diamond	101	-	yes	-	yes	-	set	Agg+	yes	-	3	1	-	-	-
+parse/integration_tests/socratic/duckdb_stop_test.l	0	N	2	0	Diamond	-1	S	-	-	yes	-	bag	-	yes	-	1	0	-	-	-
+parse/integration_tests/socratic/psql_flow_test.l	0	ActivePath	4	2	Diamond	8	-	-	-	yes	-	bag	Agg+,ArgMax,Max	yes	-	2	3	yes	yes	-
+parse/integration_tests/socratic/psql_game_test.l	0	BestMove	2	1	Diamond	20	-	-	-	yes	-	set	Agg+,ArgMin,Min	-	-	2	2	-	-	-
+parse/integration_tests/socratic/psql_game_test.l	0	Test	2	1	Diamond	20	-	-	-	yes	yes	set	Agg+,ArgMin,Min	-	-	2	2	-	-	-
+parse/integration_tests/socratic/psql_graph_coloring_test.l	0	Color	1	1	Diamond	30	-	-	-	yes	-	set	-	-	-	1	2	-	-	-
+parse/integration_tests/socratic/psql_graph_coloring_test.l	0	Color_f1	1	1	Diamond	30	-	-	-	yes	yes	set	-	-	-	1	2	-	-	-
+parse/integration_tests/socratic/psql_graph_coloring_test.l	0	ComponentOf	1	1	Diamond	25	-	-	-	yes	-	set	Min	-	-	1	1	-	-	-
+parse/integration_tests/socratic/psql_graph_coloring_test.l	0	ComponentOf_f1	1	1	Diamond	25	-	-	-	yes	yes	set	Min	-	-	1	1	-	-	-
+parse/integration_tests/socratic/psql_graph_coloring_test.l	0	L	1	1	Diamond	8	-	-	-	yes	-	set	-	-	-	1	0	-	-	-
+parse/integration_tests/socratic/psql_recursion_test.l	0	Distance	1	1	Diamond	50	-	-	-	yes	-	set	Min	-	-	2	0	-	-	-
+parse/integration_tests/socratic/rec_cycle_test.l	0	A	6	0	Diamond	2	-	-	-	yes	-	bag	-	-	-	2	0	-	-	-
+parse/integration_tests/socratic/rec_cycle_test.l	0	K	2	0	Diamond	8	-	-	-	yes	-	bag	-	-	-	1	0	-	-	-
+parse/integration_tests/socratic/rec_small_cycle_test.l	0	A	3	1	Diamond	8	-	-	-	yes	-	set	-	-	-	1	0	-	-	-
+parse/integration_tests/socratic/sqlite_deep_recursion_test.l	0	M	1	0	Diamond	1000	-	-	-	yes	yes	bag	-	-	-	1	0	-	-	-
+parse/integration_tests/socratic/sqlite_deep_recursion_test.l	0	N	1	0	Diamond	1000	-	-	-	yes	-	bag	-	-	-	1	0	-	-	-
+parse/integration_tests/socratic/sqlite_deep_recursion_test.l	0	N29	1	0	Diamond	29	-	-	-	yes	-	bag	-	-	-	1	0	-	-	-
+parse/integration_tests/socratic/sqlite_deep_recursion_test.l	0	N30	1	0	Diamond	30	-	-	-	yes	-	bag	-	-	-	1	0	-	-	-
+parse/integration_tests/socratic/sqlite_pagerank.l	0	PageRank	1	1	Diamond	6	-	-	-	yes	-	set	Agg+	-	-	1	2	-	-	-
+parse/integration_tests/socratic/sqlite_pagerank.l	0	Test	1	1	Diamond	6	-	-	-	yes	yes	set	Agg+	-	-	1	2	-	-	-
+parse/integration_tests/socratic/sqlite_reachability.l	0	Path	1	1	Diamond	8	-	-	-	yes	-	set	ArgMin,Min	-	-	2	1	-	yes	-
+parse/integration_tests/socratic/sqlite_rec_functor.l	0	Closure	1	1	Diamond	8	-	-	-	yes	-	set	-	-	-	2	0	-	-	-
+parse/integration_tests/socratic/sqlite_rec_functor.l	0	Test	1	1	Diamond	8	-	-	-	yes	yes	set	-	-	-	2	0	-	-	-
+parse/integration_tests/socratic/sqlite_recursion.l	0	Distance	1	1	Diamond	2	-	-	-	yes	-	set	Min	-	-	2	0	-	-	-
+parse/integration_tests/socratic/sqlite_winmove_test.l	0	Loss	2	1	Diamond	8	-	-	-	yes	-	set	-	-	yes	1	1	-	-	-
+parse/integration_tests/socratic/ultra_short_cycle_test.l	0	F	1	0	Diamond	8	-	-	-	yes	-	bag	-	-	-	1	0	-	-	-
+parse/integration_tests/socratic/ultra_short_cycle_test.l	0	Q	1	0	Diamond	8	-	-	-	yes	-	bag	-	-	-	1	0	-	-	-
+parse/integration_tests/sqlite_deep_recursion_test.l	8	M	1	0	Diamond	1000	-	-	-	-	yes	bag	-	-	-	1	0	-	-	-
+parse/integration_tests/sqlite_deep_recursion_test.l	8	N	1	0	Diamond	1000	-	-	-	-	-	bag	-	-	-	1	0	-	-	no: every member must be distinct (a set); M is not
+parse/integration_tests/sqlite_deep_recursion_test.l	8	N29	1	0	Diamond	29	-	-	-	-	-	bag	-	-	-	1	0	-	-	no: every member must be distinct (a set); N29 is not
+parse/integration_tests/sqlite_deep_recursion_test.l	8	N30	1	0	Diamond	30	-	-	-	-	-	bag	-	-	-	1	0	-	-	no: every member must be distinct (a set); N30 is not
+parse/integration_tests/sqlite_flat_recursion_test.l	4	A	2	2	Diamond	3	-	-	-	-	-	set	Max	-	-	2	0	-	-	yes
+parse/integration_tests/sqlite_nil_test.l	3	A	2	1	Diamond	32	-	-	-	-	-	set	Max	-	-	1	0	-	-	yes
+parse/integration_tests/sqlite_pagerank.l	12	PageRank	1	1	Diamond	6	-	-	-	-	-	set	Agg+	-	-	1	2	-	-	no: a member may aggregate only with Min= or Max=; PageRank uses +=
+parse/integration_tests/sqlite_pagerank.l	12	Test	1	1	Diamond	6	-	-	-	-	yes	set	Agg+	-	-	1	2	-	-	-
+parse/integration_tests/sqlite_reachability.l	5	Path	1	1	Diamond	5	-	-	-	-	-	set	ArgMin,Min	-	-	2	1	-	yes	no: a member may aggregate only with Min= or Max=; Path uses ArgMin=
+parse/integration_tests/sqlite_rec_functor.l	2	Closure	1	1	Diamond	6	-	-	-	-	-	set	-	-	-	2	0	-	-	yes
+parse/integration_tests/sqlite_rec_functor.l	2	Test	1	1	Diamond	6	-	-	-	-	yes	set	-	-	-	2	0	-	-	-
+parse/integration_tests/sqlite_recursion.l	5	Distance	1	1	Diamond	2	-	-	-	-	-	set	Min	-	-	2	0	-	-	yes
+parse/integration_tests/sqlite_shortest_path_test.l	1	OpenPath	1	1	Diamond	3	-	-	-	-	-	set	`*`	-	-	2	2	-	yes	no: a member may aggregate only with Min= or Max=; OpenPath uses `*`=
+parse/integration_tests/sqlite_winmove_test.l	6	Win	2	0	Diamond	32	-	-	-	-	-	bag	-	-	yes	1	1	-	-	no: every member must be distinct (a set); Loss is not
+parse/integration_tests/ultra_short_cycle_test.l	3	F	1	0	Diamond	32	-	-	-	-	-	bag	-	-	-	1	0	-	-	no: every member must be distinct (a set); F is not
+parse/integration_tests/ultra_short_cycle_test.l	3	Q	1	0	Diamond	32	-	-	-	-	-	bag	-	-	-	1	0	-	-	no: every member must be distinct (a set); Q is not
+parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	4	Palindrome	1	0	Diamond	32	-	-	-	-	-	bag	-	-	-	2	4	-	-	no: every member must be distinct (a set); Palindrome is not
+parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	4	Path	1	1	Diamond	32	-	-	-	-	-	set	-	-	-	2	0	-	yes	yes

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Probes of DbspNet (clone at ../dbsp-net, HEAD 600edee) as an incremental backend for Logicanet.
+       Build and run: dotnet run -c Release -f net10.0 (or -f net11.0). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+  </PropertyGroup>
+  <!-- NativeAOT check: dotnet publish -c Release -f net10.0 -r win-x64 -p:AotProbe=true -o aot.
+       PublishAot is set here, not globally, so the clone's libraries build as they do in the repo
+       (a global -p:PublishAot=true turns on their AOT analyzers, and their warnings-as-errors fail the build). -->
+  <PropertyGroup Condition="'$(AotProbe)' == 'true'">
+    <PublishAot>true</PublishAot>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\dbsp-net\src\DbspNet.Sql\DbspNet.Sql.csproj" />
+    <ProjectReference Include="..\dbsp-net\src\DbspNet.Core\DbspNet.Core.csproj" />
+  </ItemGroup>
+</Project>

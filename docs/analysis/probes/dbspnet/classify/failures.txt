@@ -1,0 +1,24 @@
+parse/integration_tests/psql_graph_coloring_test.l	G	DuckDBException: Out of Range Error: Overflow in multiplication of INT32 (1162261467 * 3)!
+parse/integration_tests/psql_graph_coloring_test.l	E	DuckDBException: Out of Range Error: Overflow in multiplication of INT32 (1162261467 * 3)!
+parse/integration_tests/psql_graph_coloring_test.l	ComponentStart	DuckDBException: Out of Range Error: Overflow in multiplication of INT32 (1162261467 * 3)!
+parse/integration_tests/psql_graph_coloring_test.l	ColorableVerdict	DuckDBException: Out of Range Error: Overflow in multiplication of INT32 (1162261467 * 3)!
+parse/integration_tests/psql_graph_coloring_test.l	G2	DuckDBException: Out of Range Error: Overflow in multiplication of INT32 (1162261467 * 3)!
+parse/integration_tests/psql_graph_coloring_test.l	ColorableVerdict2	DuckDBException: Out of Range Error: Overflow in multiplication of INT32 (1162261467 * 3)!
+parse/integration_tests/psql_graph_coloring_test.l	Test	DuckDBException: Out of Range Error: Overflow in multiplication of INT32 (1162261467 * 3)!
+parse/integration_tests/psql_graph_coloring_test.l	L	DuckDBException: Out of Range Error: Overflow in multiplication of INT32 (1162261467 * 3)!
+parse/integration_tests/psql_graph_coloring_test.l	ComponentOf	DuckDBException: Out of Range Error: Overflow in multiplication of INT32 (1162261467 * 3)!
+parse/integration_tests/psql_graph_coloring_test.l	Color	DuckDBException: Out of Range Error: Overflow in multiplication of INT32 (1162261467 * 3)!
+parse/integration_tests/rec_cycle_test.l	A	DuckDBException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.8 GiB/1.8 GiB used)
+parse/integration_tests/rec_cycle_test.l	B	DuckDBException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.8 GiB/1.8 GiB used)
+parse/integration_tests/rec_cycle_test.l	C	DuckDBException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.8 GiB/1.8 GiB used)
+parse/integration_tests/rec_cycle_test.l	D	DuckDBException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.8 GiB/1.8 GiB used)
+parse/integration_tests/rec_cycle_test.l	E	DuckDBException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.8 GiB/1.8 GiB used)
+parse/integration_tests/rec_cycle_test.l	F	DuckDBException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.8 GiB/1.8 GiB used)
+parse/integration_tests/rec_cycle_test.l	J	DuckDBException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.8 GiB/1.8 GiB used)
+parse/integration_tests/rec_cycle_test.l	K	DuckDBException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.8 GiB/1.8 GiB used)
+parse/integration_tests/rec_cycle_test.l	L	DuckDBException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.8 GiB/1.8 GiB used)
+parse/integration_tests/rec_cycle_test.l	Test	DuckDBException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.8 GiB/1.8 GiB used)
+parse/integration_tests/sqlite_flat_recursion_test.l	AB	DuckDBException: Out of Range Error: Overflow in multiplication of INT32 (13901 * 5019630)!
+parse/integration_tests/sqlite_flat_recursion_test.l	Test	DuckDBException: Out of Range Error: Overflow in multiplication of INT32 (13901 * 5019630)!
+parse/integration_tests/sqlite_flat_recursion_test.l	A	DuckDBException: Out of Range Error: Overflow in multiplication of INT32 (13901 * 5019630)!
+parse/integration_tests/sqlite_flat_recursion_test.l	B	DuckDBException: Out of Range Error: Overflow in multiplication of INT32 (13901 * 5019630)!

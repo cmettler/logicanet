@@ -126,3 +126,11 @@ these programs as Python plans and the tests skip them.
 
 The test database is now capped at 2 GB with spilling off: a first run of T1 met a runaway query that filled memory and
 137 GB of disk (cleaned up); with the cap such a query fails instead.
+
+**F13 analysed for DbspNet** (2026-12-16, `docs/analysis/13-dbspnet.md`; OpenIVM left out, it has no recursion). Of the
+corpus's 60 recursive components (functor copies, socratic and neural left out) one fits what DbspNet maintains today,
+and it has no fixpoint; 27 are non-linear, which DbspNet accepts and gets wrong, as it does a branch that reads two
+inputs (probed with inserts and deletes); 48 need the faithful rounds, and in 10 of the 23 programs with oracle goals the
+bound decides the rows. Recursion aside, 69 of the 163 programs with oracle goals need list or record values DbspNet
+does not have. The work is mostly DbspNet's; the report lists it, and what Logicanet's lowering would do per class.
+Nothing is decided yet.
