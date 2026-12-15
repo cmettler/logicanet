@@ -117,5 +117,12 @@ least as unstable as any of the new runs saw it, so the tests' handling of them 
 scripts added or the oracle ran in addition (the parse manifest's `sources`, `--model`/`--cli`/`--inline`/`--plans`).
 The oracle does not depend on the hash seed.
 
+**F8 made an error** (2026-12-15): out of scope stays out of scope, but no longer silently. Running the reference's TKP
+programs through the adapter showed that a goal needing what a `@NeuralTarget` learns ran with the unlearned values
+(the annotation was ignored), a recursion of mode `"neural"` ran a loop with no bound and no fixpoint check, and one of
+mode `"socratic"` failed with the reference's message about Python's recursion limit. Such a goal is now a compile
+error that names the predicate and the annotation (`docs/sql.md`); the tests had not seen it because the oracle runs
+these programs as Python plans and the tests skip them.
+
 The test database is now capped at 2 GB with spilling off: a first run of T1 met a runaway query that filled memory and
 137 GB of disk (cleaned up); with the cap such a query fails instead.

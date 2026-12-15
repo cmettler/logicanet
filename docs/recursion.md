@@ -18,7 +18,7 @@ per line, the columns joined by `|`.
 | `mode: "iterative"` | rounds over two tables per member that take turns, after a few levels computed first | the same | no |
 | `mode: null` with a depth up to 20 | **unrolled**: the rules applied `N + 1` times as a chain of plain CTEs | one statement without any recursion | no |
 | `mode: "fixpoint"` | the **least fixpoint**: every member a set, until nothing new is derived, no bound | DuckDB's own `WITH RECURSIVE … UNION`, semi-naive; `USING KEY` for `Min=`/`Max=` | **yes** |
-| `mode: "socratic"`, `mode: "neural"` | the reference's own engines | not supported | – |
+| `mode: "socratic"`, `mode: "neural"` | the reference's own engines | not supported: a goal that needs such a component is a compile error | – |
 
 The first five keep the reference's results exactly, its truncation included (the decision "faithful by default").
 `mode: "fixpoint"` is Logicanet's opt-in, for programs whose rules are monotone.

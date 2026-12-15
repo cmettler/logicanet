@@ -89,6 +89,14 @@ it as a rule's terms, so that an aggregation in it is a subquery), the infix
 operators. A name of the catalogue DuckDB lacks is "Function F is not supported by DuckDB dialect." (D7);
 `PrintToConsole` is an error until a host offers it (D9).
 
+**Out of scope is an error.** A goal that needs a predicate a `@NeuralTarget` learns, or its loss, or a recursive
+component of mode `"neural"` or `"socratic"` (neural Logica and Socrates' engine, F8 of `docs/deferred.md`) does not
+compile: "The goal Report needs W, learned by @NeuralTarget(Loss); neural Logica is not supported.", "The goal Test
+needs V, recursive with mode "neural"; …". Compiled as if the annotation were not there, the first read the unlearned
+values, the second ran a loop with no bound and no fixpoint check, and the third failed on injection with the
+reference's message about Python's recursion limit (found 2026-12-15). A goal of the same program that needs none of
+it compiles as usual.
+
 ## Choices
 
 Report 11 §8 asked ten questions; the user answered D3, D4, D6 and D8 on 2026-12-14, the others as recommended

@@ -155,7 +155,8 @@ one, opt-in), is built and merged into `main`: the faithful trees on both corpor
 reference's textual rejections in group B accepted, errors with line and column. F6 (window functions on DuckDB, three
 defects of the reference fixed) and the adapter's `parser := 'grammar'` are built, merged into `main`. T3 is done: the
 oracle in `artifacts/reference/` does not depend on Python's hash seed (every dump under two seeds,
-`docs/analysis/probes/hashseed/`).
+`docs/analysis/probes/hashseed/`). Out of scope is an error, not silent: a goal that needs what a `@NeuralTarget`
+learns or a recursion of mode `"neural"` or `"socratic"` does not compile (F8, `docs/sql.md`).
 
 ## Open questions
 

@@ -165,10 +165,14 @@ are case-insensitive), and from Logica without the header by their lowercase Duc
   `duckdb_tkp_test.l` and `duckdb_tkp_parity_test.l` in every run mode: their golden files' rows. The reference's
   oracle could not run them (the extensions were not installed there). It runs the reference's two programs without a
   golden file, `examples/extensions/timeline_tests/timeline_test.l` and `timeline_agg_test.l` (import root
-  `examples/extensions`), in every run mode: each goal gives the value its comment names. And it runs every
+  `examples/extensions`), in every run mode: each goal gives the value its comment names. Likewise the forward-only
+  TKP program `examples/extensions/tkp_tests/tkp_graph_test.l` (import root `corpus/logica`): no pair has more than
+  three proofs, so its top 3 keep them all and its probabilities are exact, those of reaching one node from another
+  when each of the five edges is there with probability 0.5, counted over all 32 graphs. And it runs every
   `` ```logica `` example of this document whose first line is `# goal: P` in every run mode: its rows, in any order, are
   the `` ```text `` block after it (cells joined by `|`, as DuckDB's list mode prints them). With these, each of the
-  nine timeline functions and `MergeKV=` runs in a program.
+  nine timeline functions and `MergeKV=` runs in a program. A program that learns (`duckdb_tkp_hop_test.l`) is an
+  error, see below.
 
 ## Differences from the reference
 
@@ -177,3 +181,8 @@ are case-insensitive), and from Logica without the header by their lowercase Duc
 - `TkpProbability` of more than 62 proofs is an error (2^62 subsets); the reference would run for ever or overflow.
 - A NULL element of a list, or a NULL field, is an error; the compiled C++ reads whatever the memory holds.
 - The learning side of TKP (`compiler/tkp_logica.py`, `@NeuralTarget`) is not ported (neural Logica is out of scope).
+  A goal that needs a predicate a `@NeuralTarget` learns is a compile error ("The goal Report needs W, learned by
+  @NeuralTarget(Loss); neural Logica is not supported."): the reference's seven TKP programs that learn
+  (`duckdb_tkp_learn_test`, `_grid_test`, `_hop_test`, `_grid_jax_test`, `_parity_neural_test`, `tkp_tests/tkp_k5`,
+  `tkp_tests/tkp_learn_test`). Until 2026-12-15 the annotation was ignored and such a goal ran with the unlearned
+  weights (`duckdb_tkp_hop_test`: a to c 0.4375, the golden after learning 0.9761).

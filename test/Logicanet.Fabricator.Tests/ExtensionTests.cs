@@ -7,9 +7,9 @@ namespace Logicanet.Fabricator.Tests;
 /// F9 (decision of 2026-12-14): the functions of the reference's example extensions (timeline, tkp, mergekv) as this
 /// plugin's DuckDB functions. The reference's three integration tests that need them, which its oracle could not run
 /// (the extensions are not installed there), give their golden files' rows through <c>logica_file</c> in every run
-/// mode; so do its two timeline programs without a golden file (the values their comments name) and the examples of
-/// <c>docs/extensions.md</c>. The functions themselves are checked against the reference's Python in
-/// <c>Logicanet.Functions.Tests</c>.
+/// mode; so do its example programs without a golden file (two of timeline, the values their comments name; one of TKP,
+/// exact probabilities) and the examples of <c>docs/extensions.md</c>. Its programs that learn with <c>@NeuralTarget</c>
+/// are an error. The functions themselves are checked against the reference's Python in <c>Logicanet.Functions.Tests</c>.
 /// </summary>
 public sealed partial class ExtensionTests
 {
@@ -42,29 +42,37 @@ public sealed partial class ExtensionTests
         Assert.Equal(Golden(Path.Combine(root, "integration_tests", program + ".txt")), lines);
     }
 
-    // The reference's two programs of the timeline extension without a golden file (examples/extensions/timeline_tests/,
-    // importing from examples/extensions): each goal, in order, and the value its comment in the program names.
-    private static readonly Dictionary<string, (string Goal, string Value)[]> TimelinePrograms = new()
+    // The reference's programs of its example extensions that have no golden file, under examples/extensions/: the
+    // import root (under corpus/logica) their imports need, and each goal, in order, with its rows.
+    private static readonly Dictionary<string, (string ImportRoot, (string Goal, string[] Rows)[] Goals)> ExamplePrograms = new()
     {
-        ["timeline_test"] =
+        // The values the comments in the programs name.
+        ["timeline_tests/timeline_test.l"] = ("examples/extensions",
         [
-            ("UnionNonOverlap", "[{'arg': 1.0, 'value': 5.0}, {'arg': 10.0, 'value': 15.0}]"),
-            ("UnionOverlap", "[{'arg': 1.0, 'value': 15.0}]"),
-            ("Intersect", "[{'arg': 5.0, 'value': 10.0}]"),
-            ("IntersectEmpty", "[]"),
-            ("CumSum", "[{'arg': 0.0, 'value': 1.0}, {'arg': 5.0, 'value': 0.0}, {'arg': 10.0, 'value': 2.0}]"),
-        ],
-        ["timeline_agg_test"] =
+            ("UnionNonOverlap", ["[{'arg': 1.0, 'value': 5.0}, {'arg': 10.0, 'value': 15.0}]"]),
+            ("UnionOverlap", ["[{'arg': 1.0, 'value': 15.0}]"]),
+            ("Intersect", ["[{'arg': 5.0, 'value': 10.0}]"]),
+            ("IntersectEmpty", ["[]"]),
+            ("CumSum", ["[{'arg': 0.0, 'value': 1.0}, {'arg': 5.0, 'value': 0.0}, {'arg': 10.0, 'value': 2.0}]"]),
+        ]),
+        ["timeline_tests/timeline_agg_test.l"] = ("examples/extensions",
         [
-            ("AggUnion", "[{'arg': 1.0, 'value': 8.0}, {'arg': 10.0, 'value': 15.0}]"),
-            ("AggPulse", "[{'arg': 1.0, 'value': 3.0}, {'arg': 5.0, 'value': -3.0}]"),
-        ],
+            ("AggUnion", ["[{'arg': 1.0, 'value': 8.0}, {'arg': 10.0, 'value': 15.0}]"]),
+            ("AggPulse", ["[{'arg': 1.0, 'value': 3.0}, {'arg': 5.0, 'value': -3.0}]"]),
+        ]),
+        // Forward only. No pair has more than three proofs, so the top 3 keep them all and the probability is exact:
+        // that of reaching y from x when each of the five edges is there with probability 0.5, counted over all 32
+        // graphs (a to d: 15 of 32 = 0.46875).
+        ["tkp_tests/tkp_graph_test.l"] = ("",
+        [
+            ("Report", ["a|b|0.5", "a|c|0.625", "a|d|0.4688", "b|c|0.5", "b|d|0.625", "c|d|0.5"]),
+        ]),
     };
 
-    public static TheoryData<string, string> TimelineRuns()
+    public static TheoryData<string, string> ExampleRuns()
     {
         var data = new TheoryData<string, string>();
-        foreach (string program in TimelinePrograms.Keys)
+        foreach (string program in ExamplePrograms.Keys)
         {
             foreach (string run in Runs)
             {
@@ -76,16 +84,29 @@ public sealed partial class ExtensionTests
     }
 
     [Theory]
-    [MemberData(nameof(TimelineRuns))]
-    public void TheTimelineExamplesGiveTheirComments(string program, string run)
+    [MemberData(nameof(ExampleRuns))]
+    public void TheExamplesWithoutAGoldenAreRight(string program, string run)
     {
-        string root = Path.Combine(Corpus.RepositoryRoot, "corpus", "logica", "examples", "extensions");
-        string file = Path.Combine(root, "timeline_tests", program + ".l");
-        var goals = TimelinePrograms[program];
+        string corpus = Path.Combine(Corpus.RepositoryRoot, "corpus", "logica");
+        string file = Path.Combine(corpus, "examples", "extensions", program);
+        var (importRoot, goals) = ExamplePrograms[program];
+        string root = Path.Combine(corpus, importRoot);
         var (lines, errors) = Duck.Run(string.Concat(goals.Select(g =>
             $"SELECT * FROM logica_file({Duck.Literal(file)}, {Duck.Literal(g.Goal)}, import_root := {Duck.Literal(root)}{run});\n")));
         Assert.Equal("", errors);
-        Assert.Equal(goals.Select(static g => g.Value), lines);
+        Assert.Equal(goals.SelectMany(static g => g.Rows), lines);
+    }
+
+    // The reference's programs that learn with @NeuralTarget (neural Logica, out of scope) are an error, not their
+    // forward part with the unlearned weights (which gave a to c 0.4375 where the golden, after learning, has 0.9761).
+    [Fact]
+    public void ALearningProgramIsAnError()
+    {
+        string root = Path.Combine(Corpus.RepositoryRoot, "corpus", "logica");
+        string file = Path.Combine(root, "integration_tests", "duckdb_tkp_hop_test.l");
+        var (lines, errors) = Duck.Run($"SELECT * FROM logica_file({Duck.Literal(file)}, 'Report', import_root := {Duck.Literal(root)});\n");
+        Assert.DoesNotContain(lines, static l => l.StartsWith("a|", StringComparison.Ordinal));
+        Assert.Contains("The goal Report needs W, learned by @NeuralTarget(Loss); neural Logica is not supported.", errors, StringComparison.Ordinal);
     }
 
     public static TheoryData<int, string> DocumentExamples()

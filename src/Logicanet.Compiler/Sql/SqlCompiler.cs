@@ -73,6 +73,11 @@ public sealed class SqlCompiler
     public ExecutionPlan Compile(string goal)
     {
         ArgumentNullException.ThrowIfNull(goal);
+        if (OutOfScope(goal) is { } outOfScope)
+        {
+            return new ExecutionPlan(goal, outOfScope, false, [], [], null, []);
+        }
+
         Plan plan = algebra.Plan(goal);
         if (plan.Error is not null)
         {
@@ -87,6 +92,48 @@ public sealed class SqlCompiler
         {
             return new ExecutionPlan(goal, e, false, [], [], null, []);
         }
+    }
+
+    // Neural Logica and Socrates' engine are out of scope (F8 of the review, docs/deferred.md): a goal that needs a
+    // predicate a @NeuralTarget learns, its loss, or a recursive component of mode "neural" or "socratic" is an error.
+    // Compiled as if the annotation were not there, it would read the unlearned values, run a loop with no bound and
+    // no fixpoint check, or fail on injection with the reference's message about Python's recursion limit.
+    private LogicaCompileException? OutOfScope(string goal)
+    {
+        ImmutableSortedSet<string> needs = model.Dependencies.Closure(goal).Add(goal);
+        foreach (Annotation target in model.Annotations.All("@NeuralTarget"))
+        {
+            IEnumerable<string> learned = target.Arguments["learn"] is ListValue list
+                ? list.Elements.OfType<PredicateValue>().Select(static p => p.Predicate)
+                : [];
+            foreach (string predicate in learned.Prepend(target.Subject))
+            {
+                if (needs.Contains(predicate))
+                {
+                    string role = predicate == target.Subject ? "the loss of" : "learned by";
+                    return new LogicaCompileException(
+                        $"{Needing(goal, predicate, $"{role} @NeuralTarget({target.Subject})")}; neural Logica is not supported.", target.Text);
+                }
+            }
+        }
+
+        foreach (string predicate in needs)
+        {
+            if (model.RecursionOf(predicate) is { } component && (component.Neural || component.Socratic))
+            {
+                string mode = component.Neural ? "neural" : "socratic";
+                SourceSpan text = model.Annotations.All("@Recursive")
+                    .FirstOrDefault(a => component.Members.Contains(a.Subject) && a.Arguments["mode"] is StringValue { Value: var m } && m == mode)?.Text ?? default;
+                return new LogicaCompileException(
+                    $"{Needing(goal, predicate, $"recursive with mode \"{mode}\"")}; "
+                    + (component.Neural ? "neural Logica is not supported." : "Socrates' recursion engine is not supported."), text);
+            }
+        }
+
+        return null;
+
+        static string Needing(string goal, string predicate, string what) =>
+            goal == predicate ? $"The goal {goal} is {what}" : $"The goal {goal} needs {predicate}, {what}";
     }
 
     /// <summary>A field of Logica as a column of SQL: a position <c>n</c> is <c>coln</c>; a name written as a string

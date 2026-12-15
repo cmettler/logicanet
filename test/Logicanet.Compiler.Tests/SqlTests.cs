@@ -39,6 +39,32 @@ public sealed class SqlTests
         Assert.Equal(message, Compile(program, "Test").Error?.Message);
     }
 
+    // F8 (out of scope): a goal that needs what a @NeuralTarget learns, or a recursion of mode "neural" or "socratic", is
+    // an error; before, the first ran with the unlearned values, the second never ended, the third failed on injection.
+    // A goal that needs none of it compiles and runs.
+    private const string Learning =
+        "W(x) = 0.0 :- x in [1, 2];\nP(x) = 1.0 / (1.0 + Exp(-W(x))) :- x in [1, 2];\nLoss() += -Log(P(x)) :- x in [1, 2];\n"
+        + "@NeuralTarget(Loss, learn: [W], steps: 10, learning_rate: 0.1);\nTest(x, p: P(x)) :- x in [1, 2];\nOther(x) :- x in [3];\n";
+
+    [Theory]
+    [InlineData(Learning, "Test", "The goal Test needs W, learned by @NeuralTarget(Loss); neural Logica is not supported.")]
+    [InlineData(Learning, "W", "The goal W is learned by @NeuralTarget(Loss); neural Logica is not supported.")]
+    [InlineData(Learning, "Loss", "The goal Loss is the loss of @NeuralTarget(Loss); neural Logica is not supported.")]
+    [InlineData("@Recursive(V, mode: \"neural\");\nV(x) Max= 0 :- x in [1, 2];\nV(x) Max= Least(V(x) + 1, 5) :- x in [1, 2];\nTest(x, v) :- v = V(x);",
+        "Test", "The goal Test needs V, recursive with mode \"neural\"; neural Logica is not supported.")]
+    [InlineData("@Recursive(P, mode: \"socratic\");\nE(1, 2);\nE(2, 3);\nP(a, b) distinct :- E(a, b);\nP(a, c) distinct :- P(a, b), P(b, c);\nTest(a, b) :- P(a, b);",
+        "Test", "The goal Test needs P, recursive with mode \"socratic\"; Socrates' recursion engine is not supported.")]
+    public void NeuralAndSocraticAreErrors(string program, string goal, string message)
+    {
+        Assert.Equal(message, Compile(program, goal).Error?.Message);
+    }
+
+    [Fact]
+    public void AGoalBesideANeuralTargetRuns()
+    {
+        Assert.Equal(["3.0"], Run(Learning, "Other").Rows);
+    }
+
     // D8: a function of @CompileAsUdf is a macro.
     [Fact]
     public void AFunctionIsAMacro()
