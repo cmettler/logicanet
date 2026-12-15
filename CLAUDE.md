@@ -153,7 +153,7 @@ extensions timeline, tkp and mergekv as C# functions of the adapter, `docs/exten
 when its trigger comes. U3, the grammar parser (`docs/grammar.md`: a tokenizer and a Pratt parser beside the faithful
 one, opt-in), is built and merged into `main`: the faithful trees on both corpora and on generated rules, the
 reference's textual rejections in group B accepted, errors with line and column. F6 (window functions on DuckDB, three
-defects of the reference fixed) and the adapter's `parser := 'grammar'` are built on branch `window-functions`.
+defects of the reference fixed) and the adapter's `parser := 'grammar'` are built, merged into `main`.
 
 ## Open questions
 
