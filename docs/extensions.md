@@ -96,6 +96,37 @@ Two or more are there from 10 to 13, no one from 16 to 18. Two things to know, t
   `16->1, 18->-1, 22->1`: the gap from 16 to 18 and everything after 22, but not the hours before 8. To ask within the
   opening hours, subtract the staff from them and ask for 1, as above.
 
+`MergeKV=` adds key-value lists key by key: each row brings a list of `{arg: key, value: number}`, the group gets each
+key once with the sum of its values, sorted by key, like adding sparse vectors or histograms. The reference ships no
+Logica header for it, so a program declares it in two lines. The stock of shops, by region and in all (run by
+`ExtensionTests` like the example above):
+
+```logica
+# goal: Stock
+@Extension("mergekv");
+MergeKV(a) = SqlExpr("MergeKV({a})", {a:});
+
+Shop(name: "Zurich", region: "east", items: [{arg: "apple", value: 3}, {arg: "pear", value: 1}]);
+Shop(name: "Winterthur", region: "east", items: [{arg: "apple", value: 2}, {arg: "kiwi", value: 5}]);
+Shop(name: "Bern", region: "west", items: [{arg: "pear", value: 4}]);
+Shop(name: "Geneva", region: "west", items: [{arg: "apple", value: 1}, {arg: "pear", value: 2}, {arg: "lemon", value: 7}]);
+
+# The stock of each region, and of all shops.
+Stock(region:, total? MergeKV= items) distinct :- Shop(region:, items:);
+Stock(region: "all", total? MergeKV= items) distinct :- Shop(items:);
+```
+
+```text
+all|[{'arg': apple, 'value': 6.0}, {'arg': kiwi, 'value': 5.0}, {'arg': lemon, 'value': 7.0}, {'arg': pear, 'value': 7.0}]
+east|[{'arg': apple, 'value': 5.0}, {'arg': kiwi, 'value': 5.0}, {'arg': pear, 'value': 1.0}]
+west|[{'arg': apple, 'value': 1.0}, {'arg': lemon, 'value': 7.0}, {'arg': pear, 'value': 6.0}]
+```
+
+The values are DOUBLE. As in the reference, each list is taken to hold a key once: two entries of one key in a list are
+not added (`[a:1, a:2]` and `[b:1]` give `[a:1, a:2, b:1]`), and a group of one row is its list as it is, unsorted. The
+reference's own `MergeKV` reads past the end of its second list when the first has larger keys left, which in this
+example depends on the order of the rows (see the differences below); this one does not.
+
 The top-k-proof path of the reference's `duckdb_tkp_test.l`, a user-defined aggregation over the extension inside
 recursion, runs unchanged:
 
@@ -137,7 +168,7 @@ are case-insensitive), and from Logica without the header by their lowercase Duc
   `examples/extensions`), in every run mode: each goal gives the value its comment names. And it runs every
   `` ```logica `` example of this document whose first line is `# goal: P` in every run mode: its rows, in any order, are
   the `` ```text `` block after it (cells joined by `|`, as DuckDB's list mode prints them). With these, each of the
-  nine timeline functions runs in a program.
+  nine timeline functions and `MergeKV=` runs in a program.
 
 ## Differences from the reference
 
