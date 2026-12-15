@@ -9,15 +9,18 @@ numbers below are that report's.
 
 | function | kind | what it does |
 |---|---|---|
-| `logica(program, predicate, flags := …, import_root := …, run := 'execute' \| 'bind' \| 'statement')` | SQL-generating table function (`bind_replace`) | a goal as a relation, without side effects |
+| `logica(program, predicate, flags := …, import_root := …, parser := 'faithful' \| 'grammar', run := 'execute' \| 'bind' \| 'statement')` | SQL-generating table function (`bind_replace`) | a goal as a relation, without side effects |
 | `logica_file(path, predicate, …)` | the same | the program read from a file; imports resolved relative to it |
-| `logica_execute(program, predicate, import_root, flags)` | table function | runs a plan of more than one SELECT when the statement executes and streams its rows; what `logica` generates for such a plan |
-| `CALL logica_run(program, predicate, flags := …, import_root := …)`, `logica_run_file(path, …)` | table function | runs the whole plan in the user's database: `@Ground` tables made and kept, `COPY` run; returns one row per stored relation and one for the goal, with their row counts |
+| `logica_execute(program, predicate, import_root, flags, parser := …)` | table function | runs a plan of more than one SELECT when the statement executes and streams its rows; what `logica` generates for such a plan |
+| `CALL logica_run(program, predicate, flags := …, import_root := …, parser := …)`, `logica_run_file(path, …)` | table function | runs the whole plan in the user's database: `@Ground` tables made and kept, `COPY` run; returns one row per stored relation and one for the goal, with their row counts |
 | `TimelineUnion`, `TkpTop`, … (12) | scalar and aggregate functions | the functions of the reference's example extensions timeline, tkp and mergekv, ported to C# (F9, `docs/extensions.md`); `@Extension` of one of them loads nothing |
 
 `flags` is a STRUCT (`{n: '5'}`) or a MAP (`MAP {'n': '5'}`); every flag must be declared by `@DefineFlag`.
 `import_root` defaults to the file's directory for `logica_file`, to DuckDB's current directory otherwise. A program
-must be a DuckDB program: one that says `@Engine("bigquery")` is refused.
+must be a DuckDB program: one that says `@Engine("bigquery")` is refused. `parser := 'grammar'` reads the program with
+the grammar parser (U3, `docs/grammar.md`): the same trees on what the reference accepts, the forms it rejects only
+because it splits text (`a * -b`, `Q (x)`, `y in[1]`, …) accepted, errors with line and column; the default is the
+faithful parser.
 
 ```sql
 SELECT * FROM logica('E(1, 2); E(2, 3); @Recursive(P, 8); P(x, y) distinct :- E(x, y);
@@ -101,7 +104,8 @@ with the adapter's build output as the plugin directory (skipped where there is 
   rows; `EXPLAIN` of a loop runs nothing; reading leaves no table or schema behind; `CALL logica_run` keeps the
   `@Ground` table and drops the loop state; flags as STRUCT and MAP and an undeclared one; a file with an import
   beside it; a view over a call; the database's macros and table macros, one created after a first call included,
-  and a temporary macro that is not seen; the plugin archive installs and works from the next start; errors name
+  and a temporary macro that is not seen; `parser := 'grammar'` in every run mode (the generated `logica_execute` call
+  carries it), in `logica_run`, its errors with line and column, an unknown parser; the plugin archive installs and works from the next start; errors name
   what is wrong without terminal colours. The install test is skipped where Windows refuses to load the freshly
   installed, unsigned assemblies from the temporary plugin root ("the file contains a virus or potentially unwanted
   software", 0x800700E1), an antivirus policy, not worked around; on 2026-12-14 it ran through on this machine, and

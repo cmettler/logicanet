@@ -911,6 +911,19 @@ public sealed class ProgramAlgebra
                 case QueryCall call:
                     foreach (var argument in call.Arguments)
                     {
+                        // An analytic function's partition and order lists are printed as columns
+                        // (ListLiteralInternals), so their type is not needed.
+                        if (Types.Builtins.IsAnalytic(call.Function) && argument.Value is QueryList columns
+                            && (argument.Key == FieldKey.Of(1) || argument.Key == FieldKey.Of(2)))
+                        {
+                            foreach (QueryTerm element in columns.Elements)
+                            {
+                                WalkTerm(element, text);
+                            }
+
+                            continue;
+                        }
+
                         WalkTerm(argument.Value, text);
                     }
 

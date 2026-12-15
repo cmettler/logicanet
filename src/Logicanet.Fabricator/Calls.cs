@@ -5,6 +5,7 @@ using System.Text.Json;
 using Apache.Arrow;
 using Apache.Arrow.Types;
 using Fabricator.Bridge;
+using Logicanet.Syntax;
 
 namespace Logicanet.Fabricator;
 
@@ -36,9 +37,10 @@ internal static class Calls
     public const string FlagsParameter = "flags";
     public const string ImportRootParameter = "import_root";
     public const string RunParameter = "run";
+    public const string ParserParameter = "parser";
 
     /// <summary>The parameters of <c>logica</c> (<paramref name="file"/> false) and <c>logica_file</c>: the program or
-    /// its path, the predicate, then the named flags, import root and run.</summary>
+    /// its path, the predicate, then the named flags, import root, parser and run.</summary>
     public static Schema Parameters(bool file, bool run) =>
         new(
             [
@@ -46,6 +48,7 @@ internal static class Calls
                 Params.Positional("predicate", StringType.Default, nullable: false),
                 Params.Named(FlagsParameter, NullType.Default),
                 Params.Named(ImportRootParameter, StringType.Default),
+                Params.Named(ParserParameter, StringType.Default),
                 .. run ? (Field[])[Params.Named(RunParameter, StringType.Default)] : [],
             ],
             null);
@@ -80,8 +83,21 @@ internal static class Calls
             "statement" => RunAt.Statement,
             var other => throw new LogicaException($"{function}: run := '{other}' is not one of 'execute', 'bind', 'statement'."),
         };
-        return new LogicaCall(new ProgramSource(source, Path.GetFullPath(importRoot ?? Environment.CurrentDirectory), flags), predicate, runAt);
+        ParserKind parser = Parser(Named(args, ParserParameter) is { } p ? Text(p) : null, function);
+        return new LogicaCall(new ProgramSource(source, Path.GetFullPath(importRoot ?? Environment.CurrentDirectory), flags, parser), predicate, runAt);
     }
+
+    /// <summary><c>parser := 'faithful'</c> (the default) or <c>'grammar'</c> (U3, <c>docs/grammar.md</c>).</summary>
+    public static ParserKind Parser(string? text, string function) =>
+        text switch
+        {
+            null or "faithful" => ParserKind.Faithful,
+            "grammar" => ParserKind.Grammar,
+            var other => throw new LogicaException($"{function}: parser := '{other}' is not one of 'faithful', 'grammar'."),
+        };
+
+    /// <summary>The text of a parser for <c>parser :=</c>.</summary>
+    public static string ParserText(ParserKind parser) => parser == ParserKind.Grammar ? "grammar" : "faithful";
 
     /// <summary>The flags of a generated call to <c>logica_execute</c>, as JSON text.</summary>
     public static string FlagsJson(ImmutableSortedDictionary<string, string> flags)

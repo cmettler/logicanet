@@ -244,4 +244,40 @@ public sealed class AdapterTests
         Assert.Contains(message, errors, StringComparison.Ordinal);
         Assert.DoesNotContain("\u001b[", errors, StringComparison.Ordinal);
     }
+
+    // parser := 'grammar' (U3) reads what the reference rejects only because it splits text, in every run mode: the
+    // generated call to logica_execute carries it.
+    [Theory]
+    [InlineData("")]
+    [InlineData(", run := 'execute'")]
+    [InlineData(", run := 'bind'")]
+    [InlineData(", run := 'statement'")]
+    public void TheGrammarParserIsAChoice(string run)
+    {
+        const string Program = "@Recursive(N, 5); N(0); N(x + 1) :- N(x), x < 3; Test(x * -2) :- N(x);";
+        var (lines, errors) = Duck.Run(
+            $"SELECT col0 FROM logica({Duck.Literal(Program)}, 'Test', parser := 'grammar'{run}) ORDER BY 1;\n"
+            + $"SELECT col0 FROM logica({Duck.Literal(Program)}, 'Test'{run});\n");
+        Assert.Equal(["-6", "-4", "-2", "0"], lines.Take(4));
+        Assert.Contains("Could not parse expression of a value", errors, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TheGrammarParsersErrorsHaveLineAndColumn()
+    {
+        var (_, errors) = Duck.Run(
+            $"SELECT * FROM logica({Duck.Literal("Test(1);\nTest(x) :- x in [1, ];")}, 'Test', parser := 'grammar');\n"
+            + "SELECT * FROM logica('Test(1);', 'Test', parser := 'pratt');\n");
+        Assert.Contains("Line 2, column", errors, StringComparison.Ordinal);
+        Assert.Contains("parser := 'pratt' is not one of 'faithful', 'grammar'", errors, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void RunTakesTheGrammarParser()
+    {
+        const string Program = "T(2, 3); Test(x * -y) :- T(x, y);";
+        var (lines, errors) = Duck.Run($"CALL logica_run({Duck.Literal(Program)}, 'Test', parser := 'grammar');\n");
+        Assert.Equal("", errors);
+        Assert.Equal(["Test|NULL|1"], lines);
+    }
 }

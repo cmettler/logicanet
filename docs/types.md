@@ -114,6 +114,12 @@ reference crashes on or accepts wrongly.
   compiles a `UNION ALL` of selects with different numbers of columns). Rules are compared with each other, not with a
   built-in's signature, so a predicate named `Num` without a value is not caught by it.
 - `BadType.__str__` would assert on a positional field in "does not have field"; it prints the number here.
+- **Window functions** (F6): the partition and order lists of `CumulativeSum`, `WindowMax` and the others list
+  columns, so their elements are not unified with each other; the reference unifies them, which makes
+  `CumulativeSum(y, [n], [n, x])` with a string `n` and a number `x` a type error, and so the corpus's
+  `analytic_test.l` cannot run on DuckDB. The six functions have signatures (the reference has none, so their value is
+  `Any` there): `Sum` ones a number, `Max` and `Min` ones the type of their argument. The correspondence test expects Logicanet to
+  type that program where the reference reports the error (`FixedDefects.CallsAnalytic`).
 - **C3** (report 09, fixed by F3 of the review, `docs/deferred.md`): in `T(a:, ..r)` the row `r` leaves out the fields
   written before it (`colN` for a positional one); the reference types it as the whole row. Its signatures, rule types
   and record definitions differ on the three corpus programs that read so (`nontrivial_restof_test.l`,

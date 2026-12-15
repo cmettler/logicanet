@@ -139,12 +139,30 @@ internal static class RuleInference
             }
         }
 
+        // The partition and order lists of an analytic function list columns of any types: their elements are
+        // not one list's (the reference unifies them, so CumulativeSum(y, [n], [n, x]) with a string n and a number
+        // x is a type error).
+        var columnLists = new HashSet<int>();
+        foreach (ShapeNode node in shape.Nodes)
+        {
+            if (node is { Kind: NodeKind.Call } && Builtins.IsAnalytic(node.Name))
+            {
+                foreach (ShapeArgument argument in node.Arguments)
+                {
+                    if (argument.Key == FieldKey.Of(1) || argument.Key == FieldKey.Of(2))
+                    {
+                        columnLists.Add(argument.Node);
+                    }
+                }
+            }
+        }
+
         foreach (ShapeEvent e in shape.Events)
         {
             if (e.Kind == ShapeEventKind.Expression && shape.Nodes[e.A] is { Kind: NodeKind.List } list)
             {
                 Cell cell = CellOf(e.A);
-                foreach (int element in list.Elements)
+                foreach (int element in columnLists.Contains(e.A) ? [] : list.Elements)
                 {
                     Unification.UnifyListElement(cell, CellOf(element));
                 }

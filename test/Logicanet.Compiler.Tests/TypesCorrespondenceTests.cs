@@ -57,6 +57,10 @@ public sealed class TypesCorrespondenceTests
                 Assert.True(error is null, error?.Message);
                 Assert.False(types!.IsTyped);
                 break;
+            case "type_error" when FixedDefects.CallsAnalytic(name) && message!.Contains("simultaneously", StringComparison.Ordinal):
+                // F6: the reference's error comes from an analytic function's column lists; Logicanet types it.
+                Assert.True(error is null, error?.Message);
+                break;
             case "type_error":
                 Assert.True(error is not null, "The reference finds a type error:\n" + message);
                 Assert.Equal(message, error.Message);

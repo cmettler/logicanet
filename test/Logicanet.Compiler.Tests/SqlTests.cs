@@ -236,6 +236,36 @@ public sealed class SqlTests
         Assert.Contains("LOAD 'other.duckdb_extension'", offered, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void ACumulativeSumWithoutAPartition()
+    {
+        // F6: the reference prints PARTITION BY for the empty list, a syntax error.
+        const string Program = "D(1, 10);\nD(2, 20);\nD(3, 5);\n@OrderBy(Test, \"col0\");\nTest(x, y) Aggr= CumulativeSum(y, [], [x]) :- D(x, y);";
+        var (header, rows) = Run(Program, "Test");
+        Assert.Equal(["col0", "col1", "logica_value"], header);
+        Assert.Equal(["1 | 10 | 10", "2 | 20 | 30", "3 | 5 | 35"], rows);
+    }
+
+    [Fact]
+    public void AWindowOrdersByColumnsOfDifferentTypes()
+    {
+        // F6: the order list holds a string and a number, which the reference's typing unifies (a type error); the
+        // maximum of strings is a string. Aggr= groups by the head's columns, so s is one of them.
+        const string Program = "E(\"a\", 1, \"p\");\nE(\"a\", 2, \"q\");\nE(\"a\", 3, \"b\");\nE(\"b\", 1, \"z\");\n"
+            + "@OrderBy(Test, \"col0\", \"col1\");\nTest(n, x, s) Aggr= WindowMax(s, [n], [n, x], 1) :- E(n, x, s);";
+        var (_, rows) = Run(Program, "Test");
+        Assert.Equal(["\"a\" | 1 | \"p\" | \"p\"", "\"a\" | 2 | \"q\" | \"q\"", "\"a\" | 3 | \"b\" | \"q\"", "\"b\" | 1 | \"z\" | \"z\""], rows);
+    }
+
+    [Fact]
+    public void APredicateLiteralIsARecordOfItsName()
+    {
+        // F6: the reference prints the string 'predicate_name:A' on DuckDB, so p.predicate_name fails to bind.
+        const string Program = "A(1);\nB(2);\nP(A);\nP(B);\n@OrderBy(Test, \"name\");\nTest(name: p.predicate_name) :- P(p);";
+        var (_, rows) = Run(Program, "Test");
+        Assert.Equal(["\"A\"", "\"B\""], rows);
+    }
+
     private static ExecutionPlan Compile(string program, string goal, IReadOnlyDictionary<string, string>? flags = null, Materialization materialization = Materialization.Persistent)
     {
         ProgramModel model = ProgramModel.Build(CoreLowering.Lower(LogicaParser.ParseFile("@Engine(\"duckdb\");\n" + program).Rules), flags);

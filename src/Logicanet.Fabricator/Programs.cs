@@ -16,15 +16,17 @@ namespace Logicanet.Fabricator;
 /// <param name="Source">The program's text.</param>
 /// <param name="ImportRoot">The directory imports are resolved against.</param>
 /// <param name="Flags">The user's flag values (<c>--name=value</c>), sorted by name.</param>
-internal sealed record ProgramSource(string Source, string ImportRoot, ImmutableSortedDictionary<string, string> Flags)
+/// <param name="Parser">The parser that reads it: the faithful one (the default) or the grammar parser (U3).</param>
+internal sealed record ProgramSource(string Source, string ImportRoot, ImmutableSortedDictionary<string, string> Flags, ParserKind Parser = ParserKind.Faithful)
 {
     /// <summary>The flags as one key: what a cache entry and a generated call carry.</summary>
     public string FlagsKey { get; } = string.Join('\n', Flags.Select(static f => f.Key + "=" + f.Value));
 
     public bool Equals(ProgramSource? other) =>
-        other is not null && Source == other.Source && ImportRoot == other.ImportRoot && FlagsKey == other.FlagsKey;
+        other is not null && Source == other.Source && ImportRoot == other.ImportRoot && FlagsKey == other.FlagsKey
+        && Parser == other.Parser;
 
-    public override int GetHashCode() => HashCode.Combine(Source, ImportRoot, FlagsKey);
+    public override int GetHashCode() => HashCode.Combine(Source, ImportRoot, FlagsKey, Parser);
 }
 
 /// <summary>A compiled program: the model, the types and the algebra once, and each goal's plan per
@@ -44,13 +46,16 @@ internal sealed class CompiledProgram
         ParsedFile parsed;
         try
         {
-            var options = new ParseOptions { ImportRoots = [""], FileSystem = new PhysicalFileSystem(source.ImportRoot) };
+            var options = new ParseOptions { ImportRoots = [""], FileSystem = new PhysicalFileSystem(source.ImportRoot), Parser = source.Parser };
             parsed = LogicaParser.ParseFile(source.Source, options);
         }
         catch (LogicaParseException e)
         {
-            // The message without the reference's terminal highlighting, then where.
-            string message = e.RawMessage.Replace(">>", string.Empty, StringComparison.Ordinal).Replace("<<", string.Empty, StringComparison.Ordinal);
+            // The message without the reference's terminal highlighting, then where: the grammar parser's line and
+            // column, and the text.
+            string position = e.Line == 0 ? string.Empty
+                : e.File == "main" ? $"Line {e.Line}, column {e.Column}: " : $"{e.File}, line {e.Line}, column {e.Column}: ";
+            string message = position + e.RawMessage.Replace(">>", string.Empty, StringComparison.Ordinal).Replace("<<", string.Empty, StringComparison.Ordinal);
             string where = e.Location.ToString();
             throw new LogicaException(where.Length == 0 ? message : $"{message}\n  in: {(where.Length > 400 ? where[..400] + "…" : where)}", e);
         }

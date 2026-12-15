@@ -1037,7 +1037,9 @@ public sealed class SqlCompiler
                             "str" => new SqlString(literal.Text),
                             "bool" => new SqlRaw(literal.Text),
                             "null" => new SqlRaw("null"),
-                            "pred" => new SqlRaw("'predicate_name:" + literal.Text.Replace("'", "''", StringComparison.Ordinal) + "'"),
+                            // A record {predicate_name: 'P'}, as BigQuery's STRUCT("P" AS predicate_name); the reference
+                            // prints the string 'predicate_name:P' on DuckDB, so p.predicate_name fails to bind (F6).
+                            "pred" => new SqlStruct([new KeyValuePair<string, SqlExpression>("predicate_name", new SqlString(literal.Text))]),
                             _ => throw new InvalidOperationException($"Unexpected literal {literal.Kind}."),
                         };
                     case QueryList list:
@@ -1099,25 +1101,37 @@ public sealed class SqlCompiler
                 var arguments = call.Arguments;
                 QueryTerm? Argument(int index) => arguments.FirstOrDefault(a => a.Key == FieldKey.Of(index)).Value;
 
-                if (Functions.Analytic.TryGetValue(name, out string? analytic))
+                if (Functions.Analytic.TryGetValue(name, out string? aggregate))
                 {
-                    int expected = name.StartsWith("Window", StringComparison.Ordinal) ? 4 : 3;
+                    bool window = name.StartsWith("Window", StringComparison.Ordinal);
+                    int expected = window ? 4 : 3;
                     if (arguments.Length != expected)
                     {
                         throw new LogicaCompileException($"Function {name} must have {expected} arguments.", default);
                     }
 
-                    SqlExpression ListArgument(QueryTerm? term) =>
-                        term is QueryList list
-                            ? new SqlText([.. list.Elements.SelectMany((e, i) => i == 0 ? new object[] { Expression(e) } : [", ", Expression(e)])])
-                            : throw new LogicaCompileException("Analytic list argument must resolve to list literal.", default);
-                    var parts = new List<SqlExpression> { Expression(Argument(0)!), ListArgument(Argument(1)), ListArgument(Argument(2)) };
-                    if (expected == 4)
+                    QueryList ListArgument(QueryTerm? term) =>
+                        term as QueryList
+                            ?? throw new LogicaCompileException("Analytic list argument must resolve to list literal.", default);
+                    QueryList partition = ListArgument(Argument(1));
+                    QueryList order = ListArgument(Argument(2));
+                    var parts = new List<object> { aggregate, "(", Expression(Argument(0)!), ") OVER (" };
+                    void Columns(string clause, QueryList list)
                     {
-                        parts.Add(Expression(Argument(3)!));
+                        if (list.Elements.Length > 0)
+                        {
+                            parts.Add(clause);
+                            parts.AddRange(list.Elements.SelectMany((e, i) => i == 0 ? new object[] { Expression(e) } : [", ", Expression(e)]));
+                            parts.Add(" ");
+                        }
                     }
 
-                    return new SqlTemplate(analytic, [.. parts]);
+                    Columns("PARTITION BY ", partition);
+                    Columns("ORDER BY ", order);
+                    parts.Add("ROWS BETWEEN ");
+                    parts.Add(window ? Expression(Argument(3)!) : "UNBOUNDED");
+                    parts.Add(" PRECEDING AND CURRENT ROW)");
+                    return new SqlText([.. parts]);
                 }
 
                 switch (name)

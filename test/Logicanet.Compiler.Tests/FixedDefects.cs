@@ -28,6 +28,17 @@ internal static class FixedDefects
             .ToImmutableHashSet(StringComparer.Ordinal);
     }
 
+    /// <summary>F6 of the review (docs/deferred.md): the partition and order lists of an analytic function
+    /// (<c>CumulativeSum</c>, <c>WindowMax</c>, ...) list columns, where the reference unifies their elements, so a
+    /// string and a number in one list is a type error there ("is implied to be Str and simultaneously Num"). True for
+    /// a corpus program that calls one.</summary>
+    public static bool CallsAnalytic(string name)
+    {
+        string text = File.ReadAllText(Corpus.Location(name).Path);
+        return new[] { "CumulativeSum", "CumulativeMax", "CumulativeMin", "WindowSum", "WindowMax", "WindowMin" }
+            .Any(f => text.Contains(f + "(", StringComparison.Ordinal));
+    }
+
     private static bool Reads(Body body) => body.Goals.Any(Reads);
 
     private static bool Reads(Goal goal) =>

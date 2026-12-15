@@ -126,15 +126,17 @@ internal static partial class Functions
         ["%"] = "(({0}) % ({1}))",
     }.ToFrozenDictionary(StringComparer.Ordinal);
 
-    /// <summary>The analytic functions: aggregate, partition list, order list, and for a window its size.</summary>
+    /// <summary>The analytic functions and their aggregate: <c>Agg(x) OVER (PARTITION BY {1} ORDER BY {2} ROWS
+    /// BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)</c>, for a window <c>{3} PRECEDING</c>. The reference prints
+    /// <c>PARTITION BY</c> and <c>ORDER BY</c> also for an empty list, a syntax error; Logicanet leaves them out.</summary>
     internal static FrozenDictionary<string, string> Analytic { get; } = new Dictionary<string, string>(StringComparer.Ordinal)
     {
-        ["CumulativeSum"] = "SUM({0}) OVER (PARTITION BY {1} ORDER BY {2} ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
-        ["CumulativeMax"] = "MAX({0}) OVER (PARTITION BY {1} ORDER BY {2} ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
-        ["CumulativeMin"] = "MIN({0}) OVER (PARTITION BY {1} ORDER BY {2} ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
-        ["WindowSum"] = "SUM({0}) OVER (PARTITION BY {1} ORDER BY {2} ROWS BETWEEN {3} PRECEDING AND CURRENT ROW)",
-        ["WindowMax"] = "MAX({0}) OVER (PARTITION BY {1} ORDER BY {2} ROWS BETWEEN {3} PRECEDING AND CURRENT ROW)",
-        ["WindowMin"] = "MIN({0}) OVER (PARTITION BY {1} ORDER BY {2} ROWS BETWEEN {3} PRECEDING AND CURRENT ROW)",
+        ["CumulativeSum"] = "SUM",
+        ["CumulativeMax"] = "MAX",
+        ["CumulativeMin"] = "MIN",
+        ["WindowSum"] = "SUM",
+        ["WindowMax"] = "MAX",
+        ["WindowMin"] = "MIN",
     }.ToFrozenDictionary(StringComparer.Ordinal);
 
     /// <summary>The template of a function and its arity, or null for a name that is no function of DuckDB.</summary>

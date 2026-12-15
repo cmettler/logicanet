@@ -3,6 +3,7 @@ using Apache.Arrow.Ipc;
 using Apache.Arrow.Types;
 using Fabricator.Bridge;
 using Logicanet.Compiler.Sql;
+using Logicanet.Syntax;
 
 namespace Logicanet.Fabricator;
 
@@ -64,7 +65,9 @@ internal sealed class LogicaFunction(bool file) : ISqlTableFunction
     private static string Execute(LogicaCall call) =>
         $"SELECT * FROM {LogicaExecuteFunction.FunctionName}({DuckSql.Literal(call.Program.Source)}, "
         + $"{DuckSql.Literal(call.Predicate)}, {DuckSql.Literal(call.Program.ImportRoot)}, "
-        + $"{DuckSql.Literal(Calls.FlagsJson(call.Program.Flags))})";
+        + $"{DuckSql.Literal(Calls.FlagsJson(call.Program.Flags))}"
+        + (call.Program.Parser == ParserKind.Faithful ? string.Empty : $", {Calls.ParserParameter} := {DuckSql.Literal(Calls.ParserText(call.Program.Parser))}")
+        + ")";
 
     // The plan runs now, on a connection of its own; its result is published and read by the caller's statement.
     // The connection, and with it the loop state, lives until the publication is scanned (it is reference-counted).
@@ -78,7 +81,7 @@ internal sealed class LogicaFunction(bool file) : ISqlTableFunction
 }
 
 /// <summary>
-/// <c>SELECT * FROM logica_execute('&lt;program&gt;', 'Pred', '&lt;import root&gt;', '&lt;flags as JSON&gt;')</c>: runs a
+/// <c>SELECT * FROM logica_execute('&lt;program&gt;', 'Pred', '&lt;import root&gt;', '&lt;flags as JSON&gt;'[, parser := 'grammar'])</c>: runs a
 /// goal's plan when the statement executes, on a connection of its own, and streams the rows (report 05 §5.2). Its
 /// shape is found at bind by running the plan's statements with nothing read (<see cref="Plans.RunShape"/>). The
 /// generated SQL of <c>logica</c> calls it; it may be called directly.
@@ -96,6 +99,7 @@ internal sealed class LogicaExecuteFunction : ITableFunction
                 Params.Positional("predicate", StringType.Default, nullable: false),
                 Params.Positional("import_root", StringType.Default),
                 Params.Positional("flags", StringType.Default),
+                Params.Named(Calls.ParserParameter, StringType.Default),
             ],
             null);
 
@@ -105,7 +109,9 @@ internal sealed class LogicaExecuteFunction : ITableFunction
         string program = Calls.Text(args.Column(0)) ?? throw new LogicaException($"{Name}: the program is NULL.");
         string predicate = Calls.Text(args.Column(1)) ?? throw new LogicaException($"{Name}: the predicate is NULL.");
         string importRoot = Path.GetFullPath(Calls.Text(args.Column(2)) ?? Environment.CurrentDirectory);
-        var source = new ProgramSource(program, importRoot, Calls.FlagsOfJson(Calls.Text(args.Column(3))));
+        int parserIndex = args.Schema.GetFieldIndex(Calls.ParserParameter);
+        string? parser = parserIndex < 0 ? null : Calls.Text(args.Column(parserIndex));
+        var source = new ProgramSource(program, importRoot, Calls.FlagsOfJson(Calls.Text(args.Column(3))), Calls.Parser(parser, Name));
         ExecutionPlan plan = Programs.Get(source, () => Catalogs.Of(Name)).Plan(predicate, Materialization.Temporary);
         Schema schema;
         using (ConnectionHost host = ConnectionHost.Open(Name))

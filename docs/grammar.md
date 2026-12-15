@@ -164,5 +164,6 @@ except a concise combine's or a negation's operand, which is scanned to find its
 ## Not done
 
 - No dialect extension yet: this parser is where one would go.
-- The default stays the faithful parser; the compiler and the adapter do not offer the choice.
+- The default stays the faithful parser. The adapter offers the choice (`parser := 'grammar'`, `docs/fabricator.md`);
+  the compiler takes whatever rules it is given.
 - No IDE support (spans per token would serve one).

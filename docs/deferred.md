@@ -18,7 +18,7 @@ trigger comes), **accept** (keep as it is, documented).
 | F3 | **`..rest` after other fields** (`T(a:, ..r)`, C3): rejected with a message | `docs/queries.md` | 3 corpus programs, which the reference compiles to BigQuery's `SELECT AS STRUCT … EXCEPT` | **now**: DuckDB can express it (`struct_pack` of the other columns, or `* EXCLUDE`); a small change in rungs 5 and 7 |
 | F4 | **Vertical and horizontal recursion**: built from reading the reference; a vertical component's other members are not levelled; no corpus program typed as DuckDB uses them | `docs/queries.md`, `docs/algebra.md`, `docs/sql.md` | programs with `@Recursive(P, n, mode: null)` | **now**: run report 10's probes (`r7_vertical`, `r7b_vertical_mutual`, `r8_horizontal`) through the results oracle and fix what differs |
 | F5 | **A user-written `@Iteration`** (typed at rung 3, not built at rung 6) | `docs/algebra.md` (rung 6 D6) | no corpus program | **later**: when a program needs it |
-| F6 | **Window functions** (`CumulativeSum`, `WindowMax`, …): printed with the reference's templates, never run | `docs/sql.md` | one corpus program, a type error as DuckDB | **later**, or a probe now (cheap) |
+| F6 | **Window functions** (`CumulativeSum`, `WindowMax`, …): printed with the reference's templates, never run | `docs/sql.md` | one corpus program, a type error as DuckDB | **later**, or a probe now (cheap); built 2026-12-15 (Outcome) |
 | F7 | **The Concertina JSON**: export of Logicanet's plan, and Logicanet's executor running the reference's saved plans | synthesis §6, §7; report 11 §3.2 | interoperability with the reference's runtime and tools | **later**: when someone needs to run a plan in the reference's runtime; report 11's prototype already ran the reference's plans on a C# host |
 | F8 | **Python plans**: socratic and neural recursion, `@NeuralTarget`, Clingo | `CLAUDE.md` (out of scope); report 04 | 47 corpus programs are skipped by the tests | **accept** as out of scope; a native recursion engine in the spirit of Socrates as a host function stays a candidate (decision 2026-12-13) |
 | F9 | **TKP and timeline functions** as C# host functions | synthesis §6; report 11 (3 goldens need the extensions `tkp`, `timeline`) | 3 DuckDB goldens that cannot run | **adapter**: they are host functions |
@@ -98,6 +98,13 @@ loads nothing there; the reference's three goldens that need them (`duckdb_timel
 **U3 built** (2026-12-15, `docs/grammar.md`): the grammar parser, a tokenizer with recursive descent and a Pratt
 parser, opt-in beside the faithful parser (`ParseOptions.Parser`). The faithful trees on both corpora and on generated
 rules; the reference's textual rejections of group B accepted; errors with line and column.
+
+**F6 built** (2026-12-15): window functions run on DuckDB. Three defects of the reference stood in the way, fixed: the
+partition and order lists were typed as list values (a string and a number in one list a type error,
+`docs/types.md`), an empty list printed `PARTITION BY` with nothing after it, and a predicate literal was the string
+`'predicate_name:P'`, so `p.predicate_name` did not bind (`docs/sql.md`). The corpus's `analytic_test.l` (a BigQuery
+program) gives its golden rows as a DuckDB copy (`Expected/analytic_duckdb.l`). With it, the adapter takes
+`parser := 'grammar'` (U3) in every function and run mode (`docs/fabricator.md`).
 
 The test database is now capped at 2 GB with spilling off: a first run of T1 met a runaway query that filled memory and
 137 GB of disk (cleaned up); with the cap such a query fails instead.

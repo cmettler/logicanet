@@ -95,6 +95,11 @@ internal static class Builtins
         return signature;
     }
 
+    /// <summary>The analytic functions (<c>CumulativeSum</c>, <c>WindowMax</c>, ...), whose second and third
+    /// arguments are lists of columns.</summary>
+    public static bool IsAnalytic(string function) =>
+        function is "CumulativeSum" or "CumulativeMax" or "CumulativeMin" or "WindowSum" or "WindowMax" or "WindowMin";
+
     private static FieldKey P(int position) => FieldKey.Of(position);
 
     private static FieldKey N(string name) => FieldKey.Of(name);
@@ -171,7 +176,16 @@ internal static class Builtins
             ["Greatest"] = [.. Enumerable.Range(0, 8).Select(i => F(P(i), x)), F(Value, x)],
             ["CurrentTimestamp"] = [F(Value, time)],
             ["Coalesce"] = [.. Enumerable.Range(0, 4).Select(i => F(P(i), x)), F(Value, x)],
+
+            // Logicanet's: the reference types no analytic function, so their value is Any. The second and third
+            // arguments are lists of columns, not list values (RuleInference leaves their elements apart).
+            ["CumulativeSum"] = [F(P(0), num), F(P(1), any), F(P(2), any), F(Value, num)],
+            ["CumulativeMax"] = [F(P(0), x), F(P(1), any), F(P(2), any), F(Value, x)],
+            ["WindowSum"] = [F(P(0), num), F(P(1), any), F(P(2), any), F(P(3), num), F(Value, num)],
+            ["WindowMax"] = [F(P(0), x), F(P(1), any), F(P(2), any), F(P(3), num), F(Value, x)],
         };
+        types["CumulativeMin"] = types["CumulativeMax"];
+        types["WindowMin"] = types["WindowMax"];
         types["<"] = types["<="] = types[">="] = types[">"];
         types["Sin"] = types["Cos"] = types["Log"] = types["Exp"] = types["Sqrt"] = types["Floor"] = types["Abs"];
         types["%"] = types["/"] = types["*"];
