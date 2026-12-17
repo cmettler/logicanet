@@ -7,6 +7,7 @@
   </Folder>
   <Folder Name="/test/">
     <Project Path="test/Logicanet.Compiler.Tests/Logicanet.Compiler.Tests.csproj" />
+    <Project Path="test/Logicanet.Dbsp.Tests/Logicanet.Dbsp.Tests.csproj" />
     <Project Path="test/Logicanet.Fabricator.Tests/Logicanet.Fabricator.Tests.csproj" />
     <Project Path="test/Logicanet.Functions.Tests/Logicanet.Functions.Tests.csproj" />
     <Project Path="test/Logicanet.Syntax.Benchmarks/Logicanet.Syntax.Benchmarks.csproj" />

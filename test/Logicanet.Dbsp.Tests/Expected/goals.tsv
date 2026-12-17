@@ -1,0 +1,641 @@
+parse/docs/robots/custom_clock.l	DefaultMem	ok
+parse/docs/robots/custom_clock.l	ModeTime	ok
+parse/docs/robots/custom_clock.l	NextMode	ok
+parse/docs/robots/sling.l	DefaultMem	ok
+parse/docs/robots/sling2.l	DefaultMem	ok
+parse/docs/robots/sling3.l	DefaultMem	ok
+parse/docs/robots/stations2.l	RobotPreference	ok
+parse/docs/robots/stations3.l	JulietPreference	ok
+parse/docs/robots/stations3.l	MinerPreference	ok
+parse/docs/robots/stations3.l	RobotPreference	ok
+parse/docs/robots/stations4.l	RobotPreference	ok
+parse/examples/scripts/AdventOfCode2022/day1/solution.l	Text	dbspnet ParseException: expected RParen, got '(' (at line 2, column 126)
+parse/examples/scripts/AdventOfCode2022/day2/solution.l	BattleResult	ok
+parse/examples/scripts/AdventOfCode2022/day2/solution.l	Data	dbspnet ParseException: expected RParen, got '(' (at line 2, column 126)
+parse/examples/scripts/AdventOfCode2022/day2/solution.l	Decrypt	ok
+parse/examples/scripts/AdventOfCode2022/day2/solution.l	DesiredResult	ok
+parse/examples/scripts/AdventOfCode2022/day2/solution.l	Dominates	ok
+parse/examples/scripts/AdventOfCode2022/day2/solution.l	FullBattleResult	ok
+parse/examples/scripts/AdventOfCode2022/day2/solution.l	Item	ok
+parse/examples/scripts/AdventOfCode2022/day2/solution.l	ItemScore	ok
+parse/examples/scripts/AdventOfCode2022/day2/solution.l	WhatToDo	ok
+parse/examples/scripts/AdventOfCode2022/day3/solution.l	Data	dbspnet ParseException: expected RParen, got '(' (at line 2, column 126)
+parse/examples/scripts/closure_use.l	EdgeCount	ok
+parse/examples/scripts/closure_use.l	NodeCount	ok
+parse/examples/scripts/closure_use.l	Queen_victoria_Grandparent	ok
+parse/examples/scripts/closure_use.l	Queen_victoria_Parent	ok
+parse/examples/scripts/closure_use.l	Random_RandomGraphEdgeCount	ok
+parse/examples/scripts/closure_use.l	Random_RandomGraphNodeCount	ok
+parse/examples/scripts/closure_use.l	Random_RandomGraphSeed	ok
+parse/examples/scripts/closure_use.l	RoyalAncestor	ok
+parse/examples/scripts/map_lookup.l	CaloriesPurchased	ok
+parse/examples/scripts/map_lookup.l	FoodToCalories	ok
+parse/examples/scripts/map_lookup.l	Purchase	ok
+parse/examples/scripts/map_lookup2.l	CaloriesPurchased	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/examples/scripts/map_lookup2.l	Purchase	ok
+parse/examples/scripts/map_lookup2.l	Weight	ok
+parse/examples/scripts/outer_join.l	Contacts	dbspnet ResolveException: unknown function 'any_value'
+parse/examples/scripts/outer_join.l	ContactsOfPeopleWithPhone	dbspnet ResolveException: unknown function 'any_value'
+parse/examples/scripts/outer_join.l	Email	ok
+parse/examples/scripts/outer_join.l	Person	ok
+parse/examples/scripts/outer_join.l	Person_MultBodyAggAux	ok
+parse/examples/scripts/outer_join.l	Phone	ok
+parse/examples/scripts/path_explanation_demo.l	Depends	ok
+parse/examples/scripts/path_explanation_demo.l	Explain	logicanet: The goal Explain needs the recursive component Loop(Path); recursion is not lowered to DbspNet yet.
+parse/examples/scripts/path_explanation_demo.l	Path	logicanet: The goal Path needs the recursive component Loop(Path); recursion is not lowered to DbspNet yet.
+parse/examples/scripts/path_explanation_demo.l	Q	logicanet: The goal Q needs the recursive component Loop(Path); recursion is not lowered to DbspNet yet.
+parse/examples/scripts/path_explanation_demo.l	WhyFrontendToDb	logicanet: The goal WhyFrontendToDb needs the recursive component Loop(Path); recursion is not lowered to DbspNet yet.
+parse/examples/scripts/primes.l	N	ok
+parse/examples/scripts/primes.l	Prime	dbspnet ResolveException: unknown function 'mod'
+parse/examples/scripts/primes_postgresql.l	N	ok
+parse/examples/scripts/primes_postgresql.l	Prime	dbspnet ResolveException: unknown function 'mod'
+parse/examples/scripts/primes_presto.l	N	ok
+parse/examples/scripts/primes_presto.l	Prime	dbspnet ResolveException: unknown function 'mod'
+parse/examples/scripts/primes_sqlite.l	N	ok
+parse/examples/scripts/primes_sqlite.l	Prime	dbspnet ResolveException: only equi-correlation predicates (outer.col = inner.col) are supported in v1
+parse/examples/scripts/primes_trino.l	N	ok
+parse/examples/scripts/primes_trino.l	Prime	dbspnet ResolveException: unknown function 'mod'
+parse/examples/scripts/queen_victoria.l	Grandparent	ok
+parse/examples/scripts/queen_victoria.l	Parent	ok
+parse/examples/scripts/reachability_use.l	EdgeCount	ok
+parse/examples/scripts/reachability_use.l	NodeCount	ok
+parse/examples/scripts/reachability_use.l	Queen_victoria_Grandparent	ok
+parse/examples/scripts/reachability_use.l	Queen_victoria_Parent	ok
+parse/examples/scripts/reachability_use.l	Random_RandomGraphEdgeCount	ok
+parse/examples/scripts/reachability_use.l	Random_RandomGraphNodeCount	ok
+parse/examples/scripts/reachability_use.l	Random_RandomGraphSeed	ok
+parse/examples/scripts/reachability_use.l	RoyalLine	ok
+parse/examples/scripts/reachability_use.l	TheLine	ok
+parse/examples/scripts/records_processing.l	CustomerInfo	ok
+parse/examples/scripts/records_processing.l	Purchase	ok
+parse/examples/scripts/recursion.l	Ancestor	logicanet: The goal Ancestor needs the recursive component Loop(Ancestor); recursion is not lowered to DbspNet yet.
+parse/examples/scripts/recursion.l	Queen_victoria_Grandparent	ok
+parse/examples/scripts/recursion.l	Queen_victoria_Parent	ok
+parse/examples/scripts/team_contracts_demo.l	MissingPromise	ok
+parse/examples/scripts/team_contracts_demo.l	NeedFieldType	ok
+parse/examples/scripts/team_contracts_demo.l	NeedSla	ok
+parse/examples/scripts/team_contracts_demo.l	Owns	ok
+parse/examples/scripts/team_contracts_demo.l	PromiseFieldType	ok
+parse/examples/scripts/team_contracts_demo.l	PromiseSla	ok
+parse/examples/scripts/team_contracts_demo.l	Q	ok
+parse/examples/scripts/team_contracts_demo.l	SlaViolation	ok
+parse/examples/scripts/team_contracts_demo.l	System	ok
+parse/examples/scripts/team_contracts_demo.l	Team	ok
+parse/examples/scripts/team_contracts_demo.l	TypeViolation	ok
+parse/examples/scripts/ticket.l	Expression	logicanet: The goal Expression needs a setup DbspNet has no counterpart of: DETACH DATABASE IF EXISTS logica_test
+parse/examples/scripts/ticket.l	Solution	logicanet: The goal Solution needs a setup DbspNet has no counterpart of: DETACH DATABASE IF EXISTS logica_test
+parse/examples/scripts/ticket.l	Ticket	logicanet: The goal Ticket needs a setup DbspNet has no counterpart of: DETACH DATABASE IF EXISTS logica_test
+parse/integration_tests/arg_min_max_test.l	Data	ok
+parse/integration_tests/arg_min_max_test.l	Test	ok
+parse/integration_tests/arg_min_max_test.l	TestArgMax	ok
+parse/integration_tests/arg_min_max_test.l	TestArgMaxK	ok
+parse/integration_tests/arg_min_max_test.l	TestArgMin	ok
+parse/integration_tests/arg_min_max_test.l	TestArgMinK	ok
+parse/integration_tests/array_test.l	FibonacciArray	dbspnet InvalidOperationException: No coercion operator is defined between types 'Clast.DatabaseDecimal.Values.Decimal128' and 'System.Double'.
+parse/integration_tests/array_test.l	Test	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/bq_plusplus_test.l	Test	ok
+parse/integration_tests/bulk_functions.l	Test	dbspnet ResolveException: unknown function 'tan'
+parse/integration_tests/cast_test.l	T	ok
+parse/integration_tests/chain.l	A	ok
+parse/integration_tests/chain.l	B	ok
+parse/integration_tests/chain.l	C	ok
+parse/integration_tests/chain.l	SaveC	ok
+parse/integration_tests/closure_test.l	Friend	ok
+parse/integration_tests/closure_test.l	FriendClosure	ok
+parse/integration_tests/closure_test.l	Test	ok
+parse/integration_tests/composite_functor_test.l	Traffic	ok
+parse/integration_tests/composite_functor_test.l	TrafficUS	ok
+parse/integration_tests/composite_functor_test.l	US	ok
+parse/integration_tests/define_aggregation.l	SampledPeople	ok
+parse/integration_tests/define_aggregation.l	SampledVisit	ok
+parse/integration_tests/dialects/clickhouse/purchase_test.l	BuyEvent	ok
+parse/integration_tests/dialects/clickhouse/purchase_test.l	Buyer	ok
+parse/integration_tests/dialects/clickhouse/purchase_test.l	Items	ok
+parse/integration_tests/dialects/clickhouse/purchase_test.l	MoreExpensiveThan	ok
+parse/integration_tests/dialects/clickhouse/purchase_test.l	Purchase	ok
+parse/integration_tests/dialects/clickhouse/purchase_test.l	PurchaseRaw	ok
+parse/integration_tests/dialects/clickhouse/purchase_test.l	Test	ok
+parse/integration_tests/dialects/presto/arg_min_max_test.l	ArrAsc	ok
+parse/integration_tests/dialects/presto/arg_min_max_test.l	ArrDesc	ok
+parse/integration_tests/dialects/presto/arg_min_max_test.l	Data	ok
+parse/integration_tests/dialects/presto/arg_min_max_test.l	Test	dbspnet ParseException: expected expression, got 'row' (at line 34, column 21)
+parse/integration_tests/dialects/presto/arg_min_max_test.l	TestArgMax	ok
+parse/integration_tests/dialects/presto/arg_min_max_test.l	TestArgMaxK	dbspnet ParseException: expected expression, got 'row' (at line 27, column 19)
+parse/integration_tests/dialects/presto/arg_min_max_test.l	TestArgMin	ok
+parse/integration_tests/dialects/presto/arg_min_max_test.l	TestArgMinK	dbspnet ParseException: expected expression, got 'row' (at line 27, column 19)
+parse/integration_tests/dialects/presto/basics_test.l	Cubes	ok
+parse/integration_tests/dialects/presto/basics_test.l	MysticPowers	dbspnet ResolveException: unknown column 'u.unnested_pod'
+parse/integration_tests/dialects/presto/basics_test.l	Numbers	ok
+parse/integration_tests/dialects/presto/basics_test.l	OddsEvens	dbspnet ResolveException: unknown column 'u.unnested_pod'
+parse/integration_tests/dialects/presto/basics_test.l	Powers	ok
+parse/integration_tests/dialects/presto/basics_test.l	Squares	ok
+parse/integration_tests/dialects/presto/basics_test.l	Test	ok
+parse/integration_tests/dialects/presto/grounding_test.l	T0	ok
+parse/integration_tests/dialects/presto/grounding_test.l	T1	ok
+parse/integration_tests/dialects/presto/grounding_test.l	T2	ok
+parse/integration_tests/dialects/presto/grounding_test.l	T3	ok
+parse/integration_tests/dialects/presto/grounding_test.l	T4	ok
+parse/integration_tests/dialects/presto/grounding_test.l	T5	ok
+parse/integration_tests/dialects/presto/grounding_test.l	T6	ok
+parse/integration_tests/dialects/presto/grounding_test.l	Test	ok
+parse/integration_tests/dialects/presto/joins_test.l	CompleteContacts	ok
+parse/integration_tests/dialects/presto/joins_test.l	Contacts	dbspnet ResolveException: unknown function 'any_value'
+parse/integration_tests/dialects/presto/joins_test.l	Email	ok
+parse/integration_tests/dialects/presto/joins_test.l	Person	ok
+parse/integration_tests/dialects/presto/joins_test.l	Person_MultBodyAggAux	ok
+parse/integration_tests/dialects/presto/joins_test.l	Phone	ok
+parse/integration_tests/dialects/presto/joins_test.l	Test	dbspnet ResolveException: unknown function 'any_value'
+parse/integration_tests/dialects/presto/reachability_test.l	D	ok
+parse/integration_tests/dialects/presto/reachability_test.l	PartialDistance	ok
+parse/integration_tests/dialects/presto/reachability_test.l	PartialPath	ok
+parse/integration_tests/dialects/presto/reachability_test.l	Test	ok
+parse/integration_tests/dialects/presto/reachability_test.l	ZeroConnects	ok
+parse/integration_tests/dialects/trino/arg_min_max_test.l	ArrAsc	ok
+parse/integration_tests/dialects/trino/arg_min_max_test.l	ArrDesc	ok
+parse/integration_tests/dialects/trino/arg_min_max_test.l	Data	ok
+parse/integration_tests/dialects/trino/arg_min_max_test.l	Test	dbspnet ParseException: expected expression, got 'row' (at line 34, column 21)
+parse/integration_tests/dialects/trino/arg_min_max_test.l	TestArgMax	ok
+parse/integration_tests/dialects/trino/arg_min_max_test.l	TestArgMaxK	dbspnet ParseException: expected expression, got 'row' (at line 27, column 19)
+parse/integration_tests/dialects/trino/arg_min_max_test.l	TestArgMin	ok
+parse/integration_tests/dialects/trino/arg_min_max_test.l	TestArgMinK	dbspnet ParseException: expected expression, got 'row' (at line 27, column 19)
+parse/integration_tests/dialects/trino/basics_test.l	Cubes	ok
+parse/integration_tests/dialects/trino/basics_test.l	MysticPowers	dbspnet ResolveException: unknown column 'u.unnested_pod'
+parse/integration_tests/dialects/trino/basics_test.l	Numbers	ok
+parse/integration_tests/dialects/trino/basics_test.l	OddsEvens	dbspnet ResolveException: unknown column 'u.unnested_pod'
+parse/integration_tests/dialects/trino/basics_test.l	Powers	ok
+parse/integration_tests/dialects/trino/basics_test.l	Squares	ok
+parse/integration_tests/dialects/trino/basics_test.l	Test	dbspnet ResolveException: unknown column 'u.unnested_pod'
+parse/integration_tests/dialects/trino/grounding_test.l	T0	ok
+parse/integration_tests/dialects/trino/grounding_test.l	T1	ok
+parse/integration_tests/dialects/trino/grounding_test.l	T2	ok
+parse/integration_tests/dialects/trino/grounding_test.l	T3	ok
+parse/integration_tests/dialects/trino/grounding_test.l	T4	ok
+parse/integration_tests/dialects/trino/grounding_test.l	T5	ok
+parse/integration_tests/dialects/trino/grounding_test.l	T6	ok
+parse/integration_tests/dialects/trino/grounding_test.l	Test	ok
+parse/integration_tests/dialects/trino/joins_test.l	CompleteContacts	ok
+parse/integration_tests/dialects/trino/joins_test.l	Contacts	dbspnet ResolveException: unknown function 'any_value'
+parse/integration_tests/dialects/trino/joins_test.l	Email	ok
+parse/integration_tests/dialects/trino/joins_test.l	Person	ok
+parse/integration_tests/dialects/trino/joins_test.l	Person_MultBodyAggAux	ok
+parse/integration_tests/dialects/trino/joins_test.l	Phone	ok
+parse/integration_tests/dialects/trino/joins_test.l	Test	dbspnet ResolveException: unknown function 'any_value'
+parse/integration_tests/dialects/trino/reachability_test.l	D	ok
+parse/integration_tests/dialects/trino/reachability_test.l	PartialDistance	ok
+parse/integration_tests/dialects/trino/reachability_test.l	PartialPath	ok
+parse/integration_tests/dialects/trino/reachability_test.l	Test	ok
+parse/integration_tests/dialects/trino/reachability_test.l	ZeroConnects	ok
+parse/integration_tests/dialects/trino/trino_reachability_test.l	C	ok
+parse/integration_tests/dialects/trino/trino_reachability_test.l	C_MultBodyAggAux	ok
+parse/integration_tests/dialects/trino/trino_reachability_test.l	G	ok
+parse/integration_tests/disjunction_test.l	Answer	dbspnet ResolveException: unknown function 'mod'
+parse/integration_tests/disjunction_test.l	NumDaysByLiarNumber	dbspnet ResolveException: unknown function 'mod'
+parse/integration_tests/disjunction_test.l	NumLiarsByDay	dbspnet ResolveException: unknown function 'mod'
+parse/integration_tests/disjunction_test.l	NumLiarsIdentifyingDay	dbspnet ResolveException: unknown function 'mod'
+parse/integration_tests/disjunction_test.l	Options	dbspnet ResolveException: unknown function 'mod'
+parse/integration_tests/duckdb_diamond_abc_test.l	A	logicanet: The goal A needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_abc_test.l	B	logicanet: The goal B needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_abc_test.l	C	logicanet: The goal C needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_abc_test.l	Test	logicanet: The goal Test needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l	Edge	ok
+parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l	TC	logicanet: The goal TC needs the recursive component Loop(TC); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l	Test	logicanet: The goal Test needs the recursive component Loop(TC); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_fixpoint_test.l	N	logicanet: The goal N needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_fixpoint_test.l	Test	logicanet: The goal Test needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_stop_order_test.l	N	logicanet: The goal N needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_stop_order_test.l	PN	logicanet: The goal PN needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_stop_order_test.l	Stop	logicanet: The goal Stop needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_stop_order_test.l	Test	logicanet: The goal Test needs the recursive component Loop(Test); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_tc_test.l	G	dbspnet ParseException: expected SQL type, got identifier 'string' (at line 2, column 65)
+parse/integration_tests/duckdb_diamond_tc_test.l	PrevTC	logicanet: The goal PrevTC needs the recursive component Loop(TC); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_tc_test.l	Stop	logicanet: The goal Stop needs the recursive component Loop(TC); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_tc_test.l	TC	logicanet: The goal TC needs the recursive component Loop(TC); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_tc_test.l	Test	logicanet: The goal Test needs the recursive component Loop(TC); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_iteration_closure_test.l	A	logicanet: The goal A needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_iteration_closure_test.l	B	logicanet: The goal B needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_iteration_closure_test.l	C	logicanet: The goal C needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_iteration_closure_test.l	Test	logicanet: The goal Test needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_json_test.l	Data	ok
+parse/integration_tests/duckdb_json_test.l	Test	dbspnet ResolveException: cannot cast VARCHAR NOT NULL to STRUCT(a DOUBLE PRECISION, b DOUBLE PRECISION[], c STRUCT(d VARCHAR, e DOUBLE PRECISION[])) NOT NULL
+parse/integration_tests/duckdb_negation_test.l	Even	ok
+parse/integration_tests/duckdb_negation_test.l	Test	dbspnet ResolveException: only equi-correlation predicates (outer.col = inner.col) are supported in v1
+parse/integration_tests/duckdb_plusplus_agg_test.l	P_MultBodyAggAux	ok
+parse/integration_tests/duckdb_plusplus_agg_test.l	Q_MultBodyAggAux	ok
+parse/integration_tests/duckdb_plusplus_agg_test.l	Test	dbspnet ParseException: expected RParen, got identifier 'a' (at line 25, column 61)
+parse/integration_tests/duckdb_smoothed_winmove_test.l	Move	ok
+parse/integration_tests/duckdb_smoothed_winmove_test.l	N	logicanet: The goal N needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_smoothed_winmove_test.l	Node	ok
+parse/integration_tests/duckdb_smoothed_winmove_test.l	SmoothedWin	logicanet: The goal SmoothedWin needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_smoothed_winmove_test.l	Test	logicanet: The goal Test needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_smoothed_winmove_test.l	Win	logicanet: The goal Win needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_stop_test.l	N	logicanet: The goal N needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_stop_test.l	S	logicanet: The goal S needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_stop_test.l	Test	logicanet: The goal Test needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
+parse/integration_tests/equals_true_test.l	Test	ok
+parse/integration_tests/flags_test.l	TestFlagValues	ok
+parse/integration_tests/functor_annotations_test.l	H1	ok
+parse/integration_tests/functor_annotations_test.l	L0	ok
+parse/integration_tests/functor_annotations_test.l	L1	ok
+parse/integration_tests/functor_annotations_test.l	Three	ok
+parse/integration_tests/functor_arg_update_test.l	A	ok
+parse/integration_tests/functor_arg_update_test.l	B	ok
+parse/integration_tests/functor_arg_update_test.l	C	ok
+parse/integration_tests/functor_arg_update_test.l	D	ok
+parse/integration_tests/functor_arg_update_test.l	E	ok
+parse/integration_tests/functor_arg_update_test.l	F	ok
+parse/integration_tests/functor_arg_update_test.l	Test	ok
+parse/integration_tests/functor_arg_update_test.l	Z1	ok
+parse/integration_tests/functor_arg_update_test.l	Z2	ok
+parse/integration_tests/functor_chain_test.l	A	ok
+parse/integration_tests/functor_chain_test.l	A1	ok
+parse/integration_tests/functor_chain_test.l	B	ok
+parse/integration_tests/functor_chain_test.l	C	ok
+parse/integration_tests/functor_chain_test.l	C2	ok
+parse/integration_tests/functor_chain_test.l	D	ok
+parse/integration_tests/functor_chain_test.l	E	ok
+parse/integration_tests/functor_chain_test.l	F	ok
+parse/integration_tests/functor_chain_test.l	F12	ok
+parse/integration_tests/functor_chain_test.l	Test	ok
+parse/integration_tests/ground_psql_test.l	A	ok
+parse/integration_tests/ground_psql_test.l	AB	ok
+parse/integration_tests/ground_psql_test.l	ABC	ok
+parse/integration_tests/ground_psql_test.l	B	ok
+parse/integration_tests/ground_psql_test.l	C	ok
+parse/integration_tests/ground_psql_test.l	Save	ok
+parse/integration_tests/ground_psql_test.l	Test	ok
+parse/integration_tests/ground_test.l	A	ok
+parse/integration_tests/ground_test.l	AB	ok
+parse/integration_tests/ground_test.l	ABC	ok
+parse/integration_tests/ground_test.l	B	ok
+parse/integration_tests/ground_test.l	C	ok
+parse/integration_tests/ground_test.l	Save	ok
+parse/integration_tests/ground_test.l	Test	ok
+parse/integration_tests/if_then.l	N	ok
+parse/integration_tests/if_then.l	Qualified	ok
+parse/integration_tests/if_then.l	QualifiedSummary	ok
+parse/integration_tests/import_tests/canada.l	Consume	ok
+parse/integration_tests/import_tests/canada.l	DomesticCost	ok
+parse/integration_tests/import_tests/canada.l	ImportCost	ok
+parse/integration_tests/import_tests/canada.l	ImportedEngineer	ok
+parse/integration_tests/import_tests/canada.l	ProductCanada	ok
+parse/integration_tests/import_tests/canada.l	Usa_ProductUSA	ok
+parse/integration_tests/import_tests/canada.l	Usa_SoftwareEngineer	ok
+parse/integration_tests/import_tests/canada_psql_test.l	Canada_Consume	ok
+parse/integration_tests/import_tests/canada_psql_test.l	Canada_DomesticCost	ok
+parse/integration_tests/import_tests/canada_psql_test.l	Canada_ImportCost	ok
+parse/integration_tests/import_tests/canada_psql_test.l	Canada_ImportedEngineer	ok
+parse/integration_tests/import_tests/canada_psql_test.l	Canada_ProductCanada	ok
+parse/integration_tests/import_tests/canada_psql_test.l	TestConsume	ok
+parse/integration_tests/import_tests/canada_psql_test.l	TestImportFraction	dbspnet ResolveException: unknown function 'printf'
+parse/integration_tests/import_tests/canada_psql_test.l	TestImportedEngineer	ok
+parse/integration_tests/import_tests/canada_psql_test.l	Usa_ProductUSA	ok
+parse/integration_tests/import_tests/canada_psql_test.l	Usa_SoftwareEngineer	ok
+parse/integration_tests/import_tests/canada_test.l	Canada_Consume	ok
+parse/integration_tests/import_tests/canada_test.l	Canada_DomesticCost	ok
+parse/integration_tests/import_tests/canada_test.l	Canada_ImportCost	ok
+parse/integration_tests/import_tests/canada_test.l	Canada_ImportedEngineer	ok
+parse/integration_tests/import_tests/canada_test.l	Canada_ProductCanada	ok
+parse/integration_tests/import_tests/canada_test.l	TestConsume	ok
+parse/integration_tests/import_tests/canada_test.l	TestImportFraction	dbspnet ResolveException: unknown function 'printf'
+parse/integration_tests/import_tests/canada_test.l	TestImportedEngineer	ok
+parse/integration_tests/import_tests/canada_test.l	Usa_ProductUSA	ok
+parse/integration_tests/import_tests/canada_test.l	Usa_SoftwareEngineer	ok
+parse/integration_tests/import_tests/functor_test.l	Canada_Consume	ok
+parse/integration_tests/import_tests/functor_test.l	Canada_DomesticCost	ok
+parse/integration_tests/import_tests/functor_test.l	Canada_ImportCost	ok
+parse/integration_tests/import_tests/functor_test.l	Canada_ImportedEngineer	ok
+parse/integration_tests/import_tests/functor_test.l	Canada_ProductCanada	ok
+parse/integration_tests/import_tests/functor_test.l	New_canada_NewCanadaConsume	ok
+parse/integration_tests/import_tests/functor_test.l	New_canada_NewProductUSA	ok
+parse/integration_tests/import_tests/functor_test.l	Test	ok
+parse/integration_tests/import_tests/functor_test.l	Usa_ProductUSA	ok
+parse/integration_tests/import_tests/functor_test.l	Usa_SoftwareEngineer	ok
+parse/integration_tests/import_tests/modification_inside.l	BetterCountry	dbspnet ResolveException: unknown column 'country.col0.cities'
+parse/integration_tests/import_tests/modification_inside.l	Country	dbspnet InvalidOperationException: unsupported CAST from VARCHAR to BOOLEAN
+parse/integration_tests/import_tests/modification_inside.l	TestHappierPerson	ok
+parse/integration_tests/import_tests/new_canada.l	Canada_Consume	ok
+parse/integration_tests/import_tests/new_canada.l	Canada_DomesticCost	ok
+parse/integration_tests/import_tests/new_canada.l	Canada_ImportCost	ok
+parse/integration_tests/import_tests/new_canada.l	Canada_ImportedEngineer	ok
+parse/integration_tests/import_tests/new_canada.l	Canada_ProductCanada	ok
+parse/integration_tests/import_tests/new_canada.l	NewCanadaConsume	ok
+parse/integration_tests/import_tests/new_canada.l	NewProductUSA	ok
+parse/integration_tests/import_tests/new_canada.l	Usa_ProductUSA	ok
+parse/integration_tests/import_tests/new_canada.l	Usa_SoftwareEngineer	ok
+parse/integration_tests/import_tests/usa.l	ProductUSA	ok
+parse/integration_tests/import_tests/usa.l	SoftwareEngineer	ok
+parse/integration_tests/in_expr_test.l	Test	ok
+parse/integration_tests/long_functor_test.l	F7	ok
+parse/integration_tests/long_functor_test.l	S	ok
+parse/integration_tests/multi_body_aggregation.l	A	ok
+parse/integration_tests/multi_body_aggregation.l	A_MultBodyAggAux	ok
+parse/integration_tests/multi_body_aggregation.l	Doctor	ok
+parse/integration_tests/multi_body_aggregation.l	Engineer	ok
+parse/integration_tests/multi_body_aggregation.l	PeopleCount	ok
+parse/integration_tests/multi_body_aggregation.l	PeopleCount_MultBodyAggAux	ok
+parse/integration_tests/multi_body_aggregation.l	S	ok
+parse/integration_tests/multi_body_aggregation.l	S_MultBodyAggAux	ok
+parse/integration_tests/multi_body_aggregation.l	TestOutput	ok
+parse/integration_tests/nested_combines_test.l	A	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/nested_combines_test.l	B	ok
+parse/integration_tests/nested_combines_test.l	C	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/nested_combines_test.l	D	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/nested_combines_test.l	E	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/nested_combines_test.l	T	ok
+parse/integration_tests/neural/neural_hash_functions.l	NormalMean	dbspnet ParseException: expected SQL type, got identifier 'string' (at line 2, column 145)
+parse/integration_tests/neural/neural_hash_functions.l	NormalVariance	dbspnet ParseException: expected SQL type, got identifier 'string' (at line 2, column 152)
+parse/integration_tests/neural/neural_hash_functions.l	Sample	ok
+parse/integration_tests/neural/neural_hash_functions.l	Test	dbspnet ParseException: expected SQL type, got identifier 'string' (at line 3, column 147)
+parse/integration_tests/neural/neural_hash_functions.l	UniformMean	dbspnet ParseException: expected SQL type, got identifier 'string' (at line 2, column 83)
+parse/integration_tests/no_from_test.l	A	ok
+parse/integration_tests/no_from_test.l	Test	ok
+parse/integration_tests/noinject_test.l	A	ok
+parse/integration_tests/noinject_test.l	B	ok
+parse/integration_tests/nontrivial_restof_test.l	T	ok
+parse/integration_tests/operation_order_test.l	Test	ok
+parse/integration_tests/orderby_limit_test.l	P1	ok
+parse/integration_tests/orderby_limit_test.l	P2	ok
+parse/integration_tests/orderby_limit_test.l	P3	ok
+parse/integration_tests/orderby_limit_test.l	Test	ok
+parse/integration_tests/outer_join.l	Emails	ok
+parse/integration_tests/outer_join.l	PersonPhonesAndEmails_MultBodyAggAux	ok
+parse/integration_tests/outer_join.l	Phones	ok
+parse/integration_tests/outer_join_combine.l	Emails	ok
+parse/integration_tests/outer_join_combine.l	People	ok
+parse/integration_tests/outer_join_combine.l	People_MultBodyAggAux	ok
+parse/integration_tests/outer_join_combine.l	Phones	ok
+parse/integration_tests/outer_join_disjunction.l	Emails	ok
+parse/integration_tests/outer_join_disjunction.l	PersonPhoneAndEmail_MultBodyAggAux	ok
+parse/integration_tests/outer_join_disjunction.l	Phones	ok
+parse/integration_tests/outer_join_some_value.l	Emails	ok
+parse/integration_tests/outer_join_some_value.l	PersonPhoneAndEmail_MultBodyAggAux	ok
+parse/integration_tests/outer_join_some_value.l	Phones	ok
+parse/integration_tests/outer_join_verbose.l	Emails	ok
+parse/integration_tests/outer_join_verbose.l	PersonPhonesAndEmails	dbspnet ParseException: expected RParen, got identifier 'a' (at line 36, column 71)
+parse/integration_tests/outer_join_verbose.l	PersonPhonesAndEmailsNonAggregated	ok
+parse/integration_tests/outer_join_verbose.l	Phones	ok
+parse/integration_tests/ppq_test.l	Character	ok
+parse/integration_tests/propositional_implication_test.l	Animal	ok
+parse/integration_tests/propositional_implication_test.l	Bird	ok
+parse/integration_tests/propositional_implication_test.l	Dragon	ok
+parse/integration_tests/propositional_implication_test.l	Flies	ok
+parse/integration_tests/propositional_implication_test.l	Test	ok
+parse/integration_tests/propositional_implication_test.l	WhoFiles	ok
+parse/integration_tests/psql_arg_min_max_k_test.l	Data	ok
+parse/integration_tests/psql_arg_min_max_k_test.l	Test	ok
+parse/integration_tests/psql_arg_min_max_k_test.l	TestArgMax	ok
+parse/integration_tests/psql_arg_min_max_k_test.l	TestArgMaxK	ok
+parse/integration_tests/psql_arg_min_max_k_test.l	TestArgMin	ok
+parse/integration_tests/psql_arg_min_max_k_test.l	TestArgMinK	ok
+parse/integration_tests/psql_arg_min_test.l	Employee	ok
+parse/integration_tests/psql_arg_min_test.l	PersonWithLeastDays	ok
+parse/integration_tests/psql_arg_min_test.l	Test	ok
+parse/integration_tests/psql_argmax2_combine_test.l	Test	dbspnet ResolveException: unknown column 'u.unnested_pod'
+parse/integration_tests/psql_argmin_list_test.l	T1	ok
+parse/integration_tests/psql_argmin_list_test.l	T2	ok
+parse/integration_tests/psql_argmin_list_test.l	Test	ok
+parse/integration_tests/psql_bool_test.l	Test	ok
+parse/integration_tests/psql_combine2_test.l	T	ok
+parse/integration_tests/psql_combine2_test.l	Test	dbspnet ResolveException: unknown column 't.col0.t'
+parse/integration_tests/psql_combine_test.l	P1	dbspnet ResolveException: unknown column 't.col0'
+parse/integration_tests/psql_combine_test.l	P2	dbspnet ResolveException: unknown column 'r.col1'
+parse/integration_tests/psql_combine_test.l	R	ok
+parse/integration_tests/psql_combine_test.l	T	ok
+parse/integration_tests/psql_combine_test.l	Test	dbspnet ResolveException: unknown column 'r.col1'
+parse/integration_tests/psql_explicit_typing_test.l	PrepareData	ok
+parse/integration_tests/psql_explicit_typing_test.l	PrepareData_MultBodyAggAux	ok
+parse/integration_tests/psql_explicit_typing_test.l	R	ok
+parse/integration_tests/psql_explicit_typing_test.l	SaveR	ok
+parse/integration_tests/psql_explicit_typing_test.l	SaveT	ok
+parse/integration_tests/psql_explicit_typing_test.l	T	ok
+parse/integration_tests/psql_explicit_typing_test.l	Test	logicanet: The goal Test reads the table logica_home.T of the database; a DbspNet program needs its column types.
+parse/integration_tests/psql_flow_test.l	ActivePath	logicanet: The goal ActivePath needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_flow_test.l	Capacity	logicanet: The goal Capacity needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_flow_test.l	E	ok
+parse/integration_tests/psql_flow_test.l	Flow	logicanet: The goal Flow needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_flow_test.l	FlowVis	logicanet: The goal FlowVis needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_flow_test.l	FlowVis_MultBodyAggAux	logicanet: The goal FlowVis_MultBodyAggAux needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_flow_test.l	G	ok
+parse/integration_tests/psql_flow_test.l	G_MultBodyAggAux	ok
+parse/integration_tests/psql_flow_test.l	Leak	ok
+parse/integration_tests/psql_flow_test.l	S	ok
+parse/integration_tests/psql_flow_test.l	T	ok
+parse/integration_tests/psql_flow_test.l	Test	logicanet: The goal Test needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_flow_test.l	TotalFlow	logicanet: The goal TotalFlow needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_flow_test.l	V	ok
+parse/integration_tests/psql_game_test.l	E	ok
+parse/integration_tests/psql_game_test.l	Endgame	ok
+parse/integration_tests/psql_game_test.l	EndgamePrize	ok
+parse/integration_tests/psql_game_test.l	V	ok
+parse/integration_tests/psql_graph_coloring_test.l	Black	ok
+parse/integration_tests/psql_graph_coloring_test.l	Color	logicanet: The goal Color needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	ColorableVerdict	logicanet: The goal ColorableVerdict needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	ColorableVerdict2	logicanet: The goal ColorableVerdict2 needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	ComponentOf	logicanet: The goal ComponentOf needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	ComponentStart	logicanet: The goal ComponentStart needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	E	logicanet: The goal E needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	G	logicanet: The goal G needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	G2	logicanet: The goal G2 needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	L	logicanet: The goal L needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	Other	ok
+parse/integration_tests/psql_graph_coloring_test.l	Test	logicanet: The goal Test needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	White	ok
+parse/integration_tests/psql_pair_test.l	Test	ok
+parse/integration_tests/psql_pair_test.l	Word	ok
+parse/integration_tests/psql_pair_test.l	WordAndLength	ok
+parse/integration_tests/psql_pair_test.l	WordsByLengthList	ok
+parse/integration_tests/psql_plusplus_test.l	Test	ok
+parse/integration_tests/psql_purchase2_test.l	BuyEvent	ok
+parse/integration_tests/psql_purchase2_test.l	Buyer	ok
+parse/integration_tests/psql_purchase2_test.l	Items	ok
+parse/integration_tests/psql_purchase2_test.l	MoreExpensiveThan	ok, lists in another order
+parse/integration_tests/psql_purchase3_test.l	BuyEvent	ok
+parse/integration_tests/psql_purchase3_test.l	Buyer	ok
+parse/integration_tests/psql_purchase3_test.l	Items	ok
+parse/integration_tests/psql_purchase3_test.l	MoreExpensiveThan	ok, lists in another order
+parse/integration_tests/psql_purchase_test.l	BuyEvent	ok
+parse/integration_tests/psql_purchase_test.l	Buyer	ok
+parse/integration_tests/psql_purchase_test.l	Items	ok
+parse/integration_tests/psql_purchase_test.l	MoreExpensiveThan	ok
+parse/integration_tests/psql_purchase_test.l	Purchase	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/psql_purchase_test.l	Test	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/psql_record_combine_test.l	T	ok
+parse/integration_tests/psql_record_combine_test.l	Test	ok
+parse/integration_tests/psql_recursion_test.l	Analyzed	logicanet: The goal Analyzed needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_recursion_test.l	ComponentOf	logicanet: The goal ComponentOf needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_recursion_test.l	Distance	logicanet: The goal Distance needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_recursion_test.l	Edge	ok
+parse/integration_tests/psql_recursion_test.l	Test	logicanet: The goal Test needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_simple_structs_test.l	Test	ok
+parse/integration_tests/psql_single_arg_min.l	T1	ok
+parse/integration_tests/psql_single_arg_min.l	T2	ok
+parse/integration_tests/psql_single_arg_min.l	T3	ok
+parse/integration_tests/psql_single_arg_min.l	T4	ok
+parse/integration_tests/psql_single_arg_min.l	T5	ok
+parse/integration_tests/psql_single_arg_min.l	Test	ok
+parse/integration_tests/psql_structs_ground_test.l	Goal	ok
+parse/integration_tests/psql_structs_ground_test.l	Test	ok
+parse/integration_tests/psql_test.l	Grandparent	ok
+parse/integration_tests/psql_test.l	NumChildren	ok
+parse/integration_tests/psql_test.l	Parent	ok
+parse/integration_tests/psql_win_move_test.l	ActuallyWin	logicanet: The goal ActuallyWin needs the recursive component Loop(Win); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_win_move_test.l	Move	ok
+parse/integration_tests/psql_win_move_test.l	Win	logicanet: The goal Win needs the recursive component Loop(Win); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psqld_empty_list_type_test.l	Q	ok
+parse/integration_tests/psqld_empty_list_type_test.l	T	ok
+parse/integration_tests/psqld_empty_list_type_test.l	Test	ok
+parse/integration_tests/quote_escape_test.l	Q	ok
+parse/integration_tests/reachability_test.l	D	ok
+parse/integration_tests/reachability_test.l	P	ok
+parse/integration_tests/reachability_test.l	PartialDistance	ok
+parse/integration_tests/reachability_test.l	PartialPath	ok
+parse/integration_tests/reachability_test.l	PathTo99	ok
+parse/integration_tests/reachability_test.l	Test	ok
+parse/integration_tests/reachability_test.l	ZeroConnects	ok
+parse/integration_tests/rec_cycle_test.l	A	logicanet: The goal A needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/rec_cycle_test.l	B	logicanet: The goal B needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/rec_cycle_test.l	C	logicanet: The goal C needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/rec_cycle_test.l	D	logicanet: The goal D needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/rec_cycle_test.l	E	logicanet: The goal E needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/rec_cycle_test.l	F	logicanet: The goal F needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/rec_cycle_test.l	G	ok
+parse/integration_tests/rec_cycle_test.l	H	ok
+parse/integration_tests/rec_cycle_test.l	I	ok
+parse/integration_tests/rec_cycle_test.l	J	logicanet: The goal J needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/rec_cycle_test.l	K	logicanet: The goal K needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/rec_cycle_test.l	L	logicanet: The goal L needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/rec_cycle_test.l	Test	logicanet: The goal Test needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/rec_small_cycle_test.l	A	logicanet: The goal A needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/rec_small_cycle_test.l	B	logicanet: The goal B needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/rec_small_cycle_test.l	C	logicanet: The goal C needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/rec_small_cycle_test.l	Test	logicanet: The goal Test needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/simple_functors_test.l	Events1	ok
+parse/integration_tests/simple_functors_test.l	Events2	ok
+parse/integration_tests/simple_functors_test.l	Test	ok
+parse/integration_tests/simple_functors_test.l	Traffic1	ok
+parse/integration_tests/simple_functors_test.l	Traffic2	ok
+parse/integration_tests/single_arg_min.l	T1	ok
+parse/integration_tests/single_arg_min.l	T2	ok
+parse/integration_tests/single_arg_min.l	T3	ok
+parse/integration_tests/single_arg_min.l	T4	ok
+parse/integration_tests/single_arg_min.l	T5	ok
+parse/integration_tests/single_arg_min.l	Test	ok
+parse/integration_tests/socratic/closure_test.l	Friend	ok
+parse/integration_tests/socratic/closure_test.l	FriendClosure	ok
+parse/integration_tests/socratic/closure_test.l	Test	ok
+parse/integration_tests/sqlite_array_test.l	FibonacciArray	dbspnet InvalidOperationException: No coercion operator is defined between types 'Clast.DatabaseDecimal.Values.Decimal128' and 'System.Double'.
+parse/integration_tests/sqlite_array_test.l	Test	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/sqlite_assignment_test.l	CustomerPurchase	ok
+parse/integration_tests/sqlite_assignment_test.l	CustomerSavings	ok
+parse/integration_tests/sqlite_assignment_test.l	PercentageDiscout	ok
+parse/integration_tests/sqlite_assignment_test.l	StoreItem	ok
+parse/integration_tests/sqlite_assignment_test.l	Test	ok
+parse/integration_tests/sqlite_composite_test.l	Test	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/sqlite_deep_recursion_test.l	M	logicanet: The goal M needs the recursive component Loop(M); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_deep_recursion_test.l	N	logicanet: The goal N needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_deep_recursion_test.l	N29	logicanet: The goal N29 needs the recursive component Loop(N29); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_deep_recursion_test.l	N30	logicanet: The goal N30 needs the recursive component Loop(N30); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_deep_recursion_test.l	S	ok
+parse/integration_tests/sqlite_deep_recursion_test.l	SM	ok
+parse/integration_tests/sqlite_deep_recursion_test.l	Test	logicanet: The goal Test needs the recursive component Loop(M); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_deep_recursion_test.l	Test_MultBodyAggAux	logicanet: The goal Test_MultBodyAggAux needs the recursive component Loop(M); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_element_test.l	Test	ok
+parse/integration_tests/sqlite_flat_recursion_test.l	A	logicanet: The goal A needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_flat_recursion_test.l	AB	logicanet: The goal AB needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_flat_recursion_test.l	B	logicanet: The goal B needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_flat_recursion_test.l	Test	logicanet: The goal Test needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_funcs_test.l	TestArrayConcatAggNull_MultBodyAggAux	ok
+parse/integration_tests/sqlite_functors_test.l	A	ok
+parse/integration_tests/sqlite_functors_test.l	B	ok
+parse/integration_tests/sqlite_functors_test.l	D	ok
+parse/integration_tests/sqlite_functors_test.l	F	ok
+parse/integration_tests/sqlite_functors_test.l	T1	ok
+parse/integration_tests/sqlite_functors_test.l	T2	ok
+parse/integration_tests/sqlite_functors_test.l	Test	ok
+parse/integration_tests/sqlite_groupby_test.l	T	ok
+parse/integration_tests/sqlite_groupby_test.l	Test	ok
+parse/integration_tests/sqlite_in_expr_test.l	Test	ok
+parse/integration_tests/sqlite_is_test.l	Test	ok
+parse/integration_tests/sqlite_nil_test.l	A	logicanet: The goal A needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_nil_test.l	B	logicanet: The goal B needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_nil_test.l	Test	logicanet: The goal Test needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_pagerank.l	Degree	ok
+parse/integration_tests/sqlite_pagerank.l	Flow	logicanet: The goal Flow needs the recursive component Loop(PageRank); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_pagerank.l	Link	ok
+parse/integration_tests/sqlite_pagerank.l	NumVertices	ok
+parse/integration_tests/sqlite_pagerank.l	PageRank	logicanet: The goal PageRank needs the recursive component Loop(PageRank); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_pagerank.l	PageRankCheckStep	logicanet: The goal PageRankCheckStep needs the recursive component Loop(PageRank); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_pagerank.l	PageRankCheckStep_MultBodyAggAux	logicanet: The goal PageRankCheckStep_MultBodyAggAux needs the recursive component Loop(PageRank); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_pagerank.l	PageRankProbability	logicanet: The goal PageRankProbability needs the recursive component Loop(PageRank); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_pagerank.l	Test	logicanet: The goal Test needs the recursive component Loop(Test); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_pagerank.l	TotalMass	logicanet: The goal TotalMass needs the recursive component Loop(PageRank); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_pagerank.l	Vertex	ok
+parse/integration_tests/sqlite_pagerank.l	Vertex_MultBodyAggAux	ok
+parse/integration_tests/sqlite_reachability.l	C	ok
+parse/integration_tests/sqlite_reachability.l	C_MultBodyAggAux	ok
+parse/integration_tests/sqlite_reachability.l	FinalPath	logicanet: The goal FinalPath needs the recursive component Loop(Path); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_reachability.l	G	ok
+parse/integration_tests/sqlite_reachability.l	Test	logicanet: The goal Test needs the recursive component Loop(Path); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_rec_functor.l	Parent	ok
+parse/integration_tests/sqlite_rec_functor.l	Test	logicanet: The goal Test needs the recursive component Loop(Test); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_records_test.l	D	ok
+parse/integration_tests/sqlite_records_test.l	E	ok
+parse/integration_tests/sqlite_records_test.l	F	ok
+parse/integration_tests/sqlite_records_test.l	T	ok
+parse/integration_tests/sqlite_recursion.l	Analyzed	logicanet: The goal Analyzed needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_recursion.l	ComponentOf	logicanet: The goal ComponentOf needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_recursion.l	Distance	logicanet: The goal Distance needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_recursion.l	Edge	ok
+parse/integration_tests/sqlite_recursion.l	Test	logicanet: The goal Test needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_shortest_path_test.l	Edge	ok
+parse/integration_tests/sqlite_subquery_test.l	Employee	ok
+parse/integration_tests/sqlite_subquery_test.l	EmployeesInState	ok
+parse/integration_tests/sqlite_subquery_test.l	Office	ok
+parse/integration_tests/sqlite_subquery_test.l	State	ok
+parse/integration_tests/sqlite_subquery_test.l	Test	ok
+parse/integration_tests/sqlite_test.l	Action	ok
+parse/integration_tests/sqlite_test.l	Animal	ok
+parse/integration_tests/sqlite_test.l	Color	ok
+parse/integration_tests/sqlite_test.l	Story	ok
+parse/integration_tests/sqlite_test.l	Test	ok
+parse/integration_tests/sqlite_winmove_test.l	D	ok
+parse/integration_tests/sqlite_winmove_test.l	Loss	logicanet: The goal Loss needs the recursive component Loop(Win); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_winmove_test.l	M	ok
+parse/integration_tests/sqlite_winmove_test.l	Test	logicanet: The goal Test needs the recursive component Loop(Win); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_winmove_test.l	V	ok
+parse/integration_tests/sqlite_winmove_test.l	Win	logicanet: The goal Win needs the recursive component Loop(Win); recursion is not lowered to DbspNet yet.
+parse/integration_tests/string_screening_test.l	Test	ok
+parse/integration_tests/sub_if_test.l	Test	ok
+parse/integration_tests/ultra_short_cycle_test.l	F	logicanet: The goal F needs the recursive component Loop(F); recursion is not lowered to DbspNet yet.
+parse/integration_tests/ultra_short_cycle_test.l	Q	logicanet: The goal Q needs the recursive component Loop(Q); recursion is not lowered to DbspNet yet.
+parse/integration_tests/ultra_short_cycle_test.l	Test	logicanet: The goal Test needs the recursive component Loop(F); recursion is not lowered to DbspNet yet.
+parse/integration_tests/unary_test.l	Test	dbspnet ResolveException: unknown function 'sin'
+parse/integration_tests/unification_priority_test.l	T	ok
+parse/integration_tests/unification_priority_test.l	Test	ok
+parse/integration_tests/unnest_order_test.l	Test	ok
+parse/integration_tests/with_test.l	AxiomGrandparent	ok
+parse/integration_tests/with_test.l	Grandparent	ok
+parse/integration_tests/with_test.l	Parent	ok
+parse/integration_tests/with_test.l	Test	ok
+parse/lib/random.l	RandomGraphEdgeCount	ok
+parse/lib/random.l	RandomGraphNodeCount	ok
+parse/lib/random.l	RandomGraphSeed	ok
+parse/type_inference/research/integration_tests/typing_combine2_test.l	T	ok
+parse/type_inference/research/integration_tests/typing_combine2_test.l	Test	ok
+parse/type_inference/research/integration_tests/typing_combines_test.l	Test	ok
+parse/type_inference/research/integration_tests/typing_kitchensync_test.l	Kitchensync	ok
+parse/type_inference/research/integration_tests/typing_kitchensync_test.l	Test	dbspnet ResolveException: unknown column 'kitchensync.items'
+parse/type_inference/research/integration_tests/typing_nested_test.l	Test	ok
+parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Char	ok
+parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Palindrome	logicanet: The goal Palindrome needs the recursive component Loop(Palindrome); recursion is not lowered to DbspNet yet.
+parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Path	logicanet: The goal Path needs the recursive component Loop(Palindrome); recursion is not lowered to DbspNet yet.
+parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Word	ok
+quirks/lex_double_quote_raw.l	Q	ok
+quirks/lex_semicolon_in_string.l	Q	ok
+quirks/lex_semicolon_in_string.l	R	ok
+quirks/lex_single_quote_continuation.l	Q	ok
+quirks/lex_single_quote_escapes.l	Q	ok
+quirks/lex_triple_quote.l	Q	ok
+quirks/lex_unicode_text.l	Q	ok
+quirks/lex_unicode_text.l	R	ok
+quirks/stmt_empty.l	Q	ok

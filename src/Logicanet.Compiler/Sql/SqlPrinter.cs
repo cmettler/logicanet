@@ -5,6 +5,18 @@ using System.Text;
 
 namespace Logicanet.Compiler.Sql;
 
+/// <summary>The SQL a tree is printed for.</summary>
+public enum SqlTarget
+{
+    /// <summary>DuckDB 2.0.1: rung 7's plans.</summary>
+    DuckDb,
+
+    /// <summary>DbspNet's SQL (step 5 of report 13, <c>Logicanet.Compiler.Dbsp</c>): DuckDB's meaning, spelled where
+    /// DbspNet lacks DuckDB's form: unions by position, group keys as expressions, plain strings, string keys of record
+    /// literals, DbspNet's keywords quoted.</summary>
+    DbspNet,
+}
+
 /// <summary>
 /// Prints rung 7's syntax tree as DuckDB SQL (report 11 §6.3): names quoted when they are not plain identifiers or are
 /// keywords of DuckDB (S13, S14 fixed), numbers as written, strings as the reference's <c>E'…'</c>, record types in
@@ -27,23 +39,57 @@ public sealed class SqlPrinter
         + "xmlforest xmlnamespaces xmlparse xmlpi xmlroot xmlserialize xmltable")
         .Split(' ').ToFrozenSet(StringComparer.OrdinalIgnoreCase);
 
+    // DbspNet's keywords (its lexer's): a column of that name is quoted there, where DuckDB reads it bare.
+    private static readonly FrozenSet<string> DbspNetKeywords = (
+        "select from where group by having as window with recursive create table view inner left right full outer "
+        + "cross join on using union all intersect except order limit offset fetch first next row rows only asc desc "
+        + "nulls last and or not is null true false in between distinct exists cast coalesce case when then else end "
+        + "primary key lateness int integer bigint tinyint smallint real double precision decimal numeric varchar char "
+        + "text boolean bool date time timestamp interval extract")
+        .Split(' ').ToFrozenSet(StringComparer.OrdinalIgnoreCase);
+
+    // DuckDB's names of types that DbspNet spells otherwise (a type written in a program is DuckDB's; INT8 is BIGINT).
+    private static readonly FrozenDictionary<string, string> DbspNetTypes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["int64"] = "BIGINT", ["int8"] = "BIGINT", ["long"] = "BIGINT",
+        ["int32"] = "INTEGER", ["int4"] = "INTEGER", ["signed"] = "INTEGER",
+        ["int16"] = "SMALLINT", ["int2"] = "SMALLINT", ["short"] = "SMALLINT",
+        ["int1"] = "TINYINT",
+        ["float64"] = "DOUBLE", ["float8"] = "DOUBLE",
+        ["float32"] = "REAL", ["float4"] = "REAL", ["float"] = "REAL",
+        ["string"] = "VARCHAR", ["bpchar"] = "VARCHAR",
+        ["logical"] = "BOOLEAN",
+    }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
+
     private readonly StringBuilder text = new();
+    private readonly SqlTarget target;
     private int indent;
 
+    private SqlPrinter(SqlTarget target = SqlTarget.DuckDb) => this.target = target;
+
+    /// <summary>The keywords of DbspNet's lexer the printer quotes for it (kept equal to DbspNet's by a test).</summary>
+    public static IReadOnlySet<string> DbspNetKeywordSet => DbspNetKeywords;
+
     /// <summary>The SQL of a statement.</summary>
-    public static string Print(SqlStatement statement)
+    public static string Print(SqlStatement statement) => Print(statement, SqlTarget.DuckDb);
+
+    /// <summary>The SQL of a statement, for <paramref name="target"/>.</summary>
+    public static string Print(SqlStatement statement, SqlTarget target)
     {
         ArgumentNullException.ThrowIfNull(statement);
-        var printer = new SqlPrinter();
+        var printer = new SqlPrinter(target);
         printer.Statement(statement);
         return printer.text.ToString();
     }
 
     /// <summary>The SQL of a query.</summary>
-    public static string Print(SqlQuery query)
+    public static string Print(SqlQuery query) => Print(query, SqlTarget.DuckDb);
+
+    /// <summary>The SQL of a query, for <paramref name="target"/>.</summary>
+    public static string Print(SqlQuery query, SqlTarget target)
     {
         ArgumentNullException.ThrowIfNull(query);
-        var printer = new SqlPrinter();
+        var printer = new SqlPrinter(target);
         printer.Query(query);
         return printer.text.ToString();
     }
@@ -81,6 +127,16 @@ public sealed class SqlPrinter
             .Replace("\t", "\\t", StringComparison.Ordinal).Replace("\n", "\\n", StringComparison.Ordinal) + "'";
     }
 
+    // A column or alias as the target reads it: for DbspNet also quoted when it is one of DbspNet's keywords.
+    private string N(string name) =>
+        target == SqlTarget.DbspNet && IsPlain(name) && !Keywords.Contains(name) && DbspNetKeywords.Contains(name)
+            ? "\"" + name + "\""
+            : Name(name);
+
+    // A string literal as the target reads it: DbspNet's are SQL's, the characters as they are.
+    private string Str(string value) =>
+        target == SqlTarget.DbspNet ? "'" + value.Replace("'", "''", StringComparison.Ordinal) + "'" : StringLiteral(value);
+
     private static bool IsPlain(string name) =>
         name.Length > 0 && (char.IsAsciiLetter(name[0]) || name[0] == '_') && name.All(static c => char.IsAsciiLetterOrDigit(c) || c == '_');
 
@@ -90,7 +146,7 @@ public sealed class SqlPrinter
     {
         if (!columns.IsEmpty)
         {
-            text.Append(" EXCLUDE (").AppendJoin(", ", columns.Select(Name)).Append(')');
+            text.Append(" EXCLUDE (").AppendJoin(", ", columns.Select(N)).Append(')');
         }
     }
 
@@ -128,6 +184,9 @@ public sealed class SqlPrinter
             case SqlSelect select:
                 Select(select);
                 break;
+            case SqlUnionAll union when target == SqlTarget.DbspNet:
+                UnionByPosition(union);
+                break;
             case SqlUnionAll union:
                 for (int i = 0; i < union.Branches.Length; i++)
                 {
@@ -157,7 +216,7 @@ public sealed class SqlPrinter
                 if (ordered.OrderBy is not null)
                 {
                     NewLine();
-                    text.Append("ORDER BY ").Append(ordered.OrderBy);
+                    text.Append("ORDER BY ").Append(target == SqlTarget.DbspNet ? NullsLast(ordered.OrderBy) : ordered.OrderBy);
                 }
 
                 if (ordered.Limit is { } limit)
@@ -206,7 +265,7 @@ public sealed class SqlPrinter
     {
         if (query is SqlRecursive recursive)
         {
-            text.Append(Name(name)).Append('(').AppendJoin(", ", recursive.Columns.Select(Name)).Append(')');
+            text.Append(Name(name)).Append('(').AppendJoin(", ", recursive.Columns.Select(N)).Append(')');
             if (!recursive.Key.IsEmpty)
             {
                 text.Append(" USING KEY (").AppendJoin(", ", recursive.Key).Append(')');
@@ -252,13 +311,13 @@ public sealed class SqlPrinter
             SqlItem item = select.Items[i];
             if (item.Name is null && item.Value is SqlColumn { Column: null } star)
             {
-                text.Append(Name(star.Alias)).Append(".*");
+                text.Append(N(star.Alias)).Append(".*");
                 Exclude(star.Except);
             }
             else
             {
                 Expression(item.Value);
-                text.Append(" AS ").Append(Name(item.Name ?? "value"));
+                text.Append(" AS ").Append(N(item.Name ?? "value"));
             }
 
             if (i < select.Items.Length - 1)
@@ -304,12 +363,102 @@ public sealed class SqlPrinter
             indent--;
         }
 
-        if (select.GroupBy.Length > 0)
+        if (select.GroupBy.Length > 0 && target == SqlTarget.DbspNet)
+        {
+            // DbspNet groups by expressions only (a number there is a constant key): the items' values.
+            NewLine();
+            text.Append("GROUP BY ");
+            for (int i = 0; i < select.GroupBy.Length; i++)
+            {
+                text.Append(i > 0 ? ", " : string.Empty);
+                SqlItem key = select.Items[select.GroupBy[i] - 1];
+                if (key.Name is null && key.Value is SqlColumn { Column: null })
+                {
+                    throw new LogicaCompileException("A group key that is a whole row has no DbspNet spelling.", default);
+                }
+
+                Expression(key.Value);
+            }
+        }
+        else if (select.GroupBy.Length > 0)
         {
             NewLine();
             text.Append("GROUP BY ").AppendJoin(", ", select.GroupBy.Select(static p => p.ToString(CultureInfo.InvariantCulture)));
         }
     }
+
+    // UNION ALL BY NAME for DbspNet, which unites by position: every branch's columns in the order of the first branch
+    // whose names are known; a SELECT branch with its items in that order, any other branch selected from by name.
+    private void UnionByPosition(SqlUnionAll union)
+    {
+        ImmutableArray<SqlQuery> branches = [.. union.Branches.SelectMany(Flatten)];
+        string[]? order = branches.Select(Names).FirstOrDefault(static n => n is not null);
+        for (int i = 0; i < branches.Length; i++)
+        {
+            if (i > 0)
+            {
+                NewLine();
+                text.Append("UNION ALL");
+                NewLine();
+            }
+
+            SqlQuery branch = branches[i];
+            if (order is null || Names(branch) is { } names && names.SequenceEqual(order, StringComparer.Ordinal))
+            {
+                Branch(branch);
+            }
+            else if (branch is SqlSelect select && Names(select) is { } own
+                && own.Order(StringComparer.Ordinal).SequenceEqual(order.Order(StringComparer.Ordinal), StringComparer.Ordinal))
+            {
+                Select(select with { Items = [.. order.Select(n => select.Items.First(item => item.Name == n))] });
+            }
+            else
+            {
+                Select(new SqlSelect([.. order.Select(n => new SqlItem(new SqlColumn("logicanet_branch", n), n))], [new SqlDerived(branch, "logicanet_branch")], [], []));
+            }
+        }
+
+        static IEnumerable<SqlQuery> Flatten(SqlQuery query) =>
+            query is SqlUnionAll inner ? inner.Branches.SelectMany(Flatten) : [query];
+    }
+
+    // A branch of a union by position: a SELECT as it is, anything else selected from.
+    private void Branch(SqlQuery branch)
+    {
+        if (branch is SqlSelect select)
+        {
+            Select(select);
+        }
+        else
+        {
+            text.Append("SELECT * FROM ");
+            Nested(branch);
+            text.Append(" AS logicanet_branch");
+        }
+    }
+
+    // The column names of a query when they are known from its text: a SELECT without a whole row, or what it wraps.
+    private static string[]? Names(SqlQuery query) =>
+        query switch
+        {
+            SqlSelect select when select.Items.All(static i => i.Name is not null) => [.. select.Items.Select(static i => i.Name!)],
+            SqlUnionAll union => union.Branches.Select(Names).FirstOrDefault(static n => n is not null),
+            SqlOrdered ordered => Names(ordered.Input),
+            SqlWith with => Names(with.Body),
+            _ => null,
+        };
+
+    // @OrderBy's keys for DbspNet: a key's column quoted as DbspNet needs, and DuckDB's NULLS LAST spelled out (DbspNet
+    // puts NULLs first under DESC, as PostgreSQL does).
+    private string NullsLast(string order) =>
+        string.Join(", ", order.Split(", ").Select(key =>
+        {
+            int space = key.IndexOf(' ', StringComparison.Ordinal);
+            string column = space < 0 ? key : key[..space];
+            string rest = space < 0 ? string.Empty : key[space..];
+            return (IsPlain(column) ? N(column) : column) + rest
+                + (rest.Contains("nulls", StringComparison.OrdinalIgnoreCase) ? string.Empty : " NULLS LAST");
+        }));
 
     // A call's arguments: the positional ones, then name := value.
     private void Arguments(ImmutableArray<SqlExpression> positional, ImmutableArray<KeyValuePair<string, SqlExpression>> named)
@@ -335,21 +484,21 @@ public sealed class SqlPrinter
         switch (source)
         {
             case SqlTableSource table:
-                text.Append(table.Table).Append(" AS ").Append(Name(table.Alias));
+                text.Append(table.Table).Append(" AS ").Append(N(table.Alias));
                 break;
             case SqlDerived derived:
                 Nested(derived.Query);
-                text.Append(" AS ").Append(Name(derived.Alias));
+                text.Append(" AS ").Append(N(derived.Alias));
                 break;
             case SqlUnnestSource unnest:
                 text.Append("(select unnest(");
                 Expression(unnest.List);
-                text.Append(") as unnested_pod) as ").Append(Name(unnest.Alias));
+                text.Append(") as unnested_pod) as ").Append(N(unnest.Alias));
                 break;
             case SqlFunctionSource function:
                 text.Append(Name(function.Function)).Append('(');
                 Arguments(function.Arguments, function.Named);
-                text.Append(") AS ").Append(Name(function.Alias));
+                text.Append(") AS ").Append(N(function.Alias));
                 break;
             default:
                 throw new ArgumentException($"Unexpected source {source.GetType().Name}.", nameof(source));
@@ -364,18 +513,18 @@ public sealed class SqlPrinter
                 text.Append(raw.Text);
                 break;
             case SqlString s:
-                text.Append(StringLiteral(s.Value));
+                text.Append(Str(s.Value));
                 break;
             case SqlColumn { Column: null, Except.IsEmpty: false } row:
-                text.Append("struct_pack(*COLUMNS(").Append(Name(row.Alias)).Append(".*");
+                text.Append("struct_pack(*COLUMNS(").Append(N(row.Alias)).Append(".*");
                 Exclude(row.Except);
                 text.Append("))");
                 break;
             case SqlColumn column:
-                text.Append(Name(column.Alias));
+                text.Append(N(column.Alias));
                 if (column.Column is not null)
                 {
-                    text.Append('.').Append(Name(column.Column));
+                    text.Append('.').Append(N(column.Column));
                 }
 
                 break;
@@ -435,7 +584,7 @@ public sealed class SqlPrinter
                         text.Append(", ");
                     }
 
-                    text.Append(Name(record.Fields[i].Key)).Append(": ");
+                    text.Append(target == SqlTarget.DbspNet ? Str(record.Fields[i].Key) : Name(record.Fields[i].Key)).Append(": ");
                     Expression(record.Fields[i].Value);
                 }
 
@@ -453,7 +602,7 @@ public sealed class SqlPrinter
                     text.Append(')');
                 }
 
-                text.Append('.').Append(Name(field.Name));
+                text.Append('.').Append(N(field.Name));
                 break;
             case SqlCase conditional:
                 text.Append("CASE");
@@ -538,7 +687,7 @@ public sealed class SqlPrinter
         switch (type)
         {
             case SqlAtomType atom:
-                text.Append(atom.Name);
+                text.Append(target == SqlTarget.DbspNet && DbspNetTypes.TryGetValue(atom.Name, out string? dbsp) ? dbsp : atom.Name);
                 break;
             case SqlListType list:
                 Type(list.Element);
@@ -553,7 +702,7 @@ public sealed class SqlPrinter
                         text.Append(", ");
                     }
 
-                    text.Append(Name(record.Fields[i].Key)).Append(' ');
+                    text.Append(N(record.Fields[i].Key)).Append(' ');
                     Type(record.Fields[i].Value);
                 }
 

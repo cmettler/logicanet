@@ -69,6 +69,10 @@ public sealed class SqlCompiler
     /// these loads nothing. The Fabricator adapter offers the reference's example extensions this way.</summary>
     public IReadOnlySet<string> HostExtensions { get; init; } = new HashSet<string>(StringComparer.Ordinal);
 
+    /// <summary>The SQL the plans are for: DuckDB's, or DbspNet's (step 5 of report 13), whose spelling of some
+    /// functions differs (<see cref="Functions.DbspNet"/>).</summary>
+    public SqlTarget Target { get; init; } = SqlTarget.DuckDb;
+
     /// <summary>The execution plan of a goal, or its first error.</summary>
     public ExecutionPlan Compile(string goal)
     {
@@ -1195,7 +1199,7 @@ public sealed class SqlCompiler
                         return FlagValue(call);
                 }
 
-                if (Functions.Function(name) is { } function && !(name == "-" && arguments.Length == 2))
+                if (Functions.Function(name, Compiler.Target) is { } function && !(name == "-" && arguments.Length == 2))
                 {
                     if (arguments.Length < function.Min || arguments.Length > function.Max)
                     {
@@ -1226,7 +1230,7 @@ public sealed class SqlCompiler
                     return new SqlTemplate(SqlPrinter.Name(name) + "({*})", [.. values.Select(v => Expression(v!))]);
                 }
 
-                if (Functions.Infix.TryGetValue(name, out string? infix))
+                if (Functions.InfixFor(name, Compiler.Target) is { } infix)
                 {
                     QueryTerm left = arguments.First(static a => a.Key == FieldKey.Left).Value;
                     QueryTerm right = arguments.First(static a => a.Key == FieldKey.Right).Value;

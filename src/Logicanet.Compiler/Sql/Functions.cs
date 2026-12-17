@@ -139,6 +139,29 @@ internal static partial class Functions
         ["WindowMin"] = "MIN",
     }.ToFrozenDictionary(StringComparer.Ordinal);
 
+    /// <summary>DbspNet's spelling of DuckDB's meaning where DbspNet reads a template otherwise (step 5 of report 13):
+    /// DuckDB's <c>/</c> is a DOUBLE also of integers, where DbspNet's divides integers as integers; DbspNet has no
+    /// <c>INT64</c> and spells <c>pow</c> <c>POWER</c>.</summary>
+    internal static FrozenDictionary<string, string> DbspNet { get; } = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["ToInt64"] = "CAST({*} AS BIGINT)",
+        ["/"] = "((CAST({0} AS DOUBLE)) / ({1}))",
+        ["^"] = "(POWER({0}, {1}))",
+    }.ToFrozenDictionary(StringComparer.Ordinal);
+
+    /// <summary>The template of an infix operator for <paramref name="target"/>.</summary>
+    internal static string? InfixFor(string name, SqlTarget target) =>
+        target == SqlTarget.DbspNet && DbspNet.TryGetValue(name, out string? dbsp) && Infix.ContainsKey(name) ? dbsp
+        : Infix.TryGetValue(name, out string? infix) ? infix
+        : null;
+
+    /// <summary>The template of a function and its arity for <paramref name="target"/>, or null for a name that is no
+    /// function of DuckDB.</summary>
+    internal static (string Template, int Min, int Max)? Function(string name, SqlTarget target) =>
+        Function(name) is { } function && target == SqlTarget.DbspNet && !Infix.ContainsKey(name) && DbspNet.TryGetValue(name, out string? dbsp)
+            ? (dbsp, function.Min, function.Max)
+            : Function(name);
+
     /// <summary>The template of a function and its arity, or null for a name that is no function of DuckDB.</summary>
     internal static (string Template, int Min, int Max)? Function(string name)
     {

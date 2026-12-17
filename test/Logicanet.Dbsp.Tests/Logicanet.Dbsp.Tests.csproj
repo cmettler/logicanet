@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Logicanet's plans as DbspNet programs (step 5 of report 13, docs/dbsp.md): DbspNet's rows against rung 7's rows
+       on DuckDB 2.0.1 through DuckDB.NET. DbspNet is referenced from its worktree (DbspNetRoot). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <DbspNetRoot Condition="'$(DbspNetRoot)' == ''">$(MSBuildThisFileDirectory)..\..\..\dbsp-net.worktrees\recursion-correctness\</DbspNetRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3.mtp-v2" />
+    <PackageReference Include="DuckDB.NET.Data.Full" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Logicanet.Compiler\Logicanet.Compiler.csproj" />
+    <ProjectReference Include="$(DbspNetRoot)src\DbspNet.Sql\DbspNet.Sql.csproj" />
+    <Compile Include="..\Logicanet.Compiler.Tests\Corpus.cs" Link="Corpus.cs" />
+    <Compile Include="..\Logicanet.Compiler.Tests\DuckDbHost.cs" Link="DuckDbHost.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

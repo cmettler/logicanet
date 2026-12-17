@@ -70,6 +70,7 @@ removed. Points still open are marked **Open** there and listed below; the user'
 | `docs/extensions.md` | for users: the reference's example extensions (timeline, tkp, mergekv) as the adapter's functions, how a program uses them (a tested example of pulses), how they are checked |
 | `docs/duckdb-functions.md` | for users: calling DuckDB's functions, macros, aggregates and table functions from Logica, which name wins, arguments, limits; tested examples |
 | `docs/deferred.md` | the review of the deferred items of all rungs: features not built, the user's ideas, divergences, test gaps, cost; the decision per item |
+| `docs/dbsp.md` | step 5 of report 13: a goal as a DbspNet program (SQL text), what the DbspNet target prints another way, how it is checked (the ledgers), the gaps measured on DbspNet |
 
 ## Layout
 
@@ -81,7 +82,8 @@ removed. Points still open are marked **Open** there and listed below; the user'
 - `src/Logicanet.Syntax` — rung 1: parser, syntax tree, AST JSON writer; `Internal/Grammar` holds the second parser
   (`docs/grammar.md`), chosen with `ParseOptions.Parser`.
 - `src/Logicanet.Compiler` — rungs 2-7, one namespace per rung: `Core` (rung 2), `Model` (rung 3), `Types` (rung 4),
-  `Queries` (rung 5), `Algebra` (rung 6) and `Sql` (rung 7). `Model/DuckDbFunctions.tsv` is DuckDB 2.0.1's function
+  `Queries` (rung 5), `Algebra` (rung 6) and `Sql` (rung 7); `Dbsp` lowers rung 7's plan to a DbspNet program (text
+  only, `docs/dbsp.md`). `Model/DuckDbFunctions.tsv` is DuckDB 2.0.1's function
   list (U2), embedded; `DuckDbCatalogTests` keeps it equal to DuckDB.NET's (`LOGICANET_WRITE_CATALOG=1` rewrites it).
 - `src/Logicanet.Functions` — the reference's example extensions (timeline, tkp, mergekv) ported to C# (F9), plain .NET,
   no dependency; the adapter registers them as DuckDB functions.
@@ -97,6 +99,9 @@ removed. Points still open are marked **Open** there and listed below; the user'
 - `test/Logicanet.Fabricator.Tests` — the adapter in DuckDB 2.0.1 with Fabricator, run as its command line
   (`FABRICATOR_BUILD`, default `../fabricator-extension/build/release-v2`; skipped without it): every corpus goal both
   ways against rung 7, and the functions on small programs.
+- `test/Logicanet.Dbsp.Tests` — goals as DbspNet programs against rung 7's rows on DuckDB 2.0.1, once and over random
+  steps of their facts, each goal's outcome checked against the ledgers in `Expected/` (`LOGICANET_WRITE_DBSP=1`
+  rewrites them); references DbspNet from its worktree (`DbspNetRoot`, default `../dbsp-net.worktrees/recursion-correctness`).
 - `test/Logicanet.Functions.Tests` — `Logicanet.Functions` against the reference's Python on random inputs (the oracle
   of `tools/reference/dump_functions.py` in `artifacts/reference/functions/`).
 - `test/Logicanet.Syntax.Benchmarks` — BenchmarkDotNet over the Logica corpus (`LOGICA_ROOT`).
@@ -109,7 +114,8 @@ removed. Points still open are marked **Open** there and listed below; the user'
 
 Build and test: `dotnet build Logicanet.slnx`; `dotnet test --project test/Logicanet.Syntax.Tests/Logicanet.Syntax.Tests.csproj`,
 `dotnet test --project test/Logicanet.Compiler.Tests/Logicanet.Compiler.Tests.csproj`,
-`dotnet test --project test/Logicanet.Functions.Tests/Logicanet.Functions.Tests.csproj` and
+`dotnet test --project test/Logicanet.Functions.Tests/Logicanet.Functions.Tests.csproj`,
+`dotnet test --project test/Logicanet.Dbsp.Tests/Logicanet.Dbsp.Tests.csproj` and
 `dotnet test --project test/Logicanet.Fabricator.Tests/Logicanet.Fabricator.Tests.csproj` (both runtimes).
 
 ## State (2026-12-14)
@@ -156,7 +162,11 @@ reference's textual rejections in group B accepted, errors with line and column.
 defects of the reference fixed) and the adapter's `parser := 'grammar'` are built, merged into `main`. T3 is done: the
 oracle in `artifacts/reference/` does not depend on Python's hash seed (every dump under two seeds,
 `docs/analysis/probes/hashseed/`). Out of scope is an error, not silent: a goal that needs what a `@NeuralTarget`
-learns or a recursion of mode `"neural"` or `"socratic"` does not compile (F8, `docs/sql.md`).
+learns or a recursion of mode `"neural"` or `"socratic"` does not compile (F8, `docs/sql.md`). Step 5 of report 13
+(Logica on DbspNet, `docs/dbsp.md`) is under way: DbspNet extended in its worktree (steps 1-4 and constant relations,
+5a); 5b lowers plans without recursion to DbspNet programs: 468 of the 641 reproducible oracle goals give rung 7's rows
+on DbspNet (2 more with a list in another order), 202 also over random steps of their facts; 104 need recursion (5c,
+5d), 63 a gap of DbspNet listed there.
 
 ## Open questions
 
@@ -301,6 +311,39 @@ Record each with its date.
   aggregation or negation inside recursion), Feldera and its `dbsp` crate (the Rust reference) may be cloned
   for study, DbspNet enhanced, and the changes offered upstream. That work belongs to the DbspNet projects, not
   to this repository; Logicanet supplies the IR and the lowering to DbspNet's `LogicalPlan`.
+
+- 2026-12-17 — **Mutual recursion in DbspNet's SQL is Materialize's `WITH MUTUALLY RECURSIVE`**, not Feldera's
+  `DECLARE RECURSIVE VIEW`: one statement, column types in each binding's header, Materialize's semantics (bindings
+  start empty and are updated in order each iteration, a later one seeing the earlier ones' new values, which is the
+  reference's diamond Gauss–Seidel order; multisets unless the body says `UNION` or `DISTINCT`; `RETURN AT` / `ERROR
+  AT RECURSION LIMIT n` for the block). So Logicanet's lowering (report 13 §5, step 5) can emit SQL text with its
+  rounds and its set or multiset relations. Details (user, 2026-12-17): `RETURN AT RECURSION LIMIT n` gives the
+  values after n iterations (Logica's depth n; Materialize's docs, not its code); `ERROR AT n` fails the step when the
+  n-th iteration still changes something (Materialize's code, and how the global limit counts); a binding's columns
+  must have the declared type or widen to it implicitly (stricter than Materialize's assignment casts), else an error.
+
+- 2026-12-17 — **The lowering to DbspNet (step 5 of report 13)**, as recommended:
+  - Logicanet prints a goal's plan as a DbspNet program in SQL text (`CREATE TABLE` for external relations, a `CREATE
+    VIEW` per relation, the goal an output), compiled by DbspNet's `SqlProgram.Compile`. It lives in
+    `Logicanet.Compiler` (namespace `Dbsp`, text only, no reference to DbspNet); a test project
+    `test/Logicanet.Dbsp.Tests` references DbspNet from its worktree (`DbspNetRoot`, default
+    `../dbsp-net.worktrees/recursion-correctness`). A host with a runtime API comes with the DuckDB extension later.
+  - Rung 7's SQL tree is reused with a DbspNet mode of the printer, which prints what DbspNet lacks another way
+    (`UNION ALL` by position, column lists for `EXCLUDE`/`COLUMNS`, `GROUP BY` of expressions, `NULLS LAST/FIRST`
+    spelled out as DuckDB's default, plain strings); DbspNet is extended only where that cannot be done.
+  - A loop is one `WITH MUTUALLY RECURSIVE`: each step of a round a binding in order, `RETURN AT RECURSION LIMIT` the
+    repetitions, finals as views over the end states; `stop:`, cadence and `mode: "iterative"` through a one-row
+    control binding (round counter and latch) that gates each step, so `Fixpoint.Run` is written as data.
+  - External tables need column types from the caller, else an error naming the table; for tests an option makes fact
+    predicates inputs, typed by rung 4. Facts and rules without tables are DbspNet constant relations (5a).
+  - Errors: volatile functions (`Rand`, `UniqueNumber`, `CurrentTimestamp`), `COPY`, `ATTACH`, `PrintToConsole`.
+    `@Ground` is just a view; `@CompileAsUdf` functions are inlined (DbspNet has no macros).
+  - Checked on results: every oracle goal's rows on DbspNet after the first step equal rung 7's on DuckDB 2.0.1, or a
+    named refusal in a committed list; incrementally, facts as inputs under random inserts and deletes, compared with
+    rung 7 over the same data after every step, recursion with data growing past the bound.
+  - Sub-steps: 5a constant relation (DbspNet), 5b non-recursive plans and the measured gap list (functions, syntax:
+    shown to the user before DbspNet is extended for them), 5c loops without a stop (diamond, `-1`, `mode: null`,
+    `mode: "fixpoint"`), 5d `stop:`, cadence, `mode: "iterative"`.
 
 ## How we work
 
