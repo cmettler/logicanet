@@ -31,7 +31,7 @@ parse/examples/scripts/closure_use.l	RoyalAncestor	ok
 parse/examples/scripts/map_lookup.l	CaloriesPurchased	ok
 parse/examples/scripts/map_lookup.l	FoodToCalories	ok
 parse/examples/scripts/map_lookup.l	Purchase	ok
-parse/examples/scripts/map_lookup2.l	CaloriesPurchased	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/examples/scripts/map_lookup2.l	CaloriesPurchased	ok
 parse/examples/scripts/map_lookup2.l	Purchase	ok
 parse/examples/scripts/map_lookup2.l	Weight	ok
 parse/examples/scripts/outer_join.l	Contacts	ok
@@ -46,15 +46,15 @@ parse/examples/scripts/path_explanation_demo.l	Path	logicanet: The goal Path nee
 parse/examples/scripts/path_explanation_demo.l	Q	logicanet: The goal Q needs the recursive component Loop(Path); recursion is not lowered to DbspNet yet.
 parse/examples/scripts/path_explanation_demo.l	WhyFrontendToDb	logicanet: The goal WhyFrontendToDb needs the recursive component Loop(Path); recursion is not lowered to DbspNet yet.
 parse/examples/scripts/primes.l	N	ok
-parse/examples/scripts/primes.l	Prime	dbspnet ResolveException: only equi-correlation predicates (outer.col = inner.col) are supported in v1
+parse/examples/scripts/primes.l	Prime	ok
 parse/examples/scripts/primes_postgresql.l	N	ok
-parse/examples/scripts/primes_postgresql.l	Prime	dbspnet ResolveException: only equi-correlation predicates (outer.col = inner.col) are supported in v1
+parse/examples/scripts/primes_postgresql.l	Prime	ok
 parse/examples/scripts/primes_presto.l	N	ok
-parse/examples/scripts/primes_presto.l	Prime	dbspnet ResolveException: only equi-correlation predicates (outer.col = inner.col) are supported in v1
+parse/examples/scripts/primes_presto.l	Prime	ok
 parse/examples/scripts/primes_sqlite.l	N	ok
-parse/examples/scripts/primes_sqlite.l	Prime	dbspnet ResolveException: only equi-correlation predicates (outer.col = inner.col) are supported in v1
+parse/examples/scripts/primes_sqlite.l	Prime	ok
 parse/examples/scripts/primes_trino.l	N	ok
-parse/examples/scripts/primes_trino.l	Prime	dbspnet ResolveException: only equi-correlation predicates (outer.col = inner.col) are supported in v1
+parse/examples/scripts/primes_trino.l	Prime	ok
 parse/examples/scripts/queen_victoria.l	Grandparent	ok
 parse/examples/scripts/queen_victoria.l	Parent	ok
 parse/examples/scripts/reachability_use.l	EdgeCount	ok
@@ -92,7 +92,7 @@ parse/integration_tests/arg_min_max_test.l	TestArgMaxK	ok
 parse/integration_tests/arg_min_max_test.l	TestArgMin	ok
 parse/integration_tests/arg_min_max_test.l	TestArgMinK	ok
 parse/integration_tests/array_test.l	FibonacciArray	ok
-parse/integration_tests/array_test.l	Test	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/array_test.l	Test	rows: 1 against 1, first at 0: rung 7 {"logica_value":"0,1,1,2,3,5,8,13,21,34"}; dbspnet {"logica_value":"0,1,1,13,2,21,3,34,5,8"}
 parse/integration_tests/bq_plusplus_test.l	Test	ok
 parse/integration_tests/bulk_functions.l	Test	ok, -0.0 as 0.0
 parse/integration_tests/cast_test.l	T	ok
@@ -124,9 +124,9 @@ parse/integration_tests/dialects/presto/arg_min_max_test.l	TestArgMaxK	ok
 parse/integration_tests/dialects/presto/arg_min_max_test.l	TestArgMin	ok
 parse/integration_tests/dialects/presto/arg_min_max_test.l	TestArgMinK	ok
 parse/integration_tests/dialects/presto/basics_test.l	Cubes	ok
-parse/integration_tests/dialects/presto/basics_test.l	MysticPowers	dbspnet ResolveException: unknown column 'u.unnested_pod'
+parse/integration_tests/dialects/presto/basics_test.l	MysticPowers	ok, lists in another order
 parse/integration_tests/dialects/presto/basics_test.l	Numbers	ok
-parse/integration_tests/dialects/presto/basics_test.l	OddsEvens	dbspnet ResolveException: unknown column 'u.unnested_pod'
+parse/integration_tests/dialects/presto/basics_test.l	OddsEvens	ok, lists in another order
 parse/integration_tests/dialects/presto/basics_test.l	Powers	ok
 parse/integration_tests/dialects/presto/basics_test.l	Squares	ok
 parse/integration_tests/dialects/presto/basics_test.l	Test	ok
@@ -159,12 +159,12 @@ parse/integration_tests/dialects/trino/arg_min_max_test.l	TestArgMaxK	ok
 parse/integration_tests/dialects/trino/arg_min_max_test.l	TestArgMin	ok
 parse/integration_tests/dialects/trino/arg_min_max_test.l	TestArgMinK	ok
 parse/integration_tests/dialects/trino/basics_test.l	Cubes	ok
-parse/integration_tests/dialects/trino/basics_test.l	MysticPowers	dbspnet ResolveException: unknown column 'u.unnested_pod'
+parse/integration_tests/dialects/trino/basics_test.l	MysticPowers	ok, lists in another order
 parse/integration_tests/dialects/trino/basics_test.l	Numbers	ok
-parse/integration_tests/dialects/trino/basics_test.l	OddsEvens	dbspnet ResolveException: unknown column 'u.unnested_pod'
+parse/integration_tests/dialects/trino/basics_test.l	OddsEvens	ok, lists in another order
 parse/integration_tests/dialects/trino/basics_test.l	Powers	ok
 parse/integration_tests/dialects/trino/basics_test.l	Squares	ok
-parse/integration_tests/dialects/trino/basics_test.l	Test	dbspnet ResolveException: unknown column 'u.unnested_pod'
+parse/integration_tests/dialects/trino/basics_test.l	Test	ok, lists in another order
 parse/integration_tests/dialects/trino/grounding_test.l	T0	ok
 parse/integration_tests/dialects/trino/grounding_test.l	T1	ok
 parse/integration_tests/dialects/trino/grounding_test.l	T2	ok
@@ -218,7 +218,7 @@ parse/integration_tests/duckdb_iteration_closure_test.l	Test	logicanet: The goal
 parse/integration_tests/duckdb_json_test.l	Data	ok
 parse/integration_tests/duckdb_json_test.l	Test	ok
 parse/integration_tests/duckdb_negation_test.l	Even	ok
-parse/integration_tests/duckdb_negation_test.l	Test	dbspnet ResolveException: only equi-correlation predicates (outer.col = inner.col) are supported in v1
+parse/integration_tests/duckdb_negation_test.l	Test	ok
 parse/integration_tests/duckdb_plusplus_agg_test.l	P_MultBodyAggAux	ok
 parse/integration_tests/duckdb_plusplus_agg_test.l	Q_MultBodyAggAux	ok
 parse/integration_tests/duckdb_plusplus_agg_test.l	Test	ok
@@ -310,7 +310,7 @@ parse/integration_tests/import_tests/functor_test.l	New_canada_NewProductUSA	ok
 parse/integration_tests/import_tests/functor_test.l	Test	ok
 parse/integration_tests/import_tests/functor_test.l	Usa_ProductUSA	ok
 parse/integration_tests/import_tests/functor_test.l	Usa_SoftwareEngineer	ok
-parse/integration_tests/import_tests/modification_inside.l	BetterCountry	dbspnet ResolveException: unknown column 'country.col0.cities'
+parse/integration_tests/import_tests/modification_inside.l	BetterCountry	ok, lists in another order
 parse/integration_tests/import_tests/modification_inside.l	Country	ok
 parse/integration_tests/import_tests/modification_inside.l	TestHappierPerson	ok
 parse/integration_tests/import_tests/new_canada.l	Canada_Consume	ok
@@ -336,11 +336,11 @@ parse/integration_tests/multi_body_aggregation.l	PeopleCount_MultBodyAggAux	ok
 parse/integration_tests/multi_body_aggregation.l	S	ok
 parse/integration_tests/multi_body_aggregation.l	S_MultBodyAggAux	ok
 parse/integration_tests/multi_body_aggregation.l	TestOutput	ok
-parse/integration_tests/nested_combines_test.l	A	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/nested_combines_test.l	A	ok
 parse/integration_tests/nested_combines_test.l	B	ok
-parse/integration_tests/nested_combines_test.l	C	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
-parse/integration_tests/nested_combines_test.l	D	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
-parse/integration_tests/nested_combines_test.l	E	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/nested_combines_test.l	C	ok
+parse/integration_tests/nested_combines_test.l	D	ok
+parse/integration_tests/nested_combines_test.l	E	ok
 parse/integration_tests/nested_combines_test.l	T	ok
 parse/integration_tests/neural/neural_hash_functions.l	NormalMean	logicanet: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
 parse/integration_tests/neural/neural_hash_functions.l	NormalVariance	logicanet: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
@@ -390,18 +390,18 @@ parse/integration_tests/psql_arg_min_max_k_test.l	TestArgMinK	ok
 parse/integration_tests/psql_arg_min_test.l	Employee	ok
 parse/integration_tests/psql_arg_min_test.l	PersonWithLeastDays	ok
 parse/integration_tests/psql_arg_min_test.l	Test	ok
-parse/integration_tests/psql_argmax2_combine_test.l	Test	dbspnet ResolveException: unknown column 'u.unnested_pod'
+parse/integration_tests/psql_argmax2_combine_test.l	Test	ok
 parse/integration_tests/psql_argmin_list_test.l	T1	ok
 parse/integration_tests/psql_argmin_list_test.l	T2	ok
 parse/integration_tests/psql_argmin_list_test.l	Test	ok
 parse/integration_tests/psql_bool_test.l	Test	ok
 parse/integration_tests/psql_combine2_test.l	T	ok
-parse/integration_tests/psql_combine2_test.l	Test	dbspnet ResolveException: unknown column 't.col0.t'
-parse/integration_tests/psql_combine_test.l	P1	dbspnet ResolveException: unknown column 't.col0'
-parse/integration_tests/psql_combine_test.l	P2	dbspnet ResolveException: unknown column 'r.col1'
+parse/integration_tests/psql_combine2_test.l	Test	ok
+parse/integration_tests/psql_combine_test.l	P1	ok
+parse/integration_tests/psql_combine_test.l	P2	ok
 parse/integration_tests/psql_combine_test.l	R	ok
 parse/integration_tests/psql_combine_test.l	T	ok
-parse/integration_tests/psql_combine_test.l	Test	dbspnet ResolveException: unknown column 'r.col1'
+parse/integration_tests/psql_combine_test.l	Test	ok
 parse/integration_tests/psql_explicit_typing_test.l	PrepareData	ok
 parse/integration_tests/psql_explicit_typing_test.l	PrepareData_MultBodyAggAux	ok
 parse/integration_tests/psql_explicit_typing_test.l	R	ok
@@ -457,8 +457,8 @@ parse/integration_tests/psql_purchase_test.l	BuyEvent	ok
 parse/integration_tests/psql_purchase_test.l	Buyer	ok
 parse/integration_tests/psql_purchase_test.l	Items	ok
 parse/integration_tests/psql_purchase_test.l	MoreExpensiveThan	ok
-parse/integration_tests/psql_purchase_test.l	Purchase	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
-parse/integration_tests/psql_purchase_test.l	Test	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/psql_purchase_test.l	Purchase	ok
+parse/integration_tests/psql_purchase_test.l	Test	ok
 parse/integration_tests/psql_record_combine_test.l	T	ok
 parse/integration_tests/psql_record_combine_test.l	Test	ok
 parse/integration_tests/psql_recursion_test.l	Analyzed	logicanet: The goal Analyzed needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
@@ -524,13 +524,13 @@ parse/integration_tests/socratic/closure_test.l	Friend	ok
 parse/integration_tests/socratic/closure_test.l	FriendClosure	ok
 parse/integration_tests/socratic/closure_test.l	Test	ok
 parse/integration_tests/sqlite_array_test.l	FibonacciArray	ok
-parse/integration_tests/sqlite_array_test.l	Test	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/sqlite_array_test.l	Test	rows: 1 against 1, first at 0: rung 7 {"logica_value":"0,1,1,2,3,5,8,13,21,34"}; dbspnet {"logica_value":"0,1,1,13,2,21,3,34,5,8"}
 parse/integration_tests/sqlite_assignment_test.l	CustomerPurchase	ok
 parse/integration_tests/sqlite_assignment_test.l	CustomerSavings	ok
 parse/integration_tests/sqlite_assignment_test.l	PercentageDiscout	ok
 parse/integration_tests/sqlite_assignment_test.l	StoreItem	ok
 parse/integration_tests/sqlite_assignment_test.l	Test	ok
-parse/integration_tests/sqlite_composite_test.l	Test	dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/sqlite_composite_test.l	Test	ok
 parse/integration_tests/sqlite_deep_recursion_test.l	M	logicanet: The goal M needs the recursive component Loop(M); recursion is not lowered to DbspNet yet.
 parse/integration_tests/sqlite_deep_recursion_test.l	N	logicanet: The goal N needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
 parse/integration_tests/sqlite_deep_recursion_test.l	N29	logicanet: The goal N29 needs the recursive component Loop(N29); recursion is not lowered to DbspNet yet.
@@ -624,7 +624,7 @@ parse/type_inference/research/integration_tests/typing_combine2_test.l	T	ok
 parse/type_inference/research/integration_tests/typing_combine2_test.l	Test	ok
 parse/type_inference/research/integration_tests/typing_combines_test.l	Test	ok
 parse/type_inference/research/integration_tests/typing_kitchensync_test.l	Kitchensync	ok
-parse/type_inference/research/integration_tests/typing_kitchensync_test.l	Test	dbspnet ResolveException: unknown column 'kitchensync.items'
+parse/type_inference/research/integration_tests/typing_kitchensync_test.l	Test	ok, lists in another order
 parse/type_inference/research/integration_tests/typing_nested_test.l	Test	ok
 parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Char	ok
 parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Palindrome	logicanet: The goal Palindrome needs the recursive component Loop(Palindrome); recursion is not lowered to DbspNet yet.

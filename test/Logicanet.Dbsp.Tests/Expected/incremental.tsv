@@ -7,7 +7,7 @@ parse/examples/scripts/AdventOfCode2022/day3/solution.l	Data	skipped: ReadFile r
 parse/examples/scripts/closure_use.l	Queen_victoria_Grandparent	ok
 parse/examples/scripts/closure_use.l	RoyalAncestor	ok
 parse/examples/scripts/map_lookup.l	CaloriesPurchased	ok
-parse/examples/scripts/map_lookup2.l	CaloriesPurchased	skipped: dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/examples/scripts/map_lookup2.l	CaloriesPurchased	ok
 parse/examples/scripts/outer_join.l	Contacts	ok
 parse/examples/scripts/outer_join.l	ContactsOfPeopleWithPhone	ok
 parse/examples/scripts/outer_join.l	Person	ok
@@ -185,7 +185,7 @@ parse/integration_tests/import_tests/functor_test.l	Canada_ImportedEngineer	ok
 parse/integration_tests/import_tests/functor_test.l	New_canada_NewCanadaConsume	ok
 parse/integration_tests/import_tests/functor_test.l	Test	ok
 parse/integration_tests/import_tests/functor_test.l	Usa_SoftwareEngineer	ok
-parse/integration_tests/import_tests/modification_inside.l	BetterCountry	skipped: dbspnet ResolveException: unknown column 'country.col0.cities'
+parse/integration_tests/import_tests/modification_inside.l	BetterCountry	ok
 parse/integration_tests/import_tests/modification_inside.l	TestHappierPerson	ok
 parse/integration_tests/import_tests/new_canada.l	Canada_Consume	ok
 parse/integration_tests/import_tests/new_canada.l	Canada_DomesticCost	ok
@@ -203,11 +203,11 @@ parse/integration_tests/multi_body_aggregation.l	PeopleCount_MultBodyAggAux	ok
 parse/integration_tests/multi_body_aggregation.l	S	ok
 parse/integration_tests/multi_body_aggregation.l	S_MultBodyAggAux	ok
 parse/integration_tests/multi_body_aggregation.l	TestOutput	ok
-parse/integration_tests/nested_combines_test.l	A	skipped: dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/nested_combines_test.l	A	ok
 parse/integration_tests/nested_combines_test.l	B	ok
-parse/integration_tests/nested_combines_test.l	C	skipped: dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
-parse/integration_tests/nested_combines_test.l	D	skipped: dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
-parse/integration_tests/nested_combines_test.l	E	skipped: dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/nested_combines_test.l	C	ok
+parse/integration_tests/nested_combines_test.l	D	ok
+parse/integration_tests/nested_combines_test.l	E	ok
 parse/integration_tests/neural/neural_hash_functions.l	NormalMean	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
 parse/integration_tests/neural/neural_hash_functions.l	NormalVariance	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
 parse/integration_tests/neural/neural_hash_functions.l	Sample	ok
@@ -229,14 +229,14 @@ parse/integration_tests/psql_arg_min_max_k_test.l	TestArgMin	ok
 parse/integration_tests/psql_arg_min_max_k_test.l	TestArgMinK	ok
 parse/integration_tests/psql_arg_min_test.l	PersonWithLeastDays	ok
 parse/integration_tests/psql_arg_min_test.l	Test	ok
-parse/integration_tests/psql_argmax2_combine_test.l	Test	skipped: dbspnet ResolveException: unknown column 'u.unnested_pod'
+parse/integration_tests/psql_argmax2_combine_test.l	Test	ok
 parse/integration_tests/psql_argmin_list_test.l	T1	ok
 parse/integration_tests/psql_argmin_list_test.l	T2	ok
-parse/integration_tests/psql_combine2_test.l	Test	skipped: dbspnet ResolveException: unknown column 't.col0.t'
-parse/integration_tests/psql_combine_test.l	P1	skipped: dbspnet ResolveException: unknown column 't.col0'
-parse/integration_tests/psql_combine_test.l	P2	skipped: dbspnet ResolveException: unknown column 'r.col1'
+parse/integration_tests/psql_combine2_test.l	Test	ok
+parse/integration_tests/psql_combine_test.l	P1	ok
+parse/integration_tests/psql_combine_test.l	P2	ok
 parse/integration_tests/psql_combine_test.l	R	ok
-parse/integration_tests/psql_combine_test.l	Test	skipped: dbspnet ResolveException: unknown column 'r.col1'
+parse/integration_tests/psql_combine_test.l	Test	ok
 parse/integration_tests/psql_flow_test.l	ActivePath	skipped: The goal ActivePath needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
 parse/integration_tests/psql_flow_test.l	Capacity	skipped: The goal Capacity needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
 parse/integration_tests/psql_flow_test.l	Flow	skipped: The goal Flow needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
@@ -264,8 +264,8 @@ parse/integration_tests/psql_pair_test.l	WordsByLengthList	ok
 parse/integration_tests/psql_purchase2_test.l	MoreExpensiveThan	ok
 parse/integration_tests/psql_purchase3_test.l	MoreExpensiveThan	ok
 parse/integration_tests/psql_purchase_test.l	MoreExpensiveThan	ok
-parse/integration_tests/psql_purchase_test.l	Purchase	skipped: dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
-parse/integration_tests/psql_purchase_test.l	Test	skipped: dbspnet ResolveException: scalar subquery is not allowed here (v1 supports them in WHERE, SELECT, and HAVING only)
+parse/integration_tests/psql_purchase_test.l	Purchase	ok
+parse/integration_tests/psql_purchase_test.l	Test	ok
 parse/integration_tests/psql_record_combine_test.l	Test	skipped: Type is needed, but not determined for [{z:}]. Please give hints with ~ operator!
 parse/integration_tests/psql_recursion_test.l	Analyzed	skipped: The goal Analyzed needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
 parse/integration_tests/psql_recursion_test.l	ComponentOf	skipped: The goal ComponentOf needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
@@ -351,7 +351,7 @@ parse/integration_tests/ultra_short_cycle_test.l	F	skipped: The goal F needs the
 parse/integration_tests/ultra_short_cycle_test.l	Q	skipped: The goal Q needs the recursive component Loop(Q); recursion is not lowered to DbspNet yet.
 parse/integration_tests/ultra_short_cycle_test.l	Test	skipped: The goal Test needs the recursive component Loop(F); recursion is not lowered to DbspNet yet.
 parse/type_inference/research/integration_tests/typing_combine2_test.l	Test	skipped: Type is needed, but not determined for [{z:}]. Please give hints with ~ operator!
-parse/type_inference/research/integration_tests/typing_kitchensync_test.l	Test	skipped: dbspnet ResolveException: unknown column 'kitchensync.items'
+parse/type_inference/research/integration_tests/typing_kitchensync_test.l	Test	ok
 parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Char	ok
 parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Palindrome	skipped: The goal Palindrome needs the recursive component Loop(Palindrome); recursion is not lowered to DbspNet yet.
 parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Path	skipped: The goal Path needs the recursive component Loop(Palindrome); recursion is not lowered to DbspNet yet.

@@ -78,25 +78,48 @@ programs compile as a host compiles them (`Harness.Compile`: DuckDB's dialect, e
 
 ## Where it stands
 
-On DbspNet's branch `recursion-correctness` after step 5b2 (constant relations and DuckDB's meaning for these
-programs included), of the **641** goals the oracle runs reproducibly (`Expected/goals.tsv`):
+On DbspNet's branch `recursion-correctness` after step 5b3 (constant relations, DuckDB's meaning for these
+programs and general correlated subqueries included), of the **641** goals the oracle runs reproducibly
+(`Expected/goals.tsv`):
 
 | outcome | goals |
 |---|---|
-| the rows of rung 7 | 494, and 2 more with a list in another order, 1 with -0.0 as 0.0 |
+| the rows of rung 7 | 513, and 9 more with a list in another order, 1 with -0.0 as 0.0 |
+| the rows of rung 7 but a text concatenated in another order (below) | 2 |
 | a recursive component (5c, 5d) | 100 |
-| general correlated subqueries, which DbspNet lacks (below) | 28 |
 | refused by Logicanet: `Fingerprint` and the functions built on it (9), `ReadFile` (3), `ATTACH`/`DETACH` in the setup (3), a table of the database without types (1) | 16 |
 
-Incrementally (`Expected/incremental.tsv`): **222** goals keep rung 7's rows through five random steps of their
-facts; the others are skipped, mostly for recursion (81), types that rung 4 finds only in the facts (24),
-correlated subqueries (14) or a function Logicanet refuses (12).
+Incrementally (`Expected/incremental.tsv`): **236** goals keep rung 7's rows through five random steps of their
+facts; the others are skipped, for recursion (81), types that rung 4 finds only in the facts (24), a function
+Logicanet refuses (12), a setup DbspNet has no counterpart of (3) or a functor that needs the facts (2).
 
-What DbspNet lacks now is general correlated subqueries (28 goals): Logica's aggregations in a body and its combines
-(`MagicalEntangle` over `unnest([0])`), a subquery that unnests an outer column (`unnest(R.col1)`), reads outer
-columns in its select list or aggregate, sits in a FROM item (`unnest((SELECT …))`), or correlates by more than
-equality (`x % y = 0`, the four `primes` goals). DbspNet decorrelates only `outer.col = inner.col` in WHERE. It is
-the next step of DbspNet's, before recursion, whose combines need it too.
+The two goals whose text differs (`array_test` and `sqlite_array_test`, `Test`) concatenate a list's elements with
+`GROUP_CONCAT` and no order: SQL leaves the order open, DuckDB keeps the order it reads the rows in (here the list's,
+through `unnest`), DbspNet's `string_agg` orders by value, as its `LIST` does ("lists in another order" above). A
+Z-set has no order to keep: reproducing DuckDB's would need an unnest with the elements' positions.
+
+Step 5b3 gave DbspNet general correlated subqueries (DbspNet's `docs/design-decorrelation.md`; decided with the user
+2026-12-18): a subquery may read the columns of every query it is nested in, anywhere in its body, and one whose
+correlations are not all equalities in its WHERE is decorrelated over the domain of the outer values it reads (the
+distinct values, the subquery evaluated for all at once with ordinary plan nodes, joined back NULL to NULL). A scalar
+subquery may also stand in an aggregate's arguments, a `GROUP BY` key and an `UNNEST`'s list. These were the 28 goals
+5b2 left: Logica's aggregations in a body and its combines (`MagicalEntangle` over `unnest([0])`), a subquery that
+unnests an outer column (`unnest(R.col1)`), reads outer columns in its select list or aggregate, sits in a FROM item
+(`unnest((SELECT …))`), reads two levels out (`psql_purchase`), or correlates by more than equality (`x % y = 0`, the
+four `primes` goals). DbspNet checks it against DuckDB 2.0.1 over random steps (`CorrelatedSubqueriesDuckDbTests`:
+52 forms, every compile path and the batch oracle), and its sqllogictest gate's 2,351 queries of select1–3 that were
+skipped as correlated by `<` or `>` now all give SQLite's answers. A correlation by more than equality costs a cross
+product and a filter, as in DuckDB and Feldera; recursion's combines (5c) will use the same.
+
+An inversion review of 5b3 (an independent agent, each finding checked on DuckDB 2.0.1 over six compile paths) found,
+and 5b3 fixed: an aggregate that reads only outer columns computed in the subquery, where SQL makes it the enclosing
+query's (now refused by name); the circuit growing exponentially with the subqueries of one query on the program
+path, which Logicanet uses (each domain held the earlier subqueries' joins, which the optimizer copied: now each is
+over the plan before them, and the circuit grows linearly); WHERE's own conjuncts applied after the subqueries (a
+cross product's cost, and an error for a row they drop); an equality with an outer value in `JOIN … ON` crossed
+rather than keyed; a scalar subquery with a `GROUP BY` of its own guarded over all its keys; `GROUP BY 1` over a
+subquery item refused; an ungrouped name bound one level out; and, older, NOT IN's hidden count seen by `SELECT *`.
+None of them changed a corpus goal's outcome.
 
 Step 5b2 gave DbspNet, from the gaps 5b measured (63 goals; decided with the user 2026-12-17), each with DuckDB
 2.0.1's meaning and checked against it in DbspNet's tests (`Sql/DuckDbSemanticsTests`,
