@@ -23,6 +23,13 @@ public sealed class DbspCompilerTests
     [InlineData("@OrderBy(O, \"col0 desc\"); @Limit(O, 2); O(x) :- x in [1, 3, 2];", "O")]
     // A record and a list.
     [InlineData("L(r: {a: 1, b: [\"x\", \"y\"]}, n: Size([1, 2, 3]));", "L")]
+    // ++= of strings and of lists, without DuckDB's lambda (the values in an order where SQL leaves it open).
+    [InlineData("S(\"a\") ++= \"x\"; S(\"b\") ++= \"y\"; S(\"b\") ++= \"zz\"; T(k, Length(s)) :- S(k) = s;", "T")]
+    [InlineData("M(\"a\") ++= [1]; M(\"b\") ++= [2]; M(\"b\") ++= [3]; N(k, Size(l)) :- M(k) = l;", "N")]
+    // ++= of a group with a NULL is NULL, as DuckDB's fold.
+    [InlineData("D(\"g\", \"a\"); D(\"g\", null); D(\"g\", \"b\"); D(\"h\", \"c\"); S(k) ++= v :- D(k, v);", "S")]
+    // A number and a boolean as text, as DuckDB writes them (SqlDialect.DuckDb).
+    [InlineData("X(ToString(0.00001), ToString(1 / 3), ToString(1 > 0));", "X")]
     public void TheGoal_AsOnDuckDb(string program, string goal)
     {
         Built built = Harness.BuildText(program);
@@ -35,11 +42,21 @@ public sealed class DbspCompilerTests
         Assert.DoesNotContain("BY NAME", text, StringComparison.Ordinal);
         Assert.DoesNotContain("E'", text, StringComparison.Ordinal);
         Assert.DoesNotMatch(@"GROUP BY \d", text);
+        Assert.DoesNotContain("lambda", text, StringComparison.Ordinal);
     }
 
     [Theory]
     [InlineData("E(1, 2); @Recursive(P, 3); P(x, y) distinct :- E(x, y); P(x, z) distinct :- P(x, y), E(y, z);", "P", "recursive component")]
     [InlineData("Q(x) :- T(x);", "Q", "reads the table T of the database")]
+    [InlineData("Q(Fingerprint(\"a\"));", "Q", "Fingerprint and the functions built on it")]
+    [InlineData("Q(ReadFile(\"a.txt\"));", "Q", "ReadFile reads a file with DuckDB's read_text")]
+    [InlineData("Q(Rand());", "Q", "Rand is volatile")]
+    [InlineData("Q(CurrentTimestamp());", "Q", "CurrentTimestamp is volatile")]
+    [InlineData("Q(UniqueNumber());", "Q", "UniqueNumber draws from a DuckDB sequence")]
+    // DuckDB's functions by name (U2): DbspNet's NOW() is a logical clock, another value.
+    [InlineData("Q(now());", "Q", "DuckDB's now reads the clock")]
+    [InlineData("Q(random());", "Q", "DuckDB's random is volatile")]
+    [InlineData("Q(hash(\"a\"));", "Q", "DuckDB's hash gives DuckDB's values")]
     public void Refusals(string program, string goal, string message)
     {
         Built built = Harness.BuildText(program);
@@ -60,7 +77,7 @@ public sealed class DbspCompilerTests
         Assert.Equal(["T"], program.Inputs);
         Assert.Equal("CREATE TABLE T (col0 INTEGER)", program.Statements[0]);
 
-        var compiled = DbspNet.Sql.Compiler.SqlProgram.Compile(program.Statements, new HashSet<string>([program.Output!], StringComparer.Ordinal));
+        var compiled = Harness.Compile(program);
         compiled.Table(compiled.Inputs.Keys.Single()).Insert(41);
         compiled.Step();
         Assert.Equal(42, Convert.ToInt32(compiled.Outputs[program.Output!].CurrentView.Single().Key[0], System.Globalization.CultureInfo.InvariantCulture));

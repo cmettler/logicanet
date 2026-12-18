@@ -149,6 +149,45 @@ internal static partial class Functions
         ["^"] = "(POWER({0}, {1}))",
     }.ToFrozenDictionary(StringComparer.Ordinal);
 
+    /// <summary>The functions a DbspNet program cannot have, and why: a program gives the same rows for the same
+    /// input (decision of 2026-12-17).</summary>
+    internal static FrozenDictionary<string, string> DbspNetRefused { get; } = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["Rand"] = "Rand is volatile; a DbspNet program gives the same rows for the same input and has no random numbers.",
+        ["CurrentTimestamp"] = "CurrentTimestamp is volatile; a DbspNet program gives the same rows for the same input and has no clock.",
+    }.ToFrozenDictionary(StringComparer.Ordinal);
+
+    /// <summary>Why a DbspNet program cannot have <c>SqlExpr(template, …)</c>, or null: a template that calls DuckDB's
+    /// hash, its file reader or a sequence, as the DuckDB library's Fingerprint, ReadFile and UniqueNumber do.</summary>
+    internal static string? DbspNetRefusedSqlExpr(string template) =>
+        CallsFunction(template, "hash")
+            ? "Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute."
+        : CallsFunction(template, "read_text")
+            ? "ReadFile reads a file with DuckDB's read_text; a DbspNet program reads only its tables."
+        : CallsFunction(template, "nextval")
+            ? "UniqueNumber draws from a DuckDB sequence: it is volatile, and a DbspNet program gives the same rows for the same input."
+        : null;
+
+    private static bool CallsFunction(string template, string function) =>
+        System.Text.RegularExpressions.Regex.IsMatch(template, @"(?<![\w.])" + function + @"\s*\(", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    /// <summary>DuckDB's functions (called by name, U2) a DbspNet program cannot have, and why: the volatile ones, the
+    /// clock (DbspNet's own <c>NOW()</c> is a logical clock, another value) and <c>hash</c>, whose values are
+    /// DuckDB's.</summary>
+    internal static string? DbspNetRefusedDuckDbFunction(string name) => name.ToLowerInvariant() switch
+    {
+        "random" or "setseed" or "uuid" or "uuidv4" or "uuidv7" or "gen_random_uuid" or "nextval" or "currval" or "setval"
+            or "current_query" or "current_query_id" or "current_transaction_id" or "current_connection_id" or "txid_current"
+            or "sleep_ms" =>
+            $"DuckDB's {name} is volatile; a DbspNet program gives the same rows for the same input.",
+        "now" or "current_timestamp" or "get_current_timestamp" or "transaction_timestamp" or "current_date" or "today"
+            or "current_time" or "get_current_time" or "current_localtime" or "current_localtimestamp" or "localtime"
+            or "localtimestamp" =>
+            $"DuckDB's {name} reads the clock; a DbspNet program gives the same rows for the same input.",
+        "hash" => "DuckDB's hash gives DuckDB's values, which DbspNet does not compute.",
+        _ => null,
+    };
+
     /// <summary>The template of an infix operator for <paramref name="target"/>.</summary>
     internal static string? InfixFor(string name, SqlTarget target) =>
         target == SqlTarget.DbspNet && DbspNet.TryGetValue(name, out string? dbsp) && Infix.ContainsKey(name) ? dbsp

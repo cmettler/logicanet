@@ -164,9 +164,10 @@ oracle in `artifacts/reference/` does not depend on Python's hash seed (every du
 `docs/analysis/probes/hashseed/`). Out of scope is an error, not silent: a goal that needs what a `@NeuralTarget`
 learns or a recursion of mode `"neural"` or `"socratic"` does not compile (F8, `docs/sql.md`). Step 5 of report 13
 (Logica on DbspNet, `docs/dbsp.md`) is under way: DbspNet extended in its worktree (steps 1-4 and constant relations,
-5a); 5b lowers plans without recursion to DbspNet programs: 468 of the 641 reproducible oracle goals give rung 7's rows
-on DbspNet (2 more with a list in another order), 202 also over random steps of their facts; 104 need recursion (5c,
-5d), 63 a gap of DbspNet listed there.
+5a); 5b lowers plans without recursion to DbspNet programs, 5b2 gave DbspNet what they needed (DuckDB's functions,
+casts and text, `GROUP BY` positions, exact DOUBLE sums): 497 of the 641 reproducible oracle goals give rung 7's rows
+on DbspNet, 222 also over random steps of their facts; 100 need recursion (5c, 5d), 28 general correlated
+subqueries, 16 are refused by Logicanet (`Fingerprint`, `ReadFile`, `ATTACH`, a table without types).
 
 ## Open questions
 

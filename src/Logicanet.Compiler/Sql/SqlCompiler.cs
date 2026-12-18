@@ -1185,6 +1185,28 @@ public sealed class SqlCompiler
                     return new SqlText([.. parts]);
                 }
 
+                if (Compiler.Target == SqlTarget.DbspNet)
+                {
+                    if (Functions.DbspNetRefused.TryGetValue(name, out string? refusal))
+                    {
+                        throw new LogicaCompileException(refusal, default);
+                    }
+
+                    // ++= concatenates a group's strings or lists, which DuckDB's template folds with a lambda; DbspNet
+                    // has none. DuckDB's order is its scan order, unspecified; DbspNet's is the values' order. A NULL
+                    // in the group makes DuckDB's fold NULL, where string_agg and flatten would leave it out.
+                    if (name == "Agg++" && arguments.Length == 1 && Argument(0) is { } concatenated
+                        && concatenated.Type switch
+                        {
+                            AtomType { Name: "Str" } => "(CASE WHEN COUNT(*) = COUNT({0}) THEN string_agg({0}, '') END)",
+                            ListType => "(CASE WHEN COUNT(*) = COUNT({0}) THEN flatten(list({0})) END)",
+                            _ => null,
+                        } is { } concatenation)
+                    {
+                        return new SqlTemplate(concatenation, [Expression(concatenated)]);
+                    }
+                }
+
                 switch (name)
                 {
                     case "SqlExpr":
@@ -1239,6 +1261,11 @@ public sealed class SqlCompiler
 
                 if (Compiler.model.DuckDbFunction(name) is { } duckDb)
                 {
+                    if (Compiler.Target == SqlTarget.DbspNet && Functions.DbspNetRefusedDuckDbFunction(duckDb.Name) is { } refused)
+                    {
+                        throw new LogicaCompileException(refused, default);
+                    }
+
                     var (positional, named) = DuckDbArguments(name, duckDb, arguments);
                     return new SqlCall(duckDb.Name, positional, named);
                 }
@@ -1288,6 +1315,11 @@ public sealed class SqlCompiler
                     // The library's PrintToConsole calls a function DuckDB does not have (S10): an error until a host
                     // offers one (decision D9).
                     throw new LogicaCompileException("PrintToConsole needs a host that offers it; DuckDB has no such function.", default);
+                }
+
+                if (Compiler.Target == SqlTarget.DbspNet && Functions.DbspNetRefusedSqlExpr(template) is { } refusal)
+                {
+                    throw new LogicaCompileException(refusal, default);
                 }
 
                 var record = (QueryRecord)call.Arguments.First(static a => a.Key == FieldKey.Of(1)).Value;

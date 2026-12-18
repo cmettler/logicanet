@@ -95,7 +95,7 @@ public sealed class IncrementalTests
         CompiledProgram compiled;
         try
         {
-            compiled = SqlProgram.Compile(program.Statements, new HashSet<string>([program.Output!], StringComparer.Ordinal));
+            compiled = Harness.Compile(program);
         }
         catch (Exception e)
         {
@@ -229,7 +229,7 @@ public sealed class IncrementalTests
 
         try
         {
-            CompiledProgram compiled = SqlProgram.Compile(program.Statements, new HashSet<string>([program.Output!], StringComparer.Ordinal));
+            CompiledProgram compiled = Harness.Compile(program);
             compiled.Step();
             ProgramOutput output = compiled.Outputs[program.Output!];
             var rows = new List<StructuralRow>();

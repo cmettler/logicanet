@@ -74,6 +74,17 @@ internal static partial class Harness
 
     /// <summary>A goal on DbspNet, stepped once, against rung 7's plan of it run on DuckDB: "ok", or what went wrong
     /// first: "logicanet: …", "dbspnet &lt;exception&gt;: …", "header: …", "rows: …".</summary>
+    /// <summary>The options a goal's program compiles with: DOUBLE sums exact, so a goal's rows after a sequence
+    /// of changes are those of its data, whatever the sequence.</summary>
+    public static CompileOptions Options { get; } = new() { ExactDoubleSums = true };
+
+    /// <summary><paramref name="program"/> compiled by DbspNet, its goal the only output, in DuckDB's dialect (the
+    /// text of a DOUBLE or a BOOLEAN DuckDB's).</summary>
+    public static CompiledProgram Compile(DbspProgram program) =>
+        SqlProgram.Compile(
+            program.Statements, new HashSet<string>([program.Output!], StringComparer.Ordinal), options: Options,
+            dialect: DbspNet.Sql.TypeSystem.SqlDialect.DuckDb);
+
     public static string Outcome(ExecutionPlan plan, DbspProgram program, string importRoot)
     {
         if (program.Error is not null)
@@ -90,7 +101,7 @@ internal static partial class Harness
         CompiledProgram compiled;
         try
         {
-            compiled = SqlProgram.Compile(program.Statements, new HashSet<string>([program.Output!], StringComparer.Ordinal));
+            compiled = Harness.Compile(program);
             compiled.Step();
         }
         catch (Exception e)
@@ -178,6 +189,12 @@ internal static partial class Harness
             return "ok";
         }
 
+        // DbspNet does not tell -0.0 from 0.0 (row equality makes them one value, as Feldera's); SQL's = does not either.
+        if (theirs.Select(ZeroUnsigned).Order(StringComparer.Ordinal).SequenceEqual(ours.Select(ZeroUnsigned).Order(StringComparer.Ordinal)))
+        {
+            return "ok, -0.0 as 0.0";
+        }
+
         if (theirs.Select(ListsSorted).Order(StringComparer.Ordinal).SequenceEqual(ours.Select(ListsSorted).Order(StringComparer.Ordinal)))
         {
             return "ok, lists in another order";
@@ -233,6 +250,16 @@ internal static partial class Harness
         JsonValueKind.Array => "[" + string.Join(",", e.EnumerateArray().Select(Rounded)) + "]",
         JsonValueKind.Object => "{" + string.Join(",", e.EnumerateObject().Select(p => JsonSerializer.Serialize(p.Name) + ":" + Rounded(p.Value))) + "}",
         JsonValueKind.Number when !e.TryGetInt64(out _) => e.GetDouble().ToString("G12", CultureInfo.InvariantCulture),
+        _ => e.GetRawText(),
+    };
+
+    private static string ZeroUnsigned(string json) => ZeroUnsigned(JsonDocument.Parse(json).RootElement);
+
+    private static string ZeroUnsigned(JsonElement e) => e.ValueKind switch
+    {
+        JsonValueKind.Array => "[" + string.Join(",", e.EnumerateArray().Select(ZeroUnsigned)) + "]",
+        JsonValueKind.Object => "{" + string.Join(",", e.EnumerateObject().Select(p => JsonSerializer.Serialize(p.Name) + ":" + ZeroUnsigned(p.Value))) + "}",
+        JsonValueKind.Number when e.GetRawText().StartsWith('-') && e.GetDouble() == 0 => e.GetRawText()[1..],
         _ => e.GetRawText(),
     };
 
