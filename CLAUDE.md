@@ -166,9 +166,11 @@ learns or a recursion of mode `"neural"` or `"socratic"` does not compile (F8, `
 (Logica on DbspNet, `docs/dbsp.md`) is under way: DbspNet extended in its worktree (steps 1-4 and constant relations,
 5a); 5b lowers plans without recursion to DbspNet programs, 5b2 gave DbspNet what they needed (DuckDB's functions,
 casts and text, `GROUP BY` positions, exact DOUBLE sums), 5b3 general correlated subqueries (decorrelation over the
-domain of the outer values): 523 of the 641 reproducible oracle goals give rung 7's rows on DbspNet (2 more differ
-only in the order of a `GROUP_CONCAT`), 236 also over random steps of their facts; 100 need recursion (5c, 5d), 16
-are refused by Logicanet (`Fingerprint`, `ReadFile`, `ATTACH`, a table without types).
+domain of the outer values), 5c the loops without a stop condition (one `WITH MUTUALLY RECURSIVE` each, their types
+asked of DbspNet; nothing new in DbspNet): 602 of the 641 reproducible oracle goals give rung 7's rows on DbspNet (2
+more differ only in the order of a `GROUP_CONCAT`), 295 also over random steps of their facts (past the bound for
+loops); 21 need 5d (`stop:`, `mode: "iterative"`), 16 are refused by Logicanet (`Fingerprint`, `ReadFile`, `ATTACH`,
+a table without types).
 
 ## Open questions
 

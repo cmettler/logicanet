@@ -30,10 +30,24 @@ public sealed class DbspCompilerTests
     [InlineData("D(\"g\", \"a\"); D(\"g\", null); D(\"g\", \"b\"); D(\"h\", \"c\"); S(k) ++= v :- D(k, v);", "S")]
     // A number and a boolean as text, as DuckDB writes them (SqlDialect.DuckDb).
     [InlineData("X(ToString(0.00001), ToString(1 / 3), ToString(1 > 0));", "X")]
+    // Loops as WITH MUTUALLY RECURSIVE (5c). Three rounds and the final pass cut a chain of six edges at paths of four.
+    [InlineData(Chain + "@Recursive(P, 3); P(x, y) distinct :- E(x, y); P(x, z) distinct :- P(x, y), E(y, z);", "P")]
+    // Until nothing changes (-1), over a cycle.
+    [InlineData(Chain + "E(7, 1); @Recursive(P, -1); P(x, y) distinct :- E(x, y); P(x, z) distinct :- P(x, y), E(y, z);", "P")]
+    // A round in order: B reads A's new value of the same round, A reads B's of the round before.
+    [InlineData("@Recursive(A, 3); A(0); A(x + 1) :- B(x), x < 10; B(x) :- A(x); R(a, b) :- a = Max{x :- A(x)}, b = Max{x :- B(x)};", "R")]
+    // An aggregate in the loop: the distances of a chain within five rounds.
+    [InlineData(Chain + "@Recursive(D, 5); D(1) Min= 0; D(y) Min= D(x) + 1 :- E(x, y);", "D")]
+    // Three members, each the maximum of the one before (duckdb_diamond_abc_test's).
+    [InlineData("@Recursive(A, 4); A() Max= 0; A() Max= C() + 1; B() Max= A() + 1; C() Max= B() + 1; R(A(), B(), C());", "R")]
+    // A member's columns named as DbspNet's keywords (quoted in the block's header and views too).
+    [InlineData("@Recursive(P, 3); P(first: 1, last: 1); P(first: x, last: y + 1) :- P(first: x, last: y), y < 4;", "P")]
+    // A DECIMAL that keeps its scale (a sum's) is DbspNet's as DuckDB's.
+    [InlineData("@Recursive(S, 5); S(0.5); S(x + 0.5) :- S(x), x < 2;", "S")]
     public void TheGoal_AsOnDuckDb(string program, string goal)
     {
         Built built = Harness.BuildText(program);
-        DbspProgram dbsp = new DbspCompiler(built.Model, built.Types, built.Algebra).Compile(goal);
+        DbspProgram dbsp = new DbspCompiler(built.Model, built.Types, built.Algebra) { ViewColumns = Harness.ViewColumns }.Compile(goal);
         ExecutionPlan plan = new SqlCompiler(built.Model, built.Types, built.Algebra, Materialization.Temporary).Compile(goal);
         Assert.True(plan.Error is null, plan.Error?.Message);
         Assert.Equal("ok", Harness.Outcome(plan, dbsp, built.ImportRoot));
@@ -46,7 +60,8 @@ public sealed class DbspCompilerTests
     }
 
     [Theory]
-    [InlineData("E(1, 2); @Recursive(P, 3); P(x, y) distinct :- E(x, y); P(x, z) distinct :- P(x, y), E(y, z);", "P", "recursive component")]
+    [InlineData("E(1, 2); @Recursive(P, 10, stop: S); P(x, y) distinct :- E(x, y); P(x, z) distinct :- P(x, y), E(y, z); S() :- P(1, 2);", "P", "which has a stop condition")]
+    [InlineData("@Recursive(N, 10, mode: \"iterative\"); N() = 0 :- ~N(); N() = N() + 1;", "N", "of the iterative style")]
     [InlineData("Q(x) :- T(x);", "Q", "reads the table T of the database")]
     [InlineData("Q(Fingerprint(\"a\"));", "Q", "Fingerprint and the functions built on it")]
     [InlineData("Q(ReadFile(\"a.txt\"));", "Q", "ReadFile reads a file with DuckDB's read_text")]
@@ -60,8 +75,45 @@ public sealed class DbspCompilerTests
     public void Refusals(string program, string goal, string message)
     {
         Built built = Harness.BuildText(program);
-        DbspProgram dbsp = new DbspCompiler(built.Model, built.Types, built.Algebra).Compile(goal);
+        DbspProgram dbsp = new DbspCompiler(built.Model, built.Types, built.Algebra) { ViewColumns = Harness.ViewColumns }.Compile(goal);
         Assert.Contains(message, dbsp.Error?.Message ?? "(compiles)", StringComparison.Ordinal);
+    }
+
+    private const string Chain = "E(1, 2); E(2, 3); E(3, 4); E(4, 5); E(5, 6); E(6, 7); ";
+
+    [Theory]
+    [InlineData("@Recursive(P, 3);", "WITH MUTUALLY RECURSIVE (RETURN AT RECURSION LIMIT 3)")]
+    [InlineData("@Recursive(P, -1);", "WITH MUTUALLY RECURSIVE (RETURN AT RECURSION LIMIT 1000000000)")]
+    public void ALoop_IsOneMutuallyRecursiveBlock_ItsDepthItsLimit(string annotation, string block)
+    {
+        Built built = Harness.BuildText(Chain + annotation + " P(x, y) distinct :- E(x, y); P(x, z) distinct :- P(x, y), E(y, z);");
+        DbspProgram program = new DbspCompiler(built.Model, built.Types, built.Algebra) { ViewColumns = Harness.ViewColumns }.Compile("P");
+        Assert.Null(program.Error);
+        string loop = Assert.Single(program.Statements, s => s.StartsWith("CREATE VIEW logicanet_loop_P AS ", StringComparison.Ordinal));
+        Assert.Contains(block, loop, StringComparison.Ordinal);
+        Assert.Contains(program.Statements, s => s.StartsWith("CREATE VIEW logicanet_state_P AS SELECT", StringComparison.Ordinal));
+    }
+
+    [Theory]
+    // DuckDB's scale grows with each product (DECIMAL(12,1), (14,2), …); DbspNet caps it and would round silently.
+    [InlineData("@Recursive(S, 12); S(1.5); S(x * 1.5) :- S(x), x < 1000;", "S", "a DECIMAL whose scale grows")]
+    // One table on DuckDB, one name twice in the block.
+    [InlineData("@Recursive(Ab, 3); Ab(1); Ab(x + 1) :- AB(x), x < 10; AB(x) :- Ab(x); Q(x) :- Ab(x);", "Q", "differ only in the case")]
+    // An error of a relation the loop reads is that relation's.
+    [InlineData("@Ground(D); D(DateAddDay(\"2020-01-01\", 1)); E(1, 2); E(2, 3); @Recursive(P, 3); P(x, y) distinct :- E(x, y); P(x, z) distinct :- P(x, y), E(y, z); Q(x, y, d) :- P(x, y), D(d);", "Q", "a relation DbspNet does not compile")]
+    public void ALoop_Refused(string program, string goal, string message)
+    {
+        Built built = Harness.BuildText(program);
+        DbspProgram dbsp = new DbspCompiler(built.Model, built.Types, built.Algebra) { ViewColumns = Harness.ViewColumns }.Compile(goal);
+        Assert.Contains(message, dbsp.Error?.Message ?? "(compiles)", StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ALoop_WithoutViewColumns_IsAnError()
+    {
+        Built built = Harness.BuildText(Chain + "@Recursive(P, 3); P(x, y) distinct :- E(x, y); P(x, z) distinct :- P(x, y), E(y, z);");
+        DbspProgram program = new DbspCompiler(built.Model, built.Types, built.Algebra).Compile("P");
+        Assert.Contains("DbspCompiler.ViewColumns", program.Error?.Message ?? "(compiles)", StringComparison.Ordinal);
     }
 
     [Fact]
@@ -70,6 +122,7 @@ public sealed class DbspCompilerTests
         Built built = Harness.BuildText("Q(x + 1) :- T(x);");
         var compiler = new DbspCompiler(built.Model, built.Types, built.Algebra)
         {
+            ViewColumns = Harness.ViewColumns,
             Tables = new Dictionary<string, string>(StringComparer.Ordinal) { ["T"] = "col0 INTEGER" },
         };
         DbspProgram program = compiler.Compile("Q");

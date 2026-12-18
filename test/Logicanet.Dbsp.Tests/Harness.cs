@@ -85,6 +85,14 @@ internal static partial class Harness
             program.Statements, new HashSet<string>([program.Output!], StringComparer.Ordinal), options: Options,
             dialect: DbspNet.Sql.TypeSystem.SqlDialect.DuckDb);
 
+    /// <summary>The columns of <paramref name="view"/> of a DbspNet program as DbspNet types them, compiled as
+    /// <see cref="Compile"/> compiles: what <see cref="DbspCompiler.ViewColumns"/> asks a host.</summary>
+    public static IReadOnlyList<ColumnType> ViewColumns(IReadOnlyList<string> statements, string view) =>
+        [.. SqlProgram.Compile(
+                statements, new HashSet<string>([view], StringComparer.Ordinal), options: Options,
+                dialect: DbspNet.Sql.TypeSystem.SqlDialect.DuckDb)
+            .Outputs[view].Schema.Columns.Select(static c => new ColumnType(c.Name, c.Type.Name))];
+
     public static string Outcome(ExecutionPlan plan, DbspProgram program, string importRoot)
     {
         if (program.Error is not null)

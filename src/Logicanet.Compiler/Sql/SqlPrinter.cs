@@ -127,11 +127,18 @@ public sealed class SqlPrinter
             .Replace("\t", "\\t", StringComparison.Ordinal).Replace("\n", "\\n", StringComparison.Ordinal) + "'";
     }
 
-    // A column or alias as the target reads it: for DbspNet also quoted when it is one of DbspNet's keywords.
-    private string N(string name) =>
-        target == SqlTarget.DbspNet && IsPlain(name) && !Keywords.Contains(name) && DbspNetKeywords.Contains(name)
+    /// <summary>A name as <paramref name="target"/> reads it: for DbspNet also quoted when it is one of DbspNet's
+    /// keywords (<c>first</c>, <c>key</c>, <c>date</c>, …), which DuckDB reads as names.</summary>
+    public static string Name(string name, SqlTarget target)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        return target == SqlTarget.DbspNet && IsPlain(name) && !Keywords.Contains(name) && DbspNetKeywords.Contains(name)
             ? "\"" + name + "\""
             : Name(name);
+    }
+
+    // A column or alias as the target reads it.
+    private string N(string name) => Name(name, target);
 
     // A string literal as the target reads it: DbspNet's are SQL's, the characters as they are.
     private string Str(string value) =>

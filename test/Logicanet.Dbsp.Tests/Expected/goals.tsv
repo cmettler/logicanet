@@ -41,10 +41,10 @@ parse/examples/scripts/outer_join.l	Person	ok
 parse/examples/scripts/outer_join.l	Person_MultBodyAggAux	ok
 parse/examples/scripts/outer_join.l	Phone	ok
 parse/examples/scripts/path_explanation_demo.l	Depends	ok
-parse/examples/scripts/path_explanation_demo.l	Explain	logicanet: The goal Explain needs the recursive component Loop(Path); recursion is not lowered to DbspNet yet.
-parse/examples/scripts/path_explanation_demo.l	Path	logicanet: The goal Path needs the recursive component Loop(Path); recursion is not lowered to DbspNet yet.
-parse/examples/scripts/path_explanation_demo.l	Q	logicanet: The goal Q needs the recursive component Loop(Path); recursion is not lowered to DbspNet yet.
-parse/examples/scripts/path_explanation_demo.l	WhyFrontendToDb	logicanet: The goal WhyFrontendToDb needs the recursive component Loop(Path); recursion is not lowered to DbspNet yet.
+parse/examples/scripts/path_explanation_demo.l	Explain	ok
+parse/examples/scripts/path_explanation_demo.l	Path	ok
+parse/examples/scripts/path_explanation_demo.l	Q	ok
+parse/examples/scripts/path_explanation_demo.l	WhyFrontendToDb	ok
 parse/examples/scripts/primes.l	N	ok
 parse/examples/scripts/primes.l	Prime	ok
 parse/examples/scripts/primes_postgresql.l	N	ok
@@ -68,7 +68,7 @@ parse/examples/scripts/reachability_use.l	RoyalLine	ok
 parse/examples/scripts/reachability_use.l	TheLine	ok
 parse/examples/scripts/records_processing.l	CustomerInfo	ok
 parse/examples/scripts/records_processing.l	Purchase	ok
-parse/examples/scripts/recursion.l	Ancestor	logicanet: The goal Ancestor needs the recursive component Loop(Ancestor); recursion is not lowered to DbspNet yet.
+parse/examples/scripts/recursion.l	Ancestor	ok
 parse/examples/scripts/recursion.l	Queen_victoria_Grandparent	ok
 parse/examples/scripts/recursion.l	Queen_victoria_Parent	ok
 parse/examples/scripts/team_contracts_demo.l	MissingPromise	ok
@@ -193,28 +193,28 @@ parse/integration_tests/disjunction_test.l	NumDaysByLiarNumber	ok
 parse/integration_tests/disjunction_test.l	NumLiarsByDay	ok
 parse/integration_tests/disjunction_test.l	NumLiarsIdentifyingDay	ok
 parse/integration_tests/disjunction_test.l	Options	ok
-parse/integration_tests/duckdb_diamond_abc_test.l	A	logicanet: The goal A needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_diamond_abc_test.l	B	logicanet: The goal B needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_diamond_abc_test.l	C	logicanet: The goal C needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_diamond_abc_test.l	Test	logicanet: The goal Test needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_abc_test.l	A	ok
+parse/integration_tests/duckdb_diamond_abc_test.l	B	ok
+parse/integration_tests/duckdb_diamond_abc_test.l	C	ok
+parse/integration_tests/duckdb_diamond_abc_test.l	Test	ok
 parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l	Edge	ok
-parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l	TC	logicanet: The goal TC needs the recursive component Loop(TC); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l	Test	logicanet: The goal Test needs the recursive component Loop(TC); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_diamond_fixpoint_test.l	N	logicanet: The goal N needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_diamond_fixpoint_test.l	Test	logicanet: The goal Test needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_diamond_stop_order_test.l	N	logicanet: The goal N needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_diamond_stop_order_test.l	PN	logicanet: The goal PN needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_diamond_stop_order_test.l	Stop	logicanet: The goal Stop needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_diamond_stop_order_test.l	Test	logicanet: The goal Test needs the recursive component Loop(Test); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l	TC	ok
+parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l	Test	ok
+parse/integration_tests/duckdb_diamond_fixpoint_test.l	N	ok
+parse/integration_tests/duckdb_diamond_fixpoint_test.l	Test	ok
+parse/integration_tests/duckdb_diamond_stop_order_test.l	N	logicanet: The goal N needs the recursive component Loop(N), which has a stop condition; it is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_stop_order_test.l	PN	logicanet: The goal PN needs the recursive component Loop(N), which has a stop condition; it is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_stop_order_test.l	Stop	logicanet: The goal Stop needs the recursive component Loop(N), which has a stop condition; it is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_diamond_stop_order_test.l	Test	logicanet: The goal Test needs the recursive component Loop(Test), which has a stop condition; it is not lowered to DbspNet yet.
 parse/integration_tests/duckdb_diamond_tc_test.l	G	logicanet: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
 parse/integration_tests/duckdb_diamond_tc_test.l	PrevTC	logicanet: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
 parse/integration_tests/duckdb_diamond_tc_test.l	Stop	logicanet: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
 parse/integration_tests/duckdb_diamond_tc_test.l	TC	logicanet: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
 parse/integration_tests/duckdb_diamond_tc_test.l	Test	logicanet: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
-parse/integration_tests/duckdb_iteration_closure_test.l	A	logicanet: The goal A needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_iteration_closure_test.l	B	logicanet: The goal B needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_iteration_closure_test.l	C	logicanet: The goal C needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_iteration_closure_test.l	Test	logicanet: The goal Test needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_iteration_closure_test.l	A	logicanet: The goal A needs the recursive component Loop(A), of the iterative style; it is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_iteration_closure_test.l	B	logicanet: The goal B needs the recursive component Loop(A), of the iterative style; it is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_iteration_closure_test.l	C	logicanet: The goal C needs the recursive component Loop(A), of the iterative style; it is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_iteration_closure_test.l	Test	logicanet: The goal Test needs the recursive component Loop(A), of the iterative style; it is not lowered to DbspNet yet.
 parse/integration_tests/duckdb_json_test.l	Data	ok
 parse/integration_tests/duckdb_json_test.l	Test	ok
 parse/integration_tests/duckdb_negation_test.l	Even	ok
@@ -223,14 +223,14 @@ parse/integration_tests/duckdb_plusplus_agg_test.l	P_MultBodyAggAux	ok
 parse/integration_tests/duckdb_plusplus_agg_test.l	Q_MultBodyAggAux	ok
 parse/integration_tests/duckdb_plusplus_agg_test.l	Test	ok
 parse/integration_tests/duckdb_smoothed_winmove_test.l	Move	ok
-parse/integration_tests/duckdb_smoothed_winmove_test.l	N	logicanet: The goal N needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_smoothed_winmove_test.l	N	logicanet: The goal N needs the recursive component Loop(N), of the iterative style; it is not lowered to DbspNet yet.
 parse/integration_tests/duckdb_smoothed_winmove_test.l	Node	ok
-parse/integration_tests/duckdb_smoothed_winmove_test.l	SmoothedWin	logicanet: The goal SmoothedWin needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_smoothed_winmove_test.l	Test	logicanet: The goal Test needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_smoothed_winmove_test.l	Win	logicanet: The goal Win needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_stop_test.l	N	logicanet: The goal N needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_stop_test.l	S	logicanet: The goal S needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_stop_test.l	Test	logicanet: The goal Test needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_smoothed_winmove_test.l	SmoothedWin	logicanet: The goal SmoothedWin needs the recursive component Loop(N), of the iterative style; it is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_smoothed_winmove_test.l	Test	logicanet: The goal Test needs the recursive component Loop(N), of the iterative style; it is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_smoothed_winmove_test.l	Win	logicanet: The goal Win needs the recursive component Loop(N), of the iterative style; it is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_stop_test.l	N	logicanet: The goal N needs the recursive component Loop(N), of the iterative style; it is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_stop_test.l	S	logicanet: The goal S needs the recursive component Loop(N), of the iterative style; it is not lowered to DbspNet yet.
+parse/integration_tests/duckdb_stop_test.l	Test	logicanet: The goal Test needs the recursive component Loop(N), of the iterative style; it is not lowered to DbspNet yet.
 parse/integration_tests/equals_true_test.l	Test	ok
 parse/integration_tests/flags_test.l	TestFlagValues	ok
 parse/integration_tests/functor_annotations_test.l	H1	ok
@@ -409,36 +409,36 @@ parse/integration_tests/psql_explicit_typing_test.l	SaveR	ok
 parse/integration_tests/psql_explicit_typing_test.l	SaveT	ok
 parse/integration_tests/psql_explicit_typing_test.l	T	ok
 parse/integration_tests/psql_explicit_typing_test.l	Test	logicanet: The goal Test reads the table logica_home.T of the database; a DbspNet program needs its column types.
-parse/integration_tests/psql_flow_test.l	ActivePath	logicanet: The goal ActivePath needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
-parse/integration_tests/psql_flow_test.l	Capacity	logicanet: The goal Capacity needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_flow_test.l	ActivePath	ok
+parse/integration_tests/psql_flow_test.l	Capacity	ok
 parse/integration_tests/psql_flow_test.l	E	ok
-parse/integration_tests/psql_flow_test.l	Flow	logicanet: The goal Flow needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
-parse/integration_tests/psql_flow_test.l	FlowVis	logicanet: The goal FlowVis needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
-parse/integration_tests/psql_flow_test.l	FlowVis_MultBodyAggAux	logicanet: The goal FlowVis_MultBodyAggAux needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_flow_test.l	Flow	ok
+parse/integration_tests/psql_flow_test.l	FlowVis	ok
+parse/integration_tests/psql_flow_test.l	FlowVis_MultBodyAggAux	ok
 parse/integration_tests/psql_flow_test.l	G	ok
 parse/integration_tests/psql_flow_test.l	G_MultBodyAggAux	ok
 parse/integration_tests/psql_flow_test.l	Leak	ok
 parse/integration_tests/psql_flow_test.l	S	ok
 parse/integration_tests/psql_flow_test.l	T	ok
-parse/integration_tests/psql_flow_test.l	Test	logicanet: The goal Test needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
-parse/integration_tests/psql_flow_test.l	TotalFlow	logicanet: The goal TotalFlow needs the recursive component Loop(Flow); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_flow_test.l	Test	ok
+parse/integration_tests/psql_flow_test.l	TotalFlow	ok
 parse/integration_tests/psql_flow_test.l	V	ok
 parse/integration_tests/psql_game_test.l	E	ok
 parse/integration_tests/psql_game_test.l	Endgame	ok
 parse/integration_tests/psql_game_test.l	EndgamePrize	ok
 parse/integration_tests/psql_game_test.l	V	ok
 parse/integration_tests/psql_graph_coloring_test.l	Black	ok
-parse/integration_tests/psql_graph_coloring_test.l	Color	logicanet: The goal Color needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
-parse/integration_tests/psql_graph_coloring_test.l	ColorableVerdict	logicanet: The goal ColorableVerdict needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
-parse/integration_tests/psql_graph_coloring_test.l	ColorableVerdict2	logicanet: The goal ColorableVerdict2 needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
-parse/integration_tests/psql_graph_coloring_test.l	ComponentOf	logicanet: The goal ComponentOf needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
-parse/integration_tests/psql_graph_coloring_test.l	ComponentStart	logicanet: The goal ComponentStart needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
-parse/integration_tests/psql_graph_coloring_test.l	E	logicanet: The goal E needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
-parse/integration_tests/psql_graph_coloring_test.l	G	logicanet: The goal G needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
-parse/integration_tests/psql_graph_coloring_test.l	G2	logicanet: The goal G2 needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
-parse/integration_tests/psql_graph_coloring_test.l	L	logicanet: The goal L needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	Color	logicanet: The goal Color needs the recursive component Loop(ComponentOf), of the iterative style; it is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	ColorableVerdict	logicanet: The goal ColorableVerdict needs the recursive component Loop(ComponentOf), of the iterative style; it is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	ColorableVerdict2	logicanet: The goal ColorableVerdict2 needs the recursive component Loop(ComponentOf_MultBodyAggAux_f1), of the iterative style; it is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	ComponentOf	logicanet: The goal ComponentOf needs the recursive component Loop(ComponentOf), of the iterative style; it is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	ComponentStart	logicanet: The goal ComponentStart needs the recursive component Loop(ComponentOf), of the iterative style; it is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	E	ok
+parse/integration_tests/psql_graph_coloring_test.l	G	ok
+parse/integration_tests/psql_graph_coloring_test.l	G2	ok
+parse/integration_tests/psql_graph_coloring_test.l	L	ok
 parse/integration_tests/psql_graph_coloring_test.l	Other	ok
-parse/integration_tests/psql_graph_coloring_test.l	Test	logicanet: The goal Test needs the recursive component Loop(L); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	Test	logicanet: The goal Test needs the recursive component Loop(ComponentOf), of the iterative style; it is not lowered to DbspNet yet.
 parse/integration_tests/psql_graph_coloring_test.l	White	ok
 parse/integration_tests/psql_pair_test.l	Test	ok
 parse/integration_tests/psql_pair_test.l	Word	ok
@@ -461,11 +461,11 @@ parse/integration_tests/psql_purchase_test.l	Purchase	ok
 parse/integration_tests/psql_purchase_test.l	Test	ok
 parse/integration_tests/psql_record_combine_test.l	T	ok
 parse/integration_tests/psql_record_combine_test.l	Test	ok
-parse/integration_tests/psql_recursion_test.l	Analyzed	logicanet: The goal Analyzed needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
-parse/integration_tests/psql_recursion_test.l	ComponentOf	logicanet: The goal ComponentOf needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
-parse/integration_tests/psql_recursion_test.l	Distance	logicanet: The goal Distance needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_recursion_test.l	Analyzed	ok
+parse/integration_tests/psql_recursion_test.l	ComponentOf	ok
+parse/integration_tests/psql_recursion_test.l	Distance	ok
 parse/integration_tests/psql_recursion_test.l	Edge	ok
-parse/integration_tests/psql_recursion_test.l	Test	logicanet: The goal Test needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_recursion_test.l	Test	ok
 parse/integration_tests/psql_simple_structs_test.l	Test	ok
 parse/integration_tests/psql_single_arg_min.l	T1	ok
 parse/integration_tests/psql_single_arg_min.l	T2	ok
@@ -478,9 +478,9 @@ parse/integration_tests/psql_structs_ground_test.l	Test	ok
 parse/integration_tests/psql_test.l	Grandparent	ok
 parse/integration_tests/psql_test.l	NumChildren	ok
 parse/integration_tests/psql_test.l	Parent	ok
-parse/integration_tests/psql_win_move_test.l	ActuallyWin	logicanet: The goal ActuallyWin needs the recursive component Loop(Win); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_win_move_test.l	ActuallyWin	ok
 parse/integration_tests/psql_win_move_test.l	Move	ok
-parse/integration_tests/psql_win_move_test.l	Win	logicanet: The goal Win needs the recursive component Loop(Win); recursion is not lowered to DbspNet yet.
+parse/integration_tests/psql_win_move_test.l	Win	ok
 parse/integration_tests/psqld_empty_list_type_test.l	Q	ok
 parse/integration_tests/psqld_empty_list_type_test.l	T	ok
 parse/integration_tests/psqld_empty_list_type_test.l	Test	ok
@@ -492,23 +492,23 @@ parse/integration_tests/reachability_test.l	PartialPath	ok
 parse/integration_tests/reachability_test.l	PathTo99	ok
 parse/integration_tests/reachability_test.l	Test	ok
 parse/integration_tests/reachability_test.l	ZeroConnects	ok
-parse/integration_tests/rec_cycle_test.l	A	logicanet: The goal A needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/rec_cycle_test.l	B	logicanet: The goal B needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/rec_cycle_test.l	C	logicanet: The goal C needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/rec_cycle_test.l	D	logicanet: The goal D needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/rec_cycle_test.l	E	logicanet: The goal E needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/rec_cycle_test.l	F	logicanet: The goal F needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/rec_cycle_test.l	A	ok
+parse/integration_tests/rec_cycle_test.l	B	ok
+parse/integration_tests/rec_cycle_test.l	C	ok
+parse/integration_tests/rec_cycle_test.l	D	ok
+parse/integration_tests/rec_cycle_test.l	E	ok
+parse/integration_tests/rec_cycle_test.l	F	ok
 parse/integration_tests/rec_cycle_test.l	G	ok
 parse/integration_tests/rec_cycle_test.l	H	ok
 parse/integration_tests/rec_cycle_test.l	I	ok
-parse/integration_tests/rec_cycle_test.l	J	logicanet: The goal J needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/rec_cycle_test.l	K	logicanet: The goal K needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/rec_cycle_test.l	L	logicanet: The goal L needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/rec_cycle_test.l	Test	logicanet: The goal Test needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/rec_small_cycle_test.l	A	logicanet: The goal A needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/rec_small_cycle_test.l	B	logicanet: The goal B needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/rec_small_cycle_test.l	C	logicanet: The goal C needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/rec_small_cycle_test.l	Test	logicanet: The goal Test needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/rec_cycle_test.l	J	ok
+parse/integration_tests/rec_cycle_test.l	K	ok
+parse/integration_tests/rec_cycle_test.l	L	ok
+parse/integration_tests/rec_cycle_test.l	Test	ok
+parse/integration_tests/rec_small_cycle_test.l	A	ok
+parse/integration_tests/rec_small_cycle_test.l	B	ok
+parse/integration_tests/rec_small_cycle_test.l	C	ok
+parse/integration_tests/rec_small_cycle_test.l	Test	ok
 parse/integration_tests/simple_functors_test.l	Events1	ok
 parse/integration_tests/simple_functors_test.l	Events2	ok
 parse/integration_tests/simple_functors_test.l	Test	ok
@@ -531,19 +531,19 @@ parse/integration_tests/sqlite_assignment_test.l	PercentageDiscout	ok
 parse/integration_tests/sqlite_assignment_test.l	StoreItem	ok
 parse/integration_tests/sqlite_assignment_test.l	Test	ok
 parse/integration_tests/sqlite_composite_test.l	Test	ok
-parse/integration_tests/sqlite_deep_recursion_test.l	M	logicanet: The goal M needs the recursive component Loop(M); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_deep_recursion_test.l	N	logicanet: The goal N needs the recursive component Loop(N); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_deep_recursion_test.l	N29	logicanet: The goal N29 needs the recursive component Loop(N29); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_deep_recursion_test.l	N30	logicanet: The goal N30 needs the recursive component Loop(N30); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_deep_recursion_test.l	M	ok
+parse/integration_tests/sqlite_deep_recursion_test.l	N	ok
+parse/integration_tests/sqlite_deep_recursion_test.l	N29	ok
+parse/integration_tests/sqlite_deep_recursion_test.l	N30	ok
 parse/integration_tests/sqlite_deep_recursion_test.l	S	ok
 parse/integration_tests/sqlite_deep_recursion_test.l	SM	ok
-parse/integration_tests/sqlite_deep_recursion_test.l	Test	logicanet: The goal Test needs the recursive component Loop(M); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_deep_recursion_test.l	Test_MultBodyAggAux	logicanet: The goal Test_MultBodyAggAux needs the recursive component Loop(M); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_deep_recursion_test.l	Test	ok
+parse/integration_tests/sqlite_deep_recursion_test.l	Test_MultBodyAggAux	ok
 parse/integration_tests/sqlite_element_test.l	Test	ok
-parse/integration_tests/sqlite_flat_recursion_test.l	A	logicanet: The goal A needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_flat_recursion_test.l	AB	logicanet: The goal AB needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_flat_recursion_test.l	B	logicanet: The goal B needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_flat_recursion_test.l	Test	logicanet: The goal Test needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_flat_recursion_test.l	A	ok
+parse/integration_tests/sqlite_flat_recursion_test.l	AB	ok
+parse/integration_tests/sqlite_flat_recursion_test.l	B	ok
+parse/integration_tests/sqlite_flat_recursion_test.l	Test	ok
 parse/integration_tests/sqlite_funcs_test.l	TestArrayConcatAggNull_MultBodyAggAux	ok
 parse/integration_tests/sqlite_functors_test.l	A	ok
 parse/integration_tests/sqlite_functors_test.l	B	ok
@@ -556,37 +556,37 @@ parse/integration_tests/sqlite_groupby_test.l	T	ok
 parse/integration_tests/sqlite_groupby_test.l	Test	ok
 parse/integration_tests/sqlite_in_expr_test.l	Test	ok
 parse/integration_tests/sqlite_is_test.l	Test	ok
-parse/integration_tests/sqlite_nil_test.l	A	logicanet: The goal A needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_nil_test.l	B	logicanet: The goal B needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_nil_test.l	Test	logicanet: The goal Test needs the recursive component Loop(A); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_nil_test.l	A	ok
+parse/integration_tests/sqlite_nil_test.l	B	ok
+parse/integration_tests/sqlite_nil_test.l	Test	ok
 parse/integration_tests/sqlite_pagerank.l	Degree	ok
-parse/integration_tests/sqlite_pagerank.l	Flow	logicanet: The goal Flow needs the recursive component Loop(PageRank); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_pagerank.l	Flow	ok
 parse/integration_tests/sqlite_pagerank.l	Link	ok
 parse/integration_tests/sqlite_pagerank.l	NumVertices	ok
-parse/integration_tests/sqlite_pagerank.l	PageRank	logicanet: The goal PageRank needs the recursive component Loop(PageRank); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_pagerank.l	PageRankCheckStep	logicanet: The goal PageRankCheckStep needs the recursive component Loop(PageRank); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_pagerank.l	PageRankCheckStep_MultBodyAggAux	logicanet: The goal PageRankCheckStep_MultBodyAggAux needs the recursive component Loop(PageRank); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_pagerank.l	PageRankProbability	logicanet: The goal PageRankProbability needs the recursive component Loop(PageRank); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_pagerank.l	Test	logicanet: The goal Test needs the recursive component Loop(Test); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_pagerank.l	TotalMass	logicanet: The goal TotalMass needs the recursive component Loop(PageRank); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_pagerank.l	PageRank	ok
+parse/integration_tests/sqlite_pagerank.l	PageRankCheckStep	ok, doubles equal to 12 digits
+parse/integration_tests/sqlite_pagerank.l	PageRankCheckStep_MultBodyAggAux	ok
+parse/integration_tests/sqlite_pagerank.l	PageRankProbability	ok
+parse/integration_tests/sqlite_pagerank.l	Test	ok
+parse/integration_tests/sqlite_pagerank.l	TotalMass	ok
 parse/integration_tests/sqlite_pagerank.l	Vertex	ok
 parse/integration_tests/sqlite_pagerank.l	Vertex_MultBodyAggAux	ok
 parse/integration_tests/sqlite_reachability.l	C	ok
 parse/integration_tests/sqlite_reachability.l	C_MultBodyAggAux	ok
-parse/integration_tests/sqlite_reachability.l	FinalPath	logicanet: The goal FinalPath needs the recursive component Loop(Path); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_reachability.l	FinalPath	ok
 parse/integration_tests/sqlite_reachability.l	G	ok
-parse/integration_tests/sqlite_reachability.l	Test	logicanet: The goal Test needs the recursive component Loop(Path); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_reachability.l	Test	ok
 parse/integration_tests/sqlite_rec_functor.l	Parent	ok
-parse/integration_tests/sqlite_rec_functor.l	Test	logicanet: The goal Test needs the recursive component Loop(Test); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_rec_functor.l	Test	ok
 parse/integration_tests/sqlite_records_test.l	D	ok
 parse/integration_tests/sqlite_records_test.l	E	ok
 parse/integration_tests/sqlite_records_test.l	F	ok
 parse/integration_tests/sqlite_records_test.l	T	ok
-parse/integration_tests/sqlite_recursion.l	Analyzed	logicanet: The goal Analyzed needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_recursion.l	ComponentOf	logicanet: The goal ComponentOf needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
-parse/integration_tests/sqlite_recursion.l	Distance	logicanet: The goal Distance needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_recursion.l	Analyzed	ok
+parse/integration_tests/sqlite_recursion.l	ComponentOf	ok
+parse/integration_tests/sqlite_recursion.l	Distance	ok
 parse/integration_tests/sqlite_recursion.l	Edge	ok
-parse/integration_tests/sqlite_recursion.l	Test	logicanet: The goal Test needs the recursive component Loop(Distance); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_recursion.l	Test	ok
 parse/integration_tests/sqlite_shortest_path_test.l	Edge	ok
 parse/integration_tests/sqlite_subquery_test.l	Employee	ok
 parse/integration_tests/sqlite_subquery_test.l	EmployeesInState	ok
@@ -599,16 +599,16 @@ parse/integration_tests/sqlite_test.l	Color	ok
 parse/integration_tests/sqlite_test.l	Story	ok
 parse/integration_tests/sqlite_test.l	Test	ok
 parse/integration_tests/sqlite_winmove_test.l	D	ok
-parse/integration_tests/sqlite_winmove_test.l	Loss	logicanet: The goal Loss needs the recursive component Loop(Win); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_winmove_test.l	Loss	ok
 parse/integration_tests/sqlite_winmove_test.l	M	ok
-parse/integration_tests/sqlite_winmove_test.l	Test	logicanet: The goal Test needs the recursive component Loop(Win); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_winmove_test.l	Test	ok
 parse/integration_tests/sqlite_winmove_test.l	V	ok
-parse/integration_tests/sqlite_winmove_test.l	Win	logicanet: The goal Win needs the recursive component Loop(Win); recursion is not lowered to DbspNet yet.
+parse/integration_tests/sqlite_winmove_test.l	Win	ok
 parse/integration_tests/string_screening_test.l	Test	ok
 parse/integration_tests/sub_if_test.l	Test	ok
-parse/integration_tests/ultra_short_cycle_test.l	F	logicanet: The goal F needs the recursive component Loop(F); recursion is not lowered to DbspNet yet.
-parse/integration_tests/ultra_short_cycle_test.l	Q	logicanet: The goal Q needs the recursive component Loop(Q); recursion is not lowered to DbspNet yet.
-parse/integration_tests/ultra_short_cycle_test.l	Test	logicanet: The goal Test needs the recursive component Loop(F); recursion is not lowered to DbspNet yet.
+parse/integration_tests/ultra_short_cycle_test.l	F	ok
+parse/integration_tests/ultra_short_cycle_test.l	Q	ok
+parse/integration_tests/ultra_short_cycle_test.l	Test	ok
 parse/integration_tests/unary_test.l	Test	ok
 parse/integration_tests/unification_priority_test.l	T	ok
 parse/integration_tests/unification_priority_test.l	Test	ok
@@ -627,8 +627,8 @@ parse/type_inference/research/integration_tests/typing_kitchensync_test.l	Kitche
 parse/type_inference/research/integration_tests/typing_kitchensync_test.l	Test	ok, lists in another order
 parse/type_inference/research/integration_tests/typing_nested_test.l	Test	ok
 parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Char	ok
-parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Palindrome	logicanet: The goal Palindrome needs the recursive component Loop(Palindrome); recursion is not lowered to DbspNet yet.
-parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Path	logicanet: The goal Path needs the recursive component Loop(Palindrome); recursion is not lowered to DbspNet yet.
+parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Palindrome	ok
+parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Path	ok
 parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Word	ok
 quirks/lex_double_quote_raw.l	Q	ok
 quirks/lex_semicolon_in_string.l	Q	ok

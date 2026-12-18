@@ -15,7 +15,11 @@ namespace Logicanet.Dbsp.Tests;
 /// from the program, its column types DbspNet's of the facts), filled and emptied in random steps. After every step
 /// DbspNet's view of each goal equals rung 7's rows of the same program run on DuckDB 2.0.1 over the tables as they
 /// stand. Both lowerings read the same changed program, so they must give one result (the symmetry of the other
-/// rungs). Each goal's outcome is checked against <c>Expected/incremental.tsv</c>.
+/// rungs). The first step inserts some of the program's own facts; the later ones insert and delete facts, and, for a
+/// goal with a loop, also rows the program never had, each column a value the column has (<see cref="Grow"/>): new
+/// edges between known nodes lengthen paths and close cycles, so that the data can grow past the loop's bound. (Not for
+/// the others: such rows make ties the program did not have, which SQL leaves open and DuckDB and DbspNet break
+/// otherwise, an ArgMin's or a phone of two.) Each goal's outcome is checked against <c>Expected/incremental.tsv</c>.
 /// </summary>
 public sealed class IncrementalTests
 {
@@ -40,9 +44,11 @@ public sealed class IncrementalTests
         }
 
         // The facts as DbspNet rows, and their types.
-        var dbspOriginal = new DbspCompiler(original.Model, original.Types, original.Algebra);
+        var dbspOriginal = new DbspCompiler(original.Model, original.Types, original.Algebra) { ViewColumns = Harness.ViewColumns };
         var tables = new Dictionary<string, (StructuralRow[] Rows, DbspNet.Sql.Plan.Schema Schema)>(StringComparer.Ordinal);
-        foreach (string fact in facts)
+        // In ordinal order: a set's order changes with each process (string hashes are randomized), and with it the
+        // order of the tables and so the random steps.
+        foreach (string fact in facts.Order(StringComparer.Ordinal))
         {
             if (FactRows(dbspOriginal, fact) is { } rows)
             {
@@ -64,14 +70,21 @@ public sealed class IncrementalTests
 
         var dbsp = new DbspCompiler(changed.Model, changed.Types, changed.Algebra)
         {
+            ViewColumns = Harness.ViewColumns,
             Tables = tables.ToDictionary(t => t.Key, t => Columns(t.Value.Schema), StringComparer.Ordinal),
         };
         var rung7 = new SqlCompiler(changed.Model, changed.Types, changed.Algebra, Materialization.Temporary);
+        var originals = tables.ToDictionary(static t => t.Key, static t => t.Value.Rows.Length, StringComparer.Ordinal);
+        var grown = tables.ToDictionary(
+            t => t.Key, t => (Grow(t.Value.Rows, Seed(name + "/" + t.Key)), t.Value.Schema), StringComparer.Ordinal);
 
         var report = new StringBuilder();
         foreach (string goal in goals.Where(g => !tables.ContainsKey(g)))
         {
-            string outcome = Run(name, goal, dbsp.Compile(goal), rung7.Compile(goal), tables, changed.ImportRoot);
+            ExecutionPlan plan = rung7.Compile(goal);
+            string outcome = plan.Units.OfType<LoopUnit>().Any()
+                ? Run(name, goal, dbsp.Compile(goal), plan, grown, originals, changed.ImportRoot)
+                : Run(name, goal, dbsp.Compile(goal), plan, tables, originals, changed.ImportRoot);
             report.Append(name).Append('\t').Append(goal).Append('\t').Append(outcome.ReplaceLineEndings(" ")).Append('\n');
         }
 
@@ -85,6 +98,7 @@ public sealed class IncrementalTests
         DbspProgram program,
         ExecutionPlan plan,
         Dictionary<string, (StructuralRow[] Rows, DbspNet.Sql.Plan.Schema Schema)> tables,
+        Dictionary<string, int> originals,
         string importRoot)
     {
         if (program.Error is not null || plan.Error is not null)
@@ -105,9 +119,10 @@ public sealed class IncrementalTests
         // How many copies of each fact are in its table now (a fact written twice may be there twice).
         var random = new Random(Seed(name + "/" + goal));
         var counts = tables.ToDictionary(t => t.Key, t => new int[t.Value.Rows.Length], StringComparer.Ordinal);
+        // A fact at most as often as the program has it; a grown row once.
         var maxima = tables.ToDictionary(
             t => t.Key,
-            t => t.Value.Rows.Select(r => t.Value.Rows.Count(o => o.Equals(r))).ToArray(),
+            t => t.Value.Rows.Select((r, i) => i < originals[t.Key] ? t.Value.Rows.Take(originals[t.Key]).Count(o => o.Equals(r)) : 1).ToArray(),
             StringComparer.Ordinal);
         var history = new List<string>();
         for (int step = 0; step < Steps; step++)
@@ -123,7 +138,7 @@ public sealed class IncrementalTests
                 var deltas = new List<(object?[] Values, long Weight)>();
                 int[] count = counts[table];
                 IEnumerable<int> picks = step == 0
-                    ? Enumerable.Range(0, rows.Length).Where(_ => random.NextDouble() < 0.6)
+                    ? Enumerable.Range(0, originals[table]).Where(_ => random.NextDouble() < 0.6)
                     : Enumerable.Range(0, random.Next(1, 4)).Select(_ => random.Next(rows.Length));
                 foreach (int i in picks)
                 {
@@ -205,6 +220,30 @@ public sealed class IncrementalTests
         string name = SqlPrinter.TableName(table);
         string key = program.Inputs.Keys.First(k => string.Equals(k, name, StringComparison.OrdinalIgnoreCase));
         return program.Inputs[key];
+    }
+
+    // The program's rows of a table of facts, then as many rows it does not have, each column a value the column has in
+    // some row (a list or a record as a whole).
+    private static StructuralRow[] Grow(StructuralRow[] rows, int seed)
+    {
+        if (rows.Length == 0)
+        {
+            return rows;
+        }
+
+        var random = new Random(seed);
+        var seen = rows.ToHashSet();
+        var grown = new List<StructuralRow>(rows);
+        for (int n = 0; n < rows.Length; n++)
+        {
+            var row = new StructuralRow([.. Enumerable.Range(0, rows[0].Count).Select(c => rows[random.Next(rows.Length)][c])]);
+            if (seen.Add(row))
+            {
+                grown.Add(row);
+            }
+        }
+
+        return [.. grown];
     }
 
     // The predicates made only of facts (no body, not distinct), that no annotation names.

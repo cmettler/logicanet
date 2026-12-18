@@ -28,7 +28,7 @@ public sealed class CorpusTests
 
         Built built = Harness.Build(name);
         var rung7 = new SqlCompiler(built.Model, built.Types, built.Algebra, Materialization.Temporary);
-        var dbsp = new DbspCompiler(built.Model, built.Types, built.Algebra);
+        var dbsp = new DbspCompiler(built.Model, built.Types, built.Algebra) { ViewColumns = Harness.ViewColumns };
         var report = new StringBuilder();
         foreach (string goal in goals)
         {
