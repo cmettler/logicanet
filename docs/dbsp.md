@@ -193,6 +193,13 @@ b: a || b)`, whatever its argument's type, and `duckdb_plusplus_agg_test` passes
 `AND` and `OR` read their right operand only where the left does not decide, on every path, so a guard such as
 `len(l) > 0 AND …` works as in DuckDB.
 
+DbspNet has DuckDB's other list functions too (`54b1485`, decided with the user 2026-12-19; DbspNet's
+`docs/design-list-functions.md`): the list aggregates (`list_aggregate` and the `list_<agg>` macros) and the structural
+ones (`list_zip`, `list_select`, `list_where`, `list_grade_up`, `list_resize`, `list_intersect`, `list_unique`,
+`list_has_all`, `repeat`, the scalar `generate_series`, …). With them DbspNet's DECIMAL to DOUBLE casts are correctly
+rounded, and under its DuckDB dialect TIME, INTERVAL and REAL are written as DuckDB writes them. No corpus goal's outcome
+changed.
+
 The review also found, and 5c fixed: a member's columns named as DbspNet's keywords (`first`, `key`, `date`) unquoted
 in the block; `-1` failing after 10,000 rounds; the DECIMAL rounding above; an error of an earlier relation blamed on
 the loop; members differing in case; the incremental tests' random steps changing from run to run (the facts' order
