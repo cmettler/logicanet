@@ -44,6 +44,24 @@ public sealed class DbspCompilerTests
     [InlineData("@Recursive(P, 3); P(first: 1, last: 1); P(first: x, last: y + 1) :- P(first: x, last: y), y < 4;", "P")]
     // A DECIMAL that keeps its scale (a sum's) is DbspNet's as DuckDB's.
     [InlineData("@Recursive(S, 5); S(0.5); S(x + 0.5) :- S(x), x < 2;", "S")]
+    // Loops whose rule is written as data (5d). A stop: the round that sees it is finished, the members before the stop
+    // run once more (docs/recursion.md's example: Big sees 3, N grows to 5).
+    [InlineData("@Recursive(N, -1, stop: Big); N(0) distinct; N(x + 1) distinct :- N(x); Big() distinct :- N(x), x >= 3;", "N")]
+    // The stop looked at every third round only.
+    [InlineData("@Recursive(N, -1, stop: Big, stop_cadence: 3); N(0) distinct; N(x + 1) distinct :- N(x); Big() distinct :- N(x), x >= 3;", "N")]
+    // A stop at a finite depth: without the stop the depth would end it, 20 rounds on.
+    [InlineData("@Recursive(N, 20, stop: Big); N(0) distinct; N(x + 1) distinct :- N(x); Big() distinct :- N(x), x >= 3;", "N")]
+    // The latch: S has a row in round 1, off the cadence; in round 2 A sees it and leaves, latching the stop, and S, now
+    // empty, leaves too (it would go on to the depth, a row again in round 9).
+    [InlineData("@Recursive(A, 9, stop: S, stop_cadence: 2); A() Max= 0; A() Max= A() + 1; A() Max= 0 :- S(); S() distinct :- ~S(), A() >= 0; R(a, n) :- a = A(), n = Count{1 :- S()};", "R")]
+    // A negative cadence is its absolute value, as Fixpoint.Run's remainder makes it.
+    [InlineData("@Recursive(N, 10, stop: Big, stop_cadence: -2); N(0) distinct; N(x + 1) distinct :- N(x); Big() distinct :- N(x), x >= 3;", "N")]
+    // A stop that never comes: the depth ends the loop.
+    [InlineData("@Recursive(N, 6, stop: Big); N(0) distinct; N(x + 1) distinct :- N(x); Big() distinct :- N(x), x >= 100;", "N")]
+    // The iterative style: two tables per member taking turns, after the levels computed once (three members).
+    [InlineData("@Recursive(A, 10, mode: \"iterative\"); A() = 0; B() = A() + 1; C() = B() + 1; A() = C() + 1; Test() Max= A();", "Test")]
+    // The iterative style with a stop (duckdb_stop_test's).
+    [InlineData("@Recursive(N, ∞, mode: \"iterative\", stop: S); N() = 0 :- ~N(); N() = N() + 1; S(\"yes\") :- N() > 10;", "N")]
     public void TheGoal_AsOnDuckDb(string program, string goal)
     {
         Built built = Harness.BuildText(program);
@@ -60,8 +78,6 @@ public sealed class DbspCompilerTests
     }
 
     [Theory]
-    [InlineData("E(1, 2); @Recursive(P, 10, stop: S); P(x, y) distinct :- E(x, y); P(x, z) distinct :- P(x, y), E(y, z); S() :- P(1, 2);", "P", "which has a stop condition")]
-    [InlineData("@Recursive(N, 10, mode: \"iterative\"); N() = 0 :- ~N(); N() = N() + 1;", "N", "of the iterative style")]
     [InlineData("Q(x) :- T(x);", "Q", "reads the table T of the database")]
     [InlineData("Q(Fingerprint(\"a\"));", "Q", "Fingerprint and the functions built on it")]
     [InlineData("Q(ReadFile(\"a.txt\"));", "Q", "ReadFile reads a file with DuckDB's read_text")]
@@ -80,6 +96,18 @@ public sealed class DbspCompilerTests
     }
 
     private const string Chain = "E(1, 2); E(2, 3); E(3, 4); E(4, 5); E(5, 6); E(6, 7); ";
+
+    [Fact]
+    public void ALoopWithAStop_IsGatedByControlBindings()
+    {
+        Built built = Harness.BuildText("@Recursive(N, 20, stop: Big); N(0) distinct; N(x + 1) distinct :- N(x); Big() distinct :- N(x), x >= 3;");
+        DbspProgram program = new DbspCompiler(built.Model, built.Types, built.Algebra) { ViewColumns = Harness.ViewColumns }.Compile("N");
+        Assert.Null(program.Error);
+        string loop = Assert.Single(program.Statements, s => s.StartsWith("CREATE VIEW logicanet_loop_N AS ", StringComparison.Ordinal));
+        Assert.Contains("WITH MUTUALLY RECURSIVE (RETURN AT RECURSION LIMIT 23)", loop, StringComparison.Ordinal);
+        Assert.Contains("logicanet_control_N_0 (t BIGINT, latched BOOLEAN, stop_rows BOOLEAN,", loop, StringComparison.Ordinal);
+        Assert.Contains("logicanet_gate_N_0 (at_start BOOLEAN, running BOOLEAN, kept BOOLEAN)", loop, StringComparison.Ordinal);
+    }
 
     [Theory]
     [InlineData("@Recursive(P, 3);", "WITH MUTUALLY RECURSIVE (RETURN AT RECURSION LIMIT 3)")]
@@ -101,6 +129,10 @@ public sealed class DbspCompilerTests
     [InlineData("@Recursive(Ab, 3); Ab(1); Ab(x + 1) :- AB(x), x < 10; AB(x) :- Ab(x); Q(x) :- Ab(x);", "Q", "differ only in the case")]
     // An error of a relation the loop reads is that relation's.
     [InlineData("@Ground(D); D(DateAddDay(\"2020-01-01\", 1)); E(1, 2); E(2, 3); @Recursive(P, 3); P(x, y) distinct :- E(x, y); P(x, z) distinct :- P(x, y), E(y, z); Q(x, y, d) :- P(x, y), D(d);", "Q", "a relation DbspNet does not compile")]
+    // The stop is the main predicate: the reference's round is [N, N], rung 7's plan has one statement for N.
+    [InlineData("@Recursive(N, 10, stop: N); N(0) distinct; N(x + 1) distinct :- N(x);", "N", "runs Step(N) 2 times")]
+    // A cadence of 0: Fixpoint.Run divides by it.
+    [InlineData("@Recursive(N, 10, stop: Big, stop_cadence: 0); N(0) distinct; N(x + 1) distinct :- N(x); Big() distinct :- N(x), x >= 3;", "N", "stop_cadence of 0")]
     public void ALoop_Refused(string program, string goal, string message)
     {
         Built built = Harness.BuildText(program);

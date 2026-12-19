@@ -1,6 +1,7 @@
 parse/examples/scripts/AdventOfCode2022/day1/solution.l	Text	skipped: ReadFile reads a file with DuckDB's read_text; a DbspNet program reads only its tables.
 parse/examples/scripts/AdventOfCode2022/day2/solution.l	BattleResult	ok
 parse/examples/scripts/AdventOfCode2022/day2/solution.l	Data	skipped: ReadFile reads a file with DuckDB's read_text; a DbspNet program reads only its tables.
+parse/examples/scripts/AdventOfCode2022/day2/solution.l	FullBattleResult	ok
 parse/examples/scripts/AdventOfCode2022/day2/solution.l	Item	ok
 parse/examples/scripts/AdventOfCode2022/day2/solution.l	WhatToDo	ok
 parse/examples/scripts/AdventOfCode2022/day3/solution.l	Data	skipped: ReadFile reads a file with DuckDB's read_text; a DbspNet program reads only its tables.
@@ -19,6 +20,7 @@ parse/examples/scripts/path_explanation_demo.l	WhyFrontendToDb	skipped: Type is 
 parse/examples/scripts/queen_victoria.l	Grandparent	ok
 parse/examples/scripts/reachability_use.l	Queen_victoria_Grandparent	ok
 parse/examples/scripts/reachability_use.l	RoyalLine	skipped: Type is needed, but not determined for [Edge(a, b)]. Please give hints with ~ operator!
+parse/examples/scripts/reachability_use.l	TheLine	skipped: Type is needed, but not determined for [Edge(a, b)]. Please give hints with ~ operator!
 parse/examples/scripts/records_processing.l	CustomerInfo	ok
 parse/examples/scripts/recursion.l	Ancestor	ok
 parse/examples/scripts/recursion.l	Queen_victoria_Grandparent	ok
@@ -100,36 +102,23 @@ parse/integration_tests/disjunction_test.l	NumDaysByLiarNumber	ok
 parse/integration_tests/disjunction_test.l	NumLiarsByDay	ok
 parse/integration_tests/disjunction_test.l	NumLiarsIdentifyingDay	ok
 parse/integration_tests/disjunction_test.l	Options	ok
-parse/integration_tests/duckdb_diamond_abc_test.l	A	ok
-parse/integration_tests/duckdb_diamond_abc_test.l	B	ok
-parse/integration_tests/duckdb_diamond_abc_test.l	C	ok
-parse/integration_tests/duckdb_diamond_abc_test.l	Test	ok
 parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l	TC	ok
 parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l	Test	ok
-parse/integration_tests/duckdb_diamond_stop_order_test.l	N	skipped: The goal N needs the recursive component Loop(N), which has a stop condition; it is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_diamond_stop_order_test.l	PN	skipped: The goal PN needs the recursive component Loop(N), which has a stop condition; it is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_diamond_stop_order_test.l	Stop	skipped: The goal Stop needs the recursive component Loop(N), which has a stop condition; it is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_diamond_stop_order_test.l	Test	skipped: The goal Test needs the recursive component Loop(Test), which has a stop condition; it is not lowered to DbspNet yet.
 parse/integration_tests/duckdb_diamond_tc_test.l	G	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
 parse/integration_tests/duckdb_diamond_tc_test.l	PrevTC	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
 parse/integration_tests/duckdb_diamond_tc_test.l	Stop	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
 parse/integration_tests/duckdb_diamond_tc_test.l	TC	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
 parse/integration_tests/duckdb_diamond_tc_test.l	Test	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
-parse/integration_tests/duckdb_iteration_closure_test.l	A	skipped: The goal A needs the recursive component Loop(A), of the iterative style; it is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_iteration_closure_test.l	B	skipped: The goal B needs the recursive component Loop(A), of the iterative style; it is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_iteration_closure_test.l	C	skipped: The goal C needs the recursive component Loop(A), of the iterative style; it is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_iteration_closure_test.l	Test	skipped: The goal Test needs the recursive component Loop(A), of the iterative style; it is not lowered to DbspNet yet.
 parse/integration_tests/duckdb_json_test.l	Test	ok
+parse/integration_tests/duckdb_plusplus_agg_test.l	Test	skipped: ++= of a value whose type is not known (a string or a list): DuckDB folds it with a lambda, which DbspNet has not.
 parse/integration_tests/duckdb_smoothed_winmove_test.l	N	skipped: Type is needed, but not determined for [a, b]. Please give hints with ~ operator!
 parse/integration_tests/duckdb_smoothed_winmove_test.l	Node	skipped: Type is needed, but not determined for [a, b]. Please give hints with ~ operator!
 parse/integration_tests/duckdb_smoothed_winmove_test.l	SmoothedWin	skipped: Type is needed, but not determined for [a, b]. Please give hints with ~ operator!
 parse/integration_tests/duckdb_smoothed_winmove_test.l	Test	skipped: Type is needed, but not determined for [a, b]. Please give hints with ~ operator!
 parse/integration_tests/duckdb_smoothed_winmove_test.l	Win	skipped: Type is needed, but not determined for [a, b]. Please give hints with ~ operator!
-parse/integration_tests/duckdb_stop_test.l	N	skipped: The goal N needs the recursive component Loop(N), of the iterative style; it is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_stop_test.l	S	skipped: The goal S needs the recursive component Loop(N), of the iterative style; it is not lowered to DbspNet yet.
-parse/integration_tests/duckdb_stop_test.l	Test	skipped: The goal Test needs the recursive component Loop(N), of the iterative style; it is not lowered to DbspNet yet.
 parse/integration_tests/equals_true_test.l	Test	ok
-parse/integration_tests/functor_annotations_test.l	*	skipped: without its facts: Functor L2 is applied to arguments L0, which it does not have.
+parse/integration_tests/functor_annotations_test.l	L0	ok
+parse/integration_tests/functor_annotations_test.l	L1	ok
 parse/integration_tests/functor_arg_update_test.l	C	ok
 parse/integration_tests/functor_arg_update_test.l	D	ok
 parse/integration_tests/functor_arg_update_test.l	E	ok
@@ -142,18 +131,6 @@ parse/integration_tests/functor_chain_test.l	E	ok
 parse/integration_tests/functor_chain_test.l	F	ok
 parse/integration_tests/functor_chain_test.l	F12	ok
 parse/integration_tests/functor_chain_test.l	Test	ok
-parse/integration_tests/ground_psql_test.l	A	ok
-parse/integration_tests/ground_psql_test.l	AB	ok
-parse/integration_tests/ground_psql_test.l	ABC	ok
-parse/integration_tests/ground_psql_test.l	B	ok
-parse/integration_tests/ground_psql_test.l	C	ok
-parse/integration_tests/ground_psql_test.l	Save	ok
-parse/integration_tests/ground_test.l	A	ok
-parse/integration_tests/ground_test.l	AB	ok
-parse/integration_tests/ground_test.l	ABC	ok
-parse/integration_tests/ground_test.l	B	ok
-parse/integration_tests/ground_test.l	C	ok
-parse/integration_tests/ground_test.l	Save	ok
 parse/integration_tests/if_then.l	N	ok
 parse/integration_tests/if_then.l	Qualified	ok
 parse/integration_tests/if_then.l	QualifiedSummary	ok
@@ -230,8 +207,6 @@ parse/integration_tests/psql_arg_min_max_k_test.l	TestArgMinK	ok
 parse/integration_tests/psql_arg_min_test.l	PersonWithLeastDays	ok
 parse/integration_tests/psql_arg_min_test.l	Test	ok
 parse/integration_tests/psql_argmax2_combine_test.l	Test	ok
-parse/integration_tests/psql_argmin_list_test.l	T1	ok
-parse/integration_tests/psql_argmin_list_test.l	T2	ok
 parse/integration_tests/psql_combine2_test.l	Test	ok
 parse/integration_tests/psql_combine_test.l	P1	ok
 parse/integration_tests/psql_combine_test.l	P2	ok
@@ -247,17 +222,19 @@ parse/integration_tests/psql_flow_test.l	G_MultBodyAggAux	ok
 parse/integration_tests/psql_flow_test.l	Test	ok
 parse/integration_tests/psql_flow_test.l	TotalFlow	ok
 parse/integration_tests/psql_flow_test.l	V	skipped: Type is needed, but not determined for [i, j]. Please give hints with ~ operator!
+parse/integration_tests/psql_game_test.l	EndgamePrize	ok
 parse/integration_tests/psql_game_test.l	V	skipped: Type is needed, but not determined for [a,b]. Please give hints with ~ operator!
-parse/integration_tests/psql_graph_coloring_test.l	Color	skipped: The goal Color needs the recursive component Loop(ComponentOf), of the iterative style; it is not lowered to DbspNet yet.
-parse/integration_tests/psql_graph_coloring_test.l	ColorableVerdict	skipped: The goal ColorableVerdict needs the recursive component Loop(ComponentOf), of the iterative style; it is not lowered to DbspNet yet.
-parse/integration_tests/psql_graph_coloring_test.l	ColorableVerdict2	skipped: The goal ColorableVerdict2 needs the recursive component Loop(ComponentOf_MultBodyAggAux_f1), of the iterative style; it is not lowered to DbspNet yet.
-parse/integration_tests/psql_graph_coloring_test.l	ComponentOf	skipped: The goal ComponentOf needs the recursive component Loop(ComponentOf), of the iterative style; it is not lowered to DbspNet yet.
-parse/integration_tests/psql_graph_coloring_test.l	ComponentStart	skipped: The goal ComponentStart needs the recursive component Loop(ComponentOf), of the iterative style; it is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	Color	ok
+parse/integration_tests/psql_graph_coloring_test.l	ColorableVerdict	ok
+parse/integration_tests/psql_graph_coloring_test.l	ColorableVerdict2	ok
+parse/integration_tests/psql_graph_coloring_test.l	ComponentOf	ok
+parse/integration_tests/psql_graph_coloring_test.l	ComponentStart	ok
 parse/integration_tests/psql_graph_coloring_test.l	E	ok
 parse/integration_tests/psql_graph_coloring_test.l	G	ok
 parse/integration_tests/psql_graph_coloring_test.l	G2	ok
 parse/integration_tests/psql_graph_coloring_test.l	L	ok
-parse/integration_tests/psql_graph_coloring_test.l	Test	skipped: The goal Test needs the recursive component Loop(ComponentOf), of the iterative style; it is not lowered to DbspNet yet.
+parse/integration_tests/psql_graph_coloring_test.l	Other	ok
+parse/integration_tests/psql_graph_coloring_test.l	Test	ok
 parse/integration_tests/psql_pair_test.l	Test	ok
 parse/integration_tests/psql_pair_test.l	WordAndLength	ok
 parse/integration_tests/psql_pair_test.l	WordsByLengthList	ok
@@ -275,8 +252,6 @@ parse/integration_tests/psql_test.l	Grandparent	ok
 parse/integration_tests/psql_test.l	NumChildren	ok
 parse/integration_tests/psql_win_move_test.l	ActuallyWin	ok
 parse/integration_tests/psql_win_move_test.l	Win	ok
-parse/integration_tests/psqld_empty_list_type_test.l	Q	ok
-parse/integration_tests/psqld_empty_list_type_test.l	T	ok
 parse/integration_tests/reachability_test.l	D	ok
 parse/integration_tests/reachability_test.l	P	ok
 parse/integration_tests/reachability_test.l	PartialDistance	ok
@@ -305,18 +280,19 @@ parse/integration_tests/sqlite_deep_recursion_test.l	N	ok
 parse/integration_tests/sqlite_deep_recursion_test.l	N29	ok
 parse/integration_tests/sqlite_deep_recursion_test.l	N30	ok
 parse/integration_tests/sqlite_deep_recursion_test.l	Test	ok
-parse/integration_tests/sqlite_flat_recursion_test.l	A	ok
-parse/integration_tests/sqlite_flat_recursion_test.l	B	ok
-parse/integration_tests/sqlite_flat_recursion_test.l	Test	ok
-parse/integration_tests/sqlite_functors_test.l	*	skipped: without its facts: Functor B is not defined, so A can not be made from it.
-parse/integration_tests/sqlite_nil_test.l	A	ok
-parse/integration_tests/sqlite_nil_test.l	B	ok
+parse/integration_tests/sqlite_deep_recursion_test.l	Test_MultBodyAggAux	ok
+parse/integration_tests/sqlite_functors_test.l	A	ok
+parse/integration_tests/sqlite_functors_test.l	B	ok
+parse/integration_tests/sqlite_functors_test.l	D	ok
+parse/integration_tests/sqlite_functors_test.l	F	ok
+parse/integration_tests/sqlite_functors_test.l	Test	ok
 parse/integration_tests/sqlite_pagerank.l	Degree	ok
 parse/integration_tests/sqlite_pagerank.l	Flow	ok
 parse/integration_tests/sqlite_pagerank.l	NumVertices	ok
 parse/integration_tests/sqlite_pagerank.l	PageRank	ok
 parse/integration_tests/sqlite_pagerank.l	PageRankCheckStep	ok
 parse/integration_tests/sqlite_pagerank.l	PageRankCheckStep_MultBodyAggAux	ok
+parse/integration_tests/sqlite_pagerank.l	PageRankProbability	ok
 parse/integration_tests/sqlite_pagerank.l	Test	ok
 parse/integration_tests/sqlite_pagerank.l	TotalMass	ok
 parse/integration_tests/sqlite_pagerank.l	Vertex	ok
@@ -343,8 +319,6 @@ parse/integration_tests/sqlite_winmove_test.l	Loss	skipped: Type is needed, but 
 parse/integration_tests/sqlite_winmove_test.l	Test	skipped: Type is needed, but not determined for [a,b]. Please give hints with ~ operator!
 parse/integration_tests/sqlite_winmove_test.l	V	skipped: Type is needed, but not determined for [a,b]. Please give hints with ~ operator!
 parse/integration_tests/sqlite_winmove_test.l	Win	skipped: Type is needed, but not determined for [a,b]. Please give hints with ~ operator!
-parse/integration_tests/ultra_short_cycle_test.l	Q	ok
-parse/integration_tests/ultra_short_cycle_test.l	Test	ok
 parse/type_inference/research/integration_tests/typing_combine2_test.l	Test	skipped: Type is needed, but not determined for [{z:}]. Please give hints with ~ operator!
 parse/type_inference/research/integration_tests/typing_kitchensync_test.l	Test	ok
 parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Char	ok

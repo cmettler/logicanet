@@ -23,6 +23,8 @@ public sealed class CorpusTests
     {
         if (Harness.Goals(name) is not { Count: > 0 } goals)
         {
+            // No lines in the ledger (and an old line of the program shows).
+            Harness.Check("goals.tsv", name, "");
             return;
         }
 

@@ -1205,6 +1205,13 @@ public sealed class SqlCompiler
                     {
                         return new SqlTemplate(concatenation, [Expression(concatenated)]);
                     }
+
+                    if (name == "Agg++")
+                    {
+                        throw new LogicaCompileException(
+                            "++= of a value whose type is not known (a string or a list): DuckDB folds it with a lambda, which DbspNet has not.",
+                            default);
+                    }
                 }
 
                 switch (name)

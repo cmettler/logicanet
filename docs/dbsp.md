@@ -4,7 +4,8 @@ Step 5 of report 13 (`docs/analysis/13-dbspnet.md` §5; decision of 2026-12-17 i
 program as a DbspNet program, so that DbspNet (`D:\repos\dbsp-net`, extended for Logica in its worktree
 `D:\repos\dbsp-net.worktrees\recursion-correctness`) maintains the goal's rows incrementally while the tables it
 reads change. This page covers 5b, the plans without recursion and how they are checked, 5b2 and 5b3, what DbspNet
-was given for them, and 5c, the loops without a stop condition. A loop with one (5d) is an error that says so for now.
+was given for them, 5c, the loops without a stop condition, and 5d, the loops with one and those of the iterative
+style.
 
 ## What it is
 
@@ -43,7 +44,7 @@ DbspNet's spelling):
 | `pow` | `power` (and `pow` since 5b2) | `POWER` |
 | `ORDER BY k DESC`: NULLs last (DuckDB's default) | NULLs first under DESC (PostgreSQL's) | `NULLS LAST` spelled out for `@OrderBy` |
 | `true = NOT x` | `NOT` binds below `=`, as in PostgreSQL: a parse error | `(NOT x)` |
-| `++=`: `list_reduce(list(x), lambda a, b: a \|\| b)` | no lambdas | `string_agg(x, '')` of strings, `flatten(list(x))` of lists, by the argument's type, NULL when the group holds a NULL (`CASE WHEN COUNT(*) = COUNT(x)`), as DuckDB's fold is; the order is the values' where DuckDB's is its scan order, which SQL leaves open |
+| `++=`: `list_reduce(list(x), lambda a, b: a \|\| b)` | no lambdas | `string_agg(x, '')` of strings, `flatten(list(x))` of lists, by the argument's type, NULL when the group holds a NULL (`CASE WHEN COUNT(*) = COUNT(x)`), as DuckDB's fold is; the order is the values' where DuckDB's is its scan order, which SQL leaves open. Of an argument whose type Logica does not know, an error |
 
 **A loop** (5c) is one `WITH MUTUALLY RECURSIVE` (decision of 2026-12-17), the view `logicanet_loop_<Main>`:
 
@@ -68,11 +69,38 @@ binding cannot declare: INTEGER here, its values NULL either way.) Refused by na
 changes from round to round (DuckDB's grows with every product, its types never settling, until it overflows;
 DbspNet caps the scale, its types settle, and its values would be rounded, silently), two members whose names differ
 only in case (one table on DuckDB), and an error of a relation the loop reads (named as that relation's, not the
-loop's). A stop condition (`stop:`, its cadence) and the iterative style
-(`mode: "iterative"`, two tables per member taking turns) are 5d: an error until then. `mode: null` (unrolled) and
-`mode: "fixpoint"` (one recursive CTE) are no loops of the plan and print as any other view.
+loop's). `mode: null` (unrolled) and `mode: "fixpoint"` (one recursive CTE) are no loops of the plan and print as any
+other view.
 
-An error, with the reason: a loop with a stop condition or of the iterative style (until 5d), a setup DbspNet has no counterpart of
+**A loop with a stop condition** (`stop:`, `stop_cadence:`) **or of the iterative style** (`mode: "iterative"`, two
+tables per member taking turns) (5d) is the same block, with the rule of `Fixpoint.Run` written as data (decision of
+2026-12-17). The block cannot leave a binding alone, so each binding says when it changes:
+
+- control bindings of one row, `logicanet_control_<Main>_<j>`, one before each step and one after the last: the round
+  `t` (0 while the states take their initial values, then 1, 2, …), whether the stop is latched, whether the stop
+  relation has a row as its last writer left it (`stop_rows`), and for each step whether it has left the loop (`d<j>`);
+- the first starts a round from the last: round 0 the first time, then the next round, unless every step has left;
+- each step's binding is its initial value in round 0 (the prelude's, cast to the binding's types, or empty), its
+  query while it is in the loop, its own previous value once it has left, chosen by a gate binding before it,
+  `logicanet_gate_<Main>_<j>`: three flags of the control row (at the start, running, kept), which change at most three
+  times. Joined with the control row itself, which changes every round, a step would cost DbspNet's nested circuit
+  in each round the rounds so far (a relation joined with one that changes in every iteration does: quadratic in the
+  rounds, 16.5 s for a counter of 2,000 rounds where the gate takes 0.17 s); for the same reason the stop is read as
+  `COUNT(*) > 0`, a value that changes when the answer does, not with the stop relation's size;
+- the control binding after a step applies the rule to its run: after its t-th run the step leaves if t reaches the
+  loop's rounds, or if t is a multiple of the cadence and the stop is latched or the stop relation has a row (which
+  latches it). A negative cadence is its absolute value, as `Fixpoint.Run`'s remainder makes it; 0 is an error (it
+  divides by it). Once every step has left no binding changes and the block ends there; its `RETURN AT RECURSION
+  LIMIT` (the loop's rounds, at most 10^9, plus three: round 0 and the rounds that change nothing) is a guard only.
+  The rounds are the depth for the diamond style; for the iterative style fewer, two levels a round after the
+  prelude's.
+
+The iterative style computes its first levels before the loop, as tables the loop then writes: on DbspNet those are
+views named `logicanet_initial_<table>`, which the steps' round 0 reads; the round is the two levels' steps. The
+states' types are the initial values' where there are any, the others typed by their steps as above.
+
+An error, with the reason: a loop whose round runs a member twice (a `stop:` that names the main predicate: the
+reference's round is then [main, stop], and rung 7's plan has one statement for the member), a setup DbspNet has no counterpart of
 (`ATTACH`/`DETACH`, `LOAD`, the sequence of `UniqueNumber`, a macro of `@CompileAsUdf`), a table of the database
 without column types; and what a program that gives the same rows for the same input cannot have: `Rand`,
 `CurrentTimestamp`, `UniqueNumber`, `Fingerprint` and the functions built on it (`NaturalHash`, `UniformHash`,
@@ -92,7 +120,8 @@ programs compile as a host compiles them (`Harness.Compile`: DuckDB's dialect, e
 
 - **`CorpusTests`**: every goal the results oracle runs (both corpora, the goals that are reproducible), its
   DbspNet program stepped once.
-- **`IncrementalTests`**: each predicate made only of facts becomes a table of the database: its facts leave the
+- **`IncrementalTests`**: each predicate made only of facts (clauses without a body that read no predicate of the
+  program: `B() = A() + 1` stays a rule) becomes a table of the database: its facts leave the
   program, its columns get DbspNet's types of the facts, and random steps insert and delete them (at most as many
   copies as the program had). For a goal with a loop the later steps also insert and delete rows the program never
   had, each column a value the column has (new edges between known nodes lengthen paths and close cycles), so that
@@ -100,10 +129,17 @@ programs compile as a host compiles them (`Harness.Compile`: DuckDB's dialect, e
   others, where such rows make ties SQL leaves open (an ArgMin's, a phone of two) that DuckDB and DbspNet break
   otherwise. After every step of five, DbspNet's view of each goal against
   rung 7's rows of the same changed program over the tables as they stand. Both lowerings read one program, so they
-  must give one result.
+  must give one result. No corpus program with `stop:` has facts, so five programs of its own (`AStopMovesWithTheFacts`)
+  have stops that come sooner, later or not at all as edges come and go over ten steps: a transitive closure that stops
+  at four paths (cadence 1 and 3, and the iterative style), distances, and the latch with its threshold a table.
 - **`DbspCompilerTests`**: one construct each, loops included (a depth that cuts paths, `-1` over a cycle, a round's
   order, an aggregate in a loop, three members); checked by hand that they fail with the limit one more, the bindings
-  in reverse order, `-1` given a limit or a member's tag wrong.
+  in reverse order, `-1` given a limit or a member's tag wrong. The loops of 5d: a stop (at `-1` and at a depth it
+  comes before), a cadence, a stop that never comes, the latch (a member before the stop sees its row and leaves, the
+  stop, empty again, leaves with it), a negative cadence, the iterative style with three members and with a stop;
+  checked by hand that they fail with the cadence ignored, the latch ignored, the stop relation's rows never looked
+  at, the initial values ignored, the depth one more, or a step's value lost once it has left (and the incremental
+  ones with the cadence, the latch, the stop relation's rows or the stop ignored, or a step's value lost).
 - Each goal's outcome is checked against a committed ledger, `test/Logicanet.Dbsp.Tests/Expected/goals.tsv` and
   `incremental.tsv` (`LOGICANET_WRITE_DBSP=1` rewrites them): a goal that starts or stops working on DbspNet shows
   in the diff. `LOGICANET_DBSP_DUMP=<folder>` writes the program of each goal that is not "ok".
@@ -115,38 +151,54 @@ programs compile as a host compiles them (`Harness.Compile`: DuckDB's dialect, e
 
 ## Where it stands
 
-After step 5c (the loops without a stop condition, on DbspNet's branch `recursion-correctness` as 5b3 left it: 5c
-needed nothing new of DbspNet), of the **641** goals the oracle runs reproducibly (`Expected/goals.tsv`):
+After step 5d (the loops with a stop condition or of the iterative style, on DbspNet's branch `recursion-correctness`
+as 5b3 left it: 5c and 5d needed nothing new of DbspNet), of the **641** goals the oracle runs reproducibly
+(`Expected/goals.tsv`):
 
 | outcome | goals |
 |---|---|
-| the rows of rung 7 | 591, and 9 more with a list in another order, 1 with doubles equal to 12 digits (`sqlite_pagerank`'s sums), 1 with -0.0 as 0.0 |
+| the rows of rung 7 | 612, and 9 more with a list in another order, 1 with doubles equal to 12 digits (`sqlite_pagerank`'s sums), 1 with -0.0 as 0.0 |
 | the rows of rung 7 but a text concatenated in another order (below) | 2 |
-| a loop with a stop condition (4) or of the iterative style (17): 5d | 21 |
 | refused by Logicanet: `Fingerprint` and the functions built on it (9), `ReadFile` (3), `ATTACH`/`DETACH` in the setup (3), a table of the database without types (1) | 16 |
 
-Every goal with a loop of the diamond style and no stop condition (79, of depths 2 to 1000 and `-1`, one to six
-members, aggregates, negation and combines in the steps) gives rung 7's rows, but two of `ticket.l`, refused for its
-setup (`DETACH`).
+Every goal with a loop gives rung 7's rows, but two of `ticket.l`, refused for its setup (`DETACH`): the 79 of the
+diamond style without a stop condition (of depths 2 to 1000 and `-1`, one to six members, aggregates, negation and
+combines in the steps), the 4 with a stop condition and the 17 of the iterative style.
 
-Known limits of the loops on DbspNet, found by the inversion review of 5c and not fixed here:
+Known limits of the loops on DbspNet, found by the inversion reviews of 5c and 5d and not fixed here:
 
 - A `SUM` of integers in a loop overflows on DbspNet where DuckDB answers: DuckDB sums into a HUGEINT (128 bits),
   DbspNet into a BIGINT, and a loop easily passes 2^63 (counting paths). An error, not a wrong value.
 - A loop of thousands of rounds costs DbspNet more than DuckDB for some shapes: `C() Max= C() + 1 :- C() < n;
   C() Max= C();` grows quadratically with the rounds (0.5 s for 500, 6 s for 2,000, 164 s for 10,000, where DuckDB
   takes 6.6 ms a round), in DbspNet's nested circuit; the same loop without the filter and the copy takes 13 ms for
-  1,000.
+  1,000. The cause is the one the gate of 5d avoids: `C() < n` joins the state with itself, a relation that changes
+  in every iteration, and DbspNet's nested join pays for each iteration so far (its trace of a key is not consolidated
+  across iterations). A fix belongs in DbspNet.
+- A member with `@OrderBy` and `@Limit` (in a loop of the iterative style its levels inherit them): DbspNet refuses an
+  `ORDER BY … LIMIT` that reads the recursion, an error, not a wrong value.
 
 The review also found, and 5c fixed: a member's columns named as DbspNet's keywords (`first`, `key`, `date`) unquoted
 in the block; `-1` failing after 10,000 rounds; the DECIMAL rounding above; an error of an earlier relation blamed on
 the loop; members differing in case; the incremental tests' random steps changing from run to run (the facts' order
 was a hash set's).
 
-Incrementally (`Expected/incremental.tsv`): **295** goals keep rung 7's rows through five random steps of their
-facts, the data growing for the goals with a loop; the others are skipped, for types that rung 4
-finds only in the facts (24), a loop of 5d (17), a function Logicanet refuses (12), a setup DbspNet has no counterpart
-of (3) or a functor that needs the facts (2).
+The inversion review of 5d (an independent agent, 182 probes against rung 7 over depths, cadences, thresholds,
+members and styles, and seven programs incrementally over eight to ten steps each) found no wrong rows; it found, and
+5d fixed: every gated loop quadratic in its rounds (the gate above; a counter of 2,000 rounds from 16.5 s to 0.17 s, a
+closure of 200 nodes and rounds from 22.5 s to 4.6 s, as without a stop), `stop:` naming the main predicate an
+exception rather than an error, a negative cadence taken as 1 and 0 as 1 (rung 7 divides by it), no incremental test
+of a stop that moves with the data. It also found in rung 6 and 7, outside 5d and left for them: a round [main, stop]
+whose second step rung 7 takes for a level of the prelude (it runs the member once a round, the reference twice, and
+forgets the stop's rows), two loops whose main predicates differ only in case (a duplicate CTE on DuckDB), and
+`ignition: 3` failing in rung 6.
+
+Incrementally (`Expected/incremental.tsv`): **286** goals keep rung 7's rows through five random steps of their
+facts, the data growing for the goals with a loop (among them `psql_graph_coloring_test`'s iterative loop); the others
+are skipped, for types that rung 4 finds only in the facts (25), a function Logicanet refuses (12), a setup DbspNet has
+no counterpart of (3) or a `++=` whose type then is not known (1). 5c counted 295: it took bodiless rules for facts
+(`B() = A() + 1`, `A() Max= C() + 1`), so that some programs without facts were checked with a rule made a table;
+they are no longer listed, and a program without goals or facts is checked to have no lines.
 
 The two goals whose text differs (`array_test` and `sqlite_array_test`, `Test`) concatenate a list's elements with
 `GROUP_CONCAT` and no order: SQL leaves the order open, DuckDB keeps the order it reads the rows in (here the list's,

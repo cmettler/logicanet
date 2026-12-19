@@ -31,16 +31,44 @@ public sealed class IncrementalTests
     [MemberData(nameof(Programs))]
     public void FactsChangeStepByStep(string name)
     {
-        if (Harness.Goals(name) is not { Count: > 0 } goals)
-        {
-            return;
-        }
+        // A program without goals or without facts has no lines in the ledger (and an old line of it shows).
+        string report = Harness.Goals(name) is { Count: > 0 } goals
+            ? Outcomes(name, goals, change => Harness.Build(name, change), Steps)
+            : "";
+        Harness.Check("incremental.tsv", name, report);
+    }
 
-        Built original = Harness.Build(name);
+    // Stops whose round moves with the data: no corpus program with stop: has facts. Ten steps each, the facts' rows
+    // inserted and deleted and new ones grown (edges between known nodes).
+    [Theory]
+    // A transitive closure that stops once it has four paths, rounds before it is complete: sooner, later or never as
+    // edges come and go.
+    [InlineData("@Recursive(P, 20, stop: Found); " + Cycle + "P(x, y) distinct :- E(x, y); P(x, z) distinct :- P(x, y), E(y, z); Found() distinct :- Sum{1 :- P(x, y)} >= 4;", "P")]
+    // The same, the stop looked at every third round.
+    [InlineData("@Recursive(P, 20, stop: Found, stop_cadence: 3); " + Cycle + "P(x, y) distinct :- E(x, y); P(x, z) distinct :- P(x, y), E(y, z); Found() distinct :- Sum{1 :- P(x, y)} >= 4;", "P")]
+    // The iterative style, its stop on the first path: the levels before its loop reach most of the closure here, so this
+    // checks the gating under change more than the stop's cut.
+    [InlineData("@Recursive(P, 20, mode: \"iterative\", stop: Found); " + Cycle + "P(x, y) distinct :- E(x, y); P(x, z) distinct :- P(x, y), E(y, z); Found() distinct :- P(x, y);", "P")]
+    // Distances that stop in the first round: with the run after the stop and the final pass, 2 at most of 4.
+    [InlineData("@Recursive(D, 20, stop: Far); " + Cycle + "D(1) Min= 0; D(y) Min= D(x) + 1 :- E(x, y); Far() distinct :- D(x) = d, d >= 0;", "D")]
+    // The latch (DbspCompilerTests'), its threshold a table: whether and when S has a row moves with it.
+    [InlineData("T(0); T(2); T(5); @Recursive(A, 9, stop: S, stop_cadence: 2); A() Max= 0; A() Max= A() + 1; A() Max= 0 :- S(); S() distinct :- ~S(), T(t), A() >= t; R(a, n) :- a = A(), n = Count{1 :- S()};", "R")]
+    public void AStopMovesWithTheFacts(string program, string goal)
+    {
+        string name = $"text/{goal}/{program.Length}";
+        Assert.Equal($"{name}\t{goal}\tok\n", Outcomes(name, [goal], change => Harness.BuildText(program, change), 10));
+    }
+
+    private const string Cycle = "E(1, 2); E(2, 3); E(3, 4); E(4, 5); E(5, 6); E(6, 7); E(7, 8); E(8, 1); E(2, 6); ";
+
+    // The ledger's lines of a program: each goal's outcome over random steps of the program's facts, none without facts.
+    private static string Outcomes(string name, List<string> goals, Func<Func<CoreProgram, CoreProgram>?, Built> build, int steps)
+    {
+        Built original = build(null);
         ImmutableHashSet<string> facts = Facts(original);
         if (facts.IsEmpty)
         {
-            return;
+            return "";
         }
 
         // The facts as DbspNet rows, and their types.
@@ -59,13 +87,12 @@ public sealed class IncrementalTests
         Built changed;
         try
         {
-            changed = Harness.Build(name, core => new CoreProgram([.. core.Clauses.Where(c => !tables.ContainsKey(c.Predicate))]));
+            changed = build(core => new CoreProgram([.. core.Clauses.Where(c => !tables.ContainsKey(c.Predicate))]));
         }
         catch (Logicanet.Compiler.LogicaCompileException e)
         {
             // Facts that make a functor (@Make) cannot leave the program.
-            Harness.Check("incremental.tsv", name, $"{name}\t*\tskipped: without its facts: {e.Message}\n");
-            return;
+            return $"{name}\t*\tskipped: without its facts: {e.Message}\n";
         }
 
         var dbsp = new DbspCompiler(changed.Model, changed.Types, changed.Algebra)
@@ -83,12 +110,12 @@ public sealed class IncrementalTests
         {
             ExecutionPlan plan = rung7.Compile(goal);
             string outcome = plan.Units.OfType<LoopUnit>().Any()
-                ? Run(name, goal, dbsp.Compile(goal), plan, grown, originals, changed.ImportRoot)
-                : Run(name, goal, dbsp.Compile(goal), plan, tables, originals, changed.ImportRoot);
+                ? Run(name, goal, dbsp.Compile(goal), plan, grown, originals, changed.ImportRoot, steps)
+                : Run(name, goal, dbsp.Compile(goal), plan, tables, originals, changed.ImportRoot, steps);
             report.Append(name).Append('\t').Append(goal).Append('\t').Append(outcome.ReplaceLineEndings(" ")).Append('\n');
         }
 
-        Harness.Check("incremental.tsv", name, report.ToString());
+        return report.ToString();
     }
 
     // One goal over random steps: "ok", or the first step where the two differ.
@@ -99,7 +126,8 @@ public sealed class IncrementalTests
         ExecutionPlan plan,
         Dictionary<string, (StructuralRow[] Rows, DbspNet.Sql.Plan.Schema Schema)> tables,
         Dictionary<string, int> originals,
-        string importRoot)
+        string importRoot,
+        int steps)
     {
         if (program.Error is not null || plan.Error is not null)
         {
@@ -125,7 +153,7 @@ public sealed class IncrementalTests
             t => t.Value.Rows.Select((r, i) => i < originals[t.Key] ? t.Value.Rows.Take(originals[t.Key]).Count(o => o.Equals(r)) : 1).ToArray(),
             StringComparer.Ordinal);
         var history = new List<string>();
-        for (int step = 0; step < Steps; step++)
+        for (int step = 0; step < steps; step++)
         {
             var changes = new List<string>();
             foreach (var (table, (rows, _)) in tables)
@@ -246,14 +274,17 @@ public sealed class IncrementalTests
         return [.. grown];
     }
 
-    // The predicates made only of facts (no body, not distinct), that no annotation names.
+    // The predicates made only of facts (no body, not distinct, mentioning no predicate the program defines: B() =
+    // A() + 1 has no body but reads A), that no annotation names.
     private static ImmutableHashSet<string> Facts(Built built)
     {
         var annotated = built.Core.Clauses.Where(static c => c.IsAnnotation).Select(static c => c.Predicate).Distinct()
             .SelectMany(a => built.Model.Annotations.All(a)).Select(static a => a.Subject)
             .ToHashSet(StringComparer.Ordinal);
+        var direct = built.Model.Dependencies.Direct;
         return [.. built.Core.Clauses.Where(static c => !c.IsAnnotation).GroupBy(static c => c.Predicate)
-            .Where(g => g.All(static c => c.Body is null && !c.IsDistinct) && !annotated.Contains(g.Key))
+            .Where(g => g.All(static c => c.Body is null && !c.IsDistinct) && !annotated.Contains(g.Key)
+                && !(direct.TryGetValue(g.Key, out var mentions) && mentions.Any(direct.ContainsKey)))
             .Select(static g => g.Key)];
     }
 

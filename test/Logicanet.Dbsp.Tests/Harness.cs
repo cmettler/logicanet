@@ -46,10 +46,15 @@ internal static partial class Harness
             .Select(static g => g.GetProperty("goal").GetString()!)];
     }
 
-    /// <summary>A program's text as a DuckDB program.</summary>
-    public static Built BuildText(string text)
+    /// <summary>A program's text as a DuckDB program; <paramref name="change"/> edits its core program first.</summary>
+    public static Built BuildText(string text, Func<CoreProgram, CoreProgram>? change = null)
     {
         CoreProgram core = CoreLowering.Lower(LogicaParser.ParseFile("@Engine(\"duckdb\");\n" + text).Rules);
+        if (change is not null)
+        {
+            core = change(core);
+        }
+
         ProgramModel model = ProgramModel.Build(core);
         ProgramTypes types = ProgramTypes.Infer(model);
         return new Built(core, model, types, new ProgramAlgebra(model, types), Directory.GetCurrentDirectory());
