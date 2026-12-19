@@ -20,6 +20,9 @@ public sealed class SqlTests
     [InlineData("Test(x? SomeValue= y) distinct :- y in [null, 7];", "7.0")] // S5
     [InlineData("Test(RangeOf([\"a\", \"b\", \"c\"]));", "[0,1,2]")] // S6
     [InlineData("Test(Unique([3, 1, 3, 2]));", "[1.0,2.0,3.0]")] // S7
+    [InlineData("Test(ToString(TimestampAddDays(\"2020-01-01\", 4)));", "\"2020-01-05 00:00:00\"")] // S8: a TIMESTAMP
+    [InlineData("@Recursive(T, 3);\nT(x) distinct :- x = strptime(\"2020-01-01\", \"%Y-%m-%d\");\nT(TimestampAddDays(t, 1)) distinct :- T(t);\n"
+        + "Test(ToString(Max{t :- T(t)}));", "\"2020-01-04 00:00:00\"")] // S8 in a loop: the state's untyped column is NULL (S21)
     [InlineData("Test(x? ++= y) distinct :- y in [\"ab\"];", "\"ab\"")] // S9: no arrow lambda on 2.0.1
     [InlineData("Test(Size(Range(x))) :- x in [3];", "3")] // S15
     [InlineData("Test(from: 1, end: 2);", "1 | 2")] // S13: keyword columns

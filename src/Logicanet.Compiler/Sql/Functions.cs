@@ -64,7 +64,9 @@ internal static partial class Functions
         ["Set"] = "ARRAY_AGG(DISTINCT {0} ORDER BY {0})",
         ["Size"] = "LEN({0})",
         ["Sort"] = "list_sort({0})", // S1
-        ["TimestampAddDays"] = "({0} + to_days(CAST({1} AS INTEGER)))", // S8
+        // S8: a TIMESTAMP, its argument cast as DateAddDay's, so that it binds where the argument's type is not
+        // known (a loop's untyped state column is NULL, S21; a string literal).
+        ["TimestampAddDays"] = "(CAST({0} AS TIMESTAMP) + to_days(CAST({1} AS INTEGER)))",
         ["Unique"] = "list_sort(list_distinct({0}))", // S7
         ["ValueOfUnnested"] = "{*}", // its argument is the unnesting's element already
         ["MagicalEntangle"] = "(CASE WHEN {1} = 0 THEN {0} ELSE NULL END)",

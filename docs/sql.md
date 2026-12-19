@@ -123,8 +123,9 @@ Report 11 §8 asked ten questions; the user answered D3, D4, D6 and D8 on 2026-1
 
 Defects of report 11 §7, fixed: S1 `Sort` (`list_sort`), S2 `Median`, S3 `DateAddDay`, S4 `DateDiffDay`
 (`date_diff`), S5 `SomeValue` (`any_value`), S6 `RangeOf` (`range(len(l))`), S7 `Unique`
-(`list_sort(list_distinct(l))`), S8 `TimestampAddDays`, S9 `++=` (no arrow lambda, which 2.0.1 rejects), S10 (D9),
-S11 (D8), S12 (a positional field is `colN`), the window functions (F6: an empty partition or order list leaves its
+(`list_sort(list_distinct(l))`), S8 `TimestampAddDays` (`CAST(t AS TIMESTAMP) + to_days(n)`: cast as S3 casts, so it
+binds when `t`'s type is not known, a loop's untyped state column or a string), S9 `++=` (no arrow lambda, which
+2.0.1 rejects), S10 (D9), S11 (D8), S12 (a positional field is `colN`), the window functions (F6: an empty partition or order list leaves its
 clause out, where the reference prints `PARTITION BY` with nothing after it, a syntax error; a predicate literal is
 the record `{predicate_name: 'P'}`, as BigQuery's `STRUCT("P" AS predicate_name)`, where the reference prints the
 string `'predicate_name:P'`, so `p.predicate_name` fails to bind), S13 and S14 (names quoted), S15 (`Range` of a DOUBLE), S19 (setup), S20
