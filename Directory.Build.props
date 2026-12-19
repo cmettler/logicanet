@@ -1,5 +1,10 @@
 <Project>
 
+  <!-- A machine's own settings, not in git: for example DbspNetRoot pointing at a DbspNet checkout under development
+       instead of the submodule external/dbsp-net. -->
+  <Import Project="$(MSBuildThisFileDirectory)Directory.Build.local.props"
+          Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.local.props')" />
+
   <!-- Settings for every project. src/ and test/ add their own on top. -->
   <PropertyGroup>
     <LangVersion>14</LangVersion>

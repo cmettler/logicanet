@@ -1,10 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!-- Logicanet's plans as DbspNet programs (step 5 of report 13, docs/dbsp.md): DbspNet's rows against rung 7's rows
-       on DuckDB 2.0.1 through DuckDB.NET. DbspNet is referenced from its worktree (DbspNetRoot). -->
+       on DuckDB 2.0.1 through DuckDB.NET. DbspNet is the submodule external/dbsp-net, pinned to the commit the ledgers
+       in Expected/ were made with; a checkout under development can stand in for it (DbspNetRoot, set in
+       Directory.Build.local.props or the environment). -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <DbspNetRoot Condition="'$(DbspNetRoot)' == ''">$(MSBuildThisFileDirectory)..\..\..\dbsp-net.worktrees\recursion-correctness\</DbspNetRoot>
+    <DbspNetRoot Condition="'$(DbspNetRoot)' == ''">$(MSBuildThisFileDirectory)..\..\external\dbsp-net\</DbspNetRoot>
   </PropertyGroup>
 
   <ItemGroup>

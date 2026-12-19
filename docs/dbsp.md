@@ -1,8 +1,8 @@
 # Logica on DbspNet: `Logicanet.Compiler.Dbsp`
 
 Step 5 of report 13 (`docs/analysis/13-dbspnet.md` §5; decision of 2026-12-17 in `CLAUDE.md`): a goal of a Logica
-program as a DbspNet program, so that DbspNet (`D:\repos\dbsp-net`, extended for Logica in its worktree
-`D:\repos\dbsp-net.worktrees\recursion-correctness`) maintains the goal's rows incrementally while the tables it
+program as a DbspNet program, so that DbspNet (extended for Logica on the branch `recursion-correctness` of the fork
+[cmettler/dbsp-net](https://github.com/cmettler/dbsp-net), the submodule `external/dbsp-net`) maintains the goal's rows incrementally while the tables it
 reads change. This page covers 5b, the plans without recursion and how they are checked, 5b2 and 5b3, what DbspNet
 was given for them, 5c, the loops without a stop condition, and 5d, the loops with one and those of the iterative
 style.
@@ -268,6 +268,8 @@ is written `nan` where DuckDB writes `-nan` for a computed one, and `%.0g` round
 
 ## Building
 
-`test/Logicanet.Dbsp.Tests` references `DbspNet.Sql` from `DbspNetRoot`, by default
-`../dbsp-net.worktrees/recursion-correctness` next to this repository; DbspNet targets `net10.0`, and the tests run
-on both runtimes. The compiler itself references no DbspNet.
+`test/Logicanet.Dbsp.Tests` references `DbspNet.Sql` from `DbspNetRoot`, by default the submodule `external/dbsp-net`
+(`git submodule update --init`), pinned to the commit the ledgers in `Expected/` were made with; `DbspNetRoot` set in
+the environment or in a git-ignored `Directory.Build.local.props` points the tests at another checkout, such as one
+under development. DbspNet targets `net10.0`, and the tests run on both runtimes. The compiler itself references no
+DbspNet.

@@ -101,8 +101,10 @@ removed. Points still open are marked **Open** there and listed below; the user'
   ways against rung 7, and the functions on small programs.
 - `test/Logicanet.Dbsp.Tests` — goals as DbspNet programs against rung 7's rows on DuckDB 2.0.1, once and over random
   steps of their facts, each goal's outcome checked against the ledgers in `Expected/` (`LOGICANET_WRITE_DBSP=1`
-  rewrites them); references DbspNet from its worktree (`DbspNetRoot`, default `../dbsp-net.worktrees/recursion-correctness`),
-  the branch `recursion-correctness` of the public fork `cmettler/dbsp-net`.
+  rewrites them); builds DbspNet from the submodule `external/dbsp-net` (the branch `recursion-correctness` of the public
+  fork `cmettler/dbsp-net`, pinned to the commit the ledgers were made with) unless `DbspNetRoot` says otherwise. On
+  this machine the git-ignored `Directory.Build.local.props` sets it to the worktree DbspNet is developed in
+  (`D:\repos\dbsp-net.worktrees\recursion-correctness`); delete it to test against the pin.
 - `test/Logicanet.Functions.Tests` — `Logicanet.Functions` against the reference's Python on random inputs (the oracle
   of `tools/reference/dump_functions.py` in `artifacts/reference/functions/`).
 - `test/Logicanet.Syntax.Benchmarks` — BenchmarkDotNet over the Logica corpus (`LOGICA_ROOT`).
@@ -358,6 +360,11 @@ Record each with its date.
   key as it stands (a cursor per key, sums once a side retracts, an earlier step's updates met once), and DuckDB's
   HUGEINT, under DbspNet's DuckDB dialect the type of a SUM of integers and of an integer literal past BIGINT
   (DbspNet's `docs/design-hugeint.md`). The branch is rebased onto upstream's fixes before it is published.
+- 2026-12-19 — **DbspNet is a submodule** of Logicanet, `external/dbsp-net`, pinned to a commit of the fork's
+  `recursion-correctness`: a clone reproduces the ledgers, and moving the pin is a commit of Logicanet with the ledgers
+  it changes. Development stays in the worktree (`DbspNetRoot` in `Directory.Build.local.props`); after a DbspNet change
+  is committed and pushed to the fork, move the pin (`git -C external/dbsp-net fetch` and `checkout <commit>`, then
+  commit `external/dbsp-net`). NuGet packages wait until DbspNet is a project of its own.
 - 2026-12-19 — **Published on GitHub**: DbspNet as a public fork `cmettler/dbsp-net` (only the branch
   `recursion-correctness`), Logicanet as a public repository `cmettler/logicanet` (`main` and `dbsp-lowering`, the
   latter merged into `main` first). Before that, Logicanet's history was rewritten so that no commit holds a local user

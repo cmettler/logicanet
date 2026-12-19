@@ -40,9 +40,12 @@ dotnet test --project test/Logicanet.Compiler.Tests/Logicanet.Compiler.Tests.csp
 The tests compare against outputs of the reference implementation, generated into `artifacts/reference/` by the
 Python drivers in `tools/reference/` from a checkout of [Logica](https://github.com/EvgSkv/logica) (Python 3.12,
 duckdb). The compiler's tests run the SQL on DuckDB 2.0.1 through DuckDB.NET. The Fabricator adapter's tests need a
-Fabricator build (`FABRICATOR_BUILD`), and `test/Logicanet.Dbsp.Tests` needs DbspNet's branch
-`recursion-correctness` of the fork [cmettler/dbsp-net](https://github.com/cmettler/dbsp-net) checked out at
-`../dbsp-net.worktrees/recursion-correctness` (or `DbspNetRoot` set to it).
+Fabricator build (`FABRICATOR_BUILD`). `test/Logicanet.Dbsp.Tests` builds DbspNet from the submodule
+`external/dbsp-net` (the branch `recursion-correctness` of the fork
+[cmettler/dbsp-net](https://github.com/cmettler/dbsp-net), pinned to the commit its expected results were made
+with): clone with `git clone --recurse-submodules`, or run `git submodule update --init` after cloning. To test
+against another DbspNet checkout, set `DbspNetRoot` to it, in the environment or in a `Directory.Build.local.props`
+at the root (git-ignored).
 
 ## License
 

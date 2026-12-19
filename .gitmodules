@@ -1,0 +1,4 @@
+[submodule "external/dbsp-net"]
+	path = external/dbsp-net
+	url = https://github.com/cmettler/dbsp-net.git
+	branch = recursion-correctness
