@@ -101,7 +101,8 @@ removed. Points still open are marked **Open** there and listed below; the user'
   ways against rung 7, and the functions on small programs.
 - `test/Logicanet.Dbsp.Tests` — goals as DbspNet programs against rung 7's rows on DuckDB 2.0.1, once and over random
   steps of their facts, each goal's outcome checked against the ledgers in `Expected/` (`LOGICANET_WRITE_DBSP=1`
-  rewrites them); references DbspNet from its worktree (`DbspNetRoot`, default `../dbsp-net.worktrees/recursion-correctness`).
+  rewrites them); references DbspNet from its worktree (`DbspNetRoot`, default `../dbsp-net.worktrees/recursion-correctness`),
+  the branch `recursion-correctness` of the public fork `cmettler/dbsp-net`.
 - `test/Logicanet.Functions.Tests` — `Logicanet.Functions` against the reference's Python on random inputs (the oracle
   of `tools/reference/dump_functions.py` in `artifacts/reference/functions/`).
 - `test/Logicanet.Syntax.Benchmarks` — BenchmarkDotNet over the Logica corpus (`LOGICA_ROOT`).
@@ -118,7 +119,7 @@ Build and test: `dotnet build Logicanet.slnx`; `dotnet test --project test/Logic
 `dotnet test --project test/Logicanet.Dbsp.Tests/Logicanet.Dbsp.Tests.csproj` and
 `dotnet test --project test/Logicanet.Fabricator.Tests/Logicanet.Fabricator.Tests.csproj` (both runtimes).
 
-## State (2026-12-14)
+## State (2026-12-19)
 
 Analysis done (reports 00–13, `docs/analysis/synthesis.md`; 08 to 11 written for rungs 4 to 7, 12 for F2, 13 for F13: DbspNet against the corpus's recursion). The parser is ported (`src/Logicanet.Syntax`):
 its JSON output equals the reference's byte for byte on all 310 `.l` files of the checkout and on the 97-file
@@ -171,7 +172,10 @@ asked of DbspNet; nothing new in DbspNet), 5d the loops with `stop:` or of `mode
 `Fixpoint.Run` as one-row control bindings in the same block; nothing new in DbspNet): 623 of the 641 reproducible
 oracle goals give rung 7's rows on DbspNet (2 more differ only in the order of a `GROUP_CONCAT`), 286 also over random
 steps of their facts (past the bound for loops); 16 are refused by Logicanet (`Fingerprint`, `ReadFile`, `ATTACH`, a
-table without types).
+table without types). Step 5 is complete and merged into `main`. After it DbspNet got two changes the reviews of 5c
+asked for: the nested join reads the other side as it stands (a loop of 10,000 rounds 164 s -> 0.38 s) and DuckDB's
+HUGEINT (a SUM of integers past 2^63); its branch is rebased onto upstream `d3ae4fc`. Both repositories are public on
+GitHub (`cmettler/logicanet`, the fork `cmettler/dbsp-net`).
 
 ## Open questions
 
@@ -349,6 +353,15 @@ Record each with its date.
   - Sub-steps: 5a constant relation (DbspNet), 5b non-recursive plans and the measured gap list (functions, syntax:
     shown to the user before DbspNet is extended for them), 5c loops without a stop (diamond, `-1`, `mode: null`,
     `mode: "fixpoint"`), 5d `stop:`, cadence, `mode: "iterative"`.
+
+- 2026-12-19 — **DbspNet after step 5** (shown to the user first, as agreed): the nested join reads the other side of its
+  key as it stands (a cursor per key, sums once a side retracts, an earlier step's updates met once), and DuckDB's
+  HUGEINT, under DbspNet's DuckDB dialect the type of a SUM of integers and of an integer literal past BIGINT
+  (DbspNet's `docs/design-hugeint.md`). The branch is rebased onto upstream's fixes before it is published.
+- 2026-12-19 — **Published on GitHub**: DbspNet as a public fork `cmettler/dbsp-net` (only the branch
+  `recursion-correctness`), Logicanet as a public repository `cmettler/logicanet` (`main` and `dbsp-lowering`, the
+  latter merged into `main` first). Before that, Logicanet's history was rewritten so that no commit holds a local user
+  path (`<scratchpad>`, `<home>` instead); keep new files free of them.
 
 ## How we work
 

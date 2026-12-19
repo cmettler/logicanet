@@ -169,8 +169,6 @@ combines in the steps), the 4 with a stop condition and the 17 of the iterative 
 
 Known limits of the loops on DbspNet, found by the inversion reviews of 5c and 5d and not fixed here:
 
-- A `SUM` of integers in a loop overflows on DbspNet where DuckDB answers: DuckDB sums into a HUGEINT (128 bits),
-  DbspNet into a BIGINT, and a loop easily passes 2^63 (counting paths). An error, not a wrong value.
 - A member with `@OrderBy` and `@Limit` (in a loop of the iterative style its levels inherit them): DbspNet refuses an
   `ORDER BY … LIMIT` that reads the recursion, an error, not a wrong value.
 
@@ -181,6 +179,13 @@ the step. Fixed in DbspNet (`bca3c6a`, decided with the user 2026-12-19): the jo
 a part that retracts rows summed, and meets an earlier step's updates once. Through Logicanet the same loop now takes
 130 ms for 500 rounds, 164 ms for 2,000 and 383 ms for 10,000 (compile included), and the closure of 200 nodes with a
 stop 2.5 s, where it took 4.6 s; the closures of DbspNet's own cost table are unchanged.
+
+It also found a `SUM` of integers in a loop overflowing on DbspNet where DuckDB answers: DuckDB sums an INTEGER or a
+BIGINT into a HUGEINT (128 bits), DbspNet summed into a BIGINT, and a loop easily passes 2^63 (counting paths). DbspNet
+now has DuckDB's HUGEINT (`b74f907`, decided with the user 2026-12-19; DbspNet's `docs/design-hugeint.md`): under its DuckDB
+dialect a SUM of integers and an integer literal past BIGINT are HUGEINTs, as in DuckDB, and the loops' binding types
+asked of DbspNet say HUGEINT. `DbspCompilerTests` checks a loop whose sum reaches 2^72 − 1; no corpus goal passes 2^63,
+so the ledgers are unchanged.
 
 The review also found, and 5c fixed: a member's columns named as DbspNet's keywords (`first`, `key`, `date`) unquoted
 in the block; `-1` failing after 10,000 rounds; the DECIMAL rounding above; an error of an earlier relation blamed on

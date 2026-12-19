@@ -58,6 +58,8 @@ public sealed class DbspCompilerTests
     [InlineData("@Recursive(N, 10, stop: Big, stop_cadence: -2); N(0) distinct; N(x + 1) distinct :- N(x); Big() distinct :- N(x), x >= 3;", "N")]
     // A stop that never comes: the depth ends the loop.
     [InlineData("@Recursive(N, 6, stop: Big); N(0) distinct; N(x + 1) distinct :- N(x); Big() distinct :- N(x), x >= 100;", "N")]
+    // A sum past 2^63: DuckDB sums integers into a HUGEINT, and so does DbspNet's DuckDB dialect (N = 2^72 - 1).
+    [InlineData("@Recursive(N, 71); N() += 1; N() += N(); N() += N(); Q(n) :- n = N();", "Q")]
     // The iterative style: two tables per member taking turns, after the levels computed once (three members).
     [InlineData("@Recursive(A, 10, mode: \"iterative\"); A() = 0; B() = A() + 1; C() = B() + 1; A() = C() + 1; Test() Max= A();", "Test")]
     // The iterative style with a stop (duckdb_stop_test's).
