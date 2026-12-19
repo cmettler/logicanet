@@ -44,7 +44,6 @@ DbspNet's spelling):
 | `pow` | `power` (and `pow` since 5b2) | `POWER` |
 | `ORDER BY k DESC`: NULLs last (DuckDB's default) | NULLs first under DESC (PostgreSQL's) | `NULLS LAST` spelled out for `@OrderBy` |
 | `true = NOT x` | `NOT` binds below `=`, as in PostgreSQL: a parse error | `(NOT x)` |
-| `++=`: `list_reduce(list(x), lambda a, b: a \|\| b)` | no lambdas | `string_agg(x, '')` of strings, `flatten(list(x))` of lists, by the argument's type, NULL when the group holds a NULL (`CASE WHEN COUNT(*) = COUNT(x)`), as DuckDB's fold is; the order is the values' where DuckDB's is its scan order, which SQL leaves open. Of an argument whose type Logica does not know, an error |
 
 **A loop** (5c) is one `WITH MUTUALLY RECURSIVE` (decision of 2026-12-17), the view `logicanet_loop_<Main>`:
 
@@ -187,6 +186,13 @@ dialect a SUM of integers and an integer literal past BIGINT are HUGEINTs, as in
 asked of DbspNet say HUGEINT. `DbspCompilerTests` checks a loop whose sum reaches 2^72 − 1; no corpus goal passes 2^63,
 so the ledgers are unchanged.
 
+DbspNet also has DuckDB's lambdas now (`4b2b1f4`, decided with the user 2026-12-19; DbspNet's `docs/design-lambdas.md`):
+`list_transform`, `list_filter`, `list_reduce` and `invoke` under all their names, list comprehensions, and closures over
+the row's columns and outer parameters. So `++=` is DuckDB's own fold on DbspNet too, `list_reduce(list(x), lambda a,
+b: a || b)`, whatever its argument's type, and `duckdb_plusplus_agg_test` passes incrementally (287). With them DbspNet's
+`AND` and `OR` read their right operand only where the left does not decide, on every path, so a guard such as
+`len(l) > 0 AND …` works as in DuckDB.
+
 The review also found, and 5c fixed: a member's columns named as DbspNet's keywords (`first`, `key`, `date`) unquoted
 in the block; `-1` failing after 10,000 rounds; the DECIMAL rounding above; an error of an earlier relation blamed on
 the loop; members differing in case; the incremental tests' random steps changing from run to run (the facts' order
@@ -202,10 +208,10 @@ whose second step rung 7 takes for a level of the prelude (it runs the member on
 forgets the stop's rows), two loops whose main predicates differ only in case (a duplicate CTE on DuckDB), and
 `ignition: 3` failing in rung 6.
 
-Incrementally (`Expected/incremental.tsv`): **286** goals keep rung 7's rows through five random steps of their
+Incrementally (`Expected/incremental.tsv`): **287** goals keep rung 7's rows through five random steps of their
 facts, the data growing for the goals with a loop (among them `psql_graph_coloring_test`'s iterative loop); the others
-are skipped, for types that rung 4 finds only in the facts (25), a function Logicanet refuses (12), a setup DbspNet has
-no counterpart of (3) or a `++=` whose type then is not known (1). 5c counted 295: it took bodiless rules for facts
+are skipped, for types that rung 4 finds only in the facts (25), a function Logicanet refuses (12) or a setup DbspNet
+has no counterpart of (3). 5c counted 295: it took bodiless rules for facts
 (`B() = A() + 1`, `A() Max= C() + 1`), so that some programs without facts were checked with a rule made a table;
 they are no longer listed, and a program without goals or facts is checked to have no lines.
 
@@ -251,7 +257,8 @@ Step 5b2 gave DbspNet, from the gaps 5b measured (63 goals; decided with the use
 | `VARCHAR` cast to `BOOLEAN`, to a `LIST` and to a `STRUCT` (DuckDB's text, JSON objects too); `BOOLEAN` to a number | unsupported casts |
 | `SqlDialect.DuckDb`: a DOUBLE and a BOOLEAN as text as DuckDB writes them | Feldera's text only |
 
-and Logicanet prints `++=` without a lambda and refuses `Fingerprint`, `ReadFile`, `UniqueNumber`, `Rand` and
+and Logicanet printed `++=` without a lambda (by its argument's type, `string_agg` or `flatten(list(…))`, refused when
+the type was not known; since DbspNet has DuckDB's lambdas, below, it prints DuckDB's fold) and refuses `Fingerprint`, `ReadFile`, `UniqueNumber`, `Rand` and
 `CurrentTimestamp` by name, and DuckDB's volatile functions, its clock and its `hash` called by name (U2: `now()`
 would be DbspNet's logical clock, another value).
 

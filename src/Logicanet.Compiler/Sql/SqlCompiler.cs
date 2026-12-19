@@ -1192,26 +1192,9 @@ public sealed class SqlCompiler
                         throw new LogicaCompileException(refusal, default);
                     }
 
-                    // ++= concatenates a group's strings or lists, which DuckDB's template folds with a lambda; DbspNet
-                    // has none. DuckDB's order is its scan order, unspecified; DbspNet's is the values' order. A NULL
-                    // in the group makes DuckDB's fold NULL, where string_agg and flatten would leave it out.
-                    if (name == "Agg++" && arguments.Length == 1 && Argument(0) is { } concatenated
-                        && concatenated.Type switch
-                        {
-                            AtomType { Name: "Str" } => "(CASE WHEN COUNT(*) = COUNT({0}) THEN string_agg({0}, '') END)",
-                            ListType => "(CASE WHEN COUNT(*) = COUNT({0}) THEN flatten(list({0})) END)",
-                            _ => null,
-                        } is { } concatenation)
-                    {
-                        return new SqlTemplate(concatenation, [Expression(concatenated)]);
-                    }
-
-                    if (name == "Agg++")
-                    {
-                        throw new LogicaCompileException(
-                            "++= of a value whose type is not known (a string or a list): DuckDB folds it with a lambda, which DbspNet has not.",
-                            default);
-                    }
+                    // ++= is DuckDB's template on DbspNet too, list_reduce(list(x), lambda a, b: a || b): DbspNet has
+                    // DuckDB's lambdas, so the fold needs no type. DuckDB's order is its scan order, unspecified;
+                    // DbspNet's list is in the values' order.
                 }
 
                 switch (name)

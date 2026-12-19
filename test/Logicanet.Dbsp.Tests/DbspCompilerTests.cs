@@ -23,7 +23,7 @@ public sealed class DbspCompilerTests
     [InlineData("@OrderBy(O, \"col0 desc\"); @Limit(O, 2); O(x) :- x in [1, 3, 2];", "O")]
     // A record and a list.
     [InlineData("L(r: {a: 1, b: [\"x\", \"y\"]}, n: Size([1, 2, 3]));", "L")]
-    // ++= of strings and of lists, without DuckDB's lambda (the values in an order where SQL leaves it open).
+    // ++= of strings and of lists, DuckDB's fold with a lambda (the values in an order where SQL leaves it open).
     [InlineData("S(\"a\") ++= \"x\"; S(\"b\") ++= \"y\"; S(\"b\") ++= \"zz\"; T(k, Length(s)) :- S(k) = s;", "T")]
     [InlineData("M(\"a\") ++= [1]; M(\"b\") ++= [2]; M(\"b\") ++= [3]; N(k, Size(l)) :- M(k) = l;", "N")]
     // ++= of a group with a NULL is NULL, as DuckDB's fold.
@@ -76,7 +76,6 @@ public sealed class DbspCompilerTests
         Assert.DoesNotContain("BY NAME", text, StringComparison.Ordinal);
         Assert.DoesNotContain("E'", text, StringComparison.Ordinal);
         Assert.DoesNotMatch(@"GROUP BY \d", text);
-        Assert.DoesNotContain("lambda", text, StringComparison.Ordinal);
     }
 
     [Theory]

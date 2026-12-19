@@ -110,7 +110,7 @@ parse/integration_tests/duckdb_diamond_tc_test.l	Stop	skipped: Fingerprint and t
 parse/integration_tests/duckdb_diamond_tc_test.l	TC	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
 parse/integration_tests/duckdb_diamond_tc_test.l	Test	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
 parse/integration_tests/duckdb_json_test.l	Test	ok
-parse/integration_tests/duckdb_plusplus_agg_test.l	Test	skipped: ++= of a value whose type is not known (a string or a list): DuckDB folds it with a lambda, which DbspNet has not.
+parse/integration_tests/duckdb_plusplus_agg_test.l	Test	ok
 parse/integration_tests/duckdb_smoothed_winmove_test.l	N	skipped: Type is needed, but not determined for [a, b]. Please give hints with ~ operator!
 parse/integration_tests/duckdb_smoothed_winmove_test.l	Node	skipped: Type is needed, but not determined for [a, b]. Please give hints with ~ operator!
 parse/integration_tests/duckdb_smoothed_winmove_test.l	SmoothedWin	skipped: Type is needed, but not determined for [a, b]. Please give hints with ~ operator!
