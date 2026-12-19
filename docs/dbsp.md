@@ -83,10 +83,11 @@ tables per member taking turns) (5d) is the same block, with the rule of `Fixpoi
 - each step's binding is its initial value in round 0 (the prelude's, cast to the binding's types, or empty), its
   query while it is in the loop, its own previous value once it has left, chosen by a gate binding before it,
   `logicanet_gate_<Main>_<j>`: three flags of the control row (at the start, running, kept), which change at most three
-  times. Joined with the control row itself, which changes every round, a step would cost DbspNet's nested circuit
-  in each round the rounds so far (a relation joined with one that changes in every iteration does: quadratic in the
-  rounds, 16.5 s for a counter of 2,000 rounds where the gate takes 0.17 s); for the same reason the stop is read as
-  `COUNT(*) > 0`, a value that changes when the answer does, not with the stop relation's size;
+  times. Joined with the control row itself, which changes every round, a step cost DbspNet's nested circuit in each
+  round the rounds so far until its join read the other side as it stands (DbspNet `bca3c6a`, below): quadratic in
+  the rounds, 16.5 s for a counter of 2,000 rounds where the gate took 0.17 s. Since then the control row costs a
+  join one row a round, and the gate saves a constant; for the same reason the stop is read as `COUNT(*) > 0`, a
+  value that changes when the answer does, not with the stop relation's size;
 - the control binding after a step applies the rule to its run: after its t-th run the step leaves if t reaches the
   loop's rounds, or if t is a multiple of the cadence and the stop is latched or the stop relation has a row (which
   latches it). A negative cadence is its absolute value, as `Fixpoint.Run`'s remainder makes it; 0 is an error (it
@@ -152,7 +153,8 @@ programs compile as a host compiles them (`Harness.Compile`: DuckDB's dialect, e
 ## Where it stands
 
 After step 5d (the loops with a stop condition or of the iterative style, on DbspNet's branch `recursion-correctness`
-as 5b3 left it: 5c and 5d needed nothing new of DbspNet), of the **641** goals the oracle runs reproducibly
+as 5b3 left it: 5c and 5d needed nothing new of DbspNet; the same since the branch's nested join reads the other side
+as it stands and the branch is rebased onto upstream `d3ae4fc`), of the **641** goals the oracle runs reproducibly
 (`Expected/goals.tsv`):
 
 | outcome | goals |
@@ -169,14 +171,16 @@ Known limits of the loops on DbspNet, found by the inversion reviews of 5c and 5
 
 - A `SUM` of integers in a loop overflows on DbspNet where DuckDB answers: DuckDB sums into a HUGEINT (128 bits),
   DbspNet into a BIGINT, and a loop easily passes 2^63 (counting paths). An error, not a wrong value.
-- A loop of thousands of rounds costs DbspNet more than DuckDB for some shapes: `C() Max= C() + 1 :- C() < n;
-  C() Max= C();` grows quadratically with the rounds (0.5 s for 500, 6 s for 2,000, 164 s for 10,000, where DuckDB
-  takes 6.6 ms a round), in DbspNet's nested circuit; the same loop without the filter and the copy takes 13 ms for
-  1,000. The cause is the one the gate of 5d avoids: `C() < n` joins the state with itself, a relation that changes
-  in every iteration, and DbspNet's nested join pays for each iteration so far (its trace of a key is not consolidated
-  across iterations). A fix belongs in DbspNet.
 - A member with `@OrderBy` and `@Limit` (in a loop of the iterative style its levels inherit them): DbspNet refuses an
   `ORDER BY … LIMIT` that reads the recursion, an error, not a wrong value.
+
+The review of 5c also found a loop of thousands of rounds quadratic in its rounds on DbspNet: `C() Max= C() + 1 :- C()
+< n; C() Max= C();` took 0.5 s for 500 rounds, 6 s for 2,000 and 164 s for 10,000. `C() < n` joins the state with
+itself, a row replaced in every round, and DbspNet's nested join read, for each change, every update its key had in
+the step. Fixed in DbspNet (`bca3c6a`, decided with the user 2026-12-19): the join reads the other side as it stands,
+a part that retracts rows summed, and meets an earlier step's updates once. Through Logicanet the same loop now takes
+130 ms for 500 rounds, 164 ms for 2,000 and 383 ms for 10,000 (compile included), and the closure of 200 nodes with a
+stop 2.5 s, where it took 4.6 s; the closures of DbspNet's own cost table are unchanged.
 
 The review also found, and 5c fixed: a member's columns named as DbspNet's keywords (`first`, `key`, `date`) unquoted
 in the block; `-1` failing after 10,000 rounds; the DECIMAL rounding above; an error of an earlier relation blamed on
