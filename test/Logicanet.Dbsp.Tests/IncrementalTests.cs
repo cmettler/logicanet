@@ -7,12 +7,14 @@ using Logicanet.Compiler.Core;
 using Logicanet.Compiler.Dbsp;
 using Logicanet.Compiler.Sql;
 using Logicanet.Compiler.Tests;
+using Logicanet.Compiler.Types;
 
 namespace Logicanet.Dbsp.Tests;
 
 /// <summary>
 /// The corpus incrementally: each predicate made only of facts becomes a table of the database (its facts removed
-/// from the program, its column types DbspNet's of the facts), filled and emptied in random steps. After every step
+/// from the program, its column types DbspNet's of the facts, and rung 4's: the signature its facts have in the
+/// program as written, given to rung 4 as the table's types), filled and emptied in random steps. After every step
 /// DbspNet's view of each goal equals rung 7's rows of the same program run on DuckDB 2.0.1 over the tables as they
 /// stand. Both lowerings read the same changed program, so they must give one result (the symmetry of the other
 /// rungs). The first step inserts some of the program's own facts; the later ones insert and delete facts, and, for a
@@ -33,7 +35,7 @@ public sealed class IncrementalTests
     {
         // A program without goals or without facts has no lines in the ledger (and an old line of it shows).
         string report = Harness.Goals(name) is { Count: > 0 } goals
-            ? Outcomes(name, goals, change => Harness.Build(name, change), Steps)
+            ? Outcomes(name, goals, (change, tables) => Harness.Build(name, change, tables), Steps)
             : "";
         Harness.Check("incremental.tsv", name, report);
     }
@@ -56,15 +58,16 @@ public sealed class IncrementalTests
     public void AStopMovesWithTheFacts(string program, string goal)
     {
         string name = $"text/{goal}/{program.Length}";
-        Assert.Equal($"{name}\t{goal}\tok\n", Outcomes(name, [goal], change => Harness.BuildText(program, change), 10));
+        Assert.Equal($"{name}\t{goal}\tok\n", Outcomes(name, [goal], (change, tables) => Harness.BuildText(program, change, tables), 10));
     }
 
     private const string Cycle = "E(1, 2); E(2, 3); E(3, 4); E(4, 5); E(5, 6); E(6, 7); E(7, 8); E(8, 1); E(2, 6); ";
 
     // The ledger's lines of a program: each goal's outcome over random steps of the program's facts, none without facts.
-    private static string Outcomes(string name, List<string> goals, Func<Func<CoreProgram, CoreProgram>?, Built> build, int steps)
+    private static string Outcomes(
+        string name, List<string> goals, Func<Func<CoreProgram, CoreProgram>?, IEnumerable<PredicateSignature>?, Built> build, int steps)
     {
-        Built original = build(null);
+        Built original = build(null, null);
         ImmutableHashSet<string> facts = Facts(original);
         if (facts.IsEmpty)
         {
@@ -84,10 +87,13 @@ public sealed class IncrementalTests
             }
         }
 
+        // Rung 4 reads a table's columns as unknown, as the reference does, unless it is given their types: here the
+        // signatures the facts had.
+        PredicateSignature[] signatures = [.. tables.Keys.Where(original.Types.Signatures.ContainsKey).Select(t => original.Types.Signatures[t])];
         Built changed;
         try
         {
-            changed = build(core => new CoreProgram([.. core.Clauses.Where(c => !tables.ContainsKey(c.Predicate))]));
+            changed = build(core => new CoreProgram([.. core.Clauses.Where(c => !tables.ContainsKey(c.Predicate))]), signatures);
         }
         catch (Logicanet.Compiler.LogicaCompileException e)
         {

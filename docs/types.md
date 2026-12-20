@@ -1,17 +1,18 @@
 # Types: `Logicanet.Compiler.Types`
 
 Rung 4 of the ladder: what the reference's type inference (`type_inference/research/`, `RunTypechecker`) makes of a
-program, for DuckDB. Its input is the program model (rung 3, `docs/model.md`); its consumers are rung 5 (list literal
-casts, `Cast` to a record, the seeds of recursion) and the preamble of `create type` statements. The analysis behind
-it is report 08 (`docs/analysis/08-types.md`); section numbers below are that report's.
+program, for DuckDB. Its input is the program model (rung 3, `docs/model.md`), and optionally the column types of
+tables of the database (below); its consumers are rung 5 (list literal casts, `Cast` to a record, the seeds of
+recursion) and the preamble of `create type` statements. The analysis behind it is report 08
+(`docs/analysis/08-types.md`); section numbers below are that report's.
 
 ## What it holds
 
 | part | is | reference |
 |---|---|---|
-| `ProgramTypes.Infer(model)` | types a program; throws `LogicaCompileException` with the reference's message on a type error | `LogicaProgram.RunTypechecker` |
+| `ProgramTypes.Infer(model, tables)` | types a program; throws `LogicaCompileException` with the reference's message on a type error; `tables` optionally gives the column types of tables of the database (below) | `LogicaProgram.RunTypechecker` |
 | `IsTyped` | false unless the engine is DuckDB and `@Engine(..., type_checking:)` does not turn checking off | `Annotations.ShouldTypecheck` |
-| `Signatures` | `PredicateSignature` of every predicate with rules (the program's, functor copies, the library's): columns in the order of the first rule's head, `Render()` as `type Q(Num, c: Bool) = Num;` | `predicate_signatures`, `RenderPredicateSignature` |
+| `Signatures` | `PredicateSignature` of every predicate with rules (the program's, functor copies, the library's): columns in the order of the first rule's head, `Render()` as `type Q(Num, c: Bool) = Num;`; also of every table given types | `predicate_signatures`, `RenderPredicateSignature` |
 | `Typings`, `TypingsOf(clause)` | `RuleTyping`: the type of every expression of one clause in one phase (`TypeOf(term)`, `TypeOf(aggregate)`); `Phase` is `Rule` outside recursion, else `Template`, `Step`, `Level` (with `Level`), `Final` (below) | `node['type']` on each typed copy of a rule |
 | `Definitions`, `Preamble` | the record types of the program with their DuckDB statements, simpler types first, and the statements joined | `required_type_definitions`, `typing_preamble` |
 | `LogicaType` | resolved types: `AtomType` (`Any`, `Singular`, `Sequential`, `Num`, `Str`, `Bool`, `Time`), `ListType`, `RecordType` (open or closed, fields in insertion order), `BadType` (a conflict), `MessageType` (a complete error); `Render()` is `RenderType`, `IsFullyDefined` | `reference_algebra` |
@@ -75,6 +76,43 @@ is typed as it stands, in program order. The final phase's signature is the pred
 the statements by the length of the type's text (a type after the types it contains). Positional fields are `colN`,
 a field named `cast` is quoted. The empty record (`logicarecord893574736`) is left out: the engine's preamble creates
 it. On DuckDB the four types of the library (`RecordAsJson`, `Epoch`, `Clingo`) are in every program's preamble.
+
+## Tables with given types
+
+A predicate without rules is a table of the database. The reference knows nothing of its columns: an atom or a call of
+it constrains nothing, so its columns have only the types the rules that read them give (`Any` where they give none),
+and a rule that needs more does not compile: a list literal, whose element type is printed (rung 6's "Type is needed,
+but not determined for [a, b]" for two columns of a table), or a record given to `Cast`. A program that has the
+table's rows as facts compiles, since the facts give the types.
+
+`ProgramTypes.Infer(model, tables)` takes those types: each table a `PredicateSignature`, the predicate's name and its
+columns in order, a `LogicaType` each (`logica_value` for a functional value: `Limit() = …` read as `Limit()`). A table
+the program has rules for keeps the types of its rules. Every other one is published before any clause is typed, as
+the signature its facts would have: each reader (an atom, a call, `TypeRepr`) unifies with a copy of it, nothing
+unifies into it, a record keeps whether it is closed (so a field it lacks is an error), and in the order of typing it
+counts 1, as a predicate of facts does. So the program is typed as the reference types it with facts of those types in
+place of the table. `TableTypesTests` checks this on the corpus: every predicate made of facts (rows: no variable, no
+aggregation) left out of the program and given as a table with the signature its facts had, every other signature
+and every typing of every other clause, in every phase, is the one the facts gave; and on small programs, a list of
+two columns, a record and a list column, a hint against a column's type (the error the facts would give), a functional
+table, a table the program has rules for.
+
+The table's signature is in `Signatures`, and rung 5's second type pass reads it where it reads a predicate's (the
+published cells); the list and record types rung 6 checks and rung 7 prints come from those two passes, so they follow
+without a change of their own. A column whose type is a conflict, or a table given twice, is an `ArgumentException`.
+Without tables nothing changes, and only a caller that asks passes them: the incremental tests of `Logicanet.Dbsp.Tests`
+give each predicate of facts they make a table the signature its facts had (`docs/dbsp.md`); the Fabricator adapter
+gives none yet.
+
+**How a host would use it** (U2, as it asks `duckdb_functions()` at bind). At bind a host has the calling database:
+the tables a program reads are the predicates without rules it mentions that are not DuckDB's functions, and
+`information_schema.columns` (or `DESCRIBE`) gives their columns. A column's name is its field: `col0`, `col1`, … for
+positional arguments (an argument at position *i* finds `colN`), `logica_value` for a functional value, any other name
+as written. A column's type maps as the function list maps return types (`DuckDbCatalog.LogicaType`: the integers,
+`FLOAT`, `DOUBLE` and `DECIMAL` to `Num`, `VARCHAR` to `Str`, `BOOLEAN` to `Bool`), and beyond it `TIMESTAMP` to `Time`,
+a `LIST` to a `ListType` of its element's type and a `STRUCT` to a closed `RecordType` of its fields; anything Logica has
+no type for (a list of lists, `MAP`, `UNION`, `BLOB`, `DATE`) to `Any`, which leaves that column as the reference
+leaves it. A table the catalog does not have stays unknown, as now.
 
 ## Choices
 

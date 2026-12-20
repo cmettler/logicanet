@@ -63,6 +63,35 @@ internal sealed class Signature
 
         return copy;
     }
+
+    /// <summary>The signature of a table whose column types are given (<see cref="ProgramTypes.Infer"/>): a cell per
+    /// column holding its type, every part a cell of its own, records open or closed as given; no two columns
+    /// share a cell.</summary>
+    /// <exception cref="ArgumentException">A column's type is a conflict.</exception>
+    public static Signature Of(PredicateSignature table)
+    {
+        var signature = new Signature();
+        foreach (var (key, type) in table.Fields)
+        {
+            signature.Add(key, CellOf(type, table.Name, key));
+        }
+
+        return signature;
+    }
+
+    private static Cell CellOf(LogicaType type, string table, FieldKey column) =>
+        new Cell(type switch
+        {
+            AtomType { IsFullyDefined: true } atom => Atom.Named(atom.Name)!,
+            AtomType atom when atom == AtomType.Any => Atom.Any,
+            AtomType atom when atom == AtomType.Singular => Atom.Singular,
+            AtomType atom when atom == AtomType.Sequential => Atom.Sequential,
+            ListType list => new ListOf(CellOf(list.Element, table, column)),
+            RecordType record => new RecordOf(
+                [.. record.Fields.Select(f => new KeyValuePair<FieldKey, object>(f.Key, CellOf(f.Value, table, column)))], record.IsClosed),
+            _ => throw new ArgumentException(
+                $"The type of column {column} of table {table} is not a type a column can have: {type.Render()}.", nameof(table)),
+        });
 }
 
 /// <summary>

@@ -37,7 +37,10 @@ internal sealed class TypeInference
     private readonly Dictionary<InstanceKey, Instance> instances = [];
     private readonly List<Pending> pending = [];
 
-    public TypeInference(ProgramModel model)
+    // The tables whose column types are given, that the program has no rules for (ProgramTypes.Infer).
+    private readonly Dictionary<string, Signature> tables = new(StringComparer.Ordinal);
+
+    public TypeInference(ProgramModel model, IEnumerable<PredicateSignature>? tables)
     {
         this.model = model;
         foreach (Clause clause in model.Expanded.Clauses.Concat(model.Library.Clauses))
@@ -56,6 +59,22 @@ internal sealed class TypeInference
 
             rules.Add(clause);
         }
+
+        var given = new HashSet<string>(StringComparer.Ordinal);
+        foreach (PredicateSignature table in tables ?? [])
+        {
+            ArgumentNullException.ThrowIfNull(table, nameof(tables));
+            if (!given.Add(table.Name))
+            {
+                throw new ArgumentException($"Table {table.Name} is given twice.", nameof(tables));
+            }
+
+            Signature signature = Signature.Of(table);
+            if (!rulesOf.ContainsKey(table.Name))
+            {
+                this.tables[table.Name] = signature;
+            }
+        }
     }
 
     public ProgramTypes Run()
@@ -63,6 +82,13 @@ internal sealed class TypeInference
         if (!ShouldTypecheck())
         {
             return new ProgramTypes(false, ImmutableDictionary<string, PredicateSignature>.Empty, [], []);
+        }
+
+        // A table with given types is published before any clause is typed, as the facts of its types would be: every
+        // reader copies its signature, and nothing unifies into it.
+        foreach (var (name, signature) in tables)
+        {
+            Published(name).Signature = signature;
         }
 
         DependencyGraph graph = Graph();
@@ -180,7 +206,8 @@ internal sealed class TypeInference
     // The reference types rules stably sorted by the "complexity" of their predicate: 0 without rules, else 1 plus the
     // complexities of what it mentions (BuildComplexities), which puts every callee before its callers. Here a
     // component has one complexity, from what it mentions outside itself; for a program without recursion this is
-    // the reference's number. Values count paths, so they can exceed 64 bits.
+    // the reference's number. Values count paths, so they can exceed 64 bits. A table with given types counts 1, as a
+    // predicate of facts does: the clauses are typed in the order they would be with its facts.
     private IEnumerable<Clause> Order(DependencyGraph graph)
     {
         var complexity = new BigInteger[graph.Components.Length];
@@ -203,6 +230,10 @@ internal sealed class TypeInference
                 if (!members.Contains(name) && rulesOf.ContainsKey(name))
                 {
                     value += complexity[graph.ComponentOf(name)];
+                }
+                else if (tables.ContainsKey(name))
+                {
+                    value += BigInteger.One;
                 }
             }
 

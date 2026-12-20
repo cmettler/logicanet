@@ -13,14 +13,14 @@ parse/examples/scripts/outer_join.l	Contacts	ok
 parse/examples/scripts/outer_join.l	ContactsOfPeopleWithPhone	ok
 parse/examples/scripts/outer_join.l	Person	ok
 parse/examples/scripts/outer_join.l	Person_MultBodyAggAux	ok
-parse/examples/scripts/path_explanation_demo.l	Explain	skipped: Type is needed, but not determined for [target]. Please give hints with ~ operator!
-parse/examples/scripts/path_explanation_demo.l	Path	skipped: Type is needed, but not determined for [source]. Please give hints with ~ operator!
-parse/examples/scripts/path_explanation_demo.l	Q	skipped: Type is needed, but not determined for [target]. Please give hints with ~ operator!
-parse/examples/scripts/path_explanation_demo.l	WhyFrontendToDb	skipped: Type is needed, but not determined for [source]. Please give hints with ~ operator!
+parse/examples/scripts/path_explanation_demo.l	Explain	ok
+parse/examples/scripts/path_explanation_demo.l	Path	ok
+parse/examples/scripts/path_explanation_demo.l	Q	ok
+parse/examples/scripts/path_explanation_demo.l	WhyFrontendToDb	ok
 parse/examples/scripts/queen_victoria.l	Grandparent	ok
 parse/examples/scripts/reachability_use.l	Queen_victoria_Grandparent	ok
-parse/examples/scripts/reachability_use.l	RoyalLine	skipped: Type is needed, but not determined for [Edge(a, b)]. Please give hints with ~ operator!
-parse/examples/scripts/reachability_use.l	TheLine	skipped: Type is needed, but not determined for [Edge(a, b)]. Please give hints with ~ operator!
+parse/examples/scripts/reachability_use.l	RoyalLine	ok
+parse/examples/scripts/reachability_use.l	TheLine	ok
 parse/examples/scripts/records_processing.l	CustomerInfo	ok
 parse/examples/scripts/recursion.l	Ancestor	ok
 parse/examples/scripts/recursion.l	Queen_victoria_Grandparent	ok
@@ -111,11 +111,11 @@ parse/integration_tests/duckdb_diamond_tc_test.l	TC	skipped: Fingerprint and the
 parse/integration_tests/duckdb_diamond_tc_test.l	Test	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
 parse/integration_tests/duckdb_json_test.l	Test	ok
 parse/integration_tests/duckdb_plusplus_agg_test.l	Test	ok
-parse/integration_tests/duckdb_smoothed_winmove_test.l	N	skipped: Type is needed, but not determined for [a, b]. Please give hints with ~ operator!
-parse/integration_tests/duckdb_smoothed_winmove_test.l	Node	skipped: Type is needed, but not determined for [a, b]. Please give hints with ~ operator!
-parse/integration_tests/duckdb_smoothed_winmove_test.l	SmoothedWin	skipped: Type is needed, but not determined for [a, b]. Please give hints with ~ operator!
-parse/integration_tests/duckdb_smoothed_winmove_test.l	Test	skipped: Type is needed, but not determined for [a, b]. Please give hints with ~ operator!
-parse/integration_tests/duckdb_smoothed_winmove_test.l	Win	skipped: Type is needed, but not determined for [a, b]. Please give hints with ~ operator!
+parse/integration_tests/duckdb_smoothed_winmove_test.l	N	ok
+parse/integration_tests/duckdb_smoothed_winmove_test.l	Node	ok
+parse/integration_tests/duckdb_smoothed_winmove_test.l	SmoothedWin	ok
+parse/integration_tests/duckdb_smoothed_winmove_test.l	Test	ok
+parse/integration_tests/duckdb_smoothed_winmove_test.l	Win	ok
 parse/integration_tests/equals_true_test.l	Test	ok
 parse/integration_tests/functor_annotations_test.l	L0	ok
 parse/integration_tests/functor_annotations_test.l	L1	ok
@@ -190,13 +190,13 @@ parse/integration_tests/neural/neural_hash_functions.l	NormalVariance	skipped: F
 parse/integration_tests/neural/neural_hash_functions.l	Sample	ok
 parse/integration_tests/neural/neural_hash_functions.l	Test	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
 parse/integration_tests/neural/neural_hash_functions.l	UniformMean	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
-parse/integration_tests/outer_join.l	PersonPhonesAndEmails_MultBodyAggAux	skipped: Type is needed, but not determined for [phone]. Please give hints with ~ operator!
+parse/integration_tests/outer_join.l	PersonPhonesAndEmails_MultBodyAggAux	ok
 parse/integration_tests/outer_join_combine.l	People	ok
 parse/integration_tests/outer_join_combine.l	People_MultBodyAggAux	ok
 parse/integration_tests/outer_join_disjunction.l	PersonPhoneAndEmail_MultBodyAggAux	ok
 parse/integration_tests/outer_join_some_value.l	PersonPhoneAndEmail_MultBodyAggAux	ok
-parse/integration_tests/outer_join_verbose.l	PersonPhonesAndEmails	skipped: Type is needed, but not determined for [phone]. Please give hints with ~ operator!
-parse/integration_tests/outer_join_verbose.l	PersonPhonesAndEmailsNonAggregated	skipped: Type is needed, but not determined for [phone]. Please give hints with ~ operator!
+parse/integration_tests/outer_join_verbose.l	PersonPhonesAndEmails	ok
+parse/integration_tests/outer_join_verbose.l	PersonPhonesAndEmailsNonAggregated	ok
 parse/integration_tests/propositional_implication_test.l	Test	ok
 parse/integration_tests/propositional_implication_test.l	WhoFiles	ok
 parse/integration_tests/psql_arg_min_max_k_test.l	Test	ok
@@ -221,9 +221,9 @@ parse/integration_tests/psql_flow_test.l	G	ok
 parse/integration_tests/psql_flow_test.l	G_MultBodyAggAux	ok
 parse/integration_tests/psql_flow_test.l	Test	ok
 parse/integration_tests/psql_flow_test.l	TotalFlow	ok
-parse/integration_tests/psql_flow_test.l	V	skipped: Type is needed, but not determined for [i, j]. Please give hints with ~ operator!
+parse/integration_tests/psql_flow_test.l	V	ok
 parse/integration_tests/psql_game_test.l	EndgamePrize	ok
-parse/integration_tests/psql_game_test.l	V	skipped: Type is needed, but not determined for [a,b]. Please give hints with ~ operator!
+parse/integration_tests/psql_game_test.l	V	ok
 parse/integration_tests/psql_graph_coloring_test.l	Color	ok
 parse/integration_tests/psql_graph_coloring_test.l	ColorableVerdict	ok
 parse/integration_tests/psql_graph_coloring_test.l	ColorableVerdict2	ok
@@ -243,7 +243,7 @@ parse/integration_tests/psql_purchase3_test.l	MoreExpensiveThan	ok
 parse/integration_tests/psql_purchase_test.l	MoreExpensiveThan	ok
 parse/integration_tests/psql_purchase_test.l	Purchase	ok
 parse/integration_tests/psql_purchase_test.l	Test	ok
-parse/integration_tests/psql_record_combine_test.l	Test	skipped: Type is needed, but not determined for [{z:}]. Please give hints with ~ operator!
+parse/integration_tests/psql_record_combine_test.l	Test	ok
 parse/integration_tests/psql_recursion_test.l	Analyzed	ok
 parse/integration_tests/psql_recursion_test.l	ComponentOf	ok
 parse/integration_tests/psql_recursion_test.l	Distance	ok
@@ -299,8 +299,8 @@ parse/integration_tests/sqlite_pagerank.l	Vertex	ok
 parse/integration_tests/sqlite_pagerank.l	Vertex_MultBodyAggAux	ok
 parse/integration_tests/sqlite_reachability.l	C	ok
 parse/integration_tests/sqlite_reachability.l	C_MultBodyAggAux	ok
-parse/integration_tests/sqlite_reachability.l	FinalPath	skipped: Type is needed, but not determined for [target]. Please give hints with ~ operator!
-parse/integration_tests/sqlite_reachability.l	Test	skipped: Type is needed, but not determined for [target]. Please give hints with ~ operator!
+parse/integration_tests/sqlite_reachability.l	FinalPath	ok
+parse/integration_tests/sqlite_reachability.l	Test	ok
 parse/integration_tests/sqlite_rec_functor.l	Test	ok
 parse/integration_tests/sqlite_records_test.l	D	ok
 parse/integration_tests/sqlite_records_test.l	E	ok
@@ -314,12 +314,12 @@ parse/integration_tests/sqlite_subquery_test.l	State	ok
 parse/integration_tests/sqlite_subquery_test.l	Test	ok
 parse/integration_tests/sqlite_test.l	Story	ok
 parse/integration_tests/sqlite_test.l	Test	ok
-parse/integration_tests/sqlite_winmove_test.l	D	skipped: Type is needed, but not determined for [a,b]. Please give hints with ~ operator!
-parse/integration_tests/sqlite_winmove_test.l	Loss	skipped: Type is needed, but not determined for [a,b]. Please give hints with ~ operator!
-parse/integration_tests/sqlite_winmove_test.l	Test	skipped: Type is needed, but not determined for [a,b]. Please give hints with ~ operator!
-parse/integration_tests/sqlite_winmove_test.l	V	skipped: Type is needed, but not determined for [a,b]. Please give hints with ~ operator!
-parse/integration_tests/sqlite_winmove_test.l	Win	skipped: Type is needed, but not determined for [a,b]. Please give hints with ~ operator!
-parse/type_inference/research/integration_tests/typing_combine2_test.l	Test	skipped: Type is needed, but not determined for [{z:}]. Please give hints with ~ operator!
+parse/integration_tests/sqlite_winmove_test.l	D	ok
+parse/integration_tests/sqlite_winmove_test.l	Loss	ok
+parse/integration_tests/sqlite_winmove_test.l	Test	ok
+parse/integration_tests/sqlite_winmove_test.l	V	ok
+parse/integration_tests/sqlite_winmove_test.l	Win	ok
+parse/type_inference/research/integration_tests/typing_combine2_test.l	Test	ok
 parse/type_inference/research/integration_tests/typing_kitchensync_test.l	Test	ok
 parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Char	ok
 parse/type_inference/research/integration_tests/typing_palindrome_puzzle_test.l	Palindrome	ok

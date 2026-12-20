@@ -401,10 +401,16 @@ public sealed class TypesCorrespondenceTests
     /// does.</summary>
     internal static ProgramModel Model(string name) => DuckDbModel(Corpus.Parse(name).Rules);
 
-    /// <summary>The model of a program typed as a DuckDB program: every <c>@Engine</c> says <c>duckdb</c>.</summary>
-    internal static ProgramModel DuckDbModel(IReadOnlyList<Rule> rules)
+    /// <summary>The model of a program typed as a DuckDB program: every <c>@Engine</c> says <c>duckdb</c>;
+    /// <paramref name="change"/> edits its core program first.</summary>
+    internal static ProgramModel DuckDbModel(IReadOnlyList<Rule> rules, Func<CoreProgram, CoreProgram>? change = null)
     {
         CoreProgram core = CoreLowering.Lower(rules);
+        if (change is not null)
+        {
+            core = change(core);
+        }
+
         var clauses = core.Clauses.Select(static clause =>
             clause.Predicate == "@Engine" && clause.Head.Items is [{ Value: StringTerm engine } first, ..]
                 ? clause with { Head = new Arguments(clause.Head.Items.SetItem(0, first with { Value = new StringTerm("duckdb", engine.Heritage) })) }

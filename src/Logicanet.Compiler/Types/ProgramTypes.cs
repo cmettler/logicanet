@@ -214,7 +214,8 @@ public sealed class ProgramTypes
     public bool IsTyped { get; }
 
     /// <summary>The signature of every predicate with rules: the program's, the copies functors made, the library's.
-    /// A recursive predicate has the signature of its final phase.</summary>
+    /// A recursive predicate has the signature of its final phase. Also the signature of every table given to
+    /// <see cref="Infer"/> that the program has no rules for, as given.</summary>
     public ImmutableDictionary<string, PredicateSignature> Signatures { get; }
 
     /// <summary>Every typing, in the order inference made them.</summary>
@@ -240,10 +241,19 @@ public sealed class ProgramTypes
         typingsOf.TryGetValue(clause, out var typings) ? typings : [];
 
     /// <summary>Infers the types of a program.</summary>
+    /// <param name="model">The program.</param>
+    /// <param name="tables">The column types of tables of the database the program reads, each the signature of a
+    /// predicate under its name, or null. A predicate without rules is an external table whose columns the reference
+    /// leaves unknown, so a rule that needs their types does not compile (a list of them, a record of <c>Cast</c>). A
+    /// table given here is typed as if the program had facts of those types: its signature is the given one, which
+    /// every rule that reads it sees, and it counts for the order of typing as a predicate of facts does. A table the
+    /// program has rules for keeps the types of its rules. Without tables a program is typed as the reference types
+    /// it.</param>
     /// <exception cref="LogicaCompileException">A type error.</exception>
-    public static ProgramTypes Infer(ProgramModel model)
+    /// <exception cref="ArgumentException">A table is given twice, or a column's type is a conflict.</exception>
+    public static ProgramTypes Infer(ProgramModel model, IEnumerable<PredicateSignature>? tables = null)
     {
         ArgumentNullException.ThrowIfNull(model);
-        return new TypeInference(model).Run();
+        return new TypeInference(model, tables).Run();
     }
 }

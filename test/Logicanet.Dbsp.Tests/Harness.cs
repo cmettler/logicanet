@@ -46,8 +46,9 @@ internal static partial class Harness
             .Select(static g => g.GetProperty("goal").GetString()!)];
     }
 
-    /// <summary>A program's text as a DuckDB program; <paramref name="change"/> edits its core program first.</summary>
-    public static Built BuildText(string text, Func<CoreProgram, CoreProgram>? change = null)
+    /// <summary>A program's text as a DuckDB program; <paramref name="change"/> edits its core program first, and
+    /// <paramref name="tables"/> are the column types of its tables (<see cref="ProgramTypes.Infer"/>).</summary>
+    public static Built BuildText(string text, Func<CoreProgram, CoreProgram>? change = null, IEnumerable<PredicateSignature>? tables = null)
     {
         CoreProgram core = CoreLowering.Lower(LogicaParser.ParseFile("@Engine(\"duckdb\");\n" + text).Rules);
         if (change is not null)
@@ -56,12 +57,13 @@ internal static partial class Harness
         }
 
         ProgramModel model = ProgramModel.Build(core);
-        ProgramTypes types = ProgramTypes.Infer(model);
+        ProgramTypes types = ProgramTypes.Infer(model, tables);
         return new Built(core, model, types, new ProgramAlgebra(model, types), Directory.GetCurrentDirectory());
     }
 
-    /// <summary>A corpus program as a DuckDB program; <paramref name="change"/> edits its core program first.</summary>
-    public static Built Build(string name, Func<CoreProgram, CoreProgram>? change = null)
+    /// <summary>A corpus program as a DuckDB program; <paramref name="change"/> edits its core program first, and
+    /// <paramref name="tables"/> are the column types of its tables (<see cref="ProgramTypes.Infer"/>).</summary>
+    public static Built Build(string name, Func<CoreProgram, CoreProgram>? change = null, IEnumerable<PredicateSignature>? tables = null)
     {
         var (path, importRoot) = Corpus.Location(name);
         string text = EngineOf().Replace(PhysicalFileSystem.ReadLikePython(path), "@Engine(\"duckdb\"");
@@ -73,7 +75,7 @@ internal static partial class Harness
         }
 
         ProgramModel model = ProgramModel.Build(core);
-        ProgramTypes types = ProgramTypes.Infer(model);
+        ProgramTypes types = ProgramTypes.Infer(model, tables);
         return new Built(core, model, types, new ProgramAlgebra(model, types), importRoot);
     }
 

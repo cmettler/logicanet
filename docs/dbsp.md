@@ -122,9 +122,11 @@ programs compile as a host compiles them (`Harness.Compile`: DuckDB's dialect, e
   DbspNet program stepped once.
 - **`IncrementalTests`**: each predicate made only of facts (clauses without a body that read no predicate of the
   program: `B() = A() + 1` stays a rule) becomes a table of the database: its facts leave the
-  program, its columns get DbspNet's types of the facts, and random steps insert and delete them (at most as many
-  copies as the program had). For a goal with a loop the later steps also insert and delete rows the program never
-  had, each column a value the column has (new edges between known nodes lengthen paths and close cycles), so that
+  program, its columns get DbspNet's types of the facts, rung 4 gets the signature the facts had as the table's
+  types (`docs/types.md`, tables with given types: without them the columns are unknown, as in the reference, and a
+  rule that needs them, `[a, b]` of two columns, does not compile), and random steps insert and delete them (at most
+  as many copies as the program had). For a goal with a loop the later steps also insert and delete rows the program
+  never had, each column a value the column has (new edges between known nodes lengthen paths and close cycles), so that
   the data can grow past the loop's bound (a loop of depth 20 or 50 over a few nodes it does not reach); not for the
   others, where such rows make ties SQL leaves open (an ArgMin's, a phone of two) that DuckDB and DbspNet break
   otherwise. After every step of five, DbspNet's view of each goal against
@@ -215,12 +217,18 @@ whose second step rung 7 takes for a level of the prelude (it runs the member on
 forgets the stop's rows), two loops whose main predicates differ only in case (a duplicate CTE on DuckDB), and
 `ignition: 3` failing in rung 6.
 
-Incrementally (`Expected/incremental.tsv`): **287** goals keep rung 7's rows through five random steps of their
+Incrementally (`Expected/incremental.tsv`): **312** goals keep rung 7's rows through five random steps of their
 facts, the data growing for the goals with a loop (among them `psql_graph_coloring_test`'s iterative loop); the others
-are skipped, for types that rung 4 finds only in the facts (25), a function Logicanet refuses (12) or a setup DbspNet
-has no counterpart of (3). 5c counted 295: it took bodiless rules for facts
+are skipped, for a function Logicanet refuses (12: `Fingerprint` and `ReadFile`) or a setup DbspNet has no counterpart
+of (3, `ticket.l`'s `DETACH`). 5c counted 295: it took bodiless rules for facts
 (`B() = A() + 1`, `A() Max= C() + 1`), so that some programs without facts were checked with a rule made a table;
-they are no longer listed, and a program without goals or facts is checked to have no lines.
+they are no longer listed, and a program without goals or facts is checked to have no lines. Until rung 4 took the
+column types of tables (2026-12-20, `docs/types.md`), 25 goals of 11 programs were skipped for types that rung 4 found
+only in the facts: a table's columns are unknown to it, as to the reference, so a list of them could not be printed
+("Type is needed, but not determined for [a, b]", also `[target]`, `[phone]`, `[Edge(a, b)]`, `[{z:}]`). Given the
+signatures the facts had, all 25 give rung 7's rows on DbspNet through the five steps (the win-move games, among them
+`duckdb_smoothed_winmove_test` with its loop, the reachability and path explanation programs, the outer joins,
+`psql_flow_test`, the record combines); nothing in the lowering or in DbspNet needed a change for them.
 
 The two goals whose text differs (`array_test` and `sqlite_array_test`, `Test`) concatenate a list's elements with
 `GROUP_CONCAT` and no order: SQL leaves the order open, DuckDB keeps the order it reads the rows in (here the list's,
