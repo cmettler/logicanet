@@ -176,7 +176,7 @@ oracle goals give rung 7's rows on DbspNet (2 more differ only in the order of a
 steps of their facts (past the bound for loops); 16 are refused by Logicanet (`Fingerprint`, `ReadFile`, `ATTACH`, a
 table without types). Step 5 is complete and merged into `main`. After it DbspNet got two changes the reviews of 5c
 asked for: the nested join reads the other side as it stands (a loop of 10,000 rounds 164 s -> 0.38 s) and DuckDB's
-HUGEINT (a SUM of integers past 2^63); its branch is rebased onto upstream `d3ae4fc`. Both repositories are public on
+HUGEINT (a SUM of integers past 2^63); its branch is rebased onto upstream `efce715`. Both repositories are public on
 GitHub (`cmettler/logicanet`, the fork `cmettler/dbsp-net`).
 
 ## Open questions

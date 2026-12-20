@@ -83,7 +83,7 @@ tables per member taking turns) (5d) is the same block, with the rule of `Fixpoi
   query while it is in the loop, its own previous value once it has left, chosen by a gate binding before it,
   `logicanet_gate_<Main>_<j>`: three flags of the control row (at the start, running, kept), which change at most three
   times. Joined with the control row itself, which changes every round, a step cost DbspNet's nested circuit in each
-  round the rounds so far until its join read the other side as it stands (DbspNet `bca3c6a`, below): quadratic in
+  round the rounds so far until its join read the other side as it stands (DbspNet `becfcef`, below): quadratic in
   the rounds, 16.5 s for a counter of 2,000 rounds where the gate took 0.17 s. Since then the control row costs a
   join one row a round, and the gate saves a constant; for the same reason the stop is read as `COUNT(*) > 0`, a
   value that changes when the answer does, not with the stop relation's size;
@@ -153,7 +153,7 @@ programs compile as a host compiles them (`Harness.Compile`: DuckDB's dialect, e
 
 After step 5d (the loops with a stop condition or of the iterative style, on DbspNet's branch `recursion-correctness`
 as 5b3 left it: 5c and 5d needed nothing new of DbspNet; the same since the branch's nested join reads the other side
-as it stands and the branch is rebased onto upstream `d3ae4fc`), of the **641** goals the oracle runs reproducibly
+as it stands and the branch is rebased onto upstream `efce715`), of the **641** goals the oracle runs reproducibly
 (`Expected/goals.tsv`):
 
 | outcome | goals |
@@ -174,26 +174,26 @@ Known limits of the loops on DbspNet, found by the inversion reviews of 5c and 5
 The review of 5c also found a loop of thousands of rounds quadratic in its rounds on DbspNet: `C() Max= C() + 1 :- C()
 < n; C() Max= C();` took 0.5 s for 500 rounds, 6 s for 2,000 and 164 s for 10,000. `C() < n` joins the state with
 itself, a row replaced in every round, and DbspNet's nested join read, for each change, every update its key had in
-the step. Fixed in DbspNet (`bca3c6a`, decided with the user 2026-12-19): the join reads the other side as it stands,
+the step. Fixed in DbspNet (`becfcef`, decided with the user 2026-12-19): the join reads the other side as it stands,
 a part that retracts rows summed, and meets an earlier step's updates once. Through Logicanet the same loop now takes
 130 ms for 500 rounds, 164 ms for 2,000 and 383 ms for 10,000 (compile included), and the closure of 200 nodes with a
 stop 2.5 s, where it took 4.6 s; the closures of DbspNet's own cost table are unchanged.
 
 It also found a `SUM` of integers in a loop overflowing on DbspNet where DuckDB answers: DuckDB sums an INTEGER or a
 BIGINT into a HUGEINT (128 bits), DbspNet summed into a BIGINT, and a loop easily passes 2^63 (counting paths). DbspNet
-now has DuckDB's HUGEINT (`b74f907`, decided with the user 2026-12-19; DbspNet's `docs/design-hugeint.md`): under its DuckDB
+now has DuckDB's HUGEINT (`416820a`, decided with the user 2026-12-19; DbspNet's `docs/design-hugeint.md`): under its DuckDB
 dialect a SUM of integers and an integer literal past BIGINT are HUGEINTs, as in DuckDB, and the loops' binding types
 asked of DbspNet say HUGEINT. `DbspCompilerTests` checks a loop whose sum reaches 2^72 − 1; no corpus goal passes 2^63,
 so the ledgers are unchanged.
 
-DbspNet also has DuckDB's lambdas now (`4b2b1f4`, decided with the user 2026-12-19; DbspNet's `docs/design-lambdas.md`):
+DbspNet also has DuckDB's lambdas now (`4639d9f`, decided with the user 2026-12-19; DbspNet's `docs/design-lambdas.md`):
 `list_transform`, `list_filter`, `list_reduce` and `invoke` under all their names, list comprehensions, and closures over
 the row's columns and outer parameters. So `++=` is DuckDB's own fold on DbspNet too, `list_reduce(list(x), lambda a,
 b: a || b)`, whatever its argument's type, and `duckdb_plusplus_agg_test` passes incrementally (287). With them DbspNet's
 `AND` and `OR` read their right operand only where the left does not decide, on every path, so a guard such as
 `len(l) > 0 AND …` works as in DuckDB.
 
-DbspNet has DuckDB's other list functions too (`54b1485`, decided with the user 2026-12-19; DbspNet's
+DbspNet has DuckDB's other list functions too (`c36932a`, decided with the user 2026-12-19; DbspNet's
 `docs/design-list-functions.md`): the list aggregates (`list_aggregate` and the `list_<agg>` macros) and the structural
 ones (`list_zip`, `list_select`, `list_where`, `list_grade_up`, `list_resize`, `list_intersect`, `list_unique`,
 `list_has_all`, `repeat`, the scalar `generate_series`, …). With them DbspNet's DECIMAL to DOUBLE casts are correctly
