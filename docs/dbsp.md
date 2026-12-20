@@ -40,7 +40,6 @@ DbspNet's spelling):
 | `{name: e}` | the same, or `{'name': e}` | `{'name': e}` (a key that is a keyword of DbspNet stays a key) |
 | a column named `date`, `key`, `next`, `first`, `text`, … | keywords of DbspNet's lexer | quoted (`SqlPrinter.DbspNetKeywordSet`, kept equal to DbspNet's lexer by a test) |
 | `INT64`, `INT32`, `STRING`, `FLOAT8`, … (DuckDB's names of types) | not known | `BIGINT`, `INTEGER`, `VARCHAR`, `DOUBLE`, … (`INT8` is `BIGINT`, as in DuckDB) |
-| `x / y`: a DOUBLE, also of integers (`1/4` is 0.25) | divides integers as integers (0) | `CAST(x AS DOUBLE) / y` |
 | `pow` | `power` (and `pow` since 5b2) | `POWER` |
 | `ORDER BY k DESC`: NULLs last (DuckDB's default) | NULLs first under DESC (PostgreSQL's) | `NULLS LAST` spelled out for `@OrderBy` |
 | `true = NOT x` | `NOT` binds below `=`, as in PostgreSQL: a parse error | `(NOT x)` |
@@ -201,6 +200,11 @@ ones (`list_zip`, `list_select`, `list_where`, `list_grade_up`, `list_resize`, `
 `list_has_all`, `repeat`, the scalar `generate_series`, …). With them DbspNet's DECIMAL to DOUBLE casts are correctly
 rounded, and under its DuckDB dialect TIME, INTERVAL and REAL are written as DuckDB writes them. No corpus goal's outcome
 changed.
+
+Under its DuckDB dialect DbspNet now also sums a DECIMAL(p,s) into a DECIMAL(38,s) and averages a DECIMAL into a DOUBLE
+with DuckDB's digits (`2108bc1`), and divides as DuckDB (`a6c4eb4`): `/` is a floating-point quotient also of integers
+(`1/4` is 0.25), `//` the integer one. So Logicanet no longer prints `x / y` as `CAST(x AS DOUBLE) / y` for DbspNet; the
+template is DuckDB's. No corpus goal's outcome changed.
 
 The review also found, and 5c fixed: a member's columns named as DbspNet's keywords (`first`, `key`, `date`) unquoted
 in the block; `-1` failing after 10,000 rounds; the DECIMAL rounding above; an error of an earlier relation blamed on

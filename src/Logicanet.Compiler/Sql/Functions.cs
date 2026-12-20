@@ -142,14 +142,13 @@ internal static partial class Functions
     }.ToFrozenDictionary(StringComparer.Ordinal);
 
     /// <summary>DbspNet's spelling of DuckDB's meaning where DbspNet reads a template otherwise (step 5 of report 13):
-    /// DuckDB's <c>/</c> is a DOUBLE also of integers, where DbspNet's divides integers as integers; DbspNet has no
-    /// <c>INT64</c> and spells <c>pow</c> <c>POWER</c>; DuckDB reads <c>true = NOT x</c>, where DbspNet's parser, as
-    /// PostgreSQL's, binds NOT below <c>=</c> and wants it in parentheses.</summary>
+    /// DbspNet has no <c>INT64</c> and spells <c>pow</c> <c>POWER</c>; DuckDB reads <c>true = NOT x</c>, where DbspNet's
+    /// parser, as PostgreSQL's, binds NOT below <c>=</c> and wants it in parentheses. (DuckDB's <c>/</c>, a DOUBLE also
+    /// of integers, needed a cast here until DbspNet's DuckDB dialect divided as DuckDB, a6c4eb4.)</summary>
     internal static FrozenDictionary<string, string> DbspNet { get; } = new Dictionary<string, string>(StringComparer.Ordinal)
     {
         ["!"] = "(NOT {*})",
         ["ToInt64"] = "CAST({*} AS BIGINT)",
-        ["/"] = "((CAST({0} AS DOUBLE)) / ({1}))",
         ["^"] = "(POWER({0}, {1}))",
     }.ToFrozenDictionary(StringComparer.Ordinal);
 
