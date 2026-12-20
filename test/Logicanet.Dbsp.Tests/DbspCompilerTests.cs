@@ -60,6 +60,16 @@ public sealed class DbspCompilerTests
     [InlineData("@Recursive(N, 6, stop: Big); N(0) distinct; N(x + 1) distinct :- N(x); Big() distinct :- N(x), x >= 100;", "N")]
     // A sum past 2^63: DuckDB sums integers into a HUGEINT, and so does DbspNet's DuckDB dialect (N = 2^72 - 1).
     [InlineData("@Recursive(N, 71); N() += 1; N() += N(); N() += N(); Q(n) :- n = N();", "Q")]
+    // Fingerprint and the hashes built on it are DuckDB's hash, which DbspNet's DuckDB dialect computes bit for bit.
+    [InlineData("Q(Fingerprint(\"a\"), Fingerprint(\"12\"), NaturalHash(\"b\"), UniformHash(3));", "Q")]
+    [InlineData("Q(x, NaturalHash(x) % 7, UniformHash(x)) :- x in [1, 2, 3];", "Q")]
+    // A row as a value, DuckDB's table name read as a STRUCT, spelled out for DbspNet: in a list, and as a group key.
+    [InlineData("T(x: 1, y: 2); T(x: 3, y: 4); A() Array= r.x -> r :- T(..r);", "A")]
+    [InlineData("T(x: 1, y: 2); T(x: 1, y: 2); T(x: 3, y: 4); R(r) distinct :- T(..r);", "R")]
+    // The row after other fields (DuckDB's *COLUMNS(t.* EXCLUDE …)), its fields not in the record's order.
+    [InlineData("T(b: 1, a: 2, c: 5); T(b: 3, a: 4, c: 6); T(b: 3, a: 2, c: 6); R(r) distinct :- T(a: 2, ..r);", "R")]
+    // DuckDB's hash by name (U2), of one value and of several.
+    [InlineData("Q(hash(\"a\"), hash(1, \"b\"), hash([1, 2]));", "Q")]
     // The iterative style: two tables per member taking turns, after the levels computed once (three members).
     [InlineData("@Recursive(A, 10, mode: \"iterative\"); A() = 0; B() = A() + 1; C() = B() + 1; A() = C() + 1; Test() Max= A();", "Test")]
     // The iterative style with a stop (duckdb_stop_test's).
@@ -80,7 +90,6 @@ public sealed class DbspCompilerTests
 
     [Theory]
     [InlineData("Q(x) :- T(x);", "Q", "reads the table T of the database")]
-    [InlineData("Q(Fingerprint(\"a\"));", "Q", "Fingerprint and the functions built on it")]
     [InlineData("Q(ReadFile(\"a.txt\"));", "Q", "ReadFile reads a file with DuckDB's read_text")]
     [InlineData("Q(Rand());", "Q", "Rand is volatile")]
     [InlineData("Q(CurrentTimestamp());", "Q", "CurrentTimestamp is volatile")]
@@ -88,7 +97,6 @@ public sealed class DbspCompilerTests
     // DuckDB's functions by name (U2): DbspNet's NOW() is a logical clock, another value.
     [InlineData("Q(now());", "Q", "DuckDB's now reads the clock")]
     [InlineData("Q(random());", "Q", "DuckDB's random is volatile")]
-    [InlineData("Q(hash(\"a\"));", "Q", "DuckDB's hash gives DuckDB's values")]
     public void Refusals(string program, string goal, string message)
     {
         Built built = Harness.BuildText(program);

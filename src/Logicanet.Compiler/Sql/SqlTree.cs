@@ -22,6 +22,11 @@ public sealed record SqlColumn(string Alias, string? Column) : SqlExpression
     /// row is then <c>struct_pack(*COLUMNS(t.* EXCLUDE (…)))</c>, since DuckDB has no function that removes a field
     /// from a struct.</summary>
     public ImmutableArray<string> Except { get; init; } = [];
+
+    /// <summary>For the row as a value: its fields, when rung 4 knows them (in the order rung 7 types a record, the
+    /// excepted ones left out), so a target without DuckDB's name for a table's row can spell it out
+    /// (<c>struct_pack(a := t.a, …)</c> for DbspNet).</summary>
+    public ImmutableArray<string> Fields { get; init; } = [];
 }
 
 /// <summary>A function or operator by template: <c>{0}</c>, <c>{1}</c> are the arguments, <c>{*}</c> all of them

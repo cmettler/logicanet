@@ -522,6 +522,22 @@ public sealed class SqlPrinter
             case SqlString s:
                 text.Append(Str(s.Value));
                 break;
+            case SqlColumn { Column: null } row when target == SqlTarget.DbspNet:
+                // DuckDB reads a table's name as its row, a STRUCT of its columns (and *COLUMNS for a row less some of
+                // them); DbspNet has neither, so the fields are spelled out.
+                if (row.Fields.IsEmpty)
+                {
+                    throw new LogicaCompileException("A row read as a value whose fields are not known has no DbspNet spelling.", default);
+                }
+
+                text.Append("struct_pack(");
+                for (int i = 0; i < row.Fields.Length; i++)
+                {
+                    text.Append(i > 0 ? ", " : string.Empty).Append(N(row.Fields[i])).Append(" := ").Append(N(row.Alias)).Append('.').Append(N(row.Fields[i]));
+                }
+
+                text.Append(')');
+                break;
             case SqlColumn { Column: null, Except.IsEmpty: false } row:
                 text.Append("struct_pack(*COLUMNS(").Append(N(row.Alias)).Append(".*");
                 Exclude(row.Except);

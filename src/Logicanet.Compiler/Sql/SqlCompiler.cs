@@ -162,6 +162,12 @@ public sealed class SqlCompiler
             _ => null,
         };
 
+    // The fields of a row read as a value, in the order TypeOf gives a record's: none where rung 4 left its type open.
+    private static ImmutableArray<string> RowFields(LogicaType? type) =>
+        type is RecordType { IsClosed: true } record
+            ? [.. record.Fields.OrderBy(static f => f.Key, FieldKeyOrder.Instance).Select(static f => ColumnName(f.Key))]
+            : [];
+
     // SqlLiteralForType: a value of the type, for the typed empty state of a loop and TypeRepr.
     internal static SqlExpression Sample(LogicaType? type) =>
         type switch
@@ -1077,7 +1083,7 @@ public sealed class SqlCompiler
                 {
                     case QueryColumn column:
                         return column.Field == FieldKey.Rest
-                            ? new SqlColumn(Table(column), null) { Except = column.Except }
+                            ? new SqlColumn(Table(column), null) { Except = column.Except, Fields = RowFields(column.Type).RemoveAll(column.Except.Contains) }
                             : new SqlColumn(Table(column), ColumnName(column.Field));
                     case QueryUnnest unnest:
                         return new SqlColumn(scopes[^(1 + unnest.Up)].Unnests[unnest.Index], "unnested_pod");

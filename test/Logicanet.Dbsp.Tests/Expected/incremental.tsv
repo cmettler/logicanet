@@ -104,11 +104,11 @@ parse/integration_tests/disjunction_test.l	NumLiarsIdentifyingDay	ok
 parse/integration_tests/disjunction_test.l	Options	ok
 parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l	TC	ok
 parse/integration_tests/duckdb_diamond_fixpoint_tc_test.l	Test	ok
-parse/integration_tests/duckdb_diamond_tc_test.l	G	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
-parse/integration_tests/duckdb_diamond_tc_test.l	PrevTC	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
-parse/integration_tests/duckdb_diamond_tc_test.l	Stop	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
-parse/integration_tests/duckdb_diamond_tc_test.l	TC	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
-parse/integration_tests/duckdb_diamond_tc_test.l	Test	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
+parse/integration_tests/duckdb_diamond_tc_test.l	G	ok
+parse/integration_tests/duckdb_diamond_tc_test.l	PrevTC	ok
+parse/integration_tests/duckdb_diamond_tc_test.l	Stop	ok
+parse/integration_tests/duckdb_diamond_tc_test.l	TC	ok
+parse/integration_tests/duckdb_diamond_tc_test.l	Test	ok
 parse/integration_tests/duckdb_json_test.l	Test	ok
 parse/integration_tests/duckdb_plusplus_agg_test.l	Test	ok
 parse/integration_tests/duckdb_smoothed_winmove_test.l	N	ok
@@ -185,11 +185,11 @@ parse/integration_tests/nested_combines_test.l	B	ok
 parse/integration_tests/nested_combines_test.l	C	ok
 parse/integration_tests/nested_combines_test.l	D	ok
 parse/integration_tests/nested_combines_test.l	E	ok
-parse/integration_tests/neural/neural_hash_functions.l	NormalMean	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
-parse/integration_tests/neural/neural_hash_functions.l	NormalVariance	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
+parse/integration_tests/neural/neural_hash_functions.l	NormalMean	step 0: rows: 1 against 1, first at 0: rung 7 {"logica_value":0.070880236826539}; dbspnet {"logica_value":0.07088016809890545} (step 0: )
+parse/integration_tests/neural/neural_hash_functions.l	NormalVariance	step 0: rows: 1 against 1, first at 0: rung 7 {"logica_value":0.9280680700141847}; dbspnet {"logica_value":0.9280680213262434} (step 0: )
 parse/integration_tests/neural/neural_hash_functions.l	Sample	ok
-parse/integration_tests/neural/neural_hash_functions.l	Test	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
-parse/integration_tests/neural/neural_hash_functions.l	UniformMean	skipped: Fingerprint and the functions built on it (NaturalHash, UniformHash, NormalHash) are DuckDB's hash function, whose values DbspNet does not compute.
+parse/integration_tests/neural/neural_hash_functions.l	Test	ok
+parse/integration_tests/neural/neural_hash_functions.l	UniformMean	ok
 parse/integration_tests/outer_join.l	PersonPhonesAndEmails_MultBodyAggAux	ok
 parse/integration_tests/outer_join_combine.l	People	ok
 parse/integration_tests/outer_join_combine.l	People_MultBodyAggAux	ok
