@@ -224,7 +224,9 @@ inside LIST and STRUCT casts, LIST and STRUCT as text); no corpus goal's outcome
 (DuckDB's AVG decision through casts and correlated subqueries, DuckDB's common type of DECIMALs in COALESCE, CASE and
 UNION, a literal typed by its digits there), which made a loop's DECIMAL widen by a digit a round as on DuckDB: declared
 DECIMAL(38, scale) since (above). Nor with `de325f2`, after which a struct's field keeps the case of its name as on
-DuckDB, so a row with a capitalised column (`T(Ab: 1, ..)`) has DuckDB's text and `Fingerprint` on DbspNet too.
+DuckDB, so a row with a capitalised column (`T(Ab: 1, ..)`) has DuckDB's text and `Fingerprint` on DbspNet too. Nor
+with `6b40754` (the review of `de325f2`: plan sharing of structs whose names differ in case, DuckDB's common DECIMAL
+type of every set operation's branch, DuckDB's column order of `JOIN … USING`).
 
 The review also found, and 5c fixed: a member's columns named as DbspNet's keywords (`first`, `key`, `date`) unquoted
 in the block; `-1` failing after 10,000 rounds; the DECIMAL rounding above; an error of an earlier relation blamed on
