@@ -71,6 +71,8 @@ public sealed class DbspCompilerTests
     [InlineData("T(x: 1, y: 2); T(x: 1, y: 2); T(x: 3, y: 4); R(r) distinct :- T(..r);", "R")]
     // The row after other fields (DuckDB's *COLUMNS(t.* EXCLUDE …)), its fields not in the record's order.
     [InlineData("T(b: 1, a: 2, c: 5); T(b: 3, a: 4, c: 6); T(b: 3, a: 2, c: 6); R(r) distinct :- T(a: 2, ..r);", "R")]
+    // A row's text and its Fingerprint keep a column's case as DuckDB's struct does ({'Ab': 1, 'c': x}; DbspNet since de325f2).
+    [InlineData("T(Ab: 1, c: \"x\"); T(Ab: 2, c: \"y\"); Q(ToString(r), Fingerprint(ToString(r))) :- T(..r);", "Q")]
     // DuckDB's hash by name (U2), of one value and of several.
     [InlineData("Q(hash(\"a\"), hash(1, \"b\"), hash([1, 2]));", "Q")]
     // The iterative style: two tables per member taking turns, after the levels computed once (three members).
