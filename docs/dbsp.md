@@ -64,12 +64,15 @@ one-statement plan asks DuckDB (`OneStatement.ProbeTypes`): the empty states' ty
 states as typed so far, in the round's order, until a round changes none; a column no round types (Logica did not
 know it) is INTEGER, as DuckDB types such a table's column. A step DbspNet does not compile, or types that do not
 settle in 16 rounds, is an error naming the loop. (DuckDB keeps a column no round types of NULL's type, which a
-binding cannot declare: INTEGER here, its values NULL either way.) Refused by name besides: a DECIMAL whose scale
-changes from round to round (DuckDB's grows with every product, its types never settling, until it overflows;
-DbspNet caps the scale, its types settle, and its values would be rounded, silently), two members whose names differ
-only in case (one table on DuckDB), and an error of a relation the loop reads (named as that relation's, not the
-loop's). `mode: null` (unrolled) and `mode: "fixpoint"` (one recursive CTE) are no loops of the plan and print as any
-other view.
+binding cannot declare: INTEGER here, its values NULL either way.) A DECIMAL whose width still grows after the first
+round, its scale kept (`S(x + 0.5)`: DbspNet types a literal by its digits, as DuckDB, since `04e6cdc`), is declared
+DECIMAL(38, scale) at once: DuckDB's state widens by a digit a round, never overflowing before 38 digits and
+overflowing at the same values there, so the rows are DuckDB's and only the column's type is wider. Refused by name
+besides: a DECIMAL whose scale changes from round to round (DuckDB's grows with every product, its types never
+settling, until it overflows; DbspNet caps the scale, its types settle, and its values would be rounded, silently), two
+members whose names differ only in case (one table on DuckDB), and an error of a relation the loop reads (named as that
+relation's, not the loop's). `mode: null` (unrolled) and `mode: "fixpoint"` (one recursive CTE) are no loops of the
+plan and print as any other view.
 
 **A loop with a stop condition** (`stop:`, `stop_cadence:`) **or of the iterative style** (`mode: "iterative"`, two
 tables per member taking turns) (5d) is the same block, with the rule of `Fixpoint.Run` written as data (decision of
@@ -217,7 +220,10 @@ table above): it was never reached before, the goals that use it being refused f
 package brought more of DuckDB's types and values to DbspNet's DuckDB dialect (`d16a480`: `DATE - DATE` a BIGINT of
 days, `DATE ± INTEGER` a DATE, `DECIMAL` without precision DECIMAL(18,3), the integer types of `length` and
 `list_position`, ROUND/FLOOR/CEIL of a DECIMAL, the common type of two DECIMALs without losing digits, range checks
-inside LIST and STRUCT casts, LIST and STRUCT as text); no corpus goal's outcome changed.
+inside LIST and STRUCT casts, LIST and STRUCT as text); no corpus goal's outcome changed. Nor did one with `04e6cdc`
+(DuckDB's AVG decision through casts and correlated subqueries, DuckDB's common type of DECIMALs in COALESCE, CASE and
+UNION, a literal typed by its digits there), which made a loop's DECIMAL widen by a digit a round as on DuckDB: declared
+DECIMAL(38, scale) since (above).
 
 The review also found, and 5c fixed: a member's columns named as DbspNet's keywords (`first`, `key`, `date`) unquoted
 in the block; `-1` failing after 10,000 rounds; the DECIMAL rounding above; an error of an earlier relation blamed on

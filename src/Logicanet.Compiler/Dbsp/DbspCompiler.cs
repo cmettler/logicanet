@@ -348,7 +348,9 @@ public sealed partial class DbspCompiler
     /// (as <see cref="OneStatement.ProbeTypes"/> asks DuckDB). The block's header fixes them, and the first round's
     /// query over empty states of those types has them too. A DECIMAL whose scale changes from one round to the next
     /// is refused: DuckDB's grows with every product (its state's types never settle, and its values keep their digits
-    /// until they overflow), DbspNet caps it, so its types settle and its values would be rounded, silently.
+    /// until they overflow), DbspNet caps it, so its types settle and its values would be rounded, silently. A DECIMAL
+    /// whose width still grows after the first round, its scale kept, is DECIMAL(38, scale) at once (<see
+    /// cref="WidestDecimals"/>).
     /// </summary>
     private Dictionary<string, IReadOnlyList<ColumnType>> StateTypes(
         string goal,
@@ -398,9 +400,14 @@ public sealed partial class DbspCompiler
             foreach (var (state, query) in steps)
             {
                 var columns = Describe([.. program, .. types.Select(static t => Empty(t.Key, t.Value)), $"CREATE VIEW {probe} AS {query}"]);
-                if (round > 0 && types.TryGetValue(state, out var was) && ScaleChanged(was, columns) is { } change)
+                if (round > 0 && types.TryGetValue(state, out var was))
                 {
-                    throw Error($"The goal {goal} needs the recursive component {loop}, whose state holds a DECIMAL whose scale grows from round to round on DuckDB ({change}); DbspNet caps it and would round the values.");
+                    if (ScaleChanged(was, columns) is { } change)
+                    {
+                        throw Error($"The goal {goal} needs the recursive component {loop}, whose state holds a DECIMAL whose scale grows from round to round on DuckDB ({change}); DbspNet caps it and would round the values.");
+                    }
+
+                    columns = WidestDecimals(was, columns);
                 }
 
                 changed |= !types.TryGetValue(state, out var known) || !columns.SequenceEqual(known);
@@ -438,6 +445,27 @@ public sealed partial class DbspCompiler
         }
 
         return null;
+    }
+
+    // A column whose DECIMALs still widen after the first round (their scales kept: x + 0.5 adds a digit before the point
+    // each round, as DuckDB types it) as DECIMAL(38, scale), DuckDB's widest, so its types settle: DuckDB's state widens
+    // the same way round after round, its values never overflow before the width is 38, and at 38 they overflow at the
+    // same values. Only the column's type differs, not its rows.
+    private static IReadOnlyList<ColumnType> WidestDecimals(IReadOnlyList<ColumnType> before, IReadOnlyList<ColumnType> after)
+    {
+        ColumnType[]? widened = null;
+        for (int i = 0; i < Math.Min(before.Count, after.Count); i++)
+        {
+            var was = DecimalType().Matches(before[i].Type).Select(static m => m.Groups[1].Value).ToList();
+            var now = DecimalType().Matches(after[i].Type).Select(static m => m.Groups[1].Value).ToList();
+            if (was.Count > 0 && was.Count == now.Count && !was.SequenceEqual(now))
+            {
+                widened ??= [.. after];
+                widened[i] = after[i] with { Type = DecimalType().Replace(after[i].Type, static m => $"DECIMAL(38,{m.Groups[2].Value})") };
+            }
+        }
+
+        return widened ?? after;
     }
 
     [GeneratedRegex(@"DECIMAL\((\d+)\s*,\s*(\d+)\)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]

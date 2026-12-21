@@ -44,6 +44,9 @@ public sealed class DbspCompilerTests
     [InlineData("@Recursive(P, 3); P(first: 1, last: 1); P(first: x, last: y + 1) :- P(first: x, last: y), y < 4;", "P")]
     // A DECIMAL that keeps its scale (a sum's) is DbspNet's as DuckDB's.
     [InlineData("@Recursive(S, 5); S(0.5); S(x + 0.5) :- S(x), x < 2;", "S")]
+    // A DECIMAL that widens by a digit each round on DuckDB, its scale kept: DECIMAL(38, 1) on DbspNet, the same rows
+    // (here past the 36 rounds DuckDB takes to reach 38 digits).
+    [InlineData("@Recursive(S, 40); S(0.5); S(x + 0.5) :- S(x), x < 30;", "S")]
     // Loops whose rule is written as data (5d). A stop: the round that sees it is finished, the members before the stop
     // run once more (docs/recursion.md's example: Big sees 3, N grows to 5).
     [InlineData("@Recursive(N, -1, stop: Big); N(0) distinct; N(x + 1) distinct :- N(x); Big() distinct :- N(x), x >= 3;", "N")]
