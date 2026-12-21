@@ -171,15 +171,16 @@ learns or a recursion of mode `"neural"` or `"socratic"` does not compile (F8, `
 casts and text, `GROUP BY` positions, exact DOUBLE sums), 5b3 general correlated subqueries (decorrelation over the
 domain of the outer values), 5c the loops without a stop condition (one `WITH MUTUALLY RECURSIVE` each, their types
 asked of DbspNet; nothing new in DbspNet), 5d the loops with `stop:` or of `mode: "iterative"` (the rule of
-`Fixpoint.Run` as one-row control bindings in the same block; nothing new in DbspNet): 630 of the 641 reproducible
-oracle goals give rung 7's rows on DbspNet (2 more differ only in the order of a `GROUP_CONCAT`, 2 in `NormalHash`'s
-DECIMAL product, a DbspNet defect being fixed), 319 also over random steps of their facts (past the bound for loops); 7
-are refused by Logicanet (`ReadFile`, `ATTACH`, a table without types). Rung 4 takes the column types of tables as an option (`ProgramTypes.Infer(model, tables)`,
+`Fixpoint.Run` as one-row control bindings in the same block; nothing new in DbspNet): 632 of the 641 reproducible
+oracle goals give rung 7's rows on DbspNet (2 more differ only in the order of a `GROUP_CONCAT`), 321 also over random
+steps of their facts (past the bound for loops); 7 are refused by Logicanet (`ReadFile`, `ATTACH`, a table without
+types). Rung 4 takes the column types of tables as an option (`ProgramTypes.Infer(model, tables)`,
 `docs/types.md`: a table typed as its facts would type it); the incremental tests give it the facts' signatures, which
 brought 25 goals that needed them from skipped to checked; the adapter does not pass any yet. Step 5 is complete and
 merged into `main`. After it DbspNet got two changes the reviews of 5c asked for: the nested join reads the other side
 as it stands (a loop of 10,000 rounds 164 s -> 0.38 s) and DuckDB's HUGEINT (a SUM of integers past 2^63); then
-DuckDB's lambdas and list functions, DECIMAL SUM/AVG and division as DuckDB's, and DuckDB's `hash` bit for bit (so
+DuckDB's lambdas and list functions, DECIMAL SUM/AVG, division and DECIMAL arithmetic as DuckDB's, and DuckDB's
+`hash` bit for bit (so
 `Fingerprint` runs on DbspNet; a table's row as a value is spelled out for it); its branch is rebased onto upstream
 `efce715`. Both repositories are public on GitHub (`cmettler/logicanet`, the fork
 `cmettler/dbsp-net`).

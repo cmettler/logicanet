@@ -156,13 +156,12 @@ programs compile as a host compiles them (`Harness.Compile`: DuckDB's dialect, e
 After step 5d (the loops with a stop condition or of the iterative style, on DbspNet's branch `recursion-correctness`
 as 5b3 left it: 5c and 5d needed nothing new of DbspNet; the same since the branch's nested join reads the other side
 as it stands and the branch is rebased onto upstream `efce715`), and since DbspNet computes DuckDB's hash (`964d651`,
-below), of the **641** goals the oracle runs reproducibly (`Expected/goals.tsv`):
+below) and multiplies DECIMALs with DuckDB's scale (`55fc1c3`), of the **641** goals the oracle runs reproducibly (`Expected/goals.tsv`):
 
 | outcome | goals |
 |---|---|
-| the rows of rung 7 | 618, and 9 more with a list in another order, 2 with doubles equal to 12 digits (`sqlite_pagerank`'s sums, `neural_hash_functions`' `UniformMean`: DuckDB sums a DOUBLE in the order it reads the rows), 1 with -0.0 as 0.0 |
+| the rows of rung 7 | 618, and 9 more with a list in another order, 4 with doubles equal to 12 digits (`sqlite_pagerank`'s sums, `neural_hash_functions`' means and variance: DuckDB sums a DOUBLE in the order it reads the rows), 1 with -0.0 as 0.0 |
 | the rows of rung 7 but a text concatenated in another order (below) | 2 |
-| other doubles: `NormalHash`'s `2.0 * 3.141592653589793`, a DECIMAL product DbspNet cuts to six places (`neural_hash_functions`' `NormalMean` and `NormalVariance`; a defect of DbspNet, fixed with its DECIMAL arithmetic as DuckDB's) | 2 |
 | refused by Logicanet: `ReadFile` (3), `ATTACH`/`DETACH` in the setup (3), a table of the database without types (1) | 7 |
 
 Every goal with a loop gives rung 7's rows, but two of `ticket.l`, refused for its setup (`DETACH`): the 79 of the
@@ -210,8 +209,9 @@ template is DuckDB's. No corpus goal's outcome changed.
 
 DbspNet computes DuckDB's `hash` bit for bit under its DuckDB dialect (`964d651`, with a package of fixes; DbspNet's
 `docs/design-hugeint.md`), its UBIGINT a HUGEINT holding the unsigned value. So Logicanet no longer
-refuses `Fingerprint`, `NaturalHash`, `UniformHash`, `NormalHash` and DuckDB's `hash` by name on DbspNet: 7 goals more
-give rung 7's rows, among them `duckdb_diamond_tc_test`'s, whose stop compares a list of the closure's rows with the
+refuses `Fingerprint`, `NaturalHash`, `UniformHash`, `NormalHash` and DuckDB's `hash` by name on DbspNet: 9 goals more
+give rung 7's rows (two of them once DbspNet kept a DECIMAL product's scale as DuckDB, `55fc1c3`: it cut
+`NormalHash`'s `2.0 * 3.141592653589793` to six places), among them `duckdb_diamond_tc_test`'s, whose stop compares a list of the closure's rows with the
 round before. A table's row read as a value (DuckDB's `T`, a STRUCT of its columns) is spelled out for DbspNet (the
 table above): it was never reached before, the goals that use it being refused for their hashes.
 
@@ -230,11 +230,10 @@ whose second step rung 7 takes for a level of the prelude (it runs the member on
 forgets the stop's rows), two loops whose main predicates differ only in case (a duplicate CTE on DuckDB), and
 `ignition: 3` failing in rung 6.
 
-Incrementally (`Expected/incremental.tsv`): **319** goals keep rung 7's rows through five random steps of their
+Incrementally (`Expected/incremental.tsv`): **321** goals keep rung 7's rows through five random steps of their
 facts, the data growing for the goals with a loop (among them `psql_graph_coloring_test`'s iterative loop, and
 `duckdb_diamond_tc_test`'s closure of a graph made by `NaturalHash`, its stop a comparison of the closure with the
-round before); 2 differ as on the first step (`NormalHash`, above); the others are skipped, for a function Logicanet
-refuses (3: `ReadFile`) or a setup DbspNet has no counterpart of (3, `ticket.l`'s `DETACH`). 5c counted 295: it took bodiless rules for facts
+round before); the others are skipped, for a function Logicanet refuses (3: `ReadFile`) or a setup DbspNet has no counterpart of (3, `ticket.l`'s `DETACH`). 5c counted 295: it took bodiless rules for facts
 (`B() = A() + 1`, `A() Max= C() + 1`), so that some programs without facts were checked with a rule made a table;
 they are no longer listed, and a program without goals or facts is checked to have no lines. Until rung 4 took the
 column types of tables (2026-12-20, `docs/types.md`), 25 goals of 11 programs were skipped for types that rung 4 found

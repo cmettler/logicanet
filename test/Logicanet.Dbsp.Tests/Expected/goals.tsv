@@ -342,8 +342,8 @@ parse/integration_tests/nested_combines_test.l	C	ok
 parse/integration_tests/nested_combines_test.l	D	ok
 parse/integration_tests/nested_combines_test.l	E	ok
 parse/integration_tests/nested_combines_test.l	T	ok
-parse/integration_tests/neural/neural_hash_functions.l	NormalMean	rows: 1 against 1, first at 0: rung 7 {"logica_value":0.070880236826539}; dbspnet {"logica_value":0.07088016809890545}
-parse/integration_tests/neural/neural_hash_functions.l	NormalVariance	rows: 1 against 1, first at 0: rung 7 {"logica_value":0.9280680700141847}; dbspnet {"logica_value":0.9280680213262434}
+parse/integration_tests/neural/neural_hash_functions.l	NormalMean	ok, doubles equal to 12 digits
+parse/integration_tests/neural/neural_hash_functions.l	NormalVariance	ok, doubles equal to 12 digits
 parse/integration_tests/neural/neural_hash_functions.l	Sample	ok
 parse/integration_tests/neural/neural_hash_functions.l	Test	ok
 parse/integration_tests/neural/neural_hash_functions.l	UniformMean	ok, doubles equal to 12 digits

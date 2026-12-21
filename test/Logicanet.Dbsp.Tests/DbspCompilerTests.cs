@@ -62,7 +62,7 @@ public sealed class DbspCompilerTests
     [InlineData("@Recursive(N, 71); N() += 1; N() += N(); N() += N(); Q(n) :- n = N();", "Q")]
     // Fingerprint and the hashes built on it are DuckDB's hash, which DbspNet's DuckDB dialect computes bit for bit.
     [InlineData("Q(Fingerprint(\"a\"), Fingerprint(\"12\"), NaturalHash(\"b\"), UniformHash(3));", "Q")]
-    [InlineData("Q(x, NaturalHash(x) % 7, UniformHash(x)) :- x in [1, 2, 3];", "Q")]
+    [InlineData("Q(x, NaturalHash(x) % 7, UniformHash(x), NormalHash(x)) :- x in [1, 2, 3];", "Q")]
     // A row as a value, DuckDB's table name read as a STRUCT, spelled out for DbspNet: in a list, and as a group key.
     [InlineData("T(x: 1, y: 2); T(x: 3, y: 4); A() Array= r.x -> r :- T(..r);", "A")]
     [InlineData("T(x: 1, y: 2); T(x: 1, y: 2); T(x: 3, y: 4); R(r) distinct :- T(..r);", "R")]
