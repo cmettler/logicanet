@@ -213,7 +213,11 @@ refuses `Fingerprint`, `NaturalHash`, `UniformHash`, `NormalHash` and DuckDB's `
 give rung 7's rows (two of them once DbspNet kept a DECIMAL product's scale as DuckDB, `55fc1c3`: it cut
 `NormalHash`'s `2.0 * 3.141592653589793` to six places), among them `duckdb_diamond_tc_test`'s, whose stop compares a list of the closure's rows with the
 round before. A table's row read as a value (DuckDB's `T`, a STRUCT of its columns) is spelled out for DbspNet (the
-table above): it was never reached before, the goals that use it being refused for their hashes.
+table above): it was never reached before, the goals that use it being refused for their hashes. The review of that
+package brought more of DuckDB's types and values to DbspNet's DuckDB dialect (`d16a480`: `DATE - DATE` a BIGINT of
+days, `DATE ± INTEGER` a DATE, `DECIMAL` without precision DECIMAL(18,3), the integer types of `length` and
+`list_position`, ROUND/FLOOR/CEIL of a DECIMAL, the common type of two DECIMALs without losing digits, range checks
+inside LIST and STRUCT casts, LIST and STRUCT as text); no corpus goal's outcome changed.
 
 The review also found, and 5c fixed: a member's columns named as DbspNet's keywords (`first`, `key`, `date`) unquoted
 in the block; `-1` failing after 10,000 rounds; the DECIMAL rounding above; an error of an earlier relation blamed on

@@ -136,8 +136,8 @@ public sealed class DbspCompilerTests
     [InlineData("@Recursive(S, 12); S(1.5); S(x * 1.5) :- S(x), x < 1000;", "S", "a DECIMAL whose scale grows")]
     // One table on DuckDB, one name twice in the block.
     [InlineData("@Recursive(Ab, 3); Ab(1); Ab(x + 1) :- AB(x), x < 10; AB(x) :- Ab(x); Q(x) :- Ab(x);", "Q", "differ only in the case")]
-    // An error of a relation the loop reads is that relation's.
-    [InlineData("@Ground(D); D(DateAddDay(\"2020-01-01\", 1)); E(1, 2); E(2, 3); @Recursive(P, 3); P(x, y) distinct :- E(x, y); P(x, z) distinct :- P(x, y), E(y, z); Q(x, y, d) :- P(x, y), D(d);", "Q", "a relation DbspNet does not compile")]
+    // An error of a relation the loop reads is that relation's (DuckDB's bar, which DbspNet does not have).
+    [InlineData("@Ground(D); D(bar(1, 0, 10)); E(1, 2); E(2, 3); @Recursive(P, 3); P(x, y) distinct :- E(x, y); P(x, z) distinct :- P(x, y), E(y, z); Q(x, y, d) :- P(x, y), D(d);", "Q", "a relation DbspNet does not compile")]
     // The stop is the main predicate: the reference's round is [N, N], rung 7's plan has one statement for N.
     [InlineData("@Recursive(N, 10, stop: N); N(0) distinct; N(x + 1) distinct :- N(x);", "N", "runs Step(N) 2 times")]
     // A cadence of 0: Fixpoint.Run divides by it.
