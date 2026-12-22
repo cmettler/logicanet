@@ -39,9 +39,9 @@ DbspNet's spelling):
 | `E'…'` strings (the reference's) | no `E` strings | plain strings, the characters as they are |
 | `{name: e}` | the same, or `{'name': e}` | `{'name': e}` (a key that is a keyword of DbspNet stays a key) |
 | a column named `date`, `key`, `next`, `first`, `text`, … | keywords of DbspNet's lexer | quoted (`SqlPrinter.DbspNetKeywordSet`, kept equal to DbspNet's lexer by a test) |
-| `INT64`, `INT32`, `STRING`, `FLOAT8`, … (DuckDB's names of types) | not known | `BIGINT`, `INTEGER`, `VARCHAR`, `DOUBLE`, … (`INT8` is `BIGINT`, as in DuckDB) |
+| `INT64`, `INT32`, `STRING`, `FLOAT8`, … (DuckDB's names of types) | not known (`STRING`, and since `525eaff` `FLOAT4`, `FLOAT8` and `FLOAT(p)`, are; `FLOAT` is a REAL under the DuckDB dialect, as in DuckDB) | `BIGINT`, `INTEGER`, `VARCHAR`, `DOUBLE`, … (`INT8` is `BIGINT`, as in DuckDB) |
 | `pow` | `power` (and `pow` since 5b2) | `POWER` |
-| `ORDER BY k DESC`: NULLs last (DuckDB's default) | NULLs first under DESC (PostgreSQL's) | `NULLS LAST` spelled out for `@OrderBy` |
+| `ORDER BY k DESC`: NULLs last (DuckDB's default) | the same under the DuckDB dialect since `1e2dec6`; before, NULLs first under DESC (PostgreSQL's) | `NULLS LAST` spelled out for `@OrderBy` (no longer needed; kept, as it says the same) |
 | `true = NOT x` | `NOT` binds below `=`, as in PostgreSQL: a parse error | `(NOT x)` |
 | a table's name as a value: its row, a STRUCT of its columns (`T`; `struct_pack(*COLUMNS(T.* EXCLUDE (…)))` for the row after other fields) | "unknown column 'T'"; no `*COLUMNS` | `struct_pack(a := T.a, …)`, the fields in the order rung 7 types a record (rung 4's type of the row, the excepted fields left out; a row whose type is open is an error) |
 
@@ -228,7 +228,8 @@ DuckDB, so a row with a capitalised column (`T(Ab: 1, ..)`) has DuckDB's text an
 with `6b40754` (the review of `de325f2`: plan sharing of structs whose names differ in case, DuckDB's common DECIMAL
 type of every set operation's branch, DuckDB's column order of `JOIN … USING`). Nor with `7d4086d` (upstream's `main`
 merged in, AND and OR guarding their right operand only where it may raise, the test-time work that keeps DbspNet's CI
-within upstream's limit).
+within upstream's limit). Nor with `525eaff` (DuckDB's defaults under the DuckDB dialect: NULLs last in both directions,
+text beside a number in an equality, an `IN` list or beside a string literal cast to the number's type, `FLOAT` a REAL).
 
 The review also found, and 5c fixed: a member's columns named as DbspNet's keywords (`first`, `key`, `date`) unquoted
 in the block; `-1` failing after 10,000 rounds; the DECIMAL rounding above; an error of an earlier relation blamed on
