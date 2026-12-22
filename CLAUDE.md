@@ -183,8 +183,9 @@ DuckDB's lambdas and list functions, DECIMAL SUM/AVG, division and DECIMAL arith
 `hash` bit for bit (so
 `Fingerprint` runs on DbspNet; a table's row as a value is spelled out for it); its branch has upstream's `main` merged
 in (`d9c5236`, with five of our fixes upstream took), and ASOF JOIN is built on a branch of its own (`asof-join`).
-Upstream (#96) takes small fixes and, as the next feature, decorrelation (design first); recursion, nested types and the
-DuckDB dialect stay in the fork for now. Both repositories are public on GitHub (`cmettler/logicanet`, the fork
+Upstream (#96) takes small fixes and, as the next feature, decorrelation (design first: #115); recursion, nested types
+and the DuckDB dialect stay in the fork for now (the places a pluggable dialect needs: #116). Under the fork's DuckDB
+dialect NULLs sort last and `FLOAT` is a REAL, as in DuckDB (`525eaff`, the pin). Both repositories are public on GitHub (`cmettler/logicanet`, the fork
 `cmettler/dbsp-net`).
 
 ## Open questions
