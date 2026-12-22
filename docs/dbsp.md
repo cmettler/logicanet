@@ -226,7 +226,9 @@ UNION, a literal typed by its digits there), which made a loop's DECIMAL widen b
 DECIMAL(38, scale) since (above). Nor with `de325f2`, after which a struct's field keeps the case of its name as on
 DuckDB, so a row with a capitalised column (`T(Ab: 1, ..)`) has DuckDB's text and `Fingerprint` on DbspNet too. Nor
 with `6b40754` (the review of `de325f2`: plan sharing of structs whose names differ in case, DuckDB's common DECIMAL
-type of every set operation's branch, DuckDB's column order of `JOIN … USING`).
+type of every set operation's branch, DuckDB's column order of `JOIN … USING`). Nor with `7d4086d` (upstream's `main`
+merged in, AND and OR guarding their right operand only where it may raise, the test-time work that keeps DbspNet's CI
+within upstream's limit).
 
 The review also found, and 5c fixed: a member's columns named as DbspNet's keywords (`first`, `key`, `date`) unquoted
 in the block; `-1` failing after 10,000 rounds; the DECIMAL rounding above; an error of an earlier relation blamed on
