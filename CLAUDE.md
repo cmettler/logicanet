@@ -181,8 +181,10 @@ merged into `main`. After it DbspNet got two changes the reviews of 5c asked for
 as it stands (a loop of 10,000 rounds 164 s -> 0.38 s) and DuckDB's HUGEINT (a SUM of integers past 2^63); then
 DuckDB's lambdas and list functions, DECIMAL SUM/AVG, division and DECIMAL arithmetic as DuckDB's, and DuckDB's
 `hash` bit for bit (so
-`Fingerprint` runs on DbspNet; a table's row as a value is spelled out for it); its branch is rebased onto upstream
-`efce715`. Both repositories are public on GitHub (`cmettler/logicanet`, the fork
+`Fingerprint` runs on DbspNet; a table's row as a value is spelled out for it); its branch has upstream's `main` merged
+in (`d9c5236`, with five of our fixes upstream took), and ASOF JOIN is built on a branch of its own (`asof-join`).
+Upstream (#96) takes small fixes and, as the next feature, decorrelation (design first); recursion, nested types and the
+DuckDB dialect stay in the fork for now. Both repositories are public on GitHub (`cmettler/logicanet`, the fork
 `cmettler/dbsp-net`).
 
 ## Open questions
