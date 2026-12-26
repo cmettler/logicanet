@@ -230,6 +230,8 @@ type of every set operation's branch, DuckDB's column order of `JOIN … USING`)
 merged in, AND and OR guarding their right operand only where it may raise, the test-time work that keeps DbspNet's CI
 within upstream's limit). Nor with `525eaff` (DuckDB's defaults under the DuckDB dialect: NULLs last in both directions,
 text beside a number in an equality, an `IN` list or beside a string literal cast to the number's type, `FLOAT` a REAL).
+Nor with `748edfb` (upstream's `main` up to `8902a295`, trampolines and Flummi, errors of an expression counted by the weight
+of its row).
 
 The review also found, and 5c fixed: a member's columns named as DbspNet's keywords (`first`, `key`, `date`) unquoted
 in the block; `-1` failing after 10,000 rounds; the DECIMAL rounding above; an error of an earlier relation blamed on

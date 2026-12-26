@@ -102,9 +102,9 @@ removed. Points still open are marked **Open** there and listed below; the user'
 - `test/Logicanet.Dbsp.Tests` — goals as DbspNet programs against rung 7's rows on DuckDB 2.0.1, once and over random
   steps of their facts, each goal's outcome checked against the ledgers in `Expected/` (`LOGICANET_WRITE_DBSP=1`
   rewrites them); builds DbspNet from the submodule `external/dbsp-net` (the branch `recursion-correctness` of the public
-  fork `cmettler/dbsp-net`, pinned to the commit the ledgers were made with) unless `DbspNetRoot` says otherwise. On
-  this machine the git-ignored `Directory.Build.local.props` sets it to the worktree DbspNet is developed in
-  (`D:\repos\dbsp-net.worktrees\recursion-correctness`); delete it to test against the pin.
+  fork `cmettler/dbsp-net`, pinned to the commit the ledgers were made with) unless `DbspNetRoot` says otherwise: a
+  git-ignored `Directory.Build.local.props` can set it to the worktree DbspNet is developed in
+  (`D:\repos\dbsp-net.worktrees\recursion-correctness`); without it (as now) the tests run against the pin.
 - `test/Logicanet.Functions.Tests` — `Logicanet.Functions` against the reference's Python on random inputs (the oracle
   of `tools/reference/dump_functions.py` in `artifacts/reference/functions/`).
 - `test/Logicanet.Syntax.Benchmarks` — BenchmarkDotNet over the Logica corpus (`LOGICA_ROOT`).
@@ -121,7 +121,7 @@ Build and test: `dotnet build Logicanet.slnx`; `dotnet test --project test/Logic
 `dotnet test --project test/Logicanet.Dbsp.Tests/Logicanet.Dbsp.Tests.csproj` and
 `dotnet test --project test/Logicanet.Fabricator.Tests/Logicanet.Fabricator.Tests.csproj` (both runtimes).
 
-## State (2026-12-20)
+## State (2026-12-26)
 
 Analysis done (reports 00–13, `docs/analysis/synthesis.md`; 08 to 11 written for rungs 4 to 7, 12 for F2, 13 for F13: DbspNet against the corpus's recursion). The parser is ported (`src/Logicanet.Syntax`):
 its JSON output equals the reference's byte for byte on all 310 `.l` files of the checkout and on the 97-file
@@ -182,10 +182,13 @@ as it stands (a loop of 10,000 rounds 164 s -> 0.38 s) and DuckDB's HUGEINT (a S
 DuckDB's lambdas and list functions, DECIMAL SUM/AVG, division and DECIMAL arithmetic as DuckDB's, and DuckDB's
 `hash` bit for bit (so
 `Fingerprint` runs on DbspNet; a table's row as a value is spelled out for it); its branch has upstream's `main` merged
-in (`d9c5236`, with five of our fixes upstream took), and ASOF JOIN is built on a branch of its own (`asof-join`).
+in (up to `8902a295`), and ASOF JOIN is built on a branch of its own (`asof-join`, not in the pin).
 Upstream (#96) takes small fixes and, as the next feature, decorrelation (design first: #115); recursion, nested types
 and the DuckDB dialect stay in the fork for now (the places a pluggable dialect needs: #116). Under the fork's DuckDB
-dialect NULLs sort last and `FLOAT` is a REAL, as in DuckDB (`525eaff`, the pin). Both repositories are public on GitHub (`cmettler/logicanet`, the fork
+dialect NULLs sort last and `FLOAT` is a REAL, as in DuckDB. Since 2026-12-26 the fork's branch also has trampolines
+(DuckDB's `WITH RECURSIVE … USING TRAMPOLINE`, planned for DuckDB 2.1; DbspNet's `docs/design-trampoline.md`) and Flummi
+(an imperative language compiled to them, `docs/design-flummi.md`); Logicanet does not use them, its loops stay `WITH
+MUTUALLY RECURSIVE`. The pin is `748edfb`. Of upstream's #115 step 1 is in their `main` (#161), steps 2 to 4 are ours. Both repositories are public on GitHub (`cmettler/logicanet`, the fork
 `cmettler/dbsp-net`).
 
 ## Open questions
@@ -378,6 +381,10 @@ Record each with its date.
   `recursion-correctness`), Logicanet as a public repository `cmettler/logicanet` (`main` and `dbsp-lowering`, the
   latter merged into `main` first). Before that, Logicanet's history was rewritten so that no commit holds a local user
   path (`<scratchpad>`, `<home>` instead); keep new files free of them.
+
+- 2026-12-26 — **The pin follows `recursion-correctness`, which holds everything**: the trampolines, built on a local
+  branch `trampoline`, moved into it by a fast-forward, with upstream's `main`. Upstream gets the trampoline's design as
+  an issue; only if it is wanted there are small PRs cut from our code. Until then we go on with our own optimisations.
 
 ## How we work
 
